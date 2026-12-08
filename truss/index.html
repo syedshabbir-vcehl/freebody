@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<base href="../">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trusses: method of joints: Engineering Mechanics | FreeBody</title>
+<meta name="description" content="A Warren truss with a pin at A and a roller at D. Change its shape and load, or click a joint to move the load. Every member force is solved instantly.…">
+<meta property="og:title" content="Trusses: method of joints: Engineering Mechanics | FreeBody">
+<meta property="og:description" content="A Warren truss with a pin at A and a roller at D. Change its shape and load, or click a joint to move the load. Every member force is solved instantly.…">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FreeBody">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Trusses: method of joints: Engineering Mechanics | FreeBody","description":"A Warren truss with a pin at A and a roller at D. Change its shape and load, or click a joint to move the load. Every member force is solved instantly.…","inLanguage":"en","learningResourceType":"Interactive textbook chapter","educationalLevel":"Undergraduate engineering","about":"Engineering Mechanics","isPartOf":{"@type":"WebSite","name":"FreeBody"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+/* VOICE everyday learning: calm, encouraging, confident; short cards, never a wall of text
+   IDEA a modern visual textbook: a scroll of cards beside a pinned figure that moves with what you read
+   PICTURE each chapter's live diagram, pinned, animating to every card as it scrolls into focus
+   COLOUR white page; deep teal for growth and calm, confident blue for tension, warm coral for loads, sunflower for key ideas
+   TYPE Plus Jakarta Sans 800 for titles + Inter for reading
+   LAYOUT laptop: cards left, sticky figure right; phone: figure pinned on top, cards scroll beneath like a feed */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d181a);--ink:light-dark(#11262c,#e6efed);--mut:light-dark(#587076,#94aaad);--line:light-dark(#dde7e6,#223639);--panel:light-dark(#f2f7f6,#132326);--teal:light-dark(#0b7a6e,#40c2ad);--onteal:light-dark(#ffffff,#062420);--blue:light-dark(#2558c4,#7fa8ff);--red:light-dark(#c9492a,#ff8b6b);--amber:light-dark(#9a6500,#f2c14e);--tint:light-dark(#e9f5f1,#112c29);--sun:light-dark(#fff4d6,#2b2511);--f:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--d:"Plus Jakarta Sans","Inter",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:calc(var(--top,69px) + 12px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--f);overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:var(--d);letter-spacing:-.02em;line-height:1.1;margin:0;text-wrap:balance}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-paths="1">
+<style>
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(3vw,16px);border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:6}
+.prog{position:absolute;left:0;bottom:-1px;height:3px;width:0;background:var(--teal);border-radius:0 3px 3px 0}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 23px/1 var(--d);letter-spacing:-.02em}
+.brand small{font:500 14px var(--f);color:var(--mut);letter-spacing:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:12px;text-decoration:none;font:500 15px var(--f);background:var(--bg);color:var(--ink);cursor:pointer}
+.btn:hover{border-color:var(--teal)}
+.btn:disabled{opacity:.45;cursor:default;border-color:var(--line)}
+.btn.pri{background:var(--teal);color:var(--onteal);border-color:var(--teal);font-weight:600}
+.btn.pri:hover{filter:brightness(1.08)}
+@media(max-width:600px){.brand small{display:none}}
+</style>
+<header class="top">
+  <a class="brand" href="./"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="5" fill="currentColor"/><path d="M15 9V1M11 4l4-4 4 4" stroke="#0e9384" stroke-width="2.4" fill="none"/><path d="M20 15h9M26 11l4 4-4 4" stroke="#e0583a" stroke-width="2.4" fill="none"/><path d="M15 21v8M11 26l4 4 4-4" stroke="#2563c9" stroke-width="2.4" fill="none"/></svg>FreeBody <small>Mechanics you can see, and remember</small></a>
+  <a class="btn" href="review/">Review</a>
+  <div class="prog" id="prog"></div>
+</header>
+
+<style>
+.shell{display:grid;grid-template-columns:252px minmax(0,1fr)}
+.rail{border-right:1px solid var(--line);padding:12px 12px 40px;position:sticky;top:69px;height:calc(100vh - 69px);overflow:auto}
+.rail h3{font:600 13px var(--f);color:var(--mut);margin:18px 10px 6px;letter-spacing:0}
+.rail ul{list-style:none;margin:0;padding:0}
+.rail a,.rail .soon{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 10px;border-radius:10px;text-decoration:none;font-size:15px}
+.rail a:hover{background:var(--panel)}
+.rail a[aria-current]{background:var(--teal);color:var(--onteal)}
+.rail .soon{color:var(--mut);font-size:14px}
+.soon i,.pill{font-style:normal;font-size:12px;border:1px solid var(--line);border-radius:99px;padding:1px 8px;flex:none;white-space:nowrap;color:var(--mut)}
+.pill.due{border-color:var(--amber);color:var(--amber)}
+.pill.learning{border-color:var(--blue);color:var(--blue)}
+.pill.strong{background:var(--teal);color:var(--onteal);border-color:var(--teal)}
+.dot{width:9px;height:9px;border-radius:50%;flex:none;border:1.5px solid var(--mut)}
+.dot.learning{background:var(--blue);border-color:var(--blue)}.dot.due{background:var(--amber);border-color:var(--amber)}.dot.strong{background:var(--teal);border-color:var(--teal)}
+a[aria-current] .dot{border-color:currentColor}
+main{padding:26px max(3vw,16px) 64px;max-width:1300px;width:100%}
+@media(max-width:900px){.shell{grid-template-columns:minmax(0,1fr)}.rail{position:sticky;top:69px;z-index:5;height:auto;display:flex;gap:8px;overflow-x:auto;padding:10px 16px;border-right:0;border-bottom:1px solid var(--line);background:var(--bg)}.rail h3,.rail .soon{display:none}.rail ul{display:contents}.rail li{flex:none}.rail a{white-space:nowrap;border:1px solid var(--line);border-radius:99px;padding:8px 14px}}
+</style>
+<div class="shell">
+<nav class="rail" id="rail" aria-label="Chapters"></nav>
+<main id="view"><article class="pre"><h1>Trusses: method of joints</h1><p class="lede">A Warren truss with a pin at A and a roller at D. Change its shape and load, or click a joint to move the load. Every member force is solved instantly.</p><h2>Why it matters</h2><p>Bridges, roof frames, electricity pylons and crane booms are all trusses: slender members joined into triangles. They carry huge loads with very little material, because every member is simply pulled or pushed.</p><section><h2>The ideal truss</h2><div>Four assumptions make analysis simple: members are straight, joints are frictionless pins, loads act only at joints, and member weight is ignored. Each member is then a <b>two-force member</b>, in pure tension or pure compression.</div><p><b>Blue members are pulled (tension), red are pushed (compression).</b></p></section><section><h2>Why triangles?</h2><div>A square of pinned bars folds flat under the slightest push. A triangle cannot change shape without changing a member’s length. Trusses are built from triangles, so they are rigid.</div><div class="eq">\[m + r = 2j\quad\text{(statically determinate)}\]</div></section><section><h2>Step 1: support reactions</h2><div>Treat the whole truss as one body. Taking moments about A removes A’s reactions and gives D’s. Vertical balance then gives A. With the load at mid-span, each support takes 20 kN.</div></section><section><h2>Step 2: method of joints</h2><div>Each joint is a particle in equilibrium, with two equations (ΣF<sub>x</sub> = 0 and ΣF<sub>y</sub> = 0). Start at a joint with at most two unknown members, usually a support. Assume every member is in tension; a negative answer means compression. Then move to the next joint.</div></section><section><h2>Zero-force members</h2><div>Spot them before you calculate:<ol class="tight"><li>Two non-collinear members at an unloaded joint: both carry zero.</li><li>Three members at an unloaded joint, two of them collinear: the third carries zero.</li></ol>They are not useless. They brace the truss and carry load when the loading changes.</div></section><section><h2>Depth makes a truss efficient</h2><div>Double the height and the chord forces roughly halve. The top and bottom chords act as a couple that resists the bending moment, so chord force ≈ M/h.</div><div class="eq">\[F_{chord} \approx \frac{M}{h}\]</div></section><section><h2>Method of sections</h2><div>To find one member deep inside the truss, cut through at most three members and keep one side. Take moments about the point where the other two cut members meet, and the one you want falls out in a single equation.</div><p><b>Joints for every member; sections for one member, fast.</b></p></section><h2>Worked examples</h2><section><h3>Forces at the support joint</h3><p>The truss spans 9 m (panels of 3 m) and is 2 m high, with 40 kN at F. Find the forces in AE and AB.</p><ol><li>By symmetry, \(R_A = 20\) kN upward.</li><li>Diagonal AE rises 2 m over 1.5 m, so \(\tan\alpha = 2/1.5\), \(\alpha = 53.1^\circ\).</li><li>Vertical balance at A: \(F_{AE}\sin53.1^\circ + 20 = 0\), so \(F_{AE} = -25\) kN, i.e. 25 kN compression.</li><li>Horizontal balance: \(F_{AB} + F_{AE}\cos53.1^\circ = 0\), so \(F_{AB} = +15\) kN, i.e. 15 kN tension.</li></ol></section><section><h3>One cut, one answer</h3><p>With 40 kN on each top joint, use a section to find the force in bottom chord BC.</p><ol><li>Reactions: \(R_A = R_D = 60\) kN.</li><li>Cut through EF, BF and BC, and keep the left part. Take moments about F (x = 4.5 m, y = 2 m): EF and BF both pass through F.</li><li>\(60\times4.5 - 40\times3 = F_{BC}\times2\), so \(F_{BC} = 75\) kN tension.</li></ol></section><h2>Cheat sheet</h2><div class="eq">\[\textstyle\sum F_x = 0,\quad \sum F_y = 0\ \text{at every joint}\]\[m + r = 2j\ \Rightarrow\ 11 + 3 = 2\times7\ \text{(statically determinate)}\]</div><h2>Common mistakes</h2><ul><li>Guessing each member’s sense. Assume tension; a negative answer means compression.</li><li>Starting at a joint with more than two unknowns.</li></ul><nav class="next"><a class="btn" href="friction/">← Friction on an incline</a><a class="btn" href="frames/">Frames & machines →</a></nav></article><noscript><p>FreeBody’s figures and practice need JavaScript turned on.</p></noscript></main>
+</div>
+
+<style>
+h1{font-size:clamp(32px,4vw,46px)}
+h1.big{font-size:clamp(36px,4.6vw,54px)}
+.lede{color:var(--mut);max-width:64ch;margin:10px 0 18px;font-size:17px}
+.small{font-size:14px;color:var(--mut);margin:0}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.jump{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:22px}
+.jump .small{margin-right:6px}
+.chipb{min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:99px;background:var(--panel);color:var(--ink);font:500 14px var(--f);cursor:pointer}
+.chipb:hover{border-color:var(--teal);color:var(--teal)}
+.read{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:28px;align-items:start}
+.col{display:grid;gap:16px;padding-bottom:30vh}
+.card{border:1px solid var(--line);border-radius:18px;padding:22px 24px;background:var(--bg)}
+.card h2{font-size:24px;margin:0 0 10px}
+.card h3{font-size:21px;margin:0 0 8px}
+.card .body{font-size:17px;line-height:1.65}
+.card .body p{margin:0 0 10px}
+.col [data-k]{transition:opacity .35s,border-color .35s,box-shadow .35s;cursor:pointer}
+.col [data-k].on{cursor:default}
+.f3d{background-image:radial-gradient(circle at 50% 40%,var(--panel),var(--bg))}
+.c3{position:absolute;inset:0}
+.c3 canvas{display:block}
+.hint3{position:absolute;right:12px;bottom:10px;font-size:12px;color:var(--mut);background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:2px 10px;pointer-events:none}
+.no3d{position:absolute;inset:0;display:grid;place-items:center;margin:0;padding:20px;text-align:center;color:var(--mut);font-size:14px}
+.col [data-k]:not(.on){opacity:.5}
+.col [data-k].on,.col [data-x].on{border-color:var(--teal);box-shadow:0 0 0 1px var(--teal),0 14px 34px -22px var(--teal)}
+.hook{background:var(--tint);border-color:transparent}
+.hook .big{font-size:20px;line-height:1.55;margin:0}
+.keyl{margin:14px 0 0;padding:12px 16px;border-radius:12px;background:var(--sun);font-weight:600;font-size:16px}
+.eq{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:2px 16px;overflow-x:auto;margin-top:12px}
+.tight{padding-left:1.2em;margin:6px 0}.tight li{margin:6px 0}
+.kt{border-collapse:collapse;margin:2px 0 12px}.kt td{padding:6px 18px 6px 0;border-bottom:1px solid var(--line);font-size:16px}
+.part{font-size:30px;margin:28px 0 2px}
+.ex .prob{font-size:17px;font-weight:500;margin:0 0 6px}
+.steps{padding-left:1.4em;margin:10px 0 12px}
+.steps li{margin:8px 0;padding:8px 12px;border-radius:10px;background:var(--panel);animation:rise .35s ease}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}}
+.stagecol{position:sticky;top:calc(var(--top,69px) + 14px)}
+.stick{display:grid;gap:10px;max-height:calc(100vh - var(--top,69px) - 28px);overflow:auto;padding:2px;scrollbar-width:thin}
+.figs{display:grid;gap:10px}
+.fig{--bg:light-dark(#f5faf8,#0f1e20);--ink:light-dark(#17323a,#e3eeec);--mut:light-dark(#5f7b80,#8aa4a7);--line:light-dark(#d3e2df,#25403f);--grid:light-dark(#e4eeec,#15292a);--panel:light-dark(#ffffff,#18302f);--blue:light-dark(#2563c9,#77a6ff);--red:light-dark(#e0583a,#ff8a6b);--amber:light-dark(#e39b12,#f5c451);--teal:light-dark(#0e9384,#45c7b1);position:relative;border-radius:16px;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;overflow:hidden;color:var(--ink);border:1px solid var(--line)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+.ft{font:600 15px var(--f);margin:6px 2px 0}
+.cap{font-size:14px;color:var(--mut);margin:0 2px}
+.two{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.4fr);gap:10px}
+.two.eq2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.two.wl{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+svg text{font:13px var(--f);fill:var(--mut);paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+svg text.k{fill:var(--ink);font-weight:600}
+.gl{stroke:var(--line)}.gl.z{stroke:var(--mut)}.ax{stroke:var(--mut)}
+.nd{cursor:pointer}
+.ro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:24px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 16px}
+.ro:empty{display:none}
+.ro div{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:14px;padding:4px 0;border-bottom:1px solid var(--line)}
+.ro span{color:var(--mut)}
+.ro b{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.ro .key{grid-column:1/-1;border-bottom:0;padding:2px 0 6px}
+.ro .key b{font:800 24px/1.15 var(--d);color:var(--teal);white-space:normal;letter-spacing:-.01em}
+.ro .note{grid-column:1/-1}
+.note{font-size:14px;margin:6px 0 0;color:var(--mut)}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:600;color:var(--mut)}
+tfoot td{font-weight:600;border-bottom:0}
+.ctls{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px 22px;margin:12px 0}
+.c{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;font-size:15px}
+.c input[type=range],.c select{grid-column:1/-1}
+.nv{display:flex;align-items:center;gap:5px;white-space:nowrap}
+.num{width:5.6em;font:16px var(--f);padding:4px 6px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
+.u{font-size:13px;color:var(--mut)}
+select{font:16px var(--f);padding:0 10px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:30px;background:transparent;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:5px;background:var(--line);border-radius:4px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--teal);margin-top:-8.5px;border:4px solid var(--bg);box-shadow:0 0 0 1px var(--teal)}
+input[type=range]::-moz-range-track{height:5px;background:var(--line);border-radius:4px}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--teal);border:3px solid var(--bg)}
+.tries{margin:4px 0 0;padding-left:1.2em;font-size:15px}.tries li{margin:4px 0}
+.qq{font-size:17px;margin:4px 0 10px;line-height:1.5}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;min-height:44px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:15px/1.4 var(--f);cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--teal)}
+.opt[aria-pressed=true]{border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal)}
+.opt.good{border-color:var(--teal);background:var(--tint)}
+.opt.bad{border-color:var(--red);background:color-mix(in srgb,var(--red) 10%,var(--bg))}
+.opt:disabled{cursor:default}
+.conf{margin-top:12px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.chip{min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:99px;background:var(--bg);color:var(--ink);font:14px var(--f);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--teal);color:var(--onteal);border-color:var(--teal)}
+.quiz .row{margin-top:12px}
+.fb{border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.55;margin-top:12px}
+.fb.good{background:var(--tint)}.fb.bad{background:color-mix(in srgb,var(--red) 10%,transparent)}
+.cal{margin-top:6px}
+.numrow{display:flex;gap:8px;align-items:center}
+.ans{font:16px var(--f);min-height:44px;padding:0 12px;width:11em;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.qhead{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--mut)}
+.score b{display:block;font:800 44px/1 var(--d);color:var(--teal)}.score span{color:var(--mut)}
+.rf{display:grid;gap:6px;font-size:15px;margin-top:12px}
+textarea{width:100%;font:16px/1.5 var(--f);padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);resize:vertical}
+.sheetc ul{padding-left:1.2em;margin:0}.sheetc li{margin:6px 0}
+.sh3{font-size:19px;margin:18px 0 6px}
+.next{display:flex;justify-content:space-between;gap:12px;margin-top:20px;flex-wrap:wrap}
+@media(max-width:900px){
+ .read{grid-template-columns:minmax(0,1fr);gap:14px}
+ .stagecol{order:-1;position:sticky;top:var(--top,126px);z-index:4;background:var(--bg);margin:0 -16px;padding:8px 16px 10px;border-bottom:1px solid var(--line)}
+ .stick{max-height:46vh}
+ .stagecol .fig{height:calc(var(--h) * .6)!important}
+ .stagecol .cap,.stagecol .tbl,.stagecol .ft{display:none}
+ .stick .ro div:not(.key),.stick .ro .note{display:none}
+ .stick .ro{padding:6px 12px}
+ .stick .ro .key{flex-direction:row;justify-content:space-between;align-items:baseline;padding:0}
+ .stick .ro .key b{font-size:18px}
+ .col{padding-bottom:20vh}
+ .card{padding:18px}
+ .col [data-k]:not(.on){opacity:.62}
+}
+@media(max-width:600px){.two,.two.eq2,.two.wl{grid-template-columns:minmax(0,1fr)}}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:32px;align-items:center;margin-bottom:40px}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
+.tally{display:flex;gap:28px;flex-wrap:wrap;margin-top:26px}
+.tally b{display:block;font:800 36px/1 var(--d);color:var(--teal)}
+.tally span{color:var(--mut);font-size:14px}
+.sh{font-size:28px;margin:0 0 14px}
+.sh2{font-size:21px;margin:22px 0 8px}
+.sh2:first-child{margin-top:0}
+.band2{margin-bottom:44px}
+.method{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:14px}
+.method>div{padding:18px 20px;border-radius:16px;background:var(--panel)}
+.method b{font:700 18px var(--d);letter-spacing:-.01em}
+.method p{margin:4px 0 0}
+@media(max-width:800px){.method{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:520px){.method{grid-template-columns:minmax(0,1fr)}}
+.map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.map h3{font-size:21px;padding-bottom:10px;border-bottom:2px solid var(--teal);margin-bottom:4px}
+.map ol{list-style:none;padding:0;margin:0}
+.map li{border-bottom:1px solid var(--line)}
+.map li a{display:grid;grid-template-columns:2em minmax(0,1fr) auto;gap:8px;align-items:center;padding:10px 0;text-decoration:none}
+.map li a:hover b{color:var(--teal)}
+.map em{font:800 18px var(--d);font-style:normal;color:var(--mut)}
+.map small{display:block;color:var(--mut);font-size:14px}
+.map li.soon{display:flex;justify-content:space-between;gap:10px;padding:9px 0 9px 2.5em;color:var(--mut);font-size:15px}
+@media(max-width:900px){.map{grid-template-columns:minmax(0,1fr)}}
+.rgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:900px){.rgrid{grid-template-columns:minmax(0,1fr)}}
+.dl{list-style:none;padding:0;margin:0}.dl li{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.okc{color:var(--teal);font-weight:600}.badc{color:var(--red);font-weight:600}
+.bars>div{display:grid;grid-template-columns:7em minmax(0,1fr) 3em 6em;gap:10px;align-items:center;padding:5px 0;font-size:15px}
+.bar{height:10px;background:var(--line);border-radius:5px;overflow:hidden}.bar i{display:block;height:100%;background:var(--teal)}
+.bars small{color:var(--mut)}
+.xfer{margin-top:30px}.xfer textarea{margin:10px 0}
+.pre{max-width:760px}.pre h2{font-size:24px;margin:26px 0 8px}.pre section{margin-bottom:14px}
+</style>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="engine.js"></script>
+<script src="three3d.js"></script>
+<script src="topics-em.js"></script>
+<script src="topics-som.js"></script>
+<script src="topics-vib.js"></script>
+<script src="topics2-em.js"></script>
+<script src="topics2-som.js"></script>
+<script src="topics2-vib.js"></script>
+<script src="wraps3d.js"></script>
+<script src="chapters-a.js"></script>
+<script src="chapters-b.js"></script>
+<script src="config.js"></script>
+<script>window.FB_START="truss"</script>
+<script src="app.js"></script>
+</body>
+</html>
