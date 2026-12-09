@@ -1,7 +1,7 @@
 /* FreeBody app: scroll-driven chapters, worked examples, practice, reflection, spaced review, routing */
 {
 const {$,T,fmt,shuffle,reduce}=FB;
-const view=$('#view'),rail=$('#rail'),prog=$('#prog');
+const view=$('#view'),prog=$('#prog');
 const PM=document.body.dataset.paths==='1',L=id=>PM?(id==='home'?'./':id+'/'):'#'+id;
 const CFG=window.FB_CONFIG||{};
 if(CFG.goatcounter){try{const sc=document.createElement('script');sc.async=true;sc.src='https://gc.zgo.at/count.js';sc.dataset.goatcounter='https://'+CFG.goatcounter+'.goatcounter.com/count';document.head.appendChild(sc)}catch(e){}}
@@ -29,16 +29,9 @@ const PATH=SUBJ.flatMap(s=>s.t.filter(t=>t[0]&&T[t[0]]).map(t=>t[0]));
 
 let route='home',cur=null,tw=null,pending=false,steps=[],active=-1,io=null;
 
-/* ---------- rail ---------- */
-function renderRail(){
-  const due=PATH.filter(id=>status(id)==='due').length;
-  rail.innerHTML=`<ul><li><a href="${L('home')}" data-id="home"><span>Home &amp; your path</span></a></li><li><a href="${L('review')}" data-id="review"><span>Review</span>${due?`<i class="pill due">${due} due</i>`:''}</a></li></ul>`+SUBJ.map(s=>`<h3>${s.n}</h3><ul>${s.t.map(([id,t])=>id&&T[id]?`<li><a href="${L(id)}" data-id="${id}"><span>${t}</span><i class="dot ${status(id)}" title="${LBL[status(id)]}"></i></a></li>`:`<li class="soon">${t}<i>soon</i></li>`).join('')}</ul>`).join('');
-  markRail()}
-function markRail(){rail.querySelectorAll('a').forEach(a=>{if(a.dataset.id===route){a.setAttribute('aria-current','page');a.scrollIntoView({block:'nearest',inline:'nearest'})}else a.removeAttribute('aria-current')})}
-
 /* ---------- figure values and drawing ---------- */
 const vals=t=>{const o=S.v[t.id]||(S.v[t.id]={});t.c.forEach(c=>{if(o[c.id]===undefined)o[c.id]=c.v});return o};
-function draw(){pending=false;if(!cur)return;let out;try{out=cur.draw(vals(cur))||{}}catch(e){console.error(e);out={ro:[],note:'Something went wrong drawing this view. Try “Reset values” in Try it.'}}
+function draw(){pending=false;if(!cur)return;try{updLV()}catch(e){}let out;try{out=cur.draw(vals(cur))||{}}catch(e){console.error(e);out={ro:[],note:'Something went wrong drawing this view. Try “Reset values” in Try it.'}}
   const ro=$('#ro');if(ro)ro.innerHTML=(out.ro||[]).map(([l,val,u,k])=>`<div${k?' class="key"':''}><span>${l}</span><b>${val}${u?'&nbsp;'+u:''}</b></div>`).join('')+(out.note?`<p class="note">${out.note}</p>`:'')}
 const refresh=()=>{if(!pending){pending=true;requestAnimationFrame(draw)}};
 function ctl(c,val){if(c.opts)return `<label class="c"><span>${c.l}</span><select id="${c.id}">${c.opts.map(([k,t])=>`<option value="${k}"${k==val?' selected':''}>${t}</option>`).join('')}</select></label>`;
@@ -51,63 +44,177 @@ function tweenTo(tgt){const v=vals(cur),from={};cur.c.forEach(c=>{if(c.opts)v[c.
   if(reduce){Object.assign(v,tgt);save();syncAll();refresh();return}
   tw={from,tgt,t0:performance.now(),ms:1100};refresh()}
 
-/* ---------- chapter page ---------- */
-function exCard(e,i,k){return `<section class="card ex" data-k="${k}"><h3>${e.h}</h3><p class="prob">${e.q}</p><p class="small">Try it on paper first, then reveal one step at a time.</p><ol class="steps" data-n="0">${e.steps.map(s=>`<li hidden>${s}</li>`).join('')}</ol><div class="row"><button class="btn pri reveal" type="button">Show the first step</button></div></section>`}
+/* ---------- rail replacement: breadcrumb, search, mode ---------- */
+function renderRail(){
+  const dl=$('#chlist');if(dl&&!dl.children.length)dl.innerHTML=PATH.map(id=>`<option value="${esc(T[id].t)}">`).join('');
+  const cr=$('#crumb');if(cr){const s=cur?SUBJ.find(x=>x.t.some(y=>y[0]===cur.id)):null;cr.innerHTML=cur?`<a href="${L('home')}">Home</a> › ${s?s.n:''} › ${esc(cur.t)}`:route==='review'?`<a href="${L('home')}">Home</a> › Review`:''}
+  const md=$('#mode');if(md)md.hidden=!cur;if(!cur)document.body.classList.remove('refresher');
+}
+function markRail(){}
+{const sr=$('#srch');if(sr)sr.addEventListener('change',()=>{const v=sr.value.trim().toLowerCase();if(!v)return;const id=PATH.find(i=>T[i].t.toLowerCase()===v)||PATH.find(i=>T[i].t.toLowerCase().includes(v));if(id){sr.value='';location.href=L(id)}})}
+function setMode(m){S.mode=m;save();document.body.classList.toggle('refresher',m==='ref');$$('#mode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m))}
+document.querySelectorAll('#mode button').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.m)));
+function $$(s){return [...document.querySelectorAll(s)]}
+
+/* ---------- chapter page: reading column with inline figures ---------- */
+const ICO={warn:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 2 21h20L12 3zM12 10v5M12 18h.01"/></svg>',tip:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z"/></svg>'};
+let live=null,snaps={},liveK=null;
+function snapHTML(k){const c=live.cloneNode(true);c.querySelectorAll('canvas').forEach(e=>{const n=document.createElement('p');n.className='n3d';n.textContent='3D view: live when you reach this section';e.replaceWith(n)});c.querySelectorAll('.fbar').forEach(e=>e.remove());let h=c.innerHTML;
+  h=h.replace(/\bid="([^"]+)"/g,`id="s${k}-$1"`).replace(/url\(#([^)]+)\)/g,`url(#s${k}-$1)`).replace(/href="#([^"]+)"/g,`href="#s${k}-$1"`).replace(/\bfor="([^"]+)"/g,`for="s${k}-$1"`);
+  return `<div class="snapc" role="button" tabindex="0" aria-label="Make this figure live"><div class="snap" aria-hidden="true">${h}</div></div>`}
+function placeLive(k){const slot=view.querySelector(`.slot[data-s="${k}"]`);if(!slot||liveK===k)return;
+  const old=liveK!==null?view.querySelector(`.slot[data-s="${liveK}"]`):null;
+  if(old){old.style.minHeight=old.offsetHeight+'px';old.innerHTML=snaps[liveK]||''}
+  slot.style.minHeight=slot.offsetHeight+'px';slot.innerHTML='';slot.appendChild(live);liveK=k;
+  refresh()}
+function exCard2(e,j,k,n){const first=j===0;return `<div class="exx" id="ex${j}"><div class="exh"><b>Example ${j+1} · ${e.h}</b><span class="tag">${first?'Worked step by step':'Try it first'}</span></div><div class="exb"><p style="margin:0 0 6px"><b>${e.q}</b></p>
+  <div class="slot wide" data-s="${k}"></div>
+  ${first?`<p class="small">Before each reveal, write the next step yourself. Then check.</p><ol class="steps" data-n="0">${e.steps.map(s=>`<li hidden>${s}</li>`).join('')}</ol><div class="row"><button class="btn pri reveal" type="button">Show the first step</button></div>`
+  :`<p class="small">Work it on paper first. Use the hint only if you're stuck.</p><textarea rows="2" placeholder="Your answer or working (optional)" aria-label="Your working"></textarea><ol class="steps" data-n="0">${e.steps.map(s=>`<li hidden>${s}</li>`).join('')}</ol><div class="row"><button class="btn hint" type="button">Hint: show the first step</button><button class="btn pri sol" type="button">Show the full solution</button></div>`}
+  </div></div>`}
+const PRIN=['Geometry','Definition','Equilibrium','Material law','Compatibility','Algebra'];
+const fmtv=(x)=>{if(!isFinite(x))return '∞';const a=Math.abs(x);return x.toLocaleString('en-US',{maximumFractionDigits:a>=100?0:a>=10?1:2})};
+function ladHTML(L){const o=L.o||PRIN;return `<ol class="ladder" data-o="${esc(JSON.stringify(o))}">${L.st.map((s,i)=>`<li class="${i?'hid':''}"><div>${s.t}</div>${s.m?`\\[${s.m}\\]`:''}<div class="why"><div class="q">Which idea does this step use?</div><div class="chips">${o.map((p,j)=>`<button class="chip" type="button" data-j="${j}" data-a="${s.a}">${p}</button>`).join('')}</div><div class="exw">${s.e}</div></div></li>`).join('')}${L.st.length>1?'<li class="more"><button class="btn" type="button">Next step</button></li>':''}</ol>`}
+function coHTML(c){return `<div class="co ${c.k==='stop'?'stop':c.k==='tip'?'tip':'warn'}">${ICO[c.k==='stop'?'stop':c.k==='tip'?'tip':'warn']}<div><b>${c.b}</b><p>${c.p}</p></div></div>`}
+ICO.stop='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>';
+function deepExHTML(e,j,k){const tag=['Fully worked','One step for you','Mostly yours'][Math.min(j,2)];return `<div class="exx" id="ex${j}"><div class="exh"><b>Example ${j+1} · ${e.h}</b><span class="tag">${tag}</span></div><div class="exb"><p style="margin:0 0 6px">${e.q}</p>${e.set?`<div class="slot wide" data-s="${k}"></div>`:''}<p class="adapt" hidden></p><ol class="dsteps"></ol></div></div>`}
+function fillEx(box,e,j){const ol=box.querySelector('.dsteps');ol.innerHTML='';const helped=cur&&S.exh&&S.exh[cur.id];
+  if(j===2&&S.exh&&S.exh[cur.id]!==undefined){const a=box.querySelector('.adapt');a.hidden=false;a.textContent=helped?'Example 2 needed some help, so the first step here is worked for you.':'You did Example 2 without help, so every step here is yours.'}
+  let firstBlank=true;
+  e.steps.forEach(st=>{const li=document.createElement('li');
+    const isBlank=st.p!==undefined;const showWorked=!isBlank||(j===0)||(j===2&&helped&&firstBlank&&isBlank);
+    if(isBlank&&!showWorked){firstBlank=false;
+      li.innerHTML=`<div class="blank"><div>${st.p}</div><div class="row"><input class="ans" inputmode="decimal" aria-label="Your answer"><span class="u">${st.unit||''}</span><button class="btn chkb" type="button">Check</button><button class="lnk h" type="button">Hint</button><button class="lnk s" type="button">Show step</button></div><div class="fbk"></div></div>`;
+      const inp=li.querySelector('input'),fb=li.querySelector('.fbk');let used=false;
+      const done=ok=>{if(j===1&&cur){S.exh=S.exh||{};if(S.exh[cur.id]===undefined){S.exh[cur.id]=used||!ok;save();const b2=view.querySelector('#ex2');const D=FB.DEEP[cur.id];if(b2&&D.ex[2]){fillEx(b2,D.ex[2],2)}}}};
+      li.querySelector('.chkb').onclick=()=>{const v=parseNum(inp.value);if(!isFinite(v)){fb.innerHTML='Enter a number.';return}const ok=Math.abs(v-st.ans)<=Math.max(Math.abs(st.ans)*(st.tol??0.02),1e-9);fb.innerHTML=ok?`<span class="okc">Correct.</span> ${st.sol}`:'<span class="badc">Not yet.</span> Check your working, or take a hint.';math(fb);if(ok)done(true)};
+      li.querySelector('.h').onclick=()=>{used=true;fb.innerHTML=st.hint||st.sol;math(fb)};
+      li.querySelector('.s').onclick=()=>{used=true;fb.innerHTML=st.sol;math(fb);done(false)};
+    }else if(isBlank){if(j===2)firstBlank=false;li.innerHTML=`<div>${st.p}: ${st.sol}</div>`}
+    else{li.innerHTML=`<div>${st.s}</div>${st.w?`<div class="why"><div class="q">${st.w.q}</div><div class="chips">${st.w.o.map((o,jj)=>`<button class="chip" type="button" data-j="${jj}" data-a="${st.w.a}">${o}</button>`).join('')}</div><div class="exw">${st.w.e}</div></div>`:''}`}
+    ol.appendChild(li)});
+  math(ol)}
+function wireWhy(root){root.addEventListener('click',e=>{const b=e.target.closest('.why .chip');if(!b)return;const w=b.closest('.why');if(w.classList.contains('done'))return;const a=+b.dataset.a,j=+b.dataset.j;w.querySelectorAll('.chip').forEach(x=>{x.disabled=true;if(+x.dataset.j===a)x.classList.add('good')});if(j!==a)b.classList.add('bad');const ex=w.querySelector('.exw');ex.insertAdjacentHTML('afterbegin',j===a?'<span class="okc">Yes.</span> ':'<span class="badc">Not quite.</span> ');w.classList.add('done')});
+  root.addEventListener('click',e=>{const b=e.target.closest('.ladder .more button');if(!b)return;const ol=b.closest('.ladder'),h=ol.querySelector('li.hid');if(h)h.classList.remove('hid');if(!ol.querySelector('li.hid'))b.parentElement.remove()})}
+/* live variables in prose, bound to the chapter figure */
+function lvText(k){const c=cur.c.find(x=>x.id===k);if(!c)return '';const v=vals(cur)[k];return c.opts?(c.opts.find(o=>o[0]==v)||[0,''])[1]:fmtv(+v)+(c.u?' '+c.u:'')}
+function updLV(){if(!cur)return;view.querySelectorAll('.lv').forEach(e=>{e.textContent=lvText(e.dataset.k)});const D=FB.DEEP&&FB.DEEP[cur.id];if(D&&D.out)view.querySelectorAll('.out').forEach(e=>{try{e.textContent=D.out[e.dataset.o](vals(cur))}catch(x){}})}
+function wireLV(){view.querySelectorAll('.lv').forEach(e=>{const k=e.dataset.k,c=cur.c.find(x=>x.id===k);if(!c||c.opts)return;e.tabIndex=0;e.setAttribute('role','slider');e.setAttribute('aria-label',c.l);
+  const sec=e.closest('[data-k]');const bring=()=>{if(sec&&liveK!==+sec.dataset.k){goK(+sec.dataset.k);tw=null}};
+  const setv=v=>{v=Math.max(c.min,Math.min(c.max,Math.round(v/c.st)*c.st));v=+v.toFixed(6);vals(cur)[k]=v;tw=null;syncAll();save();refresh()};
+  let x0=0,v0=0,d=false;const span=(c.max-c.min)/160;
+  e.addEventListener('pointerdown',ev=>{d=true;x0=ev.clientX;v0=+vals(cur)[k];e.setPointerCapture(ev.pointerId);e.classList.add('drag');bring();tw=null});
+  e.addEventListener('pointermove',ev=>{if(d)setv(v0+(ev.clientX-x0)*span)});
+  const end=()=>{d=false;e.classList.remove('drag')};e.addEventListener('pointerup',end);e.addEventListener('pointercancel',end);
+  e.addEventListener('keydown',ev=>{const s=ev.key==='ArrowRight'||ev.key==='ArrowUp'?1:ev.key==='ArrowLeft'||ev.key==='ArrowDown'?-1:0;if(s){ev.preventDefault();bring();setv(+vals(cur)[k]+s*Math.max(c.st,span*4)*(ev.shiftKey?5:1))}})})}
+function miniHTML(m){const ctl=(m.c||[]).map(c=>c.opts?`<span class="mpills"><span class="lab">${c.l}</span>${c.opts.map(([v,l])=>`<button class="pill" type="button" data-k="${c.k}" data-val="${v}" aria-pressed="${v==c.v}">${l}</button>`).join('')}</span>`:`<label class="mc"><span>${c.l}</span><input type="range" data-k="${c.k}" min="${c.min}" max="${c.max}" step="${c.st}" value="${c.v}" aria-label="${c.l}"><b class="mv" data-k="${c.k}"></b></label>`).join('');
+  return `<figure class="wide mini" data-m="${m.id}"><div class="fig">${ctl?`<div class="ftool">${ctl}</div>`:''}<div class="msv"><svg role="img" aria-label="${esc(m.title)}"></svg></div><div class="ro mro"></div><div class="mmsg"></div></div><figcaption><b>${m.title}${/[?!.]$/.test(m.title)?'':'.'}</b> ${m.cap||''}</figcaption>${m.task?`<p class="task">${m.task}</p>`:''}</figure>`}
+const MV={};
+function drawMini(fig){const id=fig.dataset.m,m=((FB.MINI||{})[cur&&cur.id]||[]).find(x=>x.id===id);if(!m)return;const v=MV[cur.id+':'+id];const nar=innerWidth<700,W=nar?460:900,H=(m.h||[320,420])[nar?1:0];
+  let o;try{o=m.draw({v,W,H,nar})||{}}catch(e){console.error(e);o={svg:''}}
+  const svg=fig.querySelector('svg');svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=o.svg||'';
+  fig.querySelector('.mro').innerHTML=(o.ro||[]).map(([l,val])=>`<div><span>${l}</span><b>${val}</b></div>`).join('');
+  const mm=fig.querySelector('.mmsg');mm.innerHTML=o.msg||'';if(o.msg)math(mm);
+  (m.c||[]).forEach(c=>{if(c.opts){fig.querySelectorAll(`.pill[data-k="${c.k}"]`).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.val==v[c.k])))}else{const b=fig.querySelector(`.mv[data-k="${c.k}"]`);if(b)b.textContent=fx2(v[c.k])+(c.u?' '+c.u:'')}})}
+const fx2=x=>{const a=Math.abs(x);return (+(+x).toFixed(a>=100?0:a>=10?1:a>=1?2:3)).toLocaleString('en-US')};
+function wireMinis(){view.querySelectorAll('figure.mini').forEach(fig=>{const id=fig.dataset.m,m=FB.MINI[cur.id].find(x=>x.id===id),key=cur.id+':'+id;MV[key]=MV[key]||Object.fromEntries((m.c||[]).map(c=>[c.k,c.v]));
+  fig.addEventListener('input',e=>{const el=e.target.closest('input[data-k]');if(!el)return;MV[key][el.dataset.k]=+el.value;drawMini(fig)});
+  fig.addEventListener('click',e=>{const b=e.target.closest('.pill[data-k]');if(!b)return;const c=m.c.find(c=>c.k===b.dataset.k);MV[key][c.k]=typeof c.v==='number'?+b.dataset.val:b.dataset.val;drawMini(fig)});
+  drawMini(fig)})}
+let miniNar=innerWidth<700;window.addEventListener('resize',()=>{const n=innerWidth<700;if(n!==miniNar&&cur){miniNar=n;view.querySelectorAll('figure.mini').forEach(drawMini)}});
 function showTopic(t){
-  cur=t;tw=null;active=-1;const p=P(t.id),C=FB.CH[t.id]||{ch:[],ex:[],hook:''};S.last=t.id;save();
-  steps=[{set:{}},...C.ch,...C.ex];
-  const i=PATH.indexOf(t.id),pv=T[PATH[i-1]],nx=T[PATH[i+1]],mins=Math.max(5,Math.round((C.ch.length*0.8+C.ex.length*1.5+4)));
-  let k=0;
-  view.innerHTML=`<header class="chead"><h1>${t.t}</h1><p class="lede">${t.lede}</p><nav class="jump" aria-label="Jump to"><span class="small">About ${mins} minutes. Scroll, or tap any card to see it.</span><button class="chipb" data-go="read">Read</button><button class="chipb" data-go="examples">Worked examples</button><button class="chipb" data-go="try">Try it</button><button class="chipb" data-go="practice">Practice</button><button class="chipb" data-go="reflect">Reflect</button></nav></header>
-  <div class="read"><div class="col">
-    <section class="card hook" data-k="${k++}"><h2>Why it matters</h2><p class="big">${C.hook}</p></section>
-    <section class="card pred" id="pred"><h2>Before you read: predict</h2><p class="small">Commit to a guess. Being wrong first makes the right answer stick.</p><p class="qq">${t.predict.q}</p><div class="opts">${t.predict.o.map((o,j)=>`<button class="opt" data-i="${j}" type="button">${o}</button>`).join('')}</div><div class="fbx"></div></section>
-    <div id="read" class="anchor"></div>
-    ${C.ch.map(s=>`<section class="card sec" data-k="${k++}"><h2>${s.h}</h2><div class="body">${s.b}</div>${s.eq?`<div class="eq">\\[${s.eq}\\]</div>`:''}${s.key?`<p class="keyl">${s.key}</p>`:''}</section>`).join('')}
-    <h2 class="part" id="examples">Worked examples</h2>
-    ${C.ex.map((e,j)=>exCard(e,j,k++)).join('')}
-    <section class="card try" id="try" data-x="1"><h2>Try it yourself</h2><p class="small">The figure is yours now. Change anything and watch what responds.</p><div class="ctls" id="ctls"></div><div class="row"><button class="btn reset" type="button">Reset values</button></div>${t.try?`<p class="small" style="margin:6px 0 0">Challenges</p><ol class="tries">${t.try.map(x=>`<li>${x}</li>`).join('')}</ol>`:''}</section>
-    <section class="card prac" id="practice"><h2>Practice from memory</h2><p class="small">Three questions with fresh numbers every time. Answer, rate your confidence, then check. Correct sets push your next review further out.</p><div class="quiz"><div class="row"><button class="btn pri startq" type="button">Start practice</button></div></div></section>
-    <section class="card refl" id="reflect"><h2>Reflect</h2><p class="small">Writing an idea in your own words, and linking it to what you know, is one of the surest ways to keep it. Notes stay in this browser.</p>${t.reflect.map((r,j)=>`<label class="rf"><span>${r}</span><textarea id="rf${j}" rows="3" placeholder="A few sentences…">${esc(S.refl[t.id+j]||'')}</textarea></label>`).join('')}<p class="small saved" aria-live="polite"></p></section>
-    <section class="card sheetc"><h2>Cheat sheet</h2><div class="eq">${t.eq}</div><h3 class="sh3">Common mistakes</h3><ul>${t.mis.map(m=>`<li>${m}</li>`).join('')}</ul></section>
-    <nav class="next">${pv?`<a class="btn" href="${L(pv.id)}">← ${pv.t}</a>`:'<span></span>'}${nx?`<a class="btn pri" href="${L(nx.id)}">Next: ${nx.t} →</a>`:`<a class="btn pri" href="${L('review')}">Go to review →</a>`}</nav>
-  </div><aside class="stagecol" aria-label="Interactive figure"><div class="stick"><div class="figs">${t.fig()}</div><div class="ro" id="ro" aria-live="polite"></div></div></aside></div>`;
-  math(view.querySelector('.col'));
+  cur=t;tw=null;active=-1;liveK=null;snaps={};const p=P(t.id),C=FB.CH[t.id]||{ch:[],ex:[],hook:''},D=(FB.DEEP&&FB.DEEP[t.id])||null;S.last=t.id;save();
+  // sections: chapter text, with deep additions merged and extra sections inserted
+  let secs=C.ch.map((s,j)=>Object.assign({},s,D&&D.sec&&D.sec[j]||{},{mini:((FB.MINI||{})[t.id]||[]).filter(m=>m.after===j)}));
+  if(D&&D.add)[...D.add].sort((a,b)=>b.after-a.after).forEach(a=>secs.splice(a.after+1,0,Object.assign({set:{}},a)));
+  const exs=D&&D.ex?D.ex:C.ex;
+  steps=[{set:{}},...secs,...exs.map(e=>({set:e.set||{}}))];
+  const i=PATH.indexOf(t.id),pv=T[PATH[i-1]],nx=T[PATH[i+1]],subj=SUBJ.find(s=>s.t.some(y=>y[0]===t.id)),num=subj.t.findIndex(y=>y[0]===t.id)+1;
+  const nS=secs.length,sMis=nS+1,sLim=D&&D.lim?nS+2:0,b=sLim?1:0,sEx=nS+2+b,sTry=nS+3+b,sPr=nS+4+b,sSum=nS+5+b;
+  const mins=Math.max(15,Math.round(nS*3.5+exs.length*5+(D?20:12)));
+  const pnHTML=`<div class="pn">${pv?`<a href="${L(pv.id)}"><small>← Previous</small>${pv.t}</a>`:'<span></span>'}${nx?`<a href="${L(nx.id)}" style="text-align:right"><small>Next →</small>${nx.t}</a>`:`<a href="${L('review')}" style="text-align:right"><small>Next →</small>Review</a>`}</div>`;
+  let k=1;
+  view.innerHTML=`<article class="rd">
+  <header class="ch"><h1>${t.t}</h1><p class="sub">${D&&D.sub||t.lede}</p>
+   <div class="meta">${subj.n} · Chapter ${num} · about ${mins} minutes${pv?` · Before this: <a href="${L(pv.id)}">${pv.t}</a>`:''}</div>${pnHTML}
+   <nav class="toc" aria-label="On this page"><b>On this page</b><ol start="0"><li class="novice"><a href="#s0">Try this first</a></li>${secs.map((s,j)=>`<li><a href="#s${j+1}">${s.h}</a></li>`).join('')}<li><a href="#s${sMis}">Watch out for</a></li>${sLim?`<li><a href="#s${sLim}">Where it breaks down</a></li>`:''}<li><a href="#s${sEx}">Worked examples</a></li><li><a href="#s${sTry}">Try it yourself</a></li><li><a href="#s${sPr}">Problems</a></li><li><a href="#s${sSum}">Summary &amp; review</a></li></ol></nav>
+  </header>
+  <div class="expert keyb" style="font-weight:400"><b style="display:block;margin-bottom:4px">Refresher: the chapter in brief</b>${D&&D.sum?`<ul style="margin:0;padding-left:20px">${D.sum.map(x=>`<li>${x}</li>`).join('')}</ul>`:t.eq}<p style="margin:8px 0 0"><a href="#s${sEx}">Jump to the examples</a> · <a href="#s${sPr}">Jump to the problems</a></p></div>
+  <section class="s novice" id="s0"><h2><span class="n">0</span>Try this first</h2><p>${C.hook}</p>
+   <div class="box" id="pred"><h3>Predict before you read</h3><p class="small" style="margin-bottom:8px">Commit to a guess. Wrestling with a question before the explanation makes the explanation stick better, even when the guess is wrong.</p><p class="qq">${t.predict.q}</p><div class="opts">${t.predict.o.map((o,j)=>`<button class="opt" data-i="${j}" type="button">${o}</button>`).join('')}</div><div class="fbx"></div></div></section>
+  ${secs.map((s,j)=>`<section class="s" id="s${j+1}" data-k="${k}"><h2><span class="n">${j+1}</span>${s.h}</h2><div class="sbody novice">${s.b}${s.x?`<div class="xtra">${s.x}</div>`:''}</div>${s.fig===false?'':`<div class="slot wide" data-s="${k}"></div>`}${(k++,'')}${s.eq?`<div class="eqb">\\[${s.eq}\\]</div>`:''}${s.key?`<p class="keyb">${s.key}</p>`:''}${(s.mini||[]).map(miniHTML).join('')}${s.lad?`<p class="small novice" style="margin-top:6px">Step through the reasoning. Before each explanation, pick the idea you think the step uses.</p>${ladHTML(s.lad)}`:''}${(s.co||[]).map(coHTML).join('')}${s.task?`<p class="task">${s.task}</p>`:''}</section>`).join('')}
+  <section class="s" id="s${sMis}"><h2><span class="n">${sMis}</span>Watch out for</h2>${t.mis.map(m=>coHTML({k:'warn',b:'Common mistake',p:m})).join('')}</section>
+  ${sLim?`<section class="s" id="s${sLim}"><h2><span class="n">${sLim}</span>Where it breaks down</h2><p>Every result in this chapter rests on assumptions. Knowing when they fail is what separates using a formula from understanding it.</p>${D.lim.map(c=>coHTML({k:'stop',b:c.b,p:c.p})).join('')}</section>`:''}
+  <section class="s" id="s${sEx}"><h2><span class="n">${sEx}</span>Worked examples</h2>${D&&D.ex?`<p class="novice">The first example is fully worked: answer the "why" at each step. The second leaves one step for you; the third leaves most of it, and how much help it gives depends on how the second went.</p>${exs.map((e,j)=>`<div data-k="${k}">${deepExHTML(e,j,e.set?k:-1)}</div>${(k++,'')}`).join('')}`:`<p class="novice">The first example is worked one step at a time. For the others, try the whole problem before looking.</p>${exs.map((e,j)=>`<div data-k="${k}">${exCard2(e,j,k++,exs.length)}</div>`).join('')}`}</section>
+  <section class="s" id="s${sTry}" data-x="1"><h2><span class="n">${sTry}</span>Try it yourself</h2><p>The figure is yours now. Change anything and watch what responds.</p><div class="slot wide" data-s="try"></div><div class="ctls" id="ctls"></div><div class="row"><button class="btn reset" type="button">Reset values</button></div>${t.try?t.try.map(x=>`<p class="task">${x}</p>`).join(''):''}</section>
+  <section class="s" id="s${sPr}"><h2><span class="n">${sPr}</span>Problems</h2><p>${D&&D.exam?`Ten problems with fresh numbers every time: three core, five at exam level, and two from earlier chapters, all mixed together.`:'Five questions with fresh numbers: three from this chapter and two from earlier chapters, mixed in.'} Mixing kinds is harder than doing ten of the same, and that's why it works: you practise recognising which idea a problem needs. Rate how sure you are before you check.</p><div class="box" id="practice"><div class="quiz"><div class="row"><button class="btn pri startq" type="button">Start the problems</button></div></div></div></section>
+  <section class="s" id="s${sSum}"><h2><span class="n">${sSum}</span>Summary &amp; review</h2>
+   <div class="keyb" style="font-weight:400"><b style="display:block;margin-bottom:4px">Cheat sheet</b>${D&&D.sum?`<ul style="margin:0 0 6px;padding-left:20px">${D.sum.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${t.eq}</div>
+   <div id="reflect"><h3 style="font-size:19px;margin:18px 0 4px">Explain it in your own words</h3><p class="small">Writing an explanation, rather than rereading one, is one of the strongest ways to make it stick. Notes stay in this browser.</p>${t.reflect.map((r,j)=>`<label class="rf"><span>${r}</span><textarea id="rf${j}" rows="3" placeholder="A few sentences…">${esc(S.refl[t.id+j]||'')}</textarea></label>`).join('')}<p class="small saved" aria-live="polite"></p></div>
+   ${coHTML({k:'tip',b:'Come back to this',p:`Memory fades fastest in the first few days. Finish the problems and this chapter is scheduled for review: tomorrow if you missed something, then at growing gaps. The <a href="${L('review')}">Review page</a> keeps track.`})}
+   ${pnHTML}
+  </section></article>`;
+  if(PM)view.querySelectorAll('a[href^="#"]').forEach(x=>x.setAttribute('href',L(t.id)+x.getAttribute('href')));
+  if(D&&D.ex)exs.forEach((e,j)=>fillEx(view.querySelector('#ex'+j),e,j));
+  math(view);
+  const fh=t.fig(),has3=fh.includes('f3d');live=document.createElement('div');live.className='livefig';live.innerHTML=`${has3?'<div class="fbar"><button class="pill3" type="button"></button></div>':''}<div class="figs">${fh}</div><div class="ro" id="ro" aria-live="polite"></div>`;
+  const art=view.querySelector('.rd'),set3=on=>{S.show3d=on;save();art.classList.toggle('hide3d',!on);view.querySelectorAll('.slot').forEach(x=>x.style.minHeight='');const bt=live.querySelector('.pill3');if(bt)bt.textContent=on?'Hide the 3D view':'Show the 3D view';refresh()};if(has3){set3(!!S.show3d);live.querySelector('.pill3').addEventListener('click',()=>set3(!S.show3d))}
+  const s1=view.querySelector('.slot[data-s]:not([data-s="try"])')||view.querySelector('.slot[data-s="try"]');s1.appendChild(live);liveK=s1.dataset.s==='try'?'try':+s1.dataset.s;
   const v=vals(t);$('#ctls').innerHTML=t.c.map(c=>ctl(c,v[c.id])).join('');
-  wire(t,p);
+  wire(t,p);wireWhy(view);wireLV();wireMinis();
   try{t.init&&t.init()}catch(e){console.error(e)}
-  Object.assign(vals(t),stepTarget(0));draw();obs.observe(view.querySelector('.figs'));
-  io=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;if(el.dataset.x)activateTry(el);else activate(+el.dataset.k)})},{rootMargin:'-38% 0px -52% 0px'});
+  const saved={...v};
+  const keys=[...view.querySelectorAll('.slot[data-s]')].map(s=>s.dataset.s);
+  keys.forEach(kk=>{if(kk==='try')Object.assign(v,saved);else Object.assign(v,stepTarget(+kk));draw();snaps[kk]=snapHTML(kk)});
+  keys.forEach(kk=>{if(kk!==String(liveK)){const sl=view.querySelector(`.slot[data-s="${kk}"]`);sl.innerHTML=snaps[kk]}});
+  Object.assign(v,stepTarget(liveK==='try'?0:liveK));draw();obs.observe(live);
+  view.querySelectorAll('.slot').forEach(sl=>sl.addEventListener('click',e=>{if(!e.target.closest('.snapc'))return;const kk=sl.dataset.s;kk==='try'?goTry():goK(+kk)}));
+  view.querySelectorAll('.slot').forEach(sl=>sl.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest('.snapc')){e.preventDefault();const kk=sl.dataset.s;kk==='try'?goTry():goK(+kk)}}));
+  io=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;if(el.dataset.x)goTry();else if(view.querySelector(`.slot[data-s="${el.dataset.k}"]`))goK(+el.dataset.k)})},{rootMargin:'-40% 0px -45% 0px'});
   view.querySelectorAll('[data-k],[data-x]').forEach(el=>io.observe(el));
-  view.querySelectorAll('.col [data-k]').forEach(el=>{el.tabIndex=0;const go=()=>{activate(+el.dataset.k);el.scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'})};el.addEventListener('click',e=>{if(e.target.closest('button,a,input,textarea,select,label'))return;go()});el.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target===el){e.preventDefault();go()}})});
+  setMode(S.mode||'new');updLV();
+  const hm=(location.hash||'').match(/^#(s\d+|ex\d+)$/);
+  if(hm){const el=document.getElementById(hm[1]);if(el)setTimeout(()=>{el.scrollIntoView();const kk=el.closest('[data-k]')||el.querySelector('[data-k]');if(el.dataset.x)goTry();else if(kk&&view.querySelector(`.slot[data-s="${kk.dataset.k}"]`))goK(+kk.dataset.k)},60)}
   if(p.want==='practice'){delete p.want;save();setTimeout(()=>$('#practice')?.scrollIntoView({behavior:reduce?'auto':'smooth'}),50)}
 }
-function activate(k){if(k===active)return;active=k;view.querySelectorAll('[data-k],[data-x]').forEach(el=>el.classList.toggle('on',+el.dataset.k===k&&!el.dataset.x));tweenTo(stepTarget(k));
-  if(k>=steps.length-2&&!P(cur.id).les){P(cur.id).les=1;save();renderRail()}}
-function activateTry(el){active=-2;tw=null;view.querySelectorAll('[data-k]').forEach(e=>e.classList.remove('on'));el.classList.add('on');syncAll();const p=P(cur.id);if(!p.les){p.les=1;save();renderRail()}}
+function goK(k){if(!cur||k===active&&liveK===k)return;active=k;placeLive(k);tweenTo(stepTarget(k));
+  if(k>=steps.length-2&&!P(cur.id).les){P(cur.id).les=1;save()}}
+function goTry(){if(!cur)return;active=-2;tw=null;placeLive('try');syncAll();refresh();const p=P(cur.id);if(!p.les){p.les=1;save()}}
+function activate(k){goK(k)}
 function wire(t,p){
-  view.querySelector('.jump').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)document.getElementById(b.dataset.go)?.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})});
   const pr=$('#pred'),q=t.predict;
   pr.querySelector('.opts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;const i=+b.dataset.i;
     pr.querySelectorAll('.opt').forEach((x,j)=>{x.disabled=true;if(j===q.a)x.classList.add('good');else if(j===i)x.classList.add('bad')});
-    pr.querySelector('.fbx').innerHTML=`<div class="fb ${i===q.a?'good':'bad'}"><b>${i===q.a?'Good instinct.':'Not quite, and that’s useful.'}</b> ${q.why}</div>`;math(pr);P(t.id).pred=1;save();renderRail()});
-  view.querySelectorAll('.ex .reveal').forEach(b=>b.addEventListener('click',()=>{const ol=b.closest('.ex').querySelector('.steps'),n=+ol.dataset.n,li=ol.children;if(n<li.length){li[n].hidden=false;ol.dataset.n=n+1}const m=+ol.dataset.n;b.textContent=m<li.length?(m===li.length-1?'Show the answer':'Show the next step'):'All steps shown';b.disabled=m>=li.length;b.classList.toggle('pri',m<li.length)}));
-  const tr=$('#try');
-  tr.addEventListener('input',e=>{const el=e.target,id=el.id.replace(/^n-/,''),c=t.c.find(x=>x.id===id);if(!c)return;tw=null;let val=el.value;if(!c.opts){val=parseFloat(val);if(!isFinite(val))return;val=Math.max(c.min,Math.min(c.max,val))}vals(t)[id]=val;if(!c.opts){const o=el.id.startsWith('n-')?document.getElementById(id):document.getElementById('n-'+id);if(o&&o!==el)o.value=val}if(!p.exp){p.exp=1;renderRail()}save();refresh()});
+    pr.querySelector('.fbx').innerHTML=`<div class="fb ${i===q.a?'good':'bad'}"><b>${i===q.a?'Good instinct.':'Not quite, and that’s useful.'}</b> ${q.why}</div>`;math(pr);P(t.id).pred=1;save()});
+  const lbl=(n,m)=>m<n?(m===n-1?'Show the answer':'Show the next step'):'All steps shown';
+  view.querySelectorAll('.exx').forEach(ex=>{const ol=ex.querySelector('.steps');if(!ol)return;const li=ol.children,n=li.length;
+    const rv=ex.querySelector('.reveal');if(rv)rv.addEventListener('click',()=>{const m=+ol.dataset.n;if(m<n){li[m].hidden=false;ol.dataset.n=m+1}const mm=+ol.dataset.n;rv.textContent=lbl(n,mm);rv.disabled=mm>=n;rv.classList.toggle('pri',mm<n)});
+    const h=ex.querySelector('.hint'),so=ex.querySelector('.sol');
+    if(h)h.addEventListener('click',()=>{li[0].hidden=false;ol.dataset.n=Math.max(1,+ol.dataset.n);h.disabled=true});
+    if(so)so.addEventListener('click',()=>{[...li].forEach(x=>x.hidden=false);ol.dataset.n=n;so.disabled=true;if(h)h.disabled=true})});
+  const tr=view.querySelector('[data-x]');
+  tr.addEventListener('input',e=>{const el=e.target,id=el.id.replace(/^n-/,''),c=t.c.find(x=>x.id===id);if(!c)return;tw=null;if(liveK!=='try')goTry();let val=el.value;if(!c.opts){val=parseFloat(val);if(!isFinite(val))return;val=Math.max(c.min,Math.min(c.max,val))}vals(t)[id]=val;if(!c.opts){const o=el.id.startsWith('n-')?document.getElementById(id):document.getElementById('n-'+id);if(o&&o!==el)o.value=val}if(!p.exp){p.exp=1}save();refresh()});
   tr.addEventListener('change',e=>{const el=e.target;if(el.id&&el.id.startsWith('n-'))syncAll()});
   tr.querySelector('.reset').addEventListener('click',()=>{tw=null;S.v[t.id]={};save();syncAll();refresh()});
-  const box=$('#practice .quiz');const start=()=>{const qs=shuffle(t.quiz).slice(0,3).map(g=>prepQ(g(),t.id));runQuiz(box,qs,{onDone:res=>{const n=res.filter(r=>r.ok).length,all=n===res.length;p.att++;p.best=Math.max(p.best,n/res.length);p.box=all?Math.min(p.box+1,5):1;p.due=inDays(IV[p.box]);save();renderRail();
-    box.innerHTML=`<div class="score"><b>${n} / ${res.length}</b><span>${all?'All correct.':'Mistakes are where the learning happens.'}</span></div><p>${all?`This topic comes back for review in ${IV[p.box]} day${IV[p.box]>1?'s':''}. Each clean review pushes the next one further out.`:'This topic comes back for review tomorrow: short gaps first, then longer ones.'}</p><div class="row"><button class="btn again" type="button">Another set</button></div>`;box.querySelector('.again').addEventListener('click',start)}})};
+  const box=$('#practice .quiz');
+  const D=FB.DEEP&&FB.DEEP[t.id];
+  const start=()=>{const own=[...shuffle(t.quiz).slice(0,3).map(g=>prepQ(g(),t.id)),...(D&&D.exam?shuffle(D.exam).slice(0,5).map(g=>{const q=prepQ(g(),t.id);q.lvl='exam';return q}):[])];
+    const idx=PATH.indexOf(t.id),pool=(idx>=2?PATH.slice(0,idx):PATH.filter(x=>x!==t.id));
+    const mix=shuffle(pool).slice(0,2).map(id=>{const q=prepQ(FB.pick(T[id].quiz)(),id);q.from=T[id].t;return q});
+    const qs=shuffle([...own,...mix]);
+    runQuiz(box,qs,{onDone:res=>{const mine=res.filter(r=>!r.q.from),n=mine.filter(r=>r.ok).length,all=n===mine.length,tot=res.filter(r=>r.ok).length;p.att++;p.best=Math.max(p.best,n/mine.length);p.box=all?Math.min(p.box+1,5):1;p.due=inDays(IV[p.box]);
+    res.filter(r=>r.q.from&&!r.ok).forEach(r=>{const pp=P(r.q.topic);pp.box=1;pp.due=inDays(1)});save();
+    box.innerHTML=`<div class="score"><b>${tot} / ${res.length}</b><span>${n} of ${mine.length} from this chapter</span></div><p>${all?`This chapter comes back for review in ${IV[p.box]} day${IV[p.box]>1?'s':''}. Each clean review pushes the next one further out.`:'This chapter comes back for review tomorrow: short gaps first, then longer ones.'}${res.some(r=>r.q.from&&!r.ok)?' The earlier chapters you missed are scheduled for tomorrow too.':''}</p><div class="row"><button class="btn again" type="button">Another set</button></div>`;box.querySelector('.again').addEventListener('click',start)}})};
   box.querySelector('.startq').addEventListener('click',start);
   $('#reflect').addEventListener('input',e=>{const ta=e.target.closest('textarea');if(!ta)return;S.refl[t.id+ta.id.slice(2)]=ta.value;save();$('#reflect .saved').textContent='Saved in this browser.'});
 }
 
 /* ---------- quiz engine ---------- */
 const parseNum=s=>parseFloat(String(s).replace(/[−–]/g,'-').replace(/,/g,'').replace(/\s/g,''));
-const prepQ=(q,topic)=>{q.topic=topic;if(q.type==='mc')q.oo=shuffle(q.o.map((t,j)=>({t,c:j===q.a})));return q};
+const prepQ=(q,topic)=>{q.topic=topic;if(q.type==='mc')q.oo=shuffle(q.o.map((t,j)=>({t,c:j===q.a,j})));return q};
 function runQuiz(el,qs,opt){let i=0;const res=[];
   const show=()=>{const q=qs[i];let sel=null,conf=null;
-    el.innerHTML=`<div class="qhead"><span>Question ${i+1} of ${qs.length}</span>${opt.mixed?`<span class="pill tag" hidden>${T[q.topic].t}</span>`:''}</div><p class="qq">${q.q}</p>${q.type==='mc'?`<div class="opts">${q.oo.map((o,j)=>`<button class="opt" data-j="${j}" aria-pressed="false" type="button">${o.t}</button>`).join('')}</div>`:`<div class="numrow"><input class="ans" inputmode="decimal" autocomplete="off" aria-label="Your answer" placeholder="Your answer"><span class="u">${q.unit||''}</span></div>`}<div class="conf"><span class="small">How sure are you?</span><div class="chips">${[['g','Guessing'],['u','Fairly sure'],['s','Certain']].map(([k,t])=>`<button class="chip" data-c="${k}" aria-pressed="false" type="button">${t}</button>`).join('')}</div></div><div class="row"><button class="btn pri chk" disabled type="button">Check</button></div><div class="fbx"></div>`;
+    el.innerHTML=`<div class="qhead"><span>Question ${i+1} of ${qs.length}</span>${opt.mixed?`<span class="pill tag" hidden>${T[q.topic].t}</span>`:q.from?`<span class="itag">from: ${q.from}</span>`:q.lvl==='exam'?'<span class="itag" style="color:var(--red)">exam level</span>':''}</div><p class="qq">${q.q}</p>${q.type==='mc'?`<div class="opts">${q.oo.map((o,j)=>`<button class="opt" data-j="${j}" aria-pressed="false" type="button">${o.t}</button>`).join('')}</div>`:`<div class="numrow"><input class="ans" inputmode="decimal" autocomplete="off" aria-label="Your answer" placeholder="Your answer"><span class="u">${q.unit||''}</span></div>`}<div class="conf"><span class="small">How sure are you?</span><div class="chips">${[['g','Guessing'],['u','Fairly sure'],['s','Certain']].map(([k,t])=>`<button class="chip" data-c="${k}" aria-pressed="false" type="button">${t}</button>`).join('')}</div></div><div class="row"><button class="btn pri chk" disabled type="button">Check</button></div><div class="fbx"></div>`;
     math(el);
     const chk=el.querySelector('.chk'),upd=()=>{chk.disabled=!(sel!==null&&sel!==''&&conf)};
     if(q.type==='mc')el.querySelector('.opts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;sel=+b.dataset.j;el.querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));upd()});
@@ -120,7 +227,8 @@ function runQuiz(el,qs,opt){let i=0;const res=[];
       S.cal[conf][0]+=ok?1:0;S.cal[conf][1]++;save();res.push({q,ok,conf});
       const cal=!ok&&conf==='s'?'<p class="small cal">You were certain but wrong. These are the most valuable mistakes, so this one will come back sooner.</p>':ok&&conf==='g'?'<p class="small cal">A lucky guess, or a hidden strength? It will come back to check.</p>':'';
       const tag=el.querySelector('.tag');if(tag)tag.hidden=false;
-      el.querySelector('.fbx').innerHTML=`<div class="fb ${ok?'good':'bad'}"><b>${ok?'Correct.':'Not this time.'}</b>${q.type==='num'?` Answer: ${fmt(q.ans,4)} ${q.unit||''}.`:''} ${q.why}${cal}</div><div class="row"><button class="btn pri nx" type="button">${i<qs.length-1?'Next question →':'See results'}</button></div>`;
+      const dg=!ok&&q.type==='mc'&&q.diag&&q.diag[q.oo[sel].j]?`<div class="co warn" style="margin:8px 0">${ICO.warn}<div><b>What went wrong</b><p>${q.diag[q.oo[sel].j]}</p></div></div>`:'';
+      el.querySelector('.fbx').innerHTML=`<div class="fb ${ok?'good':'bad'}"><b>${ok?'Correct.':'Not this time.'}</b>${dg}${q.type==='num'?` Answer: ${fmt(q.ans,4)} ${q.unit||''}.`:''} ${q.why}${cal}</div><div class="row"><button class="btn pri nx" type="button">${i<qs.length-1?'Next question →':'See results'}</button></div>`;
       math(el.querySelector('.fbx'));
       el.querySelector('.nx').addEventListener('click',()=>{i++;if(i<qs.length)show();else opt.onDone(res)})});
   };show()}
@@ -160,19 +268,19 @@ function showReview(){cur=null;tw=null;
     S=Object.assign({v:{},p:{},refl:{},cal:{g:[0,0],u:[0,0],s:[0,0]}},d);save();renderRail();showReview();window.scrollTo(0,0)});
   const box=view.querySelector('.quiz');
   box.querySelector('.start').addEventListener('click',()=>{const pool=started.length?started:PATH,qs=[];let order=[];
-    while(qs.length<6){if(!order.length)order=shuffle(pool);const id=order.pop(),g=FB.pick(T[id].quiz);qs.push(prepQ(g(),id))}
+    while(qs.length<6){if(!order.length)order=shuffle(pool);const id=order.pop(),g=FB.pick(T[id].quiz.concat((FB.DEEP&&FB.DEEP[id]&&FB.DEEP[id].exam)||[]));qs.push(prepQ(g(),id))}
     runQuiz(box,qs,{mixed:1,onDone:res=>{res.forEach(r=>{const p=P(r.q.topic);if(!r.ok){p.box=1;p.due=inDays(1)}else if(!p.due||p.due<=today()){p.box=Math.min(Math.max(p.box,0)+1,5);p.due=inDays(IV[p.box])}});save();renderRail();
       const n=res.filter(r=>r.ok).length;box.innerHTML=`<div class="score"><b>${n} / ${res.length}</b><span>mixed practice</span></div><ul class="dl">${res.map(r=>`<li><a href="${L(r.q.topic)}">${T[r.q.topic].t}</a><span class="${r.ok?'okc':'badc'}">${r.ok?'✓ correct':'✗ back tomorrow'}</span></li>`).join('')}</ul><div class="row"><button class="btn pri again" type="button">Another mixed session</button></div>`;
       box.querySelector('.again').addEventListener('click',()=>showReview())}})})}
 
 /* ---------- routing, layout, loop ---------- */
 const obs=new ResizeObserver(()=>{if(cur)refresh();else if(route==='home')drawLoop()});
-function setTop(){const h=$('.top').getBoundingClientRect().height,r=getComputedStyle(rail).position==='sticky'&&innerWidth<=900?rail.getBoundingClientRect().height:0;document.documentElement.style.setProperty('--top',(h+r)+'px')}
-function onScroll(){if(!cur){prog.style.width='0';return}const col=view.querySelector('.col');if(!col)return;const r=col.getBoundingClientRect(),tot=r.height-innerHeight*0.6,f=Math.max(0,Math.min(1,-r.top/Math.max(tot,1)));prog.style.width=(f*100).toFixed(1)+'%'}
-function go(){obs.disconnect();if(io){io.disconnect();io=null}const id=(location.hash||'').slice(1)||window.FB_START||'home';route=T[id]?id:id==='review'?'review':'home';
+function setTop(){const h=$('.top').getBoundingClientRect().height;document.documentElement.style.setProperty('--top',h+'px')}
+function onScroll(){if(!cur){prog.style.width='0';return}const col=view.querySelector('.rd');if(!col)return;const r=col.getBoundingClientRect(),tot=r.height-innerHeight*0.6,f=Math.max(0,Math.min(1,-r.top/Math.max(tot,1)));prog.style.width=(f*100).toFixed(1)+'%'}
+function go(){const hh=(location.hash||'').slice(1),anc=/^(s|ex)\d+$/.test(hh);if(anc&&cur)return;obs.disconnect();if(io){io.disconnect();io=null}const id=(anc?'':hh)||window.FB_START||'home';route=T[id]?id:id==='review'?'review':'home';
   if(T[id])showTopic(T[id]);else if(id==='review')showReview();else showHome();
   if(!PM)document.title=T[id]?T[id].t+' · FreeBody':id==='review'?'Review · FreeBody':'FreeBody: mechanics you can see';
-  markRail();window.scrollTo(0,0);setTop();onScroll()}
+  renderRail();window.scrollTo(0,0);setTop();onScroll()}
 window.addEventListener('hashchange',go);
 window.addEventListener('scroll',onScroll,{passive:true});
 window.addEventListener('resize',setTop);

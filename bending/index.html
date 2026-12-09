@@ -2,252 +2,896 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<base href="../">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bending stress in beams: Strength of Materials | FreeBody</title>
-<meta name="description" content="Bend a beam segment and see inside it: fibres shorten on one side, stretch on the other, and the stress grows in a straight line from the neutral axis.…">
-<meta property="og:title" content="Bending stress in beams: Strength of Materials | FreeBody">
-<meta property="og:description" content="Bend a beam segment and see inside it: fibres shorten on one side, stretch on the other, and the stress grows in a straight line from the neutral axis.…">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="FreeBody">
 <link rel="canonical" href="https://free-body.app/bending/">
-<meta property="og:url" content="https://free-body.app/bending/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Bending stress in beams: Strength of Materials | FreeBody","description":"Bend a beam segment and see inside it: fibres shorten on one side, stretch on the other, and the stress grows in a straight line from the neutral axis.…","inLanguage":"en","learningResourceType":"Interactive textbook chapter","educationalLevel":"Undergraduate engineering","about":"Strength of Materials","isPartOf":{"@type":"WebSite","name":"FreeBody"},"url":"https://free-body.app/bending/"}</script>
+<meta name="description" content="Why a plank on edge carries four times the load, and how to find the bending stress anywhere in a beam. Interactive figures, derivations, worked examples and practice problems.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&family=Inter:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <style>
-/* VOICE everyday learning: calm, encouraging, confident; short cards, never a wall of text
-   IDEA a modern visual textbook: a scroll of cards beside a pinned figure that moves with what you read
-   PICTURE each chapter's live diagram, pinned, animating to every card as it scrolls into focus
-   COLOUR white page; deep teal for growth and calm, confident blue for tension, warm coral for loads, sunflower for key ideas
-   TYPE Plus Jakarta Sans 800 for titles + Inter for reading
-   LAYOUT laptop: cards left, sticky figure right; phone: figure pinned on top, cards scroll beneath like a feed */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d181a);--ink:light-dark(#11262c,#e6efed);--mut:light-dark(#587076,#94aaad);--line:light-dark(#dde7e6,#223639);--panel:light-dark(#f2f7f6,#132326);--teal:light-dark(#0b7a6e,#40c2ad);--onteal:light-dark(#ffffff,#062420);--blue:light-dark(#2558c4,#7fa8ff);--red:light-dark(#c9492a,#ff8b6b);--amber:light-dark(#9a6500,#f2c14e);--tint:light-dark(#e9f5f1,#112c29);--sun:light-dark(#fff4d6,#2b2511);--f:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--d:"Plus Jakarta Sans","Inter",system-ui,sans-serif}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d181a);--ink:light-dark(#11262c,#e6efed);--mut:light-dark(#587076,#94aaad);--line:light-dark(#dde7e6,#223639);--panel:light-dark(#f2f7f6,#132326);--teal:light-dark(#0b7a6e,#40c2ad);--onteal:light-dark(#ffffff,#062420);--blue:light-dark(#2558c4,#7fa8ff);--red:light-dark(#c9492a,#ff8b6b);--amber:light-dark(#9a6500,#f2c14e);--tint:light-dark(#e9f5f1,#112c29);--sun:light-dark(#fff4d6,#2b2511);--rose:light-dark(#fdeee9,#2e1a15);--f:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--d:"Plus Jakarta Sans","Inter",system-ui,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:calc(var(--top,69px) + 12px)}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--f);overflow-x:clip}
-a{color:inherit}
-h1,h2,h3{font-family:var(--d);letter-spacing:-.02em;line-height:1.1;margin:0;text-wrap:balance}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 var(--f);overflow-x:clip}
+a{color:var(--teal)}
+h1,h2,h3{font-family:var(--d);letter-spacing:-.02em;line-height:1.15;margin:0;text-wrap:balance}
 :focus-visible{outline:2px solid var(--teal);outline-offset:2px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.topin{max-width:1040px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:10px 20px}
+.brand{font:800 20px/1 var(--d);color:var(--ink);text-decoration:none;letter-spacing:-.02em}
+.crumb{font-size:14px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crumb a{color:var(--mut);text-decoration:none}.crumb a:hover{color:var(--teal)}
+.sp{flex:1}
+.srch{width:190px;min-height:36px;border:1px solid var(--line);border-radius:10px;padding:0 10px;font:14px var(--f);background:var(--bg);color:var(--ink)}
+.mode{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;flex:none}
+.mode button{border:0;background:none;color:var(--mut);font:500 13px var(--f);padding:7px 11px;cursor:pointer;min-height:36px}
+.mode button[aria-pressed=true]{background:var(--teal);color:var(--onteal)}
+.rvw{border:1px solid var(--line);border-radius:10px;padding:0 12px;min-height:36px;display:inline-flex;align-items:center;font:500 14px var(--f);color:var(--ink);text-decoration:none;flex:none}.rvw:hover{border-color:var(--teal)}
+@media(max-width:520px){.rvw{display:none}}
+.bar{position:absolute;left:0;bottom:-1px;height:3px;background:var(--teal);width:0}
+@media(max-width:760px){.crumb,.srch{display:none}}
+
+/* reading column */
+main{max-width:720px;margin:0 auto;padding:0 20px 80px}
+.wide{position:relative;left:50%;width:min(960px,calc(100vw - 32px));transform:translateX(-50%)}
+.pilot{display:inline-block;font:600 12px var(--f);letter-spacing:.06em;text-transform:uppercase;color:var(--amber);background:var(--sun);border-radius:6px;padding:2px 8px}
+header.ch{padding:40px 0 8px}
+header.ch h1{font-size:clamp(32px,5vw,46px);margin:12px 0 10px}
+.sub{font-size:20px;color:var(--mut);margin:0 0 14px;line-height:1.5}
+.meta{font-size:14px;color:var(--mut)}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:22px 0;font-size:15px}
+.pn a{text-decoration:none;border:1px solid var(--line);border-radius:12px;padding:10px 14px;color:var(--ink);max-width:48%}
+.pn a:hover{border-color:var(--teal)}
+.pn small{display:block;color:var(--mut);font-size:12px}
+.toc{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;margin:8px 0 10px;font-size:15px}
+.toc ol{margin:6px 0 0;padding-left:22px;columns:2;column-gap:28px}
+.toc li{break-inside:avoid}
+.toc a{color:var(--ink);text-decoration:none}.toc a:hover{color:var(--teal)}
+@media(max-width:560px){.toc ol{columns:1}}
+section{padding-top:30px}
+h2{font-size:28px;margin:0 0 14px}
+h2 .n{color:var(--teal);margin-right:8px}
+h3{font-size:19px;margin:22px 0 8px}
+p{margin:0 0 14px}
+.katex{font-size:1.06em}
+.katex-display{margin:14px 0;overflow-x:auto;overflow-y:hidden;padding:4px 0}
+hr{border:0;border-top:1px solid var(--line);margin:34px 0 0}
+.key{background:var(--tint);border-radius:14px;padding:16px 20px;margin:18px 0}
+.key h3{margin:0 0 6px;font-size:16px;color:var(--teal)}
+.mut{color:var(--mut)}
+
+/* live variables */
+.lv{color:var(--teal);font-weight:600;border-bottom:2px dotted var(--teal);cursor:ew-resize;padding:0 2px;border-radius:3px;user-select:none;touch-action:none;white-space:nowrap}
+.lv:hover,.lv.drag{background:var(--tint)}
+.out{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hintlv{font-size:13px;color:var(--mut)}
+
+/* callouts */
+.co{display:grid;grid-template-columns:22px 1fr;gap:10px;font-size:15.5px;line-height:1.6;padding:10px 14px;border-left:3px solid;border-radius:0 10px 10px 0;margin:16px 0}
+.co svg{width:20px;height:20px;margin-top:2px}
+.co b{display:block;font-weight:600}
+.co.warn{border-color:var(--red);background:var(--rose)}.co.warn svg{color:var(--red)}
+.co.tip{border-color:var(--amber);background:var(--sun)}.co.tip svg{color:var(--amber)}
+.co.stop{border-color:var(--blue);background:light-dark(#eef3fd,#141f33)}.co.stop svg{color:var(--blue)}
+.co p{margin:0}
+
+/* figures */
+figure{margin:22px 0}
+.fig{--bg:light-dark(#f5faf8,#0f1e20);--ink:light-dark(#17323a,#e3eeec);--mut:light-dark(#5f7b80,#8aa4a7);--line:light-dark(#d3e2df,#25403f);--grid:light-dark(#e4eeec,#15292a);--blue:light-dark(#2563c9,#77a6ff);--red:light-dark(#e0583a,#ff8a6b);--amber:light-dark(#e39b12,#f5c451);--teal:light-dark(#0e9384,#45c7b1);border:1px solid var(--line);border-radius:16px;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);overflow:hidden}
+.fig svg{display:block;width:100%;height:auto;touch-action:pan-y}
+#f1g{display:none;height:340px;touch-action:pan-y}@media(max-width:700px){#f1g{height:280px}}
+.sk{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;font-size:14px;padding:10px 16px;border-top:1px solid var(--line)}
+.sk input[type=range]{width:100%}
+.ftool{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 14px 0}
+.ftool .lab{font-size:13px;color:var(--mut);margin-right:2px}
+.pill{border:1px solid var(--line);background:light-dark(#fff,#132326);color:var(--ink);border-radius:999px;padding:5px 12px;font:500 13.5px var(--f);cursor:pointer;min-height:34px}
+.pill:hover{border-color:var(--teal)}
+.pill[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.ro{display:flex;flex-wrap:wrap;gap:6px 22px;padding:10px 16px 14px;font-size:14px;border-top:1px solid var(--line);background:light-dark(#ffffffb0,#0d181ab0)}
+.ro div{display:flex;gap:6px;align-items:baseline}
+.ro span{color:var(--mut)}
+.ro b{font-variant-numeric:tabular-nums}
+figcaption{font-size:14.5px;color:var(--mut);margin-top:8px;line-height:1.55}
+figcaption b{color:var(--ink)}
+.stagebox{padding:12px 16px;border-top:1px solid var(--line);font-size:15.5px;min-height:92px;background:light-dark(#fff,#0d181a)}
+.task{display:flex;gap:10px;align-items:flex-start;background:var(--sun);border-radius:12px;padding:10px 14px;font-size:15.5px;margin:14px 0 0}
+.task::before{content:"Your turn";font:700 11px var(--f);letter-spacing:.06em;text-transform:uppercase;color:var(--amber);padding-top:4px;white-space:nowrap}
+.ok{color:var(--teal);font-weight:600}
+.bad{color:var(--red);font-weight:600}
+
+/* interactive blocks */
+.card{border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:20px 0;background:var(--bg)}
+.card h3{margin-top:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chip{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:7px 13px;font:500 15px var(--f);cursor:pointer;min-height:40px;text-align:left}
+.chip:hover{border-color:var(--teal)}
+.chip[aria-pressed=true]{border-color:var(--teal);background:var(--tint)}
+.chip.right{border-color:var(--teal);background:var(--tint)}
+.chip.wrong{border-color:var(--red);background:var(--rose)}
+.chip:disabled{cursor:default}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 16px;border:1px solid var(--line);border-radius:10px;font:500 15px var(--f);background:var(--bg);color:var(--ink);cursor:pointer;text-decoration:none}
+.btn:hover{border-color:var(--teal)}
+.btn.pri{background:var(--teal);border-color:var(--teal);color:var(--onteal);font-weight:600}
+.btn:disabled{opacity:.45;cursor:default}
+.lnk{background:none;border:0;color:var(--mut);font:14px var(--f);text-decoration:underline;cursor:pointer;padding:6px}
+textarea,input.num{font:16px var(--f);border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg);color:var(--ink)}
+textarea{width:100%;min-height:70px;resize:vertical}
+input.num{width:130px}
+.fb{margin-top:10px;font-size:15.5px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}
+input[type=range]{accent-color:var(--teal);width:220px}
+
+/* derivation ladder */
+.ladder{list-style:none;padding:0;margin:16px 0;counter-reset:st}
+.ladder>li{counter-increment:st;position:relative;padding:4px 0 14px 42px;border-left:2px solid var(--line);margin-left:14px}
+.ladder>li::before{content:counter(st);position:absolute;left:-14px;top:4px;width:26px;height:26px;border-radius:50%;background:var(--teal);color:#fff;font:700 13px/26px var(--f);text-align:center}
+.ladder>li.hid{display:none}
+.ladder>li.more{border:0;padding-left:0;margin-left:0}.ladder>li.more::before{display:none}
+#lad2{counter-reset:st 4}#lad3{counter-reset:st 5}
+.why{font-size:15px;margin-top:4px}
+.why .q{color:var(--mut);font-size:14px}
+.why .ex{background:var(--panel);border-radius:10px;padding:8px 12px;margin-top:8px;display:none}
+.why.done .ex{display:block}
+.why .chips .chip{font-size:14px;min-height:34px;padding:4px 10px}
+
+/* examples */
+.ex{border:1px solid var(--line);border-radius:16px;margin:22px 0;overflow:hidden}
+.exh{background:var(--panel);padding:12px 18px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.exh b{font-family:var(--d)}
+.exh .tag{font-size:12.5px;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:1px 9px;background:var(--bg)}
+.exb{padding:14px 18px}
+.exb ol{padding-left:20px;margin:8px 0 0}
+.exb ol>li{margin-bottom:12px}
+.blank{background:var(--sun);border-radius:10px;padding:10px 12px}
+.adapt{font-size:14px;color:var(--teal);margin:0 0 8px}
+
+/* problems */
+.pq{font-size:17px}
+.prog{font-size:13px;color:var(--mut);margin-bottom:6px}
+.conf{font-size:13.5px;color:var(--mut);margin-top:10px}
+.conf .chip{font-size:13.5px;min-height:32px;padding:3px 10px}
+.itag{font-size:12px;color:var(--blue);border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px}
+table.sum{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0}
+table.sum td,table.sum th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left}
+
+.expert{display:none}
+body.refresher .novice{display:none}
+body.refresher .expert{display:block}
+footer{border-top:1px solid var(--line);margin-top:50px;padding:20px 0;font-size:14px;color:var(--mut)}
 </style>
 </head>
-<body data-paths="1">
-<style>
-.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(3vw,16px);border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:6}
-.prog{position:absolute;left:0;bottom:-1px;height:3px;width:0;background:var(--teal);border-radius:0 3px 3px 0}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 23px/1 var(--d);letter-spacing:-.02em}
-.brand small{font:500 14px var(--f);color:var(--mut);letter-spacing:0}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:12px;text-decoration:none;font:500 15px var(--f);background:var(--bg);color:var(--ink);cursor:pointer}
-.btn:hover{border-color:var(--teal)}
-.btn:disabled{opacity:.45;cursor:default;border-color:var(--line)}
-.btn.pri{background:var(--teal);color:var(--onteal);border-color:var(--teal);font-weight:600}
-.btn.pri:hover{filter:brightness(1.08)}
-@media(max-width:600px){.brand small{display:none}}
-</style>
-<header class="top">
-  <a class="brand" href="./"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="5" fill="currentColor"/><path d="M15 9V1M11 4l4-4 4 4" stroke="#0e9384" stroke-width="2.4" fill="none"/><path d="M20 15h9M26 11l4 4-4 4" stroke="#e0583a" stroke-width="2.4" fill="none"/><path d="M15 21v8M11 26l4 4 4-4" stroke="#2563c9" stroke-width="2.4" fill="none"/></svg>FreeBody <small>Mechanics you can see, and remember</small></a>
-  <a class="btn" href="review/">Review</a>
-  <div class="prog" id="prog"></div>
+<body>
+<div class="top"><div class="topin">
+  <a class="brand" href="https://free-body.app/">FreeBody</a>
+  <nav class="crumb" aria-label="Breadcrumb"><a href="https://free-body.app/">Home</a> › <a href="https://free-body.app/">Strength of Materials</a> › Bending stress</nav>
+  <span class="sp"></span>
+  <input class="srch" id="srch" list="chlist" placeholder="Search chapters…" aria-label="Search chapters"><datalist id="chlist"></datalist>
+  <a class="rvw" href="https://free-body.app/review/">Review</a>
+  <div class="mode" role="group" aria-label="Reading mode"><button id="mNew" aria-pressed="true">First time</button><button id="mRef" aria-pressed="false">Refresher</button></div>
+</div><div class="bar" id="bar"></div></div>
+
+<main>
+<header class="ch">
+  <h1>Bending stress in beams</h1>
+  <p class="sub">Why a plank on edge carries four times the load, and how to find the stress at any point in a beam.</p>
+  <div class="meta">Strength of Materials · Chapter 4 · about 60 minutes · Before this: <a href="https://free-body.app/beam/">Shear force &amp; bending moment</a>, <a href="https://free-body.app/section/">Centroid &amp; moment of inertia</a></div>
+  <div class="pn"><a href="https://free-body.app/beam/"><small>← Previous</small>Shear force &amp; bending moment</a><a href="https://free-body.app/shear/" style="text-align:right"><small>Next →</small>Shear stress in beams</a></div>
+  <nav class="toc" aria-label="On this page"><b>On this page</b><ol>
+    <li class="novice"><a href="#s0">Try this first</a></li>
+    <li><a href="#s1">Plane sections stay plane</a></li>
+    <li><a href="#s2">From geometry to strain</a></li>
+    <li><a href="#s3">Finding the neutral axis</a></li>
+    <li><a href="#s4">The flexure formula</a></li>
+    <li><a href="#s5">Shape is everything</a></li>
+    <li><a href="#s6">Two materials, and beyond yield</a></li>
+    <li><a href="#s7">Where it breaks down</a></li>
+    <li><a href="#s8">Worked examples</a></li>
+    <li><a href="#s9">Problems</a></li>
+    <li><a href="#s10">Summary &amp; review</a></li>
+  </ol></nav>
 </header>
 
-<style>
-.shell{display:grid;grid-template-columns:252px minmax(0,1fr)}
-.rail{border-right:1px solid var(--line);padding:12px 12px 40px;position:sticky;top:69px;height:calc(100vh - 69px);overflow:auto}
-.rail h3{font:600 13px var(--f);color:var(--mut);margin:18px 10px 6px;letter-spacing:0}
-.rail ul{list-style:none;margin:0;padding:0}
-.rail a,.rail .soon{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 10px;border-radius:10px;text-decoration:none;font-size:15px}
-.rail a:hover{background:var(--panel)}
-.rail a[aria-current]{background:var(--teal);color:var(--onteal)}
-.rail .soon{color:var(--mut);font-size:14px}
-.soon i,.pill{font-style:normal;font-size:12px;border:1px solid var(--line);border-radius:99px;padding:1px 8px;flex:none;white-space:nowrap;color:var(--mut)}
-.pill.due{border-color:var(--amber);color:var(--amber)}
-.pill.learning{border-color:var(--blue);color:var(--blue)}
-.pill.strong{background:var(--teal);color:var(--onteal);border-color:var(--teal)}
-.dot{width:9px;height:9px;border-radius:50%;flex:none;border:1.5px solid var(--mut)}
-.dot.learning{background:var(--blue);border-color:var(--blue)}.dot.due{background:var(--amber);border-color:var(--amber)}.dot.strong{background:var(--teal);border-color:var(--teal)}
-a[aria-current] .dot{border-color:currentColor}
-main{padding:26px max(3vw,16px) 64px;max-width:1300px;width:100%}
-@media(max-width:900px){.shell{grid-template-columns:minmax(0,1fr)}.rail{position:sticky;top:69px;z-index:5;height:auto;display:flex;gap:8px;overflow-x:auto;padding:10px 16px;border-right:0;border-bottom:1px solid var(--line);background:var(--bg)}.rail h3,.rail .soon{display:none}.rail ul{display:contents}.rail li{flex:none}.rail a{white-space:nowrap;border:1px solid var(--line);border-radius:99px;padding:8px 14px}}
-</style>
-<div class="shell">
-<nav class="rail" id="rail" aria-label="Chapters"></nav>
-<main id="view"><article class="pre"><h1>Bending stress in beams</h1><p class="lede">Bend a beam segment and see inside it: fibres shorten on one side, stretch on the other, and the stress grows in a straight line from the neutral axis.</p><h2>Why it matters</h2><p>Bend a ruler and you can feel it: one face squeezes, the other stretches. That pattern, hidden inside every beam, decides how big a beam must be.</p><section><h2>Assumptions of simple bending</h2><div>The theory rests on four assumptions: the material is linear elastic and the same throughout, deflections are small, and <b>plane sections remain plane</b>. The thin vertical lines are those sections.</div></section><section><h2>Fibres shorten and stretch</h2><div>Under a sagging moment the beam curves into an arc. Sections stay flat but rotate, so fibres on the inside of the curve (top) get shorter and fibres on the outside (bottom) get longer.</div></section><section><h2>Strain is linear</h2><div>A fibre at distance y from the middle layer sits on an arc of radius R − y instead of R. Its strain is proportional to y.</div><div class="eq">\[\varepsilon=-\frac{y}{R}\]</div></section><section><h2>The neutral axis</h2><div>With no axial load, the tension and compression forces on a section must cancel. That forces ∫y dA = 0, which puts the unstretched layer, the <b class="ca">neutral axis</b>, through the centroid.</div><p><b>Neutral axis = centroidal axis. Stress there is zero.</b></p></section><section><h2>The flexure formula</h2><div>Stress follows strain (σ = Eε), so it too is linear in y. Adding up the moment of all those fibre forces about the neutral axis brings I into the picture.</div><div class="eq">\[\frac{\sigma}{y}=\frac{M}{I}=\frac{E}{R}\]</div></section><section><h2>Section modulus</h2><div>The largest stress is at the outermost fibre. Grouping the geometry into Z gives the one-line design check. For a rectangle Z = bh²/6, so depth matters far more than width.</div><div class="eq">\[\sigma_{max}=\frac{M}{Z},\qquad Z_{rect}=\frac{bh^2}{6}\]</div></section><section><h2>Shape efficiency</h2><div>The fibres near the neutral axis hardly work. An I-section moves that material out to the flanges, where the stress is high. Per kilogram of steel it carries far more moment.</div></section><section><h2>Hogging</h2><div>Reverse the moment and tension and compression swap faces. Over a support of a continuous beam, or at a cantilever root, the top is in tension. For concrete, which is weak in tension, that decides where the steel goes.</div></section><h2>Worked examples</h2><section><h3>Stress in a rectangular beam</h3><p>A 150 × 300 mm beam carries M = 40 kN·m. Find the maximum stress, and the stress 105 mm above the neutral axis.</p><ol><li>\(I = 150\times300^3/12 = 337.5\times10^6\) mm⁴, so \(Z = I/150 = 2.25\times10^6\) mm³.</li><li>\(\sigma_{max} = 40\times10^6/2.25\times10^6 = 17.8\) MPa (compression on top).</li><li>At \(y = 105\) mm: \(\sigma = 40\times10^6\times105/337.5\times10^6 = 12.4\) MPa (compression).</li></ol></section><section><h3>How deep must it be?</h3><p>A 100 mm wide timber beam must carry 12 kN·m with an allowable stress of 10 MPa. What depth is needed?</p><ol><li>\(Z_{req} = M/\sigma = 12\times10^6/10 = 1.2\times10^6\) mm³.</li><li>\(bh^2/6 = 1.2\times10^6\), so \(h^2 = 72000\) and \(h = 268\) mm.</li><li>Choose 275 mm. The figure, at 270 mm, sits just above 10 MPa.</li></ol></section><h2>Cheat sheet</h2><div class="eq">\[\frac{\sigma}{y}=\frac{M}{I}=\frac{E}{R}\]\[\sigma_{max}=\frac{M}{Z},\qquad Z_{rect}=\frac{bh^2}{6}\]</div><h2>Common mistakes</h2><ul><li>Measuring y from the bottom edge instead of from the neutral axis.</li><li>Mixing units: with M in N·mm, y in mm and I in mm⁴, σ comes out in MPa.</li></ul><nav class="next"><a class="btn" href="beam/">← Shear force & bending moment</a><a class="btn" href="shear/">Shear stress in beams →</a></nav></article><noscript><p>FreeBody’s figures and practice need JavaScript turned on.</p></noscript></main>
+<div class="expert key">
+  <h3>Refresher: the whole chapter in five lines</h3>
+  <p style="margin:0">Plane sections stay plane, so strain is linear in the distance from the neutral axis: \(\varepsilon=-y/\rho\). Force equilibrium puts the neutral axis through the centroid. Moment equilibrium gives \(M=EI/\rho\). Together: \(\sigma=-My/I\), and the extreme fibre carries \(\sigma_{\max}=M/Z\) with \(Z=I/c\). Strength scales with \(Z\propto bh^2\), stiffness with \(I\propto bh^3\).</p>
+  <p style="margin:8px 0 0"><a href="#s8">Go to the worked examples</a> · <a href="#s9">Go to the problems</a></p>
 </div>
 
-<style>
-h1{font-size:clamp(32px,4vw,46px)}
-h1.big{font-size:clamp(36px,4.6vw,54px)}
-.lede{color:var(--mut);max-width:64ch;margin:10px 0 18px;font-size:17px}
-.small{font-size:14px;color:var(--mut);margin:0}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.jump{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:22px}
-.jump .small{margin-right:6px}
-.chipb{min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:99px;background:var(--panel);color:var(--ink);font:500 14px var(--f);cursor:pointer}
-.chipb:hover{border-color:var(--teal);color:var(--teal)}
-.read{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:28px;align-items:start}
-.col{display:grid;gap:16px;padding-bottom:30vh}
-.card{border:1px solid var(--line);border-radius:18px;padding:22px 24px;background:var(--bg)}
-.card h2{font-size:24px;margin:0 0 10px}
-.card h3{font-size:21px;margin:0 0 8px}
-.card .body{font-size:17px;line-height:1.65}
-.card .body p{margin:0 0 10px}
-.col [data-k]{transition:opacity .35s,border-color .35s,box-shadow .35s;cursor:pointer}
-.col [data-k].on{cursor:default}
-.f3d{background-image:radial-gradient(circle at 50% 40%,var(--panel),var(--bg))}
-.c3{position:absolute;inset:0}
-.c3 canvas{display:block}
-.hint3{position:absolute;right:12px;bottom:10px;font-size:12px;color:var(--mut);background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:2px 10px;pointer-events:none}
-.no3d{position:absolute;inset:0;display:grid;place-items:center;margin:0;padding:20px;text-align:center;color:var(--mut);font-size:14px}
-.col [data-k]:not(.on){opacity:.5}
-.col [data-k].on,.col [data-x].on{border-color:var(--teal);box-shadow:0 0 0 1px var(--teal),0 14px 34px -22px var(--teal)}
-.hook{background:var(--tint);border-color:transparent}
-.hook .big{font-size:20px;line-height:1.55;margin:0}
-.keyl{margin:14px 0 0;padding:12px 16px;border-radius:12px;background:var(--sun);font-weight:600;font-size:16px}
-.eq{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:2px 16px;overflow-x:auto;margin-top:12px}
-.tight{padding-left:1.2em;margin:6px 0}.tight li{margin:6px 0}
-.kt{border-collapse:collapse;margin:2px 0 12px}.kt td{padding:6px 18px 6px 0;border-bottom:1px solid var(--line);font-size:16px}
-.part{font-size:30px;margin:28px 0 2px}
-.ex .prob{font-size:17px;font-weight:500;margin:0 0 6px}
-.steps{padding-left:1.4em;margin:10px 0 12px}
-.steps li{margin:8px 0;padding:8px 12px;border-radius:10px;background:var(--panel);animation:rise .35s ease}
-@keyframes rise{from{opacity:0;transform:translateY(6px)}}
-.stagecol{position:sticky;top:calc(var(--top,69px) + 14px)}
-.stick{display:grid;gap:10px;max-height:calc(100vh - var(--top,69px) - 28px);overflow:auto;padding:2px;scrollbar-width:thin}
-.figs{display:grid;gap:10px}
-.fig{--bg:light-dark(#f5faf8,#0f1e20);--ink:light-dark(#17323a,#e3eeec);--mut:light-dark(#5f7b80,#8aa4a7);--line:light-dark(#d3e2df,#25403f);--grid:light-dark(#e4eeec,#15292a);--panel:light-dark(#ffffff,#18302f);--blue:light-dark(#2563c9,#77a6ff);--red:light-dark(#e0583a,#ff8a6b);--amber:light-dark(#e39b12,#f5c451);--teal:light-dark(#0e9384,#45c7b1);position:relative;border-radius:16px;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;overflow:hidden;color:var(--ink);border:1px solid var(--line)}
-.fig>svg{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
-.ft{font:600 15px var(--f);margin:6px 2px 0}
-.cap{font-size:14px;color:var(--mut);margin:0 2px}
-.two{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.4fr);gap:10px}
-.two.eq2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-.two.wl{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
-svg text{font:13px var(--f);fill:var(--mut);paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
-svg text.k{fill:var(--ink);font-weight:600}
-.gl{stroke:var(--line)}.gl.z{stroke:var(--mut)}.ax{stroke:var(--mut)}
-.nd{cursor:pointer}
-.ro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:24px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 16px}
-.ro:empty{display:none}
-.ro div{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:14px;padding:4px 0;border-bottom:1px solid var(--line)}
-.ro span{color:var(--mut)}
-.ro b{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
-.ro .key{grid-column:1/-1;border-bottom:0;padding:2px 0 6px}
-.ro .key b{font:800 24px/1.15 var(--d);color:var(--teal);white-space:normal;letter-spacing:-.01em}
-.ro .note{grid-column:1/-1}
-.note{font-size:14px;margin:6px 0 0;color:var(--mut)}
-.tbl{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
-th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
-th:first-child,td:first-child{text-align:left}
-th{font-weight:600;color:var(--mut)}
-tfoot td{font-weight:600;border-bottom:0}
-.ctls{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px 22px;margin:12px 0}
-.c{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;font-size:15px}
-.c input[type=range],.c select{grid-column:1/-1}
-.nv{display:flex;align-items:center;gap:5px;white-space:nowrap}
-.num{width:5.6em;font:16px var(--f);padding:4px 6px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
-.u{font-size:13px;color:var(--mut)}
-select{font:16px var(--f);padding:0 10px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
-input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:30px;background:transparent;margin:0}
-input[type=range]::-webkit-slider-runnable-track{height:5px;background:var(--line);border-radius:4px}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--teal);margin-top:-8.5px;border:4px solid var(--bg);box-shadow:0 0 0 1px var(--teal)}
-input[type=range]::-moz-range-track{height:5px;background:var(--line);border-radius:4px}
-input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--teal);border:3px solid var(--bg)}
-.tries{margin:4px 0 0;padding-left:1.2em;font-size:15px}.tries li{margin:4px 0}
-.qq{font-size:17px;margin:4px 0 10px;line-height:1.5}
-.opts{display:grid;gap:8px}
-.opt{text-align:left;min-height:44px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:15px/1.4 var(--f);cursor:pointer}
-.opt:hover:not(:disabled){border-color:var(--teal)}
-.opt[aria-pressed=true]{border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal)}
-.opt.good{border-color:var(--teal);background:var(--tint)}
-.opt.bad{border-color:var(--red);background:color-mix(in srgb,var(--red) 10%,var(--bg))}
-.opt:disabled{cursor:default}
-.conf{margin-top:12px}
-.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
-.chip{min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:99px;background:var(--bg);color:var(--ink);font:14px var(--f);cursor:pointer}
-.chip[aria-pressed=true]{background:var(--teal);color:var(--onteal);border-color:var(--teal)}
-.quiz .row{margin-top:12px}
-.fb{border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.55;margin-top:12px}
-.fb.good{background:var(--tint)}.fb.bad{background:color-mix(in srgb,var(--red) 10%,transparent)}
-.cal{margin-top:6px}
-.numrow{display:flex;gap:8px;align-items:center}
-.ans{font:16px var(--f);min-height:44px;padding:0 12px;width:11em;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
-.qhead{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--mut)}
-.score b{display:block;font:800 44px/1 var(--d);color:var(--teal)}.score span{color:var(--mut)}
-.rf{display:grid;gap:6px;font-size:15px;margin-top:12px}
-textarea{width:100%;font:16px/1.5 var(--f);padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);resize:vertical}
-.sheetc ul{padding-left:1.2em;margin:0}.sheetc li{margin:6px 0}
-.sh3{font-size:19px;margin:18px 0 6px}
-.next{display:flex;justify-content:space-between;gap:12px;margin-top:20px;flex-wrap:wrap}
-@media(max-width:900px){
- .read{grid-template-columns:minmax(0,1fr);gap:14px}
- .stagecol{order:-1;position:sticky;top:var(--top,126px);z-index:4;background:var(--bg);margin:0 -16px;padding:8px 16px 10px;border-bottom:1px solid var(--line)}
- .stick{max-height:46vh}
- .stagecol .fig{height:calc(var(--h) * .6)!important}
- .stagecol .cap,.stagecol .tbl,.stagecol .ft{display:none}
- .stick .ro div:not(.key),.stick .ro .note{display:none}
- .stick .ro{padding:6px 12px}
- .stick .ro .key{flex-direction:row;justify-content:space-between;align-items:baseline;padding:0}
- .stick .ro .key b{font-size:18px}
- .col{padding-bottom:20vh}
- .card{padding:18px}
- .col [data-k]:not(.on){opacity:.62}
-}
-@media(max-width:600px){.two,.two.eq2,.two.wl{grid-template-columns:minmax(0,1fr)}}
-.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:32px;align-items:center;margin-bottom:40px}
-@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
-.tally{display:flex;gap:28px;flex-wrap:wrap;margin-top:26px}
-.tally b{display:block;font:800 36px/1 var(--d);color:var(--teal)}
-.tally span{color:var(--mut);font-size:14px}
-.sh{font-size:28px;margin:0 0 14px}
-.sh2{font-size:21px;margin:22px 0 8px}
-.sh2:first-child{margin-top:0}
-.band2{margin-bottom:44px}
-.method{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:14px}
-.method>div{padding:18px 20px;border-radius:16px;background:var(--panel)}
-.method b{font:700 18px var(--d);letter-spacing:-.01em}
-.method p{margin:4px 0 0}
-@media(max-width:800px){.method{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
-@media(max-width:520px){.method{grid-template-columns:minmax(0,1fr)}}
-.map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
-.map h3{font-size:21px;padding-bottom:10px;border-bottom:2px solid var(--teal);margin-bottom:4px}
-.map ol{list-style:none;padding:0;margin:0}
-.map li{border-bottom:1px solid var(--line)}
-.map li a{display:grid;grid-template-columns:2em minmax(0,1fr) auto;gap:8px;align-items:center;padding:10px 0;text-decoration:none}
-.map li a:hover b{color:var(--teal)}
-.map em{font:800 18px var(--d);font-style:normal;color:var(--mut)}
-.map small{display:block;color:var(--mut);font-size:14px}
-.map li.soon{display:flex;justify-content:space-between;gap:10px;padding:9px 0 9px 2.5em;color:var(--mut);font-size:15px}
-@media(max-width:900px){.map{grid-template-columns:minmax(0,1fr)}}
-.rgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:start}
-@media(max-width:900px){.rgrid{grid-template-columns:minmax(0,1fr)}}
-.dl{list-style:none;padding:0;margin:0}.dl li{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
-.okc{color:var(--teal);font-weight:600}.badc{color:var(--red);font-weight:600}
-.bars>div{display:grid;grid-template-columns:7em minmax(0,1fr) 3em 6em;gap:10px;align-items:center;padding:5px 0;font-size:15px}
-.bar{height:10px;background:var(--line);border-radius:5px;overflow:hidden}.bar i{display:block;height:100%;background:var(--teal)}
-.bars small{color:var(--mut)}
-.xfer{margin-top:30px}.xfer textarea{margin:10px 0}
-.pre{max-width:760px}.pre h2{font-size:24px;margin:26px 0 8px}.pre section{margin-bottom:14px}
-</style>
+<!-- 0 CHALLENGE -->
+<section id="s0" class="novice">
+<h2><span class="n">0</span>Try this first</h2>
+<p>Before any theory, make a prediction. You'll probably get part of it wrong, and that's the point: research on <i>productive failure</i> finds that wrestling with a problem first makes the explanation that follows stick better.</p>
+<div class="card" id="chal">
+  <h3>One plank, two ways round</h3>
+  <p>A timber plank, 50 mm × 200 mm, spans 3 m between two supports. You can lay it <b>flat</b> or stand it <b>on edge</b>. Same wood, same span, same amount of material.</p>
+  <p style="margin-bottom:4px"><b>1.</b> On edge, how many times more load can it carry before it breaks?</p>
+  <div class="chips" data-q="str"><button class="chip">The same</button><button class="chip">2×</button><button class="chip">4×</button><button class="chip">16×</button></div>
+  <p style="margin:12px 0 4px"><b>2.</b> On edge, how many times <i>stiffer</i> is it (less sag under the same load)?</p>
+  <div class="chips" data-q="stf"><button class="chip">The same</button><button class="chip">2×</button><button class="chip">4×</button><button class="chip">16×</button></div>
+  <p style="margin:12px 0 4px"><b>3.</b> Optional: why do you think so? One sentence is plenty.</p>
+  <textarea id="chalWhy" placeholder="On edge it's better because…"></textarea>
+  <div class="row"><button class="btn pri" id="chalGo" disabled>Lock in my guesses</button><button class="lnk" id="chalSkip">Skip and just show me</button></div>
+  <div class="fb" id="chalFb"></div>
+</div>
+<figure class="wide">
+  <div class="fig">
+    <div class="ftool"><span class="lab">Load at mid-span</span><input type="range" id="pLoad" min="0" max="6" step="0.05" value="0" disabled aria-label="Load at mid-span in kN"><b id="pVal">0.00 kN</b><span class="sp"></span><button class="pill" id="pReset">Reset planks</button></div>
+    <div class="sv"><svg id="f0" viewBox="0 0 900 330" role="img" aria-label="Two planks under a central load: flat above, on edge below"></svg></div>
+    <div class="ro" id="f0ro"></div>
+  </div>
+  <figcaption><b>Figure 0.</b> The load slider unlocks once you've guessed. Timber breaks at about 10 MPa here; E = 10 GPa. Sag is drawn 2× larger than real.</figcaption>
+</figure>
+</section>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="engine.js"></script>
-<script src="three3d.js"></script>
-<script src="topics-em.js"></script>
-<script src="topics-som.js"></script>
-<script src="topics-vib.js"></script>
-<script src="topics2-em.js"></script>
-<script src="topics2-som.js"></script>
-<script src="topics2-vib.js"></script>
-<script src="wraps3d.js"></script>
-<script src="chapters-a.js"></script>
-<script src="chapters-b.js"></script>
-<script src="config.js"></script>
-<script>window.FB_START="bending"</script>
-<script src="app.js"></script>
+<!-- 1 PLANE SECTIONS -->
+<section id="s1">
+<h2><span class="n">1</span>Plane sections stay plane</h2>
+<p>Take a foam beam, draw a grid on its side, and bend it with equal and opposite moments at its ends. With moments only, the bending moment is the same everywhere and there is no shear force: this is called <b>pure bending</b>. It's the cleanest case, so we start here.</p>
+<p>Apply a moment of <span class="lv" data-k="M" data-min="-40" data-max="40" data-step="1" data-unit=" kN·m">20 kN·m</span> <span class="hintlv">(drag the number, or use the arrow keys)</span> and watch the grid.</p>
+<figure class="wide">
+  <div class="fig">
+    <div class="ftool"><span class="lab">View</span><button class="pill" data-v1="2d" aria-pressed="true">Side view</button><button class="pill" data-v1="3d" aria-pressed="false">3D (drag to turn)</button></div><div id="f1g"></div><div class="sv"><svg id="f1" viewBox="0 0 900 300" role="img" aria-label="A beam with a grid on its side, bent by end moments"></svg></div>
+    <div class="ro" id="f1ro"></div>
+  </div>
+  <figcaption><b>Figure 1.</b> A 100 mm × 200 mm steel beam in pure bending. The bending is exaggerated so you can see it; the numbers are real. Blue fibres stretch, coral fibres shorten. Try a negative moment, and the 3D view to see the stress on the end faces.</figcaption>
+</figure>
+<p>Two things are worth noticing:</p>
+<ol>
+<li><b>The vertical lines stay straight.</b> They tilt, but they don't curve. A flat cross-section before bending is still flat after bending. This is the <b>plane sections</b> assumption (the Euler–Bernoulli hypothesis), and the whole theory rests on it.</li>
+<li><b>The horizontal lines become concentric arcs.</b> On the inside of the curve they get shorter; on the outside they get longer. Somewhere in between, one layer keeps its original length. That layer is the <b>neutral surface</b>, and where it cuts the cross-section is the <b>neutral axis</b> (dashed line).</li>
+</ol>
+<div class="co tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z"/></svg><div><b>Where do you see pure bending?</b><p>Between the two loads in a four-point bend test, and in the middle stretch of a car axle between its wheels. Real beams usually carry shear too, but for slender beams the results here still hold very well (see §7).</p></div></div>
+</section>
+
+<!-- 2 STRAIN -->
+<section id="s2">
+<h2><span class="n">2</span>From geometry to strain</h2>
+<p>Zoom in on one thin slice of the beam, between two of those plane sections. The figure below takes you from the physical slice to the symbols in four steps. Click through them in order.</p>
+<figure class="wide">
+  <div class="fig">
+    <div class="ftool"><span class="lab">Step</span><button class="pill" data-st="1" aria-pressed="true">1 · The slice</button><button class="pill" data-st="2">2 · Strain</button><button class="pill" data-st="3">3 · Stress</button><button class="pill" data-st="4">4 · Symbols</button></div>
+    <div class="sv"><svg id="f2" viewBox="0 0 900 330" role="img" aria-label="One slice of the beam, its strain profile and its stress profile"></svg></div>
+    <div class="stagebox" id="f2txt"></div>
+  </div>
+  <figcaption><b>Figure 2.</b> Same beam and same moment as Figure 1 (now <span class="lv" data-k="M" data-min="-40" data-max="40" data-step="1" data-unit=" kN·m">20 kN·m</span>). The slice is drawn much thicker than it really is.</figcaption>
+</figure>
+<p>Now the same thing as a derivation. Each step rests on one principle. Before you reveal the reasoning, pick the principle you think the step uses; naming the principle is what lets you reuse the argument later.</p>
+<ol class="ladder" id="lad1"></ol>
+<div class="co warn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 2 21h20L12 3zM12 10v5M12 18h.01"/></svg><div><b>Common mistake</b><p>"Stress is always linear across the depth." Only the <i>strain</i> is linear, and it is linear for any material, because it comes from geometry alone. Stress is linear only while the material obeys Hooke's law.</p></div></div>
+</section>
+
+<!-- 3 NEUTRAL AXIS -->
+<section id="s3">
+<h2><span class="n">3</span>Finding the neutral axis</h2>
+<p>We know the stress grows linearly away from the neutral axis, but we haven't said <i>where</i> the neutral axis is. For a rectangle it's tempting to say "mid-depth, obviously". What about a T-section?</p>
+<p>Here's the key physical fact: in pure bending, nothing is pulling or pushing the beam along its length. So the total tension below the neutral axis must exactly cancel the total compression above it.</p>
+<figure class="wide">
+  <div class="fig">
+    <div class="ftool"><span class="lab">Section</span><button class="pill" data-sec="T" aria-pressed="true">T-section</button><button class="pill" data-sec="R">Rectangle</button><span class="sp"></span><label class="lab" for="naR">Neutral axis height</label><input type="range" id="naR" min="0" max="150" step="0.5" value="60"></div>
+    <div class="sv"><svg id="f3" viewBox="0 0 900 340" role="img" aria-label="A cross-section with a movable neutral axis and its stress distribution"></svg></div>
+    <div class="ro" id="f3ro"></div>
+  </div>
+  <figcaption><b>Figure 3.</b> Drag the dashed neutral axis (or use the slider). The curvature is held fixed, so the stress profile pivots about whatever line you choose.</figcaption>
+</figure>
+<p class="task">Move the neutral axis until the net axial force is zero. Then compare where it sits with the middle of the section's depth.</p>
+<div id="naMsg" class="fb"></div>
+<p>Writing that balance as an equation gives step 5 of the derivation:</p>
+<ol class="ladder" id="lad2" start="5"></ol>
+<p>\(\int y\,dA = 0\) is exactly the definition of the centroid. So <b>the neutral axis passes through the centroid of the cross-section</b>. For the T-section that's 105.2 mm above the bottom, well above mid-depth, because the wide flange pulls the centroid towards it.</p>
+<div class="co tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z"/></svg><div><b>Exam tip</b><p>This only holds when there is no axial force and the material is linear-elastic. Add an axial load (a prestressed beam, an eccentrically loaded column) and the zero-stress line moves away from the centroid.</p></div></div>
+</section>
+
+<!-- 4 FLEXURE FORMULA -->
+<section id="s4">
+<h2><span class="n">4</span>The flexure formula</h2>
+<p>Force balance located the neutral axis. Moment balance tells us how big the stress is: the stresses on the section, each multiplied by its lever arm \(y\), must add up to the applied moment \(M\).</p>
+<ol class="ladder" id="lad3" start="6"></ol>
+<div class="key">
+  <h3>The results to remember</h3>
+  \[\sigma = -\frac{M\,y}{I} \qquad\qquad \frac{1}{\rho} = \frac{M}{EI} \qquad\qquad \sigma_{\max} = \frac{M}{Z},\quad Z = \frac{I}{c}\]
+  <p style="margin:0;font-size:15px">\(y\): distance from the neutral axis (up is positive) · \(I\): second moment of area about the neutral axis · \(c\): distance to the extreme fibre · \(Z\): elastic section modulus · \(EI\): flexural rigidity</p>
+</div>
+<p>Try it on our steel beam: at \(M\) = <span class="lv" data-k="M" data-min="-40" data-max="40" data-step="1" data-unit=" kN·m">20 kN·m</span>, \(I\) = 66.7 × 10⁶ mm⁴ and \(c\) = 100 mm, so the top fibre carries <span class="out" data-o="sTop"></span> and the bottom fibre <span class="out" data-o="sBot"></span>. The beam bends into an arc of radius <span class="out" data-o="rho"></span>. That's why you never <i>see</i> a steel floor beam bend.</p>
+<div class="co warn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 2 21h20L12 3zM12 10v5M12 18h.01"/></svg><div><b>About that minus sign</b><p>With \(y\) measured upwards and sagging moments positive, the top is in compression, hence \(\sigma=-My/I\). Many textbooks write \(\sigma = My/I\) and decide tension or compression by inspection. Both are fine if you're consistent. In an exam, always say which face is in tension.</p></div></div>
+<div class="card" id="sketch">
+<h3>Your turn: sketch the stress</h3>
+<p style="margin-bottom:6px">Take the T-section from §3 (centroid 105.2 mm above the bottom, \(I = 11.6\times10^6\) mm⁴) and use it as a cantilever, with a <b>hogging</b> moment of 5 kN·m at the wall. Drag the two handles (or use the sliders) to sketch the bending stress across the depth. Work out the numbers on paper first.</p>
+<figure style="margin:10px 0 0">
+  <div class="fig">
+    <div class="sv"><svg id="f6" viewBox="0 0 900 320" role="img" aria-label="Sketch the stress profile on a T-section by dragging the top and bottom values"></svg></div>
+    <div class="sk"><label for="skT">Top fibre</label><input type="range" id="skT" min="-60" max="60" step="0.5" value="0"><span>MPa</span><label for="skB">Bottom fibre</label><input type="range" id="skB" min="-60" max="60" step="0.5" value="0"><span>MPa</span></div>
+  </div>
+</figure>
+<div class="row"><button class="btn pri" id="skChk">Check my sketch</button><button class="lnk" id="skShow">Show the answer</button></div>
+<div class="fb" id="skFb"></div>
+</div>
+<p>Notice how closely \(1/\rho = M/EI\) mirrors Hooke's law. Moment plays the role of stress, curvature plays the role of strain, and \(EI\) is the stiffness. A beam resists bending through its material (\(E\)) <i>and</i> through how its material is arranged (\(I\)). The next section is about that arrangement.</p>
+</section>
+
+<!-- 5 SHAPE -->
+<section id="s5">
+<h2><span class="n">5</span>Shape is everything</h2>
+<p>Every section below has the <b>same area</b>, 10 000 mm², so they all use the same amount of steel and weigh the same. Pick one and compare. Moment: <span class="lv" data-k="Ms" data-min="1" data-max="60" data-step="1" data-unit=" kN·m">10 kN·m</span>.</p>
+<figure class="wide">
+  <div class="fig">
+    <div class="ftool" id="f4p"></div>
+    <div class="sv"><svg id="f4" viewBox="0 0 900 340" role="img" aria-label="Seven cross-sections of equal area compared by strength and stiffness"></svg></div>
+    <div class="ro" id="f4ro"></div>
+  </div>
+  <figcaption><b>Figure 4.</b> Bars compare each section with the flat plank. <b>Strength</b> means the moment it can carry at a given stress (\(Z\)). <b>Stiffness</b> means its resistance to bending (\(I\)).</figcaption>
+</figure>
+<p>The material near the neutral axis is barely stressed, so it does almost nothing. Material far from the axis is stressed most and also has the longest lever arm. That's why \(I = \int y^2\,dA\) has a <i>squared</i> \(y\): distance counts twice. An I-beam simply puts most of its steel where it works hardest.</p>
+<h3>Back to the plank</h3>
+<p>For a rectangle, \(Z = bh^2/6\) and \(I = bh^3/12\). Turning the plank from flat (\(b\) = 200, \(h\) = 50) to on edge (\(b\) = 50, \(h\) = 200) swaps \(b\) and \(h\):</p>
+\[\frac{Z_\text{edge}}{Z_\text{flat}} = \frac{50\cdot 200^2}{200\cdot 50^2} = 4 \qquad\qquad \frac{I_\text{edge}}{I_\text{flat}} = \frac{50\cdot 200^3}{200\cdot 50^3} = 16\]
+<p>So on edge it's <b>4× stronger but 16× stiffer</b>. Most people guess the same number for both. They differ because strength depends on \(h^2\) and stiffness on \(h^3\).</p>
+<div class="co stop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg><div><b>Why not just make everything deeper and thinner?</b><p>Thin, deep sections fail in other ways first. A tall thin plank on edge tips over sideways (lateral-torsional buckling), and thin flanges and webs crinkle locally. That's why real I-beams have flanges and why joists are braced.</p></div></div>
+</section>
+
+<!-- 6 COMPOSITE + PLASTIC -->
+<section id="s6">
+<h2><span class="n">6</span>Two materials, and beyond yield</h2>
+<p>The flexure formula assumes one linear-elastic material. Two common situations break that assumption, and both are handled by small changes to the same idea: plane sections still stay plane, so strain is still linear.</p>
+<h3>Composite beams: the transformed section</h3>
+<p>Bolt a steel plate to a timber joist (a <b>flitched beam</b>), or cast steel bars into concrete. Strain is still linear across the depth, but at the same strain steel carries \(n = E_\text{steel}/E_\text{timber}\) times more stress. The trick is to replace the steel with \(n\) times as much timber, <i>widening it, never deepening it</i>, so that it sits at the same distance from the neutral axis. Then analyse the all-timber section as usual:</p>
+\[ \sigma_\text{timber} = \frac{M y}{I_t}, \qquad \sigma_\text{steel} = n\,\frac{M y}{I_t} \]
+<p>For example, a 100 × 250 mm joist (E = 10 GPa) with a 10 mm steel plate of the same depth bolted on (E = 200 GPa, so \(n\) = 20) transforms into a timber section \(100 + 20\times10 = 300\) mm wide, with \(I_t = 390.6\times10^6\) mm⁴. At 30 kN·m the timber sees 9.6 MPa and the steel \(20\times9.6 = 192\) MPa. A 10 mm plate has tripled the beam's capacity.</p>
+<div class="co warn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 2 21h20L12 3zM12 10v5M12 18h.01"/></svg><div><b>Common mistake</b><p>Forgetting to multiply by \(n\) at the end. The transformed section gives the <i>timber</i> stress at that level; the real steel stress is \(n\) times larger.</p></div></div>
+<h3>Beyond yield: the plastic moment</h3>
+<p>Once the outer fibres reach the yield stress \(\sigma_Y\), they can't take more stress, only more strain. As the moment grows, yielding spreads inwards and the elastic core shrinks. Push the moment up and watch:</p>
+<figure class="wide">
+  <div class="fig">
+    <div class="ftool"><label class="lab" for="mY">Moment</label><input type="range" id="mY" min="0" max="1.5" step="0.01" value="0.8"><b id="mYv"></b></div>
+    <div class="sv"><svg id="f5" viewBox="0 0 900 300" role="img" aria-label="A rectangular section yielding from the outside in as the moment grows"></svg></div>
+    <div class="ro" id="f5ro"></div>
+  </div>
+  <figcaption><b>Figure 5.</b> A rectangular steel section, assuming the steel is elastic–perfectly plastic. \(M_Y\) is the moment at first yield.</figcaption>
+</figure>
+<p>At first yield, \(M_Y = \sigma_Y\,bh^2/6\). When the whole section has yielded, the stress is two rectangular blocks, and the <b>plastic moment</b> is \(M_P = \sigma_Y\,bh^2/4\). The ratio \(M_P/M_Y\) is the <b>shape factor</b>: 1.5 for a rectangle, 1.7 for a solid circle, and only about 1.12–1.15 for an I-beam, whose material was already working hard. At \(M_P\) the section rotates freely like a hinge (a <i>plastic hinge</i>), which is the starting point of plastic design.</p>
+</section>
+
+<!-- 6 LIMITS -->
+<section id="s7">
+<h2><span class="n">7</span>Where the formula breaks down</h2>
+<p>\(\sigma = -My/I\) is one of the most-used equations in engineering, so it pays to know exactly when to stop trusting it.</p>
+<div class="co stop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg><div><b>Beyond yield, or two materials</b><p>Covered in §6: the stress profile stops being a single straight line.</p></div></div>
+<div class="co stop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg><div><b>Short, deep beams</b><p>When the span is less than about 5 to 10 times the depth, shear deformation matters and sections warp instead of staying plane. Timoshenko beam theory handles this.</p></div></div>
+<div class="co stop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg><div><b>Unsymmetric sections</b><p>We assumed the load acts in a plane of symmetry of the section. An angle or a Z-section bends sideways as well as down (unsymmetric bending), and a channel also twists unless the load passes through its shear centre.</p></div></div>
+<div class="co stop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg><div><b>Holes, notches and sudden changes of section</b><p>Stress piles up locally around them. Multiply by a stress-concentration factor, which is often 2 to 3.</p></div></div>
+<div class="co stop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg><div><b>Curved beams</b><p>Strongly curved members such as crane hooks and chain links (radius less than about 5× the depth) have a hyperbolic, not linear, stress distribution.</p></div></div>
+</section>
+
+<!-- 7 EXAMPLES -->
+<section id="s8">
+<h2><span class="n">8</span>Worked examples</h2>
+<p class="novice">The first example is fully worked: study it and answer the "why" at each step. In the second, one step is left for you. In the third, most of it is. How much help the third one gives depends on how the second went.</p>
+<div id="exs"></div>
+</section>
+
+<!-- 8 PROBLEMS -->
+<section id="s9">
+<h2><span class="n">9</span>Problems</h2>
+<p>Twelve problems, drawn fresh each time: four core, six at exam level, and two from the previous chapter, all mixed together. Mixing types is harder than doing ten of the same kind, which is exactly why it works: you practise recognising <i>which</i> idea a problem needs. Before you check each answer, say how sure you are.</p>
+<div class="card" id="pset"></div>
+</section>
+
+<!-- 9 SUMMARY -->
+<section id="s10">
+<h2><span class="n">10</span>Summary &amp; review</h2>
+<div class="key">
+  <h3>Cheat sheet</h3>
+  <ul style="margin:6px 0 0;padding-left:20px">
+    <li>Plane sections stay plane → strain is linear: \(\varepsilon = -y/\rho\).</li>
+    <li>No net axial force → the neutral axis passes through the centroid.</li>
+    <li>Moment equilibrium → \(1/\rho = M/EI\) and \(\sigma = -My/I\).</li>
+    <li>The largest stress is at the extreme fibre: \(\sigma_{\max} = M/Z\), \(Z = I/c\).</li>
+    <li>Rectangle: \(I = bh^3/12\), \(Z = bh^2/6\). Strength grows with \(h^2\), stiffness with \(h^3\).</li>
+    <li>Two materials: widen the stiffer one by \(n = E_2/E_1\), then \(\sigma_2 = n\,My/I_t\).</li>
+    <li>Plastic moment of a rectangle: \(M_P = \sigma_Y bh^2/4 = 1.5\,M_Y\).</li>
+    <li>The linear formula fails beyond yield, for short deep beams, unsymmetric sections, near holes or notches, and for curved beams.</li>
+  </ul>
+</div>
+<h3>Explain it in your own words</h3>
+<p class="mut" style="font-size:15px">Writing an explanation, rather than rereading one, is one of the strongest ways to make it stick. Your answers stay in this browser.</p>
+<label for="r1"><b>1.</b> Why does the neutral axis of a T-section sit closer to the flange?</label>
+<textarea id="r1" data-r="1"></textarea>
+<label for="r2" style="display:block;margin-top:12px"><b>2.</b> A friend says, "Doubling a beam's depth doubles its strength." What would you tell them, and what about its stiffness?</label>
+<textarea id="r2" data-r="2"></textarea>
+<div class="card" style="margin-top:22px">
+  <h3>Come back to this</h3>
+  <p style="margin-bottom:8px">Memory fades fastest in the first few days. A short retest tomorrow, then in 3 days, then in a week, beats rereading this chapter tonight.</p>
+  <div class="row"><button class="btn pri" id="sched">Schedule my reviews</button><span id="schedMsg" class="mut" style="font-size:15px"></span></div>
+</div>
+<div class="pn"><a href="https://free-body.app/beam/"><small>← Previous</small>Shear force &amp; bending moment</a><a href="https://free-body.app/shear/" style="text-align:right"><small>Next →</small>Shear stress in beams: the shear force we ignored here</a></div>
+</section>
+
+<footer>FreeBody pilot chapter · the full site is at <a href="https://free-body.app/">free-body.app</a></footer>
+</main>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const KEY='freebody:pilot-bending';
+let ST={};try{ST=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}};
+const rm=el=>{if(window.renderMathInElement)renderMathInElement(el,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false})};
+const f=(x,d)=>{if(!isFinite(x))return'∞';const a=Math.abs(x);d=d??(a>=1000?0:a>=100?1:a>=10?1:2);return x.toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:0})};
+const ri=(a,b,s=1)=>a+s*Math.floor(Math.random()*((b-a)/s+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* ---------- shared progress with the rest of FreeBody (Review page, spaced repetition) ---------- */
+const FBK='freebody:v1',IV=[1,1,3,7,16,35];
+const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const inDays=n=>{const d=new Date();d.setDate(d.getDate()+n);return ymd(d)};
+function fbP(fn){try{const S=JSON.parse(localStorage.getItem(FBK)||'{}')||{};S.v=S.v||{};S.p=S.p||{};S.refl=S.refl||{};S.cal=S.cal||{g:[0,0],u:[0,0],s:[0,0]};const p=S.p.bending||(S.p.bending={pred:0,les:0,exp:0,box:0,due:null,att:0,best:0});fn(p,S);S.last='bending';localStorage.setItem(FBK,JSON.stringify(S))}catch(e){}}
+fbP(()=>{});
+/* ---------- analytics (optional) ----------
+   Put your GoatCounter code here (e.g. 'freebody') to count events such as which problems students get wrong. Empty = no tracking. */
+const GC='';
+const track=e=>{try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:'pilot-bending/'+e,title:e,event:true})}catch(x){}};
+if(GC){const sc=document.createElement('script');sc.async=true;sc.src='https://gc.zgo.at/count.js';sc.dataset.goatcounter=`https://${GC}.goatcounter.com/count`;document.head.appendChild(sc)}
+/* ---------- chapters / search / mode / progress ---------- */
+const CH=[['forces','Resultant of forces'],['moments','Moments & equilibrium'],['fbd','Free-body diagrams'],['friction','Friction on an incline'],['truss','Trusses: method of joints'],['frames','Frames & machines'],['section','Centroid & moment of inertia'],['virtual','Virtual work'],['kinematics','Kinematics of particles'],['energy','Work, energy & impulse'],['tensile','Stress–strain & Hooke’s law'],['thermal','Thermal stress'],['beam','Shear force & bending moment'],['bending','Bending stress in beams'],['shear','Shear stress in beams'],['torsion','Torsion of shafts'],['mohr','Mohr’s circle'],['deflection','Deflection methods'],['buckling','Column buckling'],['thin','Thin cylinders & strain energy'],['sdof','Free vibration & damping'],['forced','Forced vibration & resonance'],['rayleigh','Energy (Rayleigh) method'],['unbalance','Rotating unbalance'],['twodof','Two-DOF systems & modes'],['absorber','Vibration absorber'],['modes','Strings & beam modes'],['fft','Measuring vibration: FFT']];
+$('#chlist').innerHTML=CH.map(c=>`<option value="${c[1]}">`).join('');
+$('#srch').addEventListener('change',e=>{const c=CH.find(c=>c[1].toLowerCase()===e.target.value.toLowerCase())||CH.find(c=>c[1].toLowerCase().includes(e.target.value.toLowerCase()));if(c)location.href='https://free-body.app/'+c[0]+'/'});
+function setMode(m){document.body.classList.toggle('refresher',m==='ref');$('#mNew').setAttribute('aria-pressed',m!=='ref');$('#mRef').setAttribute('aria-pressed',m==='ref');ST.mode=m;save();$$('.ladder>li').forEach(li=>{if(m==='ref'){li.classList.remove('hid');li.querySelector('.why')?.classList.add('done')}});$$('.ladder .more').forEach(b=>b.style.display=m==='ref'?'none':'')}
+$('#mNew').onclick=()=>setMode('new');$('#mRef').onclick=()=>setMode('ref');
+addEventListener('scroll',()=>{const h=document.documentElement;$('#bar').style.width=(100*h.scrollTop/(h.scrollHeight-h.clientHeight))+'%'},{passive:true});
+
+/* ---------- live variables ---------- */
+const V={M:20,Ms:10};const subs={};const on=(k,fn)=>(subs[k]=subs[k]||[]).push(fn);
+const OUT={
+  sTop:()=>{const s=-1.5*V.M;return f(Math.abs(s))+' MPa '+(s<0?'compression':s>0?'tension':'')},
+  sBot:()=>{const s=1.5*V.M;return f(Math.abs(s))+' MPa '+(s<0?'compression':s>0?'tension':'')},
+  rho:()=>V.M===0?'∞ (straight)':f(200000*66.667e6/Math.abs(V.M*1e6)/1000,0)+' m'};
+function setV(k,v){V[k]=v;$$(`.lv[data-k="${k}"]`).forEach(e=>{e.textContent=f(v,0)+e.dataset.unit;e.setAttribute('aria-valuenow',v)});(subs[k]||[]).forEach(fn=>fn());$$('.out').forEach(e=>e.textContent=OUT[e.dataset.o]())}
+$$('.lv').forEach(e=>{
+  const k=e.dataset.k,mn=+e.dataset.min,mx=+e.dataset.max,st=+e.dataset.step;
+  e.tabIndex=0;e.setAttribute('role','slider');e.setAttribute('aria-valuemin',mn);e.setAttribute('aria-valuemax',mx);e.setAttribute('aria-label',k==='M'?'Bending moment in kN·m':'Moment in kN·m');
+  let x0=0,v0=0,drag=false;
+  e.addEventListener('pointerdown',ev=>{drag=true;x0=ev.clientX;v0=V[k];e.setPointerCapture(ev.pointerId);e.classList.add('drag')});
+  e.addEventListener('pointermove',ev=>{if(!drag)return;const v=Math.max(mn,Math.min(mx,v0+Math.round((ev.clientX-x0)/5)*st));if(v!==V[k])setV(k,v)});
+  const end=()=>{drag=false;e.classList.remove('drag')};e.addEventListener('pointerup',end);e.addEventListener('pointercancel',end);
+  e.addEventListener('keydown',ev=>{const d=ev.key==='ArrowRight'||ev.key==='ArrowUp'?1:ev.key==='ArrowLeft'||ev.key==='ArrowDown'?-1:0;if(d){ev.preventDefault();setV(k,Math.max(mn,Math.min(mx,V[k]+d*st*(ev.shiftKey?5:1))))}});
+});
+const css=n=>getComputedStyle($('.fig')).getPropertyValue(n).trim()||'#888';
+const C={};function cols(){['--blue','--red','--amber','--teal','--ink','--mut','--line'].forEach(n=>C[n.slice(2)]=css(n))}
+const arrowHead=(x1,y1,x2,y2,c,w=2,h=9)=>{const a=Math.atan2(y2-y1,x2-x1),l=Math.hypot(x2-x1,y2-y1);if(l<1)return'';const hh=Math.min(h,l*.6);return`<line x1="${x1}" y1="${y1}" x2="${x2-Math.cos(a)*hh*.8}" y2="${y2-Math.sin(a)*hh*.8}" stroke="${c}" stroke-width="${w}"/><path d="M${x2},${y2} L${x2-hh*Math.cos(a-.45)},${y2-hh*Math.sin(a-.45)} L${x2-hh*Math.cos(a+.45)},${y2-hh*Math.sin(a+.45)}Z" fill="${c}"/>`};
+const FS=()=>NAR?1.2:1;
+const HALO=()=>`paint-order="stroke" stroke="${css('--bg')}" stroke-width="4" stroke-linejoin="round"`;
+const T=(x,y,s,o='')=>`<text x="${x}" y="${y}" ${HALO()} ${o.includes('font-size=')?'':`font-size="${(14*FS()).toFixed(1)}"`} ${o.includes('fill=')?'':`fill="${C.ink}"`} font-family="Inter,sans-serif" ${o}>${s}</text>`;
+const Tm=(x,y,s,o='')=>`<text x="${x}" y="${y}" ${HALO()} font-size="${(13*FS()).toFixed(1)}" fill="${C.mut}" font-family="Inter,sans-serif" ${o}>${s}</text>`;
+const roHTML=a=>a.map(([l,v])=>`<div><span>${l}</span><b>${v}</b></div>`).join('');
+
+/* ---------- layout helpers ---------- */
+let NAR=innerWidth<700;
+const vb=(svg,w,h)=>svg.setAttribute('viewBox',`0 0 ${w} ${h}`);
+
+/* ---------- Figure 0: plank challenge ---------- */
+const P0={E:10000,L:3000,fail:10,planks:[{n:'Flat',b:200,h:50},{n:'On edge',b:50,h:200}],broken:[false,false]};
+P0.planks.forEach(p=>{p.I=p.b*p.h**3/12;p.Z=p.b*p.h**2/6;p.Pf=4*P0.fail*p.Z/P0.L/1000});
+function drawF0(){
+  const svg=$('#f0'),P=+$('#pLoad').value;$('#pVal').textContent=P.toFixed(2)+' kN';
+  const W=NAR?460:900,H=NAR?370:330;vb(svg,W,H);
+  const ix=NAR?34:70,x0=NAR?80:150,x1=NAR?420:790,Lp=x1-x0,ys=NAR?[100,265]:[95,250],ic=NAR?.12:.16;
+  let s='';const ro=[];
+  P0.planks.forEach((p,i)=>{
+    const y=ys[i];
+    if(P>=p.Pf)P0.broken[i]=true;
+    const br=P0.broken[i];const d=br?0:P*1000*P0.L**3/(48*P0.E*p.I);const th=p.h*.16;const sig=br?P0.fail:P*1e6*P0.L/4/p.Z/1e3;
+    const cw=p.b*ic,ch=p.h*ic;s+=`<rect x="${ix-cw/2}" y="${y-ch/2}" width="${cw}" height="${ch}" fill="${C.amber}" fill-opacity=".35" stroke="${C.amber}"/>`+Tm(ix,y+ch/2+18,p.n,'text-anchor="middle"');
+    [x0,x1].forEach(x=>s+=`<path d="M${x},${y+th/2+1} l-11,18 h22z" fill="none" stroke="${C.mut}" stroke-width="1.6"/>`);
+    if(!br){
+      let top='',bot='';for(let k=0;k<=60;k++){const xi=k/60,e=xi<=.5?3*xi-4*xi**3:3*(1-xi)-4*(1-xi)**3,yy=y+Math.min(d*2,90)*e;const X=x0+xi*Lp;top+=`${X},${yy-th/2} `;bot=`${X},${yy+th/2} `+bot}
+      const cl=sig/P0.fail;s+=`<polygon points="${top}${bot}" fill="${cl>.8?C.red:C.amber}" fill-opacity="${.35+.4*cl}" stroke="${cl>.8?C.red:C.amber}" stroke-width="1.4"/>`;
+      if(P>0){const yc=y+Math.min(d*2,90)-th/2;s+=arrowHead((x0+x1)/2,yc-50,(x0+x1)/2,yc-3,C.red,2.4)}
+    }else{
+      const m=(x0+x1)/2,dr=NAR?55:70;s+=`<polygon points="${x0},${y-th/2} ${m-4},${y+dr-th/2} ${m-4},${y+dr+th/2} ${x0},${y+th/2}" fill="${C.red}" fill-opacity=".3" stroke="${C.red}"/><polygon points="${x1},${y-th/2} ${m+4},${y+dr-th/2} ${m+4},${y+dr+th/2} ${x1},${y+th/2}" fill="${C.red}" fill-opacity=".3" stroke="${C.red}"/>`+T(m,y-16,`Snapped at ${f(p.Pf)} kN`,`text-anchor="middle" font-weight="600" fill="${C.red}"`);
+    }
+    s+=NAR?Tm(x1+10,y+48,br?'broken':`sag ${f(d,1)} mm`,'text-anchor="end"'):Tm(x1+16,y+4,br?'broken':`sag ${f(d,1)} mm`);
+    ro.push([p.n+': stress',br?'failed':f(sig,1)+' / 10 MPa'],[p.n+': sag',br?'n/a':f(d,1)+' mm']);
+  });
+  svg.innerHTML=s;$('#f0ro').innerHTML=roHTML(ro);
+}
+$('#pLoad').addEventListener('input',drawF0);
+$('#pReset').onclick=()=>{P0.broken=[false,false];$('#pLoad').value=0;drawF0()};
+const guess={};$$('#chal .chips').forEach(g=>g.querySelectorAll('.chip').forEach((b,i)=>b.onclick=()=>{if(ST.chal)return;g.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));guess[g.dataset.q]=i;$('#chalGo').disabled=!(guess.str!=null&&guess.stf!=null)}));
+function revealChal(skipped,restore){
+  ST.chal=skipped?{skip:1}:{...guess,why:$('#chalWhy').value};save();
+  fbP(p=>{p.pred=1});
+  if(!restore)track(skipped?'challenge-skipped':'challenge-'+(guess.str===2?'str-right':'str-wrong')+'-'+(guess.stf===3?'stf-right':'stf-wrong'));
+  $('#pLoad').disabled=false;$('#chalGo').disabled=true;
+  $$('#chal .chip').forEach(b=>b.disabled=true);
+  const ans={str:2,stf:3};
+  $$('#chal .chips').forEach(g=>g.querySelectorAll('.chip').forEach((b,i)=>{if(i===ans[g.dataset.q])b.classList.add('right');else if(i===guess[g.dataset.q])b.classList.add('wrong')}));
+  const both=guess.str===2&&guess.stf===3;
+  $('#chalFb').innerHTML=(skipped?'':both?'<span class="ok">Both right. Impressive.</span> ':'<span class="bad">Not quite, and that\'s normal.</span> ')+'On edge it is <b>4× stronger</b> but <b>16× stiffer</b>. Most people guess one number for both. Now push the load slider and watch the flat plank snap at about 1.1 kN while the plank on edge lasts to about 4.4 kN. By §5 you\'ll be able to get both numbers in one line.';
+}
+$('#chalGo').onclick=()=>revealChal(false);$('#chalSkip').onclick=()=>revealChal(true);
+
+/* ---------- Figure 1: bending grid (2D) + 3D view ---------- */
+function bendMap(LB,HB,kd){
+  const k=V.M/40/kd;
+  const map=(x,y)=>{if(Math.abs(k)<1e-9)return[x,y];const R=1/k,th=x*k,r=R-y;return[r*Math.sin(th),R-r*Math.cos(th)]};
+  const rise=Math.abs(k)<1e-9?0:(1/k)*(1-Math.cos(LB*k));
+  return{k,map,off:rise/2};
+}
+function drawF1(){
+  const svg=$('#f1');const W=NAR?460:900,H=NAR?280:300;vb(svg,W,H);
+  const cx=W/2,cy=H/2,HB=NAR?42:50,LB=NAR?175:330,R0=NAR?28:36;
+  const {k,map,off}=bendMap(LB,HB,NAR?330:520);
+  const M=(x,y)=>{const p=map(x,y);return[cx+p[0],cy-p[1]+off]};
+  const st=2*LB/16;
+  const line=y=>{let s='';for(let i=0;i<=64;i++){const p=M(-LB+i*2*LB/64,y);s+=`${p[0].toFixed(1)},${p[1].toFixed(1)} `}return s};
+  let s='';
+  let top='',bot='';for(let i=0;i<=64;i++){const x=-LB+i*2*LB/64;const a=M(x,HB),b=M(x,-HB);top+=`${a[0]},${a[1]} `;bot=`${b[0]},${b[1]} `+bot}
+  s+=`<polygon points="${top}${bot}" fill="${C.teal}" fill-opacity=".07" stroke="${C.ink}" stroke-width="1.6"/>`;
+  const sl=[M(-st/2,HB),M(st/2,HB),M(st/2,-HB),M(-st/2,-HB)];s+=`<polygon points="${sl.map(p=>p.join(',')).join(' ')}" fill="${C.amber}" fill-opacity=".22"/>`;
+  for(let j=-4;j<=4;j++){if(!j)continue;const y=j*HB/4;const c=-y*k<0?C.red:C.blue;const o=Math.min(1,.25+Math.abs(y)/HB*Math.min(1,Math.abs(V.M)/8));s+=`<polyline points="${line(y)}" fill="none" stroke="${Math.abs(V.M)<.5?C.mut:c}" stroke-opacity="${o}" stroke-width="1.7"/>`}
+  s+=`<polyline points="${line(0)}" fill="none" stroke="${C.teal}" stroke-width="2.2" stroke-dasharray="7 5"/>`;
+  for(let i=0;i<=16;i++){const x=-LB+i*st;const a=M(x,HB),b=M(x,-HB);s+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${C.ink}" stroke-opacity=".55" stroke-width="1.2"/>`}
+  if(Math.abs(V.M)>=.5){[[-1,-LB],[1,LB]].forEach(([sd,x])=>{const e=M(x,0);const a=Math.atan(x*k);const ex=e[0]+sd*(R0-10)*Math.cos(a),ey=e[1]+sd*(R0-10)*Math.sin(a);const sag=V.M>0;const p1=[ex,ey+R0-2],p2=[ex,ey-R0+2];const [A,B]=sag?[p1,p2]:[p2,p1];const sweep=(sd<0)===sag?1:0;s+=`<path d="M${A[0]},${A[1]} A${R0},${R0} 0 0 ${sweep} ${B[0]},${B[1]}" fill="none" stroke="${C.red}" stroke-width="2.4" marker-end="url(#ah)"/>`+T(ex+sd*(R0+8),ey+5,'M',`text-anchor="middle" font-weight="600" fill="${C.red}"`)})}
+  const lab=M(-LB+st*1.5,0);s+=Tm(lab[0],lab[1]-8,NAR?'NA':'neutral axis');
+  const sb=M(0,-HB);s+=Tm(sb[0],sb[1]+22,'one slice (see §2)','text-anchor="middle"');
+  svg.innerHTML=`<defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10z" fill="${C.red}"/></marker></defs>`+s;
+  const sT=-1.5*V.M,eT=sT/200000*1e6;
+  $('#f1ro').innerHTML=roHTML([['Moment',f(V.M,0)+' kN·m '+(V.M>0?'(sagging)':V.M<0?'(hogging)':'')],['Top fibre',f(sT,1)+' MPa, '+f(eT,0)+' µε'],['Bottom fibre',f(-sT,1)+' MPa, '+f(-eT,0)+' µε'],['Radius of curvature',OUT.rho()]]);
+  if(G3.on)upd3();
+}
+on('M',drawF1);
+// 3D
+const G3={on:false};
+function hex(c){c=c.trim();if(c.startsWith('#')){if(c.length===4)c='#'+[...c.slice(1)].map(x=>x+x).join('');return parseInt(c.slice(1),16)}const m=c.match(/\d+/g);return m?(+m[0]<<16)+(+m[1]<<8)+(+m[2]):0x888888}
+function init3(){
+  if(!window.THREE){$('#f1g').innerHTML='<p style="padding:20px">The 3D view needs a moment to load. Try again in a second.</p>';return false}
+  const el=$('#f1g');el.innerHTML='';const w=el.clientWidth,h=el.clientHeight;
+  const R=new THREE.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(2,devicePixelRatio));R.setSize(w,h);el.appendChild(R.domElement);
+  const S=new THREE.Scene(),Cm=new THREE.PerspectiveCamera(32,w/h,1,5000);
+  S.add(new THREE.AmbientLight(0xffffff,.95));const dl=new THREE.DirectionalLight(0xffffff,.35);dl.position.set(300,500,600);S.add(dl);
+  const LB=330,HB=50,DZ=50;const g=new THREE.BoxGeometry(2*LB,2*HB,2*DZ,66,12,6);const base=g.attributes.position.array.slice();
+  g.setAttribute('color',new THREE.BufferAttribute(new Float32Array(base.length),3));
+  const mesh=new THREE.Mesh(g,new THREE.MeshLambertMaterial({vertexColors:true}));const grp=new THREE.Group();grp.add(mesh);
+  const edges=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(2*LB,2*HB,2*DZ)),new THREE.LineBasicMaterial({color:0x17323a,transparent:true,opacity:.35}));
+  S.add(grp);Object.assign(G3,{R,S,Cm,g,base,grp,LB,HB,el,rx:.35,ry:-.55,w,h});
+  let d=null;R.domElement.style.touchAction='pan-y';R.domElement.style.cursor='grab';
+  R.domElement.addEventListener('pointerdown',e=>{d=[e.clientX,e.clientY,G3.rx,G3.ry];R.domElement.setPointerCapture(e.pointerId)});
+  R.domElement.addEventListener('pointermove',e=>{if(!d)return;G3.ry=d[3]+(e.clientX-d[0])*.01;G3.rx=Math.max(-1.2,Math.min(1.2,d[2]+(e.clientY-d[1])*.01));ren3()});
+  R.domElement.addEventListener('pointerup',()=>d=null);
+  return true;
+}
+function upd3(){
+  const {g,base,LB,HB}=G3;const {k,map,off}=bendMap(LB,HB,520);const p=g.attributes.position.array,c=g.attributes.color.array;
+  const nb=new THREE.Color(0xe9efee),cb=new THREE.Color(hex(C.blue)),cr=new THREE.Color(hex(C.red)),tmp=new THREE.Color();
+  for(let i=0;i<base.length;i+=3){const x=base[i],y=base[i+1];const m=map(x,y);p[i]=m[0];p[i+1]=m[1]-off;p[i+2]=base[i+2];
+    const e=-y*k*520*40;const t=Math.min(1,Math.abs(y)/HB*Math.min(1,Math.abs(V.M)/30));tmp.copy(nb).lerp(e<0?cr:cb,Math.abs(V.M)<.5?0:t);c[i]=tmp.r;c[i+1]=tmp.g;c[i+2]=tmp.b}
+  g.attributes.position.needsUpdate=true;g.attributes.color.needsUpdate=true;g.computeVertexNormals();ren3();
+}
+function ren3(){const {R,S,Cm,grp,w}=G3;grp.rotation.set(G3.rx,G3.ry,0);const dist=Math.max(620,(w<600?720:900)/(.5735*w/G3.h));Cm.position.set(0,0,dist);Cm.lookAt(0,0,0);R.render(S,Cm)}
+$$('[data-v1]').forEach(b=>b.onclick=()=>{const v=b.dataset.v1;$$('[data-v1]').forEach(x=>x.setAttribute('aria-pressed',x===b));const is3=v==='3d';$('#f1g').style.display=is3?'block':'none';$('#f1').parentElement.style.display=is3?'none':'block';if(is3){if(!G3.R&&!init3())return;G3.on=true;upd3();track('f1-3d')}else G3.on=false});
+
+/* ---------- Figure 2: concreteness fading ---------- */
+let stage=1;
+const STXT={
+1:'<b>The slice.</b> Two plane sections a distance \\(dx\\) apart. Under a sagging moment they tilt towards each other at the top. The top fibre gets <b>shorter</b>, the bottom one <b>longer</b>, and one fibre keeps its length exactly: the neutral axis. A fibre a distance \\(y\\) above it is marked.',
+2:'<b>Strain.</b> Divide each fibre\'s change in length by its original length. The change grows in direct proportion to \\(y\\), so the strain profile is a straight line through zero at the neutral axis: \\(\\varepsilon = -y/\\rho\\). No material property has been used yet. This is pure geometry.',
+3:'<b>Stress.</b> Multiply each strain by Young\'s modulus (Hooke\'s law). The shape stays a straight line, now in MPa: \\(\\sigma = E\\varepsilon = -Ey/\\rho\\). Arrows to the left are compression (top), arrows to the right are tension (bottom).',
+4:'<b>Symbols.</b> Drop the picture and keep the relationships: \\(\\varepsilon = -\\dfrac{y}{\\rho}\\;\\to\\;\\sigma = -\\dfrac{Ey}{\\rho}\\;\\to\\;\\sigma = -\\dfrac{My}{I}\\). The last arrow needs equilibrium, which comes in §3 and §4.'};
+function drawF2(){
+  const svg=$('#f2');const W=NAR?460:900,H=NAR?600:330;vb(svg,W,H);
+  const HL=NAR?85:90,step=HL/4,c1=NAR?[230,150]:[200,165],p2=NAR?[130,450]:[530,165],p3=NAR?[340,450]:[750,165],sw=NAR?55:70;
+  const phi=V.M/40*.2,sin=Math.sin(phi),cos=Math.cos(phi);let s='';const op=n=>stage===4?.22:stage>=n?1:0;
+  const L=[c1[0]-80,c1[1]],R=[c1[0]+80,c1[1]],cy=c1[1];
+  const lp=y=>[L[0]+y*sin,L[1]-y*cos],rp=y=>[R[0]-y*sin,R[1]-y*cos];
+  const poly=[lp(HL),rp(HL),rp(-HL),lp(-HL)];
+  s+=`<g opacity="${stage===4?.22:1}"><polygon points="${poly.map(p=>p.join(',')).join(' ')}" fill="${C.amber}" fill-opacity=".18" stroke="${C.ink}" stroke-width="1.6"/>`;
+  for(let j=-4;j<=4;j++){const y=j*step,a=lp(y),b=rp(y);const c=!j?C.teal:(-y*phi<0?C.red:C.blue);s+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${Math.abs(V.M)<.5&&j?C.mut:c}" stroke-width="${!j?2.4:1.6}" ${!j?'stroke-dasharray="7 5"':''}/>`}
+  const lt=Math.hypot(rp(HL)[0]-lp(HL)[0],rp(HL)[1]-lp(HL)[1]),lb=Math.hypot(rp(-HL)[0]-lp(-HL)[0],rp(-HL)[1]-lp(-HL)[1]);
+  const z=Math.abs(V.M)<.5;
+  s+=Tm(c1[0],lp(HL)[1]-12,z?'top fibre':lt<160?'top fibre: shorter':'top fibre: longer','text-anchor="middle"');
+  s+=Tm(c1[0],lp(-HL)[1]+22,z?'bottom fibre':lb>160?'bottom fibre: longer':'bottom fibre: shorter','text-anchor="middle"');
+  s+=Tm(R[0]+16,cy+4,NAR?'NA':'NA: same length');
+  const yy=lp(2*step);s+=`<line x1="${L[0]-22}" y1="${cy}" x2="${L[0]-22}" y2="${yy[1]}" stroke="${C.ink}" stroke-width="1.2"/>`+T(L[0]-38,(cy+yy[1])/2+5,'y','font-style="italic"');
+  s+=`<line x1="${yy[0]}" y1="${yy[1]}" x2="${rp(2*step)[0]}" y2="${rp(2*step)[1]}" stroke="${C.ink}" stroke-width="3" stroke-opacity=".6"/></g>`;
+  const sc=V.M/40*sw;
+  const [ax2,cy2]=p2;
+  s+=`<g opacity="${op(2)}"><line x1="${ax2}" y1="${cy2-HL-14}" x2="${ax2}" y2="${cy2+HL+14}" stroke="${C.ink}" stroke-width="1.3"/>`;
+  s+=`<polygon points="${ax2},${cy2} ${ax2-sc},${cy2-HL} ${ax2},${cy2-HL}" fill="${C.red}" fill-opacity=".25"/><polygon points="${ax2},${cy2} ${ax2+sc},${cy2+HL} ${ax2},${cy2+HL}" fill="${C.blue}" fill-opacity=".25"/><line x1="${ax2-sc}" y1="${cy2-HL}" x2="${ax2+sc}" y2="${cy2+HL}" stroke="${C.ink}" stroke-width="2"/>`;
+  s+=T(ax2,cy2-HL-24,'strain ε','text-anchor="middle" font-weight="600"')+Tm(ax2-sc-6,cy2-HL+4,V.M>0?'−':V.M<0?'+':'','text-anchor="end"')+Tm(ax2+sc+6,cy2+HL+4,V.M>0?'+':V.M<0?'−':'')+'</g>';
+  const [ax3,cy3]=p3;
+  s+=`<g opacity="${op(3)}"><line x1="${ax3}" y1="${cy3-HL-14}" x2="${ax3}" y2="${cy3+HL+14}" stroke="${C.ink}" stroke-width="1.3"/>`;
+  for(let j=-4;j<=4;j++){const y=j*step,l=-y/HL*sc;if(Math.abs(l)>3)s+=arrowHead(ax3,cy3-y,ax3+l,cy3-y,l<0?C.red:C.blue,2,8)}
+  s+=T(ax3,cy3-HL-24,NAR?'stress σ':'stress σ = Eε','text-anchor="middle" font-weight="600"')+Tm(ax3,cy3+HL+32,'(MPa)','text-anchor="middle"')+'</g>';
+  if(stage===4){const bx=W/2,by=NAR?300:165,bw=NAR?400:400;s+=`<rect x="${bx-bw/2}" y="${by-47}" width="${bw}" height="94" rx="14" fill="${css('--bg')}" stroke="${C.teal}" stroke-width="1.5"/>`+T(bx,by-13,'ε = −y/ρ   →   σ = −Ey/ρ',`text-anchor="middle" font-size="${NAR?20:22}" font-weight="600" fill="${C.teal}"`)+T(bx,by+23,'σ = −M y / I',`text-anchor="middle" font-size="${NAR?20:22}" font-weight="600"`)}
+  svg.innerHTML=s;
+}
+function setStage(n){stage=n;$$('[data-st]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.st===n));const t=$('#f2txt');t.innerHTML=STXT[n];rm(t);drawF2();if(n===4)track('f2-stage4')}
+$$('[data-st]').forEach(b=>b.onclick=()=>setStage(+b.dataset.st));
+on('M',drawF2);
+
+/* ---------- derivation ladders ---------- */
+const PR=['Geometry','Definition of strain','Hooke’s law','Force equilibrium','Moment equilibrium','Definition of I'];
+const LAD={
+lad1:[
+ {m:'\\[ dx = \\rho\\, d\\theta \\]',t:'The neutral fibre has length \\(dx\\) before and after bending. It now lies on an arc of radius \\(\\rho\\) spanning an angle \\(d\\theta\\).',a:0,e:'Arc length = radius × angle. The neutral fibre doesn\'t change length, so its bent length still equals \\(dx\\).'},
+ {m:'\\[ \\text{length at } y = (\\rho - y)\\,d\\theta \\]',t:'A fibre a distance \\(y\\) above the neutral axis sits on a smaller arc (for sagging, the centre of curvature is above the beam).',a:0,e:'Same arc rule, with radius \\(\\rho - y\\).'},
+ {m:'\\[ \\varepsilon = \\frac{(\\rho-y)\\,d\\theta - \\rho\\,d\\theta}{\\rho\\,d\\theta} = -\\frac{y}{\\rho} \\]',t:'Strain is the change in length divided by the original length.',a:1,e:'The original length of every fibre was \\(dx = \\rho\\,d\\theta\\). The result is linear in \\(y\\), with no material property anywhere.'},
+ {m:'\\[ \\sigma = E\\varepsilon = -\\frac{E\\,y}{\\rho} \\]',t:'Each fibre is in simple tension or compression, so a linear-elastic material gives stress proportional to strain.',a:2,e:'Hooke\'s law in one dimension. This is the step that fails once the material yields.'}],
+lad2:[
+ {m:'\\[ N = \\int_A \\sigma\\,dA = -\\frac{E}{\\rho}\\int_A y\\,dA = 0 \\;\\;\\Rightarrow\\;\\; \\int_A y\\,dA = 0 \\]',t:'There is no axial force on the section in pure bending, so the stresses must add up to zero.',a:3,e:'\\(\\Sigma F_x = 0\\) along the beam axis. \\(E/\\rho\\) is the same for every fibre, so it comes outside the integral and the integral itself must vanish.'}],
+lad3:[
+ {m:'\\[ M = -\\int_A \\sigma\\,y\\,dA = \\frac{E}{\\rho}\\int_A y^2\\,dA \\]',t:'The stresses, each times its lever arm \\(y\\), must add up to the applied moment.',a:4,e:'\\(\\Sigma M = 0\\) about the neutral axis. The minus sign appears because compression (negative \\(\\sigma\\)) at positive \\(y\\) produces a positive (sagging) moment.'},
+ {m:'\\[ \\int_A y^2\\,dA = I \\;\\;\\Rightarrow\\;\\; M = \\frac{EI}{\\rho} \\]',t:'Name the remaining integral: it depends only on the shape of the section.',a:5,e:'The second moment of area about the neutral axis. You calculated these in the centroid chapter.'},
+ {m:'\\[ \\frac{E}{\\rho} = \\frac{M}{I} \\;\\;\\Rightarrow\\;\\; \\sigma = -\\frac{M\\,y}{I} \\]',t:'Substitute \\(E/\\rho\\) from step 7 into \\(\\sigma = -Ey/\\rho\\) from step 4.',a:0,e:'Just algebra. Curvature, which we can\'t easily measure, has been swapped for moment, which we can calculate from statics.'}]};
+function buildLadder(id){
+  const ol=$('#'+id);ol.innerHTML=LAD[id].map((s,i)=>`<li class="${i?'hid':''}"><div>${s.t}</div>${s.m}<div class="why"><div class="q">Which principle does this step use?</div><div class="chips">${PR.map((p,j)=>`<button class="chip" data-j="${j}">${p}</button>`).join('')}</div><div class="ex"></div></div></li>`).join('')+`<li class="more" style="border:0;padding-left:0;margin-left:0;list-style:none"><button class="btn" style="min-height:34px">Next step</button></li>`;
+  ol.querySelector('.more').style.counterIncrement='none';
+  const more=ol.querySelector('.more button');
+  more.onclick=()=>{const h=ol.querySelector('li.hid');if(h)h.classList.remove('hid');if(!ol.querySelector('li.hid'))more.parentElement.style.display='none'};
+  if(LAD[id].length===1)more.parentElement.style.display='none';
+  ol.querySelectorAll('li:not(.more)').forEach((li,i)=>{const s=LAD[id][i];li.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{const w=li.querySelector('.why');if(w.classList.contains('done'))return;const j=+b.dataset.j;li.querySelectorAll('.chip').forEach(x=>{x.disabled=true;if(+x.dataset.j===s.a)x.classList.add('right')});if(j!==s.a)b.classList.add('wrong');const ex=w.querySelector('.ex');ex.innerHTML=(j===s.a?'<span class="ok">Yes.</span> ':'<span class="bad">It\'s '+PR[s.a].toLowerCase()+'.</span> ')+s.e;rm(ex);w.classList.add('done');track('ladder-'+id+'-'+i+'-'+(j===s.a?'right':'wrong'))})});
+  rm(ol);
+}
+['lad1','lad2','lad3'].forEach(buildLadder);
+// fill ex text for refresher mode too
+['lad1','lad2','lad3'].forEach(id=>$$('#'+id+'>li:not(.more)').forEach((li,i)=>{const ex=li.querySelector('.ex');if(!ex.innerHTML){ex.innerHTML=LAD[id][i].e;rm(ex)}}));
+
+/* ---------- Figure 3: neutral axis finder ---------- */
+const SECS={T:{n:'T-section',r:[[0,150,130,150],[65,85,0,130]]},R:{n:'Rectangle',r:[[45,105,0,150]]}};
+let sec='T',yna=60;
+function secProps(k){let A=0,Q=0;SECS[k].r.forEach(([x0,x1,y0,y1])=>{const b=x1-x0;A+=b*(y1-y0);Q+=b*(y1*y1-y0*y0)/2});return{A,yb:Q/A}}
+const L3=()=>NAR?{W:460,H:640,ox:72,oy:280,ax:150,oyS:600,bx:300}:{W:900,H:340,ox:110,oy:300,ax:520,oyS:300,bx:720};
+function drawF3(){
+  const svg=$('#f3'),G=L3(),sc=1.5,H=150,Ek=.3;vb(svg,G.W,G.H);
+  const Y=y=>G.oy-y*sc,YS=y=>G.oyS-y*sc,ox=G.ox;let s='';
+  SECS[sec].r.forEach(([x0,x1,y0,y1])=>s+=`<rect x="${ox+x0*sc}" y="${Y(y1)}" width="${(x1-x0)*sc}" height="${(y1-y0)*sc}" fill="${C.amber}" fill-opacity=".3" stroke="${C.ink}" stroke-width="1.5"/>`);
+  s+=`<rect x="${ox-6}" y="${Y(H)}" width="${150*sc+12}" height="${(H-yna)*sc}" fill="${C.red}" fill-opacity=".07"/><rect x="${ox-6}" y="${Y(yna)}" width="${150*sc+12}" height="${yna*sc}" fill="${C.blue}" fill-opacity=".07"/>`;
+  s+=`<line x1="${ox-26}" y1="${Y(75)}" x2="${ox-8}" y2="${Y(75)}" stroke="${C.mut}" stroke-width="1.5"/>`+Tm(ox-30,Y(75)+4,NAR?'mid':'mid-depth','text-anchor="end"');
+  s+=`<line x1="${ox-20}" y1="${Y(yna)}" x2="${ox+150*sc+30}" y2="${Y(yna)}" stroke="${C.teal}" stroke-width="2.5" stroke-dasharray="8 5"/><circle cx="${ox+150*sc+30}" cy="${Y(yna)}" r="11" fill="${C.teal}" style="cursor:ns-resize"/>`+T(ox+150*sc+46,Y(yna)+5,'NA',`font-weight="600" fill="${C.teal}"`);
+  const ax=G.ax,ss=1.6,sTop=-Ek*(H-yna),sBot=Ek*yna;
+  s+=`<line x1="${ax}" y1="${YS(H)-10}" x2="${ax}" y2="${YS(0)+10}" stroke="${C.ink}" stroke-width="1.3"/>`;
+  s+=`<polygon points="${ax},${YS(yna)} ${ax+sTop*ss},${YS(H)} ${ax},${YS(H)}" fill="${C.red}" fill-opacity=".28" stroke="${C.red}"/><polygon points="${ax},${YS(yna)} ${ax+sBot*ss},${YS(0)} ${ax},${YS(0)}" fill="${C.blue}" fill-opacity=".28" stroke="${C.blue}"/>`;
+  s+=Tm(ax+sTop*ss-6,YS(H)+4,f(-sTop,1)+' MPa C','text-anchor="end"')+Tm(ax+sBot*ss+6,YS(0)+4,f(sBot,1)+' MPa T');
+  s+=T(ax,YS(H)-22,NAR?'stress':'stress on the section','text-anchor="middle" font-weight="600"');
+  let Cf=0,Tf=0;SECS[sec].r.forEach(([x0,x1,y0,y1])=>{const b=x1-x0;const lo=Math.max(y0,yna),hi=Math.max(y1,yna);Cf+=Ek*b*((hi-yna)**2-(lo-yna)**2)/2;const lo2=Math.min(y0,yna),hi2=Math.min(y1,yna);Tf+=Ek*b*((yna-lo2)**2-(yna-hi2)**2)/2});
+  Cf/=1000;Tf/=1000;const N=Tf-Cf;
+  const bc=G.bx+40,bs=Math.min(.9,(NAR?90:110)/Math.max(Cf,Tf,1));s+=T(bc,YS(H)-22,'forces','text-anchor="middle" font-weight="600"');
+  s+=arrowHead(bc,YS(110),bc-Cf*bs,YS(110),C.red,3,10)+Tm(bc,YS(110)+22,'C = '+f(Cf,1)+' kN','text-anchor="middle"');
+  s+=arrowHead(bc,YS(40),bc+Tf*bs,YS(40),C.blue,3,10)+Tm(bc,YS(40)+22,'T = '+f(Tf,1)+' kN','text-anchor="middle"');
+  svg.innerHTML=s;
+  const ok=Math.abs(N)<0.6;
+  $('#f3ro').innerHTML=roHTML([['Neutral axis',f(yna,1)+' mm above the bottom'],['Net axial force',(ok?'0':(N>0?'+':'−')+f(Math.abs(N),1))+' kN'+(ok?' ✓':N>0?' (net pull)':' (net push)')],['Mid-depth','75 mm']]);
+  if(ok){const pp=secProps(sec);$('#naMsg').innerHTML=`<span class="ok">Balanced.</span> The neutral axis sits ${f(pp.yb,1)} mm above the bottom. ${sec==='T'?'That\'s 30 mm above mid-depth: the wide flange pulls it up. It is exactly the <b>centroid</b> of the T.':'For a rectangle the centroid <i>is</i> at mid-depth. Now try the T-section.'}`;if(!ST['na'+sec])track('na-found-'+sec);ST['na'+sec]=1;save()}
+}
+const naR=$('#naR');naR.addEventListener('input',()=>{yna=+naR.value;drawF3()});
+$$('[data-sec]').forEach(b=>b.onclick=()=>{sec=b.dataset.sec;$$('[data-sec]').forEach(x=>x.setAttribute('aria-pressed',x===b));yna=sec==='T'?60:120;naR.value=yna;$('#naMsg').innerHTML='';drawF3()});
+const svgPt=(svg,e)=>{const r=svg.getBoundingClientRect(),v=svg.viewBox.baseVal;return[(e.clientX-r.left)*v.width/r.width,(e.clientY-r.top)*v.height/r.height]};
+(()=>{const svg=$('#f3');let d=false;const setY=e=>{const G=L3();const [,y]=svgPt(svg,e);yna=Math.max(0,Math.min(150,Math.round((G.oy-y)/1.5*2)/2));naR.value=yna;drawF3()};
+ svg.addEventListener('pointerdown',e=>{const G=L3();const [x,y]=svgPt(svg,e);if(x>G.ox-40&&x<G.ox+290&&y>G.oy-250&&y<G.oy+20){d=true;svg.setPointerCapture(e.pointerId);setY(e)}});
+ svg.addEventListener('pointermove',e=>{if(d)setY(e)});svg.addEventListener('pointerup',()=>d=false)})();
+
+/* ---------- Figure 4: shape comparison ---------- */
+const SH=[
+ {n:'Plank flat',k:'rect',b:200,h:50},{n:'Plank on edge',k:'rect',b:50,h:200},{n:'Square',k:'rect',b:100,h:100},
+ {n:'Solid round',k:'circ',d:Math.sqrt(40000/Math.PI)},{n:'Tube',k:'tube',d:200,di:Math.sqrt(40000-40000/Math.PI)},
+ {n:'Box',k:'box',b:150,h:200,bi:125,hi:160},{n:'I-beam',k:'ib',b:150,h:300,tf:20,tw:4000/260}];
+SH.forEach(s=>{if(s.k==='rect'){s.A=s.b*s.h;s.I=s.b*s.h**3/12;s.c=s.h/2}else if(s.k==='circ'){s.A=Math.PI*s.d**2/4;s.I=Math.PI*s.d**4/64;s.c=s.d/2}else if(s.k==='tube'){s.A=Math.PI*(s.d**2-s.di**2)/4;s.I=Math.PI*(s.d**4-s.di**4)/64;s.c=s.d/2}else if(s.k==='box'){s.A=s.b*s.h-s.bi*s.hi;s.I=(s.b*s.h**3-s.bi*s.hi**3)/12;s.c=s.h/2}else{const hw=s.h-2*s.tf;s.A=2*s.b*s.tf+s.tw*hw;s.I=(s.b*s.h**3-(s.b-s.tw)*hw**3)/12;s.c=s.h/2}s.Z=s.I/s.c});
+let shSel=6;
+$('#f4p').innerHTML='<span class="lab">Section</span>'+SH.map((s,i)=>`<button class="pill" data-sh="${i}" aria-pressed="${i===shSel}">${s.n}</button>`).join('');
+$$('[data-sh]').forEach(b=>b.onclick=()=>{shSel=+b.dataset.sh;$$('[data-sh]').forEach(x=>x.setAttribute('aria-pressed',x===b));drawF4()});
+function drawF4(){
+  const svg=$('#f4'),W=NAR?460:900,H=NAR?720:340;vb(svg,W,H);
+  const s=SH[shSel],cx=NAR?230:190,cy=NAR?160:175,k=.85;let g='';
+  g+=`<defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C.red}" stop-opacity=".75"/><stop offset=".5" stop-color="${C.red}" stop-opacity="0"/><stop offset=".5" stop-color="${C.blue}" stop-opacity="0"/><stop offset="1" stop-color="${C.blue}" stop-opacity=".75"/></linearGradient></defs>`;
+  const st=`fill="url(#sg)" stroke="${C.ink}" stroke-width="1.5"`;
+  if(s.k==='rect')g+=`<rect x="${cx-s.b*k/2}" y="${cy-s.h*k/2}" width="${s.b*k}" height="${s.h*k}" ${st}/>`;
+  else if(s.k==='circ')g+=`<circle cx="${cx}" cy="${cy}" r="${s.d*k/2}" ${st}/>`;
+  else if(s.k==='tube')g+=`<path d="M${cx-s.d*k/2},${cy}a${s.d*k/2},${s.d*k/2} 0 1,0 ${s.d*k},0a${s.d*k/2},${s.d*k/2} 0 1,0 ${-s.d*k},0zM${cx-s.di*k/2},${cy}a${s.di*k/2},${s.di*k/2} 0 1,1 ${s.di*k},0a${s.di*k/2},${s.di*k/2} 0 1,1 ${-s.di*k},0z" fill-rule="evenodd" ${st}/>`;
+  else if(s.k==='box')g+=`<path d="M${cx-s.b*k/2},${cy-s.h*k/2}h${s.b*k}v${s.h*k}h${-s.b*k}zM${cx-s.bi*k/2},${cy-s.hi*k/2}v${s.hi*k}h${s.bi*k}v${-s.hi*k}z" fill-rule="evenodd" ${st}/>`;
+  else{const b=s.b*k,h=s.h*k,tf=s.tf*k,tw=s.tw*k,x=cx-b/2,y=cy-h/2;g+=`<path d="M${x},${y}h${b}v${tf}h${-(b-tw)/2}v${h-2*tf}h${(b-tw)/2}v${tf}h${-b}v${-tf}h${(b-tw)/2}v${-(h-2*tf)}h${-(b-tw)/2}z" ${st}/>`}
+  g+=`<line x1="${cx-(NAR?190:150)}" y1="${cy}" x2="${cx+(NAR?160:150)}" y2="${cy}" stroke="${C.teal}" stroke-width="2" stroke-dasharray="7 5"/>`+Tm(cx+(NAR?164:152),cy+4,'NA');
+  g+=Tm(cx,cy+155,'compression above, tension below','text-anchor="middle"');
+  const base=SH[0],x0=NAR?160:520,c2=NAR?150:175,bm=NAR?90:115,y0=NAR?395:70,hy=NAR?355:26;
+  g+=T(NAR?20:x0-140,hy,'Compared with the flat plank','font-weight="600"')+Tm(x0,y0-22,'strength (Z)')+Tm(x0+c2,y0-22,'stiffness (I)');
+  const zmax=Math.max(...SH.map(t=>t.Z/base.Z)),imax=Math.max(...SH.map(t=>t.I/base.I));
+  SH.forEach((t,i)=>{const y=y0+i*(NAR?44:38),sel=i===shSel;g+=`<text x="${x0-10}" y="${y+14}" text-anchor="end" ${HALO()} font-size="${(13.5*FS()).toFixed(1)}" font-family="Inter,sans-serif" fill="${C.ink}" font-weight="${sel?700:400}">${t.n}</text>`;
+    const zw=Math.max(2,bm*(t.Z/base.Z)/zmax),iw=Math.max(2,bm*(t.I/base.I)/imax);
+    g+=`<rect x="${x0}" y="${y}" width="${zw}" height="18" rx="4" fill="${C.teal}" fill-opacity="${sel?1:.45}"/>`+Tm(x0+zw+5,y+14,f(t.Z/base.Z,1)+'×');
+    g+=`<rect x="${x0+c2}" y="${y}" width="${iw}" height="18" rx="4" fill="${C.blue}" fill-opacity="${sel?1:.45}"/>`+Tm(x0+c2+iw+5,y+14,f(t.I/base.I,0)+'×')});
+  svg.innerHTML=g;
+  $('#f4ro').innerHTML=roHTML([['Area',f(s.A,0)+' mm²'],['I',f(s.I/1e6,1)+' × 10⁶ mm⁴'],['Z',f(s.Z/1e3,0)+' × 10³ mm³'],['σmax at '+f(V.Ms,0)+' kN·m',f(V.Ms*1e6/s.Z,1)+' MPa']]);
+}
+on('Ms',drawF4);
+
+/* ---------- Figure 5: beyond yield ---------- */
+function drawF5(){
+  const svg=$('#f5'),m=+$('#mY').value,W=NAR?460:900,H=NAR?560:300;vb(svg,W,H);
+  $('#mYv').innerHTML=m.toFixed(2)+' × M<sub>Y</sub>';
+  const sx=NAR?230:200,scy=NAR?140:150,c=100,b=NAR?90:100,ax=NAR?230:560,pcy=NAR?410:150,sy=NAR?150:140;
+  const ye=m<=1?c:c*Math.sqrt(Math.max(0,3-2*m));
+  let s='';
+  s+=`<rect x="${sx-b/2}" y="${scy-c}" width="${b}" height="${2*c}" fill="${C.teal}" fill-opacity=".12" stroke="${C.ink}" stroke-width="1.5"/>`;
+  if(m>1){s+=`<rect x="${sx-b/2}" y="${scy-c}" width="${b}" height="${c-ye}" fill="${C.red}" fill-opacity=".45"/><rect x="${sx-b/2}" y="${scy+ye}" width="${b}" height="${c-ye}" fill="${C.blue}" fill-opacity=".45"/>`}
+  s+=`<line x1="${sx-b/2-20}" y1="${scy}" x2="${sx+b/2+20}" y2="${scy}" stroke="${C.teal}" stroke-width="2" stroke-dasharray="7 5"/>`;
+  s+=Tm(sx+b/2+14,scy-c+14,m>1?'yielded':'elastic')+Tm(sx+b/2+14,scy+4,m>1?'elastic core':'')+T(sx,scy+c+26,'section','text-anchor="middle" font-weight="600"');
+  // profile
+  let pts=[];for(let i=0;i<=80;i++){const y=c-i*2*c/80;const sg=m<=1?-m*y/c:-Math.max(-1,Math.min(1,y/ye));pts.push([ax+sg*sy,pcy-y])}
+  s+=`<polygon points="${ax},${pcy-c} ${pts.map(p=>p.join(',')).join(' ')} ${ax},${pcy+c}" fill="${C.amber}" fill-opacity=".22" stroke="${C.ink}" stroke-width="2"/>`;
+  s+=`<line x1="${ax}" y1="${pcy-c-14}" x2="${ax}" y2="${pcy+c+14}" stroke="${C.ink}" stroke-width="1.3"/>`;
+  [-1,1].forEach(d=>s+=`<line x1="${ax+d*sy}" y1="${pcy-c-8}" x2="${ax+d*sy}" y2="${pcy+c+8}" stroke="${C.mut}" stroke-dasharray="4 4"/>`+Tm(ax+d*sy,pcy+c+26,d<0?'−σY':'+σY','text-anchor="middle"'));
+  s+=T(ax,pcy-c-24,'stress across the depth','text-anchor="middle" font-weight="600"');
+  svg.innerHTML=s;
+  $('#f5ro').innerHTML=roHTML([['Moment',f(m,2)+' × M<sub>Y</sub>'],['Elastic core',m<=1?'whole section':f(100*ye/c,0)+'% of depth'],['M / M<sub>P</sub>',f(m/1.5,2)],['State',m<1?'elastic':m<1.499?'partly plastic':'fully plastic: a plastic hinge']]);
+}
+$('#mY').addEventListener('input',drawF5);
+
+/* ---------- Figure 6: sketch the stress profile ---------- */
+const SK={t:0,b:0,ans:{t:19.33,b:-45.35},shown:false};
+const L6=()=>NAR?{W:460,H:560,ox:132,oy:230,ax:230,oyP:520,s:3.2}:{W:660,H:320,ox:40,oy:275,ax:465,oyP:275,s:3.0};
+function drawF6(){
+  const svg=$('#f6'),G=L6(),sc=1.3;vb(svg,G.W,G.H);
+  const Y=y=>G.oy-y*sc,YP=y=>G.oyP-y*sc,X=v=>G.ax+v*G.s;let s='';
+  [[0,150,130,150],[65,85,0,130]].forEach(([x0,x1,y0,y1])=>s+=`<rect x="${G.ox+x0*sc}" y="${Y(y1)}" width="${(x1-x0)*sc}" height="${(y1-y0)*sc}" fill="${C.amber}" fill-opacity=".3" stroke="${C.ink}" stroke-width="1.5"/>`);
+  s+=Tm(G.ox+75*sc,Y(0)+22,'centroid 105.2 mm up','text-anchor="middle"')+`<line x1="${G.ox-8}" y1="${Y(105.18)}" x2="${G.ox+150*sc+8}" y2="${Y(105.18)}" stroke="${C.mut}" stroke-dasharray="3 4"/>`;
+  // grid
+  [-60,-40,-20,20,40,60].forEach(v=>s+=`<line x1="${X(v)}" y1="${YP(150)-6}" x2="${X(v)}" y2="${YP(0)+6}" stroke="${C.line}"/>`+(Math.abs(v)%40===20||Math.abs(v)===60?Tm(X(v),YP(0)+22,(v>0?'+':'−')+Math.abs(v),'text-anchor="middle"'):''));
+  s+=`<line x1="${G.ax}" y1="${YP(150)-12}" x2="${G.ax}" y2="${YP(0)+12}" stroke="${C.ink}" stroke-width="1.4"/>`;
+  s+=Tm(X(-60),YP(150)-18,'← compression')+Tm(X(60),YP(150)-18,'tension →','text-anchor="end"');
+  if(SK.shown){const a=SK.ans;s+=`<line x1="${X(a.t)}" y1="${YP(150)}" x2="${X(a.b)}" y2="${YP(0)}" stroke="${C.teal}" stroke-width="2.5" stroke-dasharray="8 5"/>`+Tm(X(a.b)-10,YP(0)-12,'answer','text-anchor="end" fill="'+C.teal+'"')}
+  const t=SK.t,b=SK.b;
+  s+=`<polygon points="${G.ax},${YP(150)} ${X(t)},${YP(150)} ${X(b)},${YP(0)} ${G.ax},${YP(0)}" fill="${C.amber}" fill-opacity=".18"/><line x1="${X(t)}" y1="${YP(150)}" x2="${X(b)}" y2="${YP(0)}" stroke="${C.ink}" stroke-width="2.4"/>`;
+  [[t,150,'top'],[b,0,'bottom']].forEach(([v,y,n])=>s+=`<circle cx="${X(v)}" cy="${YP(y)}" r="12" fill="${C.teal}" style="cursor:ew-resize"/>`+T(X(v)+(v>=0?18:-18),YP(y)+5,f(v,1)+' MPa',`text-anchor="${v>=0?'start':'end'}" font-weight="600"`));
+  if(t*b<0){const yn=150*(-b)/(t-b);s+=`<line x1="${G.ox-14}" y1="${Y(yn)}" x2="${G.ox+150*sc+14}" y2="${Y(yn)}" stroke="${C.teal}" stroke-width="2.2"/>`+Tm(G.ox+150*sc+18,Y(yn)+4,'your NA')}
+  svg.innerHTML=s;
+  $('#skT').value=t;$('#skB').value=b;
+}
+['skT','skB'].forEach(id=>$('#'+id).addEventListener('input',e=>{SK[id==='skT'?'t':'b']=+e.target.value;drawF6()}));
+(()=>{const svg=$('#f6');let h=null;svg.addEventListener('pointerdown',e=>{const G=L6(),[x,y]=svgPt(svg,e);const dt=Math.hypot(x-(G.ax+SK.t*G.s),y-(G.oyP-150*1.3)),db=Math.hypot(x-(G.ax+SK.b*G.s),y-G.oyP);if(Math.min(dt,db)<34){h=dt<db?'t':'b';svg.setPointerCapture(e.pointerId)}});
+ svg.addEventListener('pointermove',e=>{if(!h)return;const G=L6(),[x]=svgPt(svg,e);SK[h]=Math.max(-60,Math.min(60,Math.round((x-G.ax)/G.s*2)/2));drawF6()});svg.addEventListener('pointerup',()=>h=null)})();
+$('#skChk').onclick=()=>{
+  const {t,b}=SK,a=SK.ans,fb=$('#skFb');let msg,ok=false;
+  const near=(v,w)=>Math.abs(v-w)<=.12*Math.abs(w);
+  if(t===0&&b===0)msg='Drag the two handles first.';
+  else if(t*b>=0)msg='<span class="bad">Not yet.</span> Bending alone always has tension on one side and compression on the other. One sign everywhere would mean a net axial force.';
+  else if(t<0)msg='<span class="bad">The signs are swapped.</span> A cantilever bends down, curving like a frown (hogging), so the <b>top is stretched</b>. Put tension at the top.';
+  else if(Math.abs(Math.abs(t)/Math.abs(b)-1)<.15)msg='<span class="bad">Close, but you\'ve put the neutral axis at mid-depth.</span> For this T it sits at the centroid, 105.2 mm up, so the bottom fibre is more than twice as far from it as the top fibre. Its stress must be about 2.3× larger.';
+  else if(near(t,a.t)&&near(b,a.b)){ok=true;msg='<span class="ok">Spot on.</span> Top: \\(\\sigma = \\dfrac{5\\times10^6 \\times 44.8}{11.6\\times10^6} = 19.3\\) MPa tension. Bottom: 105.2 mm from the neutral axis, so 45.3 MPa compression. The line crosses zero exactly at the centroid.'}
+  else msg='<span class="bad">Right shape, wrong size.</span> Use \\(\\sigma = My/I\\) with \\(I = 11.6\\times10^6\\) mm⁴, \\(c_\\text{top} = 44.8\\) mm and \\(c_\\text{bottom} = 105.2\\) mm.';
+  fb.innerHTML=msg;rm(fb);track('sketch-'+(ok?'right':'wrong'));
+};
+$('#skShow').onclick=()=>{SK.shown=true;drawF6();track('sketch-shown')};
+
+/* ---------- worked examples (fading, adaptive) ---------- */
+const close=(v,a,t=.02)=>Math.abs(v-a)<=Math.max(t*Math.abs(a),1e-9);
+const WHY=(q,o,a,e)=>({q,o,a,e});
+const EX=[
+{t:'Example 1 · Timber floor joist',tag:'Fully worked',setup:'A simply supported timber joist, 100 mm wide and 250 mm deep, spans 4 m and carries a uniform load of 5 kN/m. Find the maximum bending stress.',
+ steps:[
+  {s:'Maximum moment, at mid-span: \\(M = \\dfrac{wL^2}{8} = \\dfrac{5 \\times 4^2}{8} = 10\\) kN·m.',w:WHY('Why \\(wL^2/8\\)?',['It\'s the mid-span moment of a simply supported beam under a UDL','It\'s the support reaction times the span','It\'s the formula for any beam'],0,'Straight from the bending-moment chapter: the moment peaks at mid-span, where the shear force is zero.')},
+  {s:'Second moment of area: \\(I = \\dfrac{bh^3}{12} = \\dfrac{100 \\times 250^3}{12} = 130.2 \\times 10^6\\) mm⁴.',w:WHY('Why \\(h^3\\) and not \\(b^3\\)?',['Bending is about the horizontal axis, so depth is measured perpendicular to it','\\(h\\) is always the bigger dimension','It makes the answer larger'],0,'\\(I=\\int y^2\\,dA\\) with \\(y\\) measured vertically, so the dimension perpendicular to the neutral axis is the one that gets cubed.')},
+  {s:'Extreme fibre: \\(c = h/2 = 125\\) mm. So \\(\\sigma_{\\max} = \\dfrac{Mc}{I} = \\dfrac{10\\times10^6 \\times 125}{130.2\\times10^6} = 9.6\\) MPa.',w:WHY('Why convert kN·m to N·mm?',['So that N/mm² = MPa comes out directly','Because the formula only works in SI','It doesn\'t matter'],0,'With N and mm, stress comes out in N/mm², which is the same as MPa. Forgetting the 10⁶ is the most common slip.')},
+  {s:'Compression at the top, tension at the bottom (sagging), each 9.6 MPa. Typical timber allows roughly 10 MPa, so this joist is just about OK.',w:null}]},
+{t:'Example 2 · Cantilever T-section',tag:'One step for you',setup:'A cantilever 2 m long carries 2.5 kN at its free end. It is a T-section: flange 150 × 20 mm on top, web 20 × 130 mm below (150 mm deep overall). Find the largest tensile and compressive stresses.',
+ steps:[
+  {s:'Maximum moment, at the wall: \\(M = PL = 2.5 \\times 2 = 5\\) kN·m, hogging (the top is stretched).',w:WHY('Why is it hogging?',['The beam curves down like a frown, stretching the top','The load points down','Cantilevers are always sagging'],0,'A cantilever bends with its free end down, so the top is convex and stretched.')},
+  {blank:{p:'Find the centroid height \\(\\bar y\\), measured from the bottom of the web.',ans:105.18,unit:'mm',hint:'Split the T into two rectangles. \\(\\bar y = \\dfrac{\\sum A_i\\,y_i}{\\sum A_i}\\), with the flange centroid at 140 mm and the web centroid at 65 mm.',sol:'\\(\\bar y = \\dfrac{3000\\times140 + 2600\\times65}{5600} = 105.2\\) mm.'}},
+  {s:'Parallel axis theorem: \\(I = \\dfrac{150\\cdot20^3}{12} + 3000(34.8)^2 + \\dfrac{20\\cdot130^3}{12} + 2600(40.2)^2 = 11.6 \\times 10^6\\) mm⁴.',w:WHY('Why add \\(A d^2\\) terms?',['Each piece\'s own I is about its own centroid; \\(Ad^2\\) shifts it to the neutral axis','To account for shear','To include the weight'],0,'The parallel axis theorem: \\(I = I_c + Ad^2\\).')},
+  {s:'Top (tension, hogging): \\(c_t = 150 - 105.2 = 44.8\\) mm → \\(\\sigma = \\dfrac{5\\times10^6 \\times 44.8}{11.6\\times10^6} = 19.3\\) MPa. Bottom (compression): \\(c_b = 105.2\\) mm → \\(45.3\\) MPa.',w:WHY('Why is the larger stress at the bottom?',['The bottom fibre is farther from the neutral axis','The bottom is in compression','The web is thinner'],0,'Stress is proportional to distance from the neutral axis, and the web tip is 105 mm away versus 45 mm for the flange top.')}]},
+{t:'Example 3 · Design a beam',tag:'Mostly yours',setup:'A simply supported timber beam spans 6 m and carries 3 kN/m. It must be 100 mm wide, and the allowable bending stress is 9 MPa. How deep must it be?',
+ steps:[
+  {blank:{p:'Maximum bending moment',ans:13.5,unit:'kN·m',hint:'Simply supported with a UDL: \\(M = wL^2/8\\).',sol:'\\(M = 3\\times6^2/8 = 13.5\\) kN·m.'},adapt:true},
+  {blank:{p:'Required section modulus \\(Z = M/\\sigma_\\text{allow}\\), in units of 10⁶ mm³',ans:1.5,unit:'× 10⁶ mm³',hint:'\\(Z = \\dfrac{13.5\\times10^6\\ \\text{N·mm}}{9\\ \\text{MPa}}\\).',sol:'\\(Z = 13.5\\times10^6/9 = 1.5\\times10^6\\) mm³.'}},
+  {blank:{p:'Required depth \\(h\\), from \\(Z = bh^2/6\\)',ans:300,unit:'mm',hint:'\\(h = \\sqrt{6Z/b}\\).',sol:'\\(h = \\sqrt{6\\times1.5\\times10^6/100} = 300\\) mm. Pick the next standard size up.'}}]}];
+function buildEx(ei){
+  const ex=EX[ei],helped=ST.ex2help;
+  const d=document.createElement('div');d.className='ex';d.id='ex'+ei;
+  d.innerHTML=`<div class="exh"><b>${ex.t}</b><span class="tag">${ex.tag}</span></div><div class="exb"><p style="margin:0">${ex.setup}</p>${ei===2&&ST.ex2done?`<p class="adapt">${helped?'Example 2 needed some help, so the first step is worked for you here.':'You did Example 2 without help, so every step here is yours.'}</p>`:''}<ol></ol></div>`;
+  const ol=d.querySelector('ol');
+  ex.steps.forEach(st=>{
+    const li=document.createElement('li');
+    if(st.blank&&!(st.adapt&&ST.ex2done&&helped)){
+      const b=st.blank;li.innerHTML=`<div class="blank"><div>${b.p}</div><div class="row"><input class="num" inputmode="decimal" aria-label="Your answer"><span class="mut">${b.unit}</span><button class="btn">Check</button><button class="lnk h">Hint</button><button class="lnk s">Show step</button></div><div class="fb"></div></div>`;
+      const inp=li.querySelector('input'),fb=li.querySelector('.fb');let used=false;
+      const done=ok=>{track('ex'+(ei+1)+'-blank-'+(ok&&!used?'solo':'helped'));if(ei===1&&!ST.ex2done){ST.ex2done=1;ST.ex2help=used||!ok;save();const old=$('#ex2');old.replaceWith(buildEx(2))}};
+      li.querySelector('.btn').onclick=()=>{const v=parseFloat(inp.value);if(isNaN(v)){fb.innerHTML='Enter a number.';return}if(close(v,b.ans)){fb.innerHTML='<span class="ok">Correct.</span> '+b.sol;done(true)}else{fb.innerHTML='<span class="bad">Not yet.</span> Check your working, or take a hint.'}rm(fb)};
+      li.querySelector('.h').onclick=()=>{used=true;fb.innerHTML=b.hint;rm(fb)};
+      li.querySelector('.s').onclick=()=>{used=true;fb.innerHTML=b.sol;rm(fb);done(false)};
+    }else if(st.blank){li.innerHTML=st.blank.sol}
+    else{li.innerHTML=`<div>${st.s}</div>`+(st.w?`<div class="why"><div class="q">${st.w.q}</div><div class="chips">${st.w.o.map((o,j)=>`<button class="chip" data-j="${j}">${o}</button>`).join('')}</div><div class="ex"></div></div>`:'');
+      if(st.w)li.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{const w=li.querySelector('.why');if(w.classList.contains('done'))return;const j=+b.dataset.j;li.querySelectorAll('.chip').forEach(x=>{x.disabled=true;if(+x.dataset.j===st.w.a)x.classList.add('right')});if(j!==st.w.a)b.classList.add('wrong');const e=w.querySelector('.ex');e.innerHTML=(j===st.w.a?'<span class="ok">Right.</span> ':'<span class="bad">Not quite.</span> ')+st.w.e;rm(e);w.classList.add('done')});}
+    ol.appendChild(li);
+  });
+  rm(d);return d;
+}
+EX.forEach((_,i)=>$('#exs').appendChild(buildEx(i)));
+
+/* ---------- problem set ---------- */
+const Tsec=(bf,tf,tw,hw)=>{const A1=bf*tf,A2=tw*hw,H=hw+tf,A=A1+A2,yb=(A1*(hw+tf/2)+A2*hw/2)/A;const I=bf*tf**3/12+A1*(hw+tf/2-yb)**2+tw*hw**3/12+A2*(hw/2-yb)**2;return{A1,A2,A,H,yb,I}};
+const ISMB=[['ISMB 250',410.5,37.3],['ISMB 300',573.6,44.2],['ISMB 350',778.9,52.4],['ISMB 400',1022.9,61.6],['ISMB 450',1350.7,72.4],['ISMB 500',1808.7,86.9]];
+const BASIC=[
+ ()=>{const M=ri(10,60,5),b=ri(100,250,25),h=ri(200,450,25);return{id:'rect',q:`A rectangular beam ${b} mm wide and ${h} mm deep carries a bending moment of ${M} kN·m. What is the maximum bending stress?`,ans:6*M*1e6/(b*h*h),unit:'MPa',why:`\\(Z = bh^2/6 = ${f(b*h*h/6,0)}\\) mm³, so \\(\\sigma = M/Z = ${M}\\times10^6/${f(b*h*h/6,0)} = ${f(6*M*1e6/(b*h*h),2)}\\) MPa.`}},
+ ()=>{const M=ri(20,100,10),I=ri(50,400,25),y=ri(50,200,25);return{id:'my',q:`A section has I = ${I} × 10⁶ mm⁴ and carries M = ${M} kN·m. What is the bending stress ${y} mm from the neutral axis?`,ans:M*y/I,unit:'MPa',why:`\\(\\sigma = My/I = ${M}\\times10^6\\times${y}/(${I}\\times10^6) = ${f(M*y/I,2)}\\) MPa.`}},
+ ()=>{const bf=ri(100,200,10),tf=ri(10,30,5),tw=ri(10,25,5),hw=ri(100,200,10);const t=Tsec(bf,tf,tw,hw);return{id:'tna',q:`A T-section has a ${bf} × ${tf} mm flange on top of a ${tw} × ${hw} mm web. How far above the bottom of the web is the neutral axis?`,ans:t.yb,unit:'mm',why:`\\(\\bar y = \\dfrac{${t.A1}\\times${hw+tf/2} + ${t.A2}\\times${hw/2}}{${t.A}} = ${f(t.yb,1)}\\) mm. The neutral axis passes through the centroid.`}},
+ ()=>{const b=pick([25,40,50,75]),h=b*pick([2,3,4]);return{id:'pstr',q:`A ${b} × ${h} mm plank is turned from flat to on edge. By what factor does the moment it can carry (at the same allowable stress) increase?`,ans:h/b,unit:'×',why:`\\(Z = bh^2/6\\). Swapping \\(b\\) and \\(h\\) multiplies \\(Z\\) by \\(h/b = ${h/b}\\).`}},
+ ()=>{const b=pick([25,40,50]),h=b*pick([2,3,4]);return{id:'pstf',q:`The same kind of plank, ${b} × ${h} mm, is turned from flat to on edge. By what factor does its bending stiffness EI increase?`,ans:(h/b)**2,unit:'×',why:`\\(I = bh^3/12\\). Swapping \\(b\\) and \\(h\\) multiplies \\(I\\) by \\((h/b)^2 = ${(h/b)**2}\\).`}},
+ ()=>{const M=ri(8,30,2),b=pick([75,100,150]),sg=pick([8,10,12]);const h=Math.sqrt(6*M*1e6/(b*sg));return{id:'depth',q:`A rectangular timber beam ${b} mm wide must carry ${M} kN·m with an allowable stress of ${sg} MPa. What is the minimum depth?`,ans:h,unit:'mm',why:`\\(Z_\\text{req} = M/\\sigma = ${f(M*1e6/sg,0)}\\) mm³ and \\(h = \\sqrt{6Z/b} = ${f(h,1)}\\) mm.`}},
+ ()=>{const I=ri(20,200,10),M=ri(10,80,5);return{id:'rho',q:`A steel beam (E = 200 GPa) with I = ${I} × 10⁶ mm⁴ carries M = ${M} kN·m. What is its radius of curvature?`,ans:200*I/M,unit:'m',why:`\\(\\rho = EI/M = 200\\,000\\times${I}\\times10^6/(${M}\\times10^6)\\) mm = ${f(200*I/M,1)} m.`}},
+ ()=>({id:'dbl',q:'You double the depth of a rectangular beam, keeping the width and the moment the same. The maximum bending stress becomes…',type:'mc',o:['a quarter of what it was','half','the same','double'],a:0,diag:[null,'Half would be right if Z grew with h. It grows with h², so the stress falls by 4.','Depth changes the section modulus, so the stress must change.','Deeper beams are stronger, not weaker.'],why:'\\(\\sigma = 6M/(bh^2)\\), so doubling \\(h\\) divides the stress by 4.'}),
+ ()=>({id:'tmid',q:'Where is the neutral axis of a T-section (flange on top) in pure bending?',type:'mc',o:['Above mid-depth, closer to the flange','Exactly at mid-depth','Below mid-depth, closer to the web tip','It depends on the size of the moment'],a:0,diag:[null,'Mid-depth is only the centroid for sections symmetric about a horizontal axis.','The wide flange holds most of the area, so the centroid moves towards it, not away.','Its position comes from force balance, which holds for any size of moment: it is a property of the shape.'],why:'The neutral axis passes through the centroid, and the wide flange pulls the centroid towards itself.'}),
+ ()=>({id:'tube',q:'A solid round bar and a thin-walled tube have the same cross-sectional area. Which carries the larger bending moment at the same stress?',type:'mc',o:['The tube','The solid bar','They are equal','Can\'t tell without the material'],a:0,diag:[null,'Solid feels stronger, but its material sits close to the neutral axis where it does little work.','Same area does not mean same I: what matters is how far the area is from the axis.','The allowable stress is the same for both, so only Z matters, and Z is pure geometry.'],why:'The tube puts its material far from the neutral axis, so its \\(Z\\) is much larger for the same area.'}),
+ ()=>({id:'cant',q:'A cantilever carries a downward load at its free end. At the wall, which face is in tension?',type:'mc',o:['The top face','The bottom face','Neither: the wall takes it','Both, equally'],a:0,diag:[null,'That\'s true for a simply supported beam (sagging). A cantilever hogs.','The wall supplies a moment, and the beam next to it is bent hardest of all.','One face stretches and the other shortens: that\'s what bending is.'],why:'The beam curves downward like a frown (hogging), so the top is stretched.'})];
+const EXAM=[
+ ()=>{const L=ri(4,8),a=ri(1,2),P=ri(5,20,5),w=ri(5,15,5),b=pick([150,200]),h=pick([300,350,400]);const RA=w*L/2-P*a/L,Ms=RA>0?RA*RA/(2*w):0,Mh=P*a,Mx=Math.max(Ms,Mh);return{id:'overhang',q:`A beam rests on supports A and B, ${L} m apart, and overhangs B by ${a} m. It carries ${w} kN/m between the supports and a ${P} kN point load at the tip of the overhang. Its section is ${b} × ${h} mm. What is the largest bending stress anywhere in the beam?`,ans:Mx*6e6/(b*h*h),unit:'MPa',why:`Check both peaks. Hogging at B: \\(M = Pa = ${f(Mh,2)}\\) kN·m. Sagging in the span: \\(R_A = wL/2 - Pa/L = ${f(RA,2)}\\) kN, so \\(M_{\\max} = R_A^2/2w = ${f(Ms,2)}\\) kN·m. The larger is ${f(Mx,2)} kN·m (${Mh>=Ms?'hogging at B':'sagging in the span'}), giving \\(\\sigma = 6M/(bh^2) = ${f(Mx*6e6/(b*h*h),2)}\\) MPa.`}},
+ ()=>{const bf=ri(100,160,20),tf=ri(20,30,5),tw=ri(20,30,5),hw=ri(100,160,20),st=pick([30,40]),sc=pick([90,120]);const t=Tsec(bf,tf,tw,hw);const Mt=st*t.I/t.yb/1e6,Mc=sc*t.I/(t.H-t.yb)/1e6,M=Math.min(Mt,Mc);return{id:'ci-sag',q:`A cast-iron beam has a T-section: ${bf} × ${tf} mm flange on top, ${tw} × ${hw} mm web. Allowable stresses are ${st} MPa in tension and ${sc} MPa in compression. What is the largest sagging moment it can carry?`,ans:M,unit:'kN·m',why:`\\(\\bar y = ${f(t.yb,1)}\\) mm from the bottom, \\(I = ${f(t.I/1e6,2)}\\times10^6\\) mm⁴. Sagging puts the bottom (${f(t.yb,1)} mm away) in tension: \\(M \\le ${st}\\times I/${f(t.yb,1)} = ${f(Mt,2)}\\) kN·m. The top (${f(t.H-t.yb,1)} mm away) is in compression: \\(M \\le ${sc}\\times I/${f(t.H-t.yb,1)} = ${f(Mc,2)}\\) kN·m. The smaller one governs: ${f(M,2)} kN·m.`}},
+ ()=>{const bf=ri(100,160,20),tf=ri(20,30,5),tw=ri(20,30,5),hw=ri(100,160,20),st=pick([30,40]),sc=pick([90,120]),L=pick([1,1.5,2]);const t=Tsec(bf,tf,tw,hw);const Mt=st*t.I/(t.H-t.yb)/1e6,Mc=sc*t.I/t.yb/1e6,M=Math.min(Mt,Mc);return{id:'ci-hog',q:`The same kind of cast-iron T-beam (${bf} × ${tf} mm flange on top, ${tw} × ${hw} mm web; ${st} MPa allowable in tension, ${sc} MPa in compression) is used as a ${L} m cantilever. What is the largest load it can carry at its free end?`,ans:M/L,unit:'kN',why:`Hogging: the flange (top, ${f(t.H-t.yb,1)} mm from the neutral axis) is now in tension and the web tip (${f(t.yb,1)} mm) in compression. \\(M \\le \\min(${st}I/${f(t.H-t.yb,1)},\\ ${sc}I/${f(t.yb,1)}) = ${f(M,2)}\\) kN·m with \\(I = ${f(t.I/1e6,2)}\\times10^6\\) mm⁴. Then \\(P = M/L = ${f(M/L,2)}\\) kN. Cast iron is weak in tension, which is why a T is usually placed with the flange on the tension side.`}},
+ ()=>{const M=ri(60,280,10),Zr=M*1e6/165/1e3;const ia=ISMB.findIndex(s=>s[1]>=Zr);let lo=Math.max(0,Math.min(ia-1,ISMB.length-4));if(ia===0)lo=0;const opts=ISMB.slice(lo,lo+4);const a=opts.findIndex(s=>s[0]===ISMB[ia][0]);return{id:'ismb',q:`A steel floor beam must carry M = ${M} kN·m with a permissible bending stress of 165 MPa. Using the table, which is the lightest suitable section?<table class="sum" style="max-width:420px"><tr><th>Section</th><th>Z (cm³)</th><th>Mass (kg/m)</th></tr>${opts.map(s=>`<tr><td>${s[0]}</td><td>${s[1]}</td><td>${s[2]}</td></tr>`).join('')}</table>`,type:'mc',o:opts.map(s=>s[0]),a,diag:opts.map((s,i)=>i===a?null:i<a?`${s[0]} has Z = ${s[1]} cm³, less than the ${f(Zr,0)} cm³ needed: it would be overstressed.`:`${s[0]} works, but it is heavier than ${ISMB[ia][0]}, which already has enough Z.`),why:`\\(Z_\\text{req} = M/\\sigma = ${M}\\times10^6/165 = ${f(Zr,0)}\\times10^3\\) mm³ = ${f(Zr,0)} cm³. The lightest section with at least that is ${ISMB[ia][0]} (Z = ${ISMB[ia][1]} cm³). Z values from IS 808 section tables.`}},
+ ()=>{const L=ri(3,8),b=pick([100,150]),h=pick([250,300,350]),sg=pick([8,10,12]);const P=4*sg*b*h*h/6/(L*1000)/1000;return{id:'allowP',q:`A simply supported timber beam spans ${L} m. Its section is ${b} × ${h} mm and the allowable bending stress is ${sg} MPa. What is the largest point load it can carry at mid-span? (Ignore self-weight.)`,ans:P,unit:'kN',why:`\\(M_\\text{allow} = \\sigma Z = ${sg}\\times${f(b*h*h/6,0)} = ${f(sg*b*h*h/6/1e6,2)}\\) kN·m. Since \\(M = PL/4\\), \\(P = 4M/L = ${f(P,2)}\\) kN.`}},
+ ()=>{const B=pick([100,150,200]),Hh=pick([200,250,300]),t=pick([8,10,12]),M=ri(20,80,5);const I=(B*Hh**3-(B-2*t)*(Hh-2*t)**3)/12;return{id:'box',q:`A hollow rectangular steel section is ${B} mm wide and ${Hh} mm deep with ${t} mm walls. It carries M = ${M} kN·m. What is the maximum bending stress?`,ans:M*1e6*(Hh/2)/I,unit:'MPa',why:`Outer rectangle minus inner: \\(I = \\dfrac{${B}\\cdot${Hh}^3 - ${B-2*t}\\cdot${Hh-2*t}^3}{12} = ${f(I/1e6,2)}\\times10^6\\) mm⁴. Then \\(\\sigma = M c/I\\) with \\(c = ${Hh/2}\\) mm: ${f(M*1e6*(Hh/2)/I,2)} MPa.`}},
+ ()=>{const d=pick([40,50,60,80]),M=pick([1,1.5,2,3,4]);const s=32*M*1e6/(Math.PI*d**3);return{id:'shaft',q:`A solid steel axle of diameter ${d} mm carries a bending moment of ${M} kN·m. What is the maximum bending stress?`,ans:s,unit:'MPa',why:`For a solid circle \\(Z = \\pi d^3/32 = ${f(Math.PI*d**3/32,0)}\\) mm³, so \\(\\sigma = ${f(s,1)}\\) MPa.`}},
+ ()=>{const b=pick([100,120]),h=pick([250,300,350]),M=ri(5,30,5);const r=6*M*1e6/(b*h*h);const opts=[r,6*M*1e6/(h*b*b),2*r,r/4];const fm=v=>f(v,2)+' MPa';return{id:'rect-diag',q:`A ${b} mm wide, ${h} mm deep rectangular beam carries ${M} kN·m. What is the maximum bending stress?`,type:'mc',o:opts.map(fm),a:0,diag:[null,'You used \\(hb^2/6\\): that\'s bending about the other axis. The depth (perpendicular to the neutral axis) is the dimension that gets squared.','You used the full depth \\(h\\) as the distance to the extreme fibre. It should be \\(c = h/2\\).','You used I about the bottom edge (\\(bh^3/3\\)). Bending happens about the centroid, so \\(I = bh^3/12\\).'],why:`\\(\\sigma = 6M/(bh^2) = ${f(r,2)}\\) MPa.`}},
+ ()=>{const bf=ri(120,180,20),tf=ri(15,25,5),tw=ri(15,25,5),hw=ri(120,180,20),M=ri(5,20,5);const t=Tsec(bf,tf,tw,hw);const st=M*1e6*t.yb/t.I,wrong1=M*1e6*(t.H/2)/t.I,wrong2=M*1e6*(t.H-t.yb)/t.I;return{id:'t-diag',q:`A T-section (${bf} × ${tf} mm flange on top, ${tw} × ${hw} mm web) carries a sagging moment of ${M} kN·m. What is the maximum <b>tensile</b> stress?`,type:'mc',o:[st,wrong1,wrong2].map(v=>f(v,1)+' MPa'),a:0,diag:[null,'You measured from mid-depth. The neutral axis is at the centroid, which is not at mid-depth for a T.','That\'s the stress at the top of the flange, and sagging puts the top in compression. Tension is at the bottom of the web.'],why:`\\(\\bar y = ${f(t.yb,1)}\\) mm, \\(I = ${f(t.I/1e6,2)}\\times10^6\\) mm⁴. The bottom fibre is in tension: \\(\\sigma = ${M}\\times10^6\\times${f(t.yb,1)}/I = ${f(st,1)}\\) MPa.`}},
+ ()=>{const b=100,h=pick([200,250,300]),tp=pick([8,10,12]),M=ri(10,30,5),n=20;const It=(b+n*tp)*h**3/12,sT=M*1e6*(h/2)/It;return{id:'flitch',q:`A flitched beam: a ${b} × ${h} mm timber joist (E = 10 GPa) with a ${tp} mm thick steel plate of the same depth (E = 200 GPa) bolted to its side. It carries ${M} kN·m. What is the maximum stress in the steel?`,ans:n*sT,unit:'MPa',why:`\\(n = 200/10 = 20\\). The transformed section is all timber, \\(${b} + 20\\times${tp} = ${b+n*tp}\\) mm wide, so \\(I_t = ${f(It/1e6,1)}\\times10^6\\) mm⁴. Timber: \\(\\sigma = Mc/I_t = ${f(sT,2)}\\) MPa. Steel: \\(n\\) times that, ${f(n*sT,1)} MPa.`}},
+ ()=>{const b=pick([50,75,100]),h=pick([100,150,200]),sy=250;const Mp=sy*b*h*h/4/1e6;return{id:'mp',q:`A rectangular mild-steel bar ${b} × ${h} mm (yield stress 250 MPa) is bent about its stronger axis. What is its fully plastic moment?`,ans:Mp,unit:'kN·m',why:`\\(M_P = \\sigma_Y\\,bh^2/4 = ${f(Mp,2)}\\) kN·m, which is 1.5× the first-yield moment \\(\\sigma_Y bh^2/6 = ${f(Mp/1.5,2)}\\) kN·m.`}}];
+const INTER=[
+ ()=>{const P=ri(10,60,5),L=ri(2,8,1);return{id:'i-pl4',q:`A simply supported beam of span ${L} m carries ${P} kN at mid-span. What is the maximum bending moment?`,ans:P*L/4,unit:'kN·m',why:`\\(M = PL/4 = ${f(P*L/4,2)}\\) kN·m.`,from:'Shear force & bending moment'}},
+ ()=>{const w=ri(2,20,1),L=ri(3,10,1);return{id:'i-wl2',q:`A cantilever ${L} m long carries a uniform load of ${w} kN/m. What is the bending moment at the wall?`,ans:w*L*L/2,unit:'kN·m',why:`\\(M = wL^2/2 = ${f(w*L*L/2,2)}\\) kN·m.`,from:'Shear force & bending moment'}}];
+window.FBP={BASIC,EXAM,INTER};
+let PS;
+function newSet(){const qs=shuf([...shuf(BASIC).slice(0,4).map(g=>({...g(),lvl:'core'})),...shuf(EXAM).slice(0,6).map(g=>({...g(),lvl:'exam'})),...INTER.map(g=>g())]);PS={qs,i:0,res:[]};renderQ()}
+function renderQ(){
+  const box=$('#pset');
+  if(PS.i>=PS.qs.length){
+    const n=PS.res.filter(r=>r.ok).length;const by={};PS.res.forEach(r=>{const c=r.conf||'Not rated';(by[c]=by[c]||[0,0]);by[c][0]+=r.ok?1:0;by[c][1]++});
+    const ex=PS.res.filter(r=>r.lvl==='exam'),exn=ex.filter(r=>r.ok).length;
+    box.innerHTML=`<h3>You scored ${n} / ${PS.qs.length}</h3><p>Exam-level problems: ${exn} of ${ex.length}. How well did your confidence match your results?</p><table class="sum"><tr><th>When you said…</th><th>You were right</th></tr>${Object.entries(by).map(([c,[a,b]])=>`<tr><td>${c}</td><td>${a} of ${b}</td></tr>`).join('')}</table><p class="mut" style="font-size:15px">Being "certain" and wrong is the most useful thing to discover: it marks a misconception, not just a gap. Go back to the section behind those questions.</p><button class="btn pri" id="again">New set of problems</button>`;
+    $('#again').onclick=newSet;ST.best=Math.max(ST.best||0,n);save();track('set-done-'+n);
+    fbP((p,S)=>{const good=n>=Math.ceil(PS.qs.length*0.8);p.att++;p.best=Math.max(p.best,n/PS.qs.length);p.box=good?Math.min(p.box+1,5):1;p.due=inDays(IV[p.box]);PS.res.forEach(r=>{const k=r.conf==='Certain'?'s':r.conf==='Fairly sure'?'u':'g';S.cal[k][0]+=r.ok?1:0;S.cal[k][1]++})});
+    box.insertAdjacentHTML('beforeend','<p class="mut" style="font-size:15px;margin-top:10px">This chapter is now on your <a href="https://free-body.app/review/">Review page</a>: back '+(n>=Math.ceil(PS.qs.length*0.8)?'in a few days':'tomorrow')+'.</p>');return;
+  }
+  const q=PS.qs[PS.i];let conf=null;
+  box.innerHTML=`<div class="prog">Problem ${PS.i+1} of ${PS.qs.length}${q.lvl==='exam'?'<span class="itag" style="color:var(--red)">exam level</span>':''}${q.from?`<span class="itag">from: ${q.from}</span>`:''}</div><div class="pq">${q.q}</div>`+
+   (q.type==='mc'?`<div class="chips" id="pmc">${q.o.map((o,j)=>`<button class="chip" data-j="${j}">${o}</button>`).join('')}</div>`:`<div class="row"><input class="num" id="pin" inputmode="decimal" aria-label="Your answer"><span class="mut">${q.unit}</span></div>`)+
+   `<div class="conf">How sure are you? <span class="chips" style="display:inline-flex;flex-wrap:wrap">${['Guessing','Fairly sure','Certain'].map(c=>`<button class="chip" data-c="${c}">${c}</button>`).join('')}</span></div><div class="row"><button class="btn pri" id="pchk">Check</button></div><div class="fb" id="pfb"></div>`;
+  let sel=null;
+  if(q.type==='mc'){const order=shuf(q.o.map((_,j)=>j));const wrap=$('#pmc');order.forEach(j=>wrap.appendChild(wrap.querySelector(`[data-j="${j}"]`)));wrap.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{sel=+b.dataset.j;wrap.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b))})}
+  box.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{conf=b.dataset.c;box.querySelectorAll('[data-c]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+  $('#pchk').onclick=()=>{
+    let ok;if(q.type==='mc'){if(sel==null)return;ok=sel===q.a;$('#pmc').querySelectorAll('.chip').forEach(x=>{x.disabled=true;if(+x.dataset.j===q.a)x.classList.add('right');else if(+x.dataset.j===sel)x.classList.add('wrong')})}
+    else{const v=parseFloat($('#pin').value);if(isNaN(v)){$('#pfb').textContent='Enter a number.';return}ok=close(v,q.ans);$('#pin').disabled=true}
+    PS.res.push({ok,conf,lvl:q.lvl});track('q-'+q.id+'-'+(ok?'right':'wrong'));
+    const dg=!ok&&q.diag&&q.diag[sel]?`<div class="co warn" style="margin:8px 0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 2 21h20L12 3zM12 10v5M12 18h.01"/></svg><div><b>What went wrong</b><p>${q.diag[sel]}</p></div></div>`:'';
+    const fb=$('#pfb');fb.innerHTML=(ok?'<span class="ok">Correct.</span> ':`<span class="bad">Not quite.</span> ${q.type==='mc'?'':'The answer is <b>'+f(q.ans,2)+' '+q.unit+'</b>. '}`)+dg+q.why+(!ok&&conf==='Certain'?' <br><b>You were certain, so this one is worth a second look.</b>':'')+`<div class="row"><button class="btn" id="pnext">${PS.i+1<PS.qs.length?'Next problem':'See results'}</button></div>`;
+    rm(fb);$('#pchk').remove();$('#pnext').onclick=()=>{PS.i++;renderQ();$('#pset').scrollIntoView({block:'nearest'})};
+  };
+  rm(box);
+}
+newSet();
+
+/* ---------- reflect + schedule ---------- */
+ST.refl=ST.refl||{};$$('textarea[data-r]').forEach(t=>{t.value=ST.refl[t.dataset.r]||'';t.addEventListener('input',()=>{ST.refl[t.dataset.r]=t.value;save()})});
+const fmtD=d=>new Date(d).toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'});
+function showSched(){if(ST.due)$('#schedMsg').textContent='Reviews set for '+ST.due.map(fmtD).join(', ')+'. The chapter is on your FreeBody Review page, which will remind you.'}
+$('#sched').onclick=()=>{const t=Date.now(),D=864e5;ST.due=[t+D,t+3*D,t+7*D];save();fbP(p=>{p.les=1;if(!p.due){p.box=Math.max(p.box,1);p.due=inDays(1)}});showSched()};showSched();
+
+/* ---------- init ---------- */
+function drawAll(){cols();drawF0();drawF1();drawF2();drawF3();drawF4();drawF5();drawF6()}
+let rzT;addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(()=>{const n=innerWidth<700;if(n!==NAR){NAR=n;drawAll()}if(G3.R){const el=$('#f1g');G3.w=el.clientWidth;G3.h=el.clientHeight;if(G3.w){G3.R.setSize(G3.w,G3.h);G3.Cm.aspect=G3.w/G3.h;G3.Cm.updateProjectionMatrix();ren3()}}},150)});
+new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){track('reached-summary');fbP(p=>{p.les=1});o.disconnect()}}).observe($('#s10'));
+cols();setV('M',20);setV('Ms',10);
+drawF0();setStage(1);drawF3();drawF4();drawF5();drawF6();
+if(ST.chal){if(ST.chal.skip)revealChal(true,true);else{guess.str=ST.chal.str;guess.stf=ST.chal.stf;$$('#chal .chips').forEach(g=>g.querySelectorAll('.chip')[guess[g.dataset.q]]?.setAttribute('aria-pressed',true));$('#chalWhy').value=ST.chal.why||'';revealChal(false,true)}}
+if(ST.mode==='ref')setMode('ref');
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',drawAll);
+addEventListener('load',()=>{rm(document.body)});
+})();
+</script>
 </body>
 </html>

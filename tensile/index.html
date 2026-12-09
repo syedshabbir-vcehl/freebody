@@ -27,6 +27,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:calc(var(--top,69px) + 12px)}
+html{overflow-x:clip;overflow-anchor:none}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--f);overflow-x:clip}
 a{color:inherit}
 h1,h2,h3{font-family:var(--d);letter-spacing:-.02em;line-height:1.1;margin:0;text-wrap:balance}
@@ -49,6 +50,10 @@ h1,h2,h3{font-family:var(--d);letter-spacing:-.02em;line-height:1.1;margin:0;tex
 </style>
 <header class="top">
   <a class="brand" href="./"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="5" fill="currentColor"/><path d="M15 9V1M11 4l4-4 4 4" stroke="#0e9384" stroke-width="2.4" fill="none"/><path d="M20 15h9M26 11l4 4-4 4" stroke="#e0583a" stroke-width="2.4" fill="none"/><path d="M15 21v8M11 26l4 4 4-4" stroke="#2563c9" stroke-width="2.4" fill="none"/></svg>FreeBody <small>Mechanics you can see, and remember</small></a>
+  <nav class="crumb" id="crumb" aria-label="Breadcrumb"></nav>
+  <span class="sp"></span>
+  <input class="srch" id="srch" list="chlist" placeholder="Search chapters…" aria-label="Search chapters"><datalist id="chlist"></datalist>
+  <div class="mode" id="mode" role="group" aria-label="Reading mode" hidden><button data-m="new" aria-pressed="true">First time</button><button data-m="ref" aria-pressed="false">Refresher</button></div>
   <a class="btn" href="review/">Review</a>
   <div class="prog" id="prog"></div>
 </header>
@@ -71,9 +76,110 @@ h1,h2,h3{font-family:var(--d);letter-spacing:-.02em;line-height:1.1;margin:0;tex
 a[aria-current] .dot{border-color:currentColor}
 main{padding:26px max(3vw,16px) 64px;max-width:1300px;width:100%}
 @media(max-width:900px){.shell{grid-template-columns:minmax(0,1fr)}.rail{position:sticky;top:69px;z-index:5;height:auto;display:flex;gap:8px;overflow-x:auto;padding:10px 16px;border-right:0;border-bottom:1px solid var(--line);background:var(--bg)}.rail h3,.rail .soon{display:none}.rail ul{display:contents}.rail li{flex:none}.rail a{white-space:nowrap;border:1px solid var(--line);border-radius:99px;padding:8px 14px}}
+
+/* ---------- reading layout (chapter pages) ---------- */
+.shell{display:block}
+.top .sp{flex:1}
+.crumb{font-size:14px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crumb a{color:var(--mut);text-decoration:none}.crumb a:hover{color:var(--teal)}
+.srch{width:190px;min-height:40px;border:1px solid var(--line);border-radius:10px;padding:0 10px;font:15px var(--f);background:var(--bg);color:var(--ink)}
+.mode{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;flex:none}
+.mode[hidden]{display:none}
+.mode button{border:0;background:none;color:var(--mut);font:500 13px var(--f);padding:0 11px;cursor:pointer;min-height:40px}
+.mode button[aria-pressed=true]{background:var(--teal);color:var(--onteal)}
+@media(max-width:900px){.crumb,.srch,.brand small{display:none}}
+@media(max-width:520px){.top>.btn{display:none}}
+main{margin:0 auto}
+.rd{max-width:720px;margin:0 auto;font-size:17px;line-height:1.7}
+.rd .wide{position:relative;left:50%;width:min(920px,calc(100vw - 32px));transform:translateX(-50%)}
+.rd header.ch{padding:16px 0 4px}
+.rd h1{margin:0 0 10px}
+.rd .sub{font-size:20px;color:var(--mut);margin:0 0 12px;line-height:1.5}
+.rd .meta{font-size:14px;color:var(--mut)}
+.rd .pn{display:flex;justify-content:space-between;gap:12px;margin:20px 0;font-size:15px}
+.rd .pn a{text-decoration:none;border:1px solid var(--line);border-radius:12px;padding:10px 14px;color:var(--ink);max-width:48%}
+.rd .pn a:hover{border-color:var(--teal)}
+.rd .pn small{display:block;color:var(--mut);font-size:12px}
+.rd .toc{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;margin:6px 0 8px;font-size:15px}
+.rd .toc ol{margin:6px 0 0;padding-left:22px;columns:2;column-gap:28px}
+.rd .toc li{break-inside:avoid}.rd .toc a{color:var(--ink);text-decoration:none}.rd .toc a:hover{color:var(--teal)}
+@media(max-width:560px){.rd .toc ol{columns:1}}
+.rd section.s{padding-top:30px}
+.rd h2{font-size:28px;margin:0 0 14px}
+.rd h2 .n{color:var(--teal);margin-right:8px}
+.rd p{margin:0 0 14px}
+.rd .sbody p{margin:0 0 14px}
+.rd .eqb{margin:14px 0;overflow-x:auto}
+.rd .keyb{background:var(--tint);border-radius:12px;padding:12px 16px;margin:16px 0;font-weight:600;font-size:16px}
+.rd .keyb::before{content:"Key idea";display:block;font:700 11px var(--f);letter-spacing:.06em;text-transform:uppercase;color:var(--teal);margin-bottom:2px}
+.slot{margin:18px 0 6px;position:relative;overflow-anchor:none}
+.slot .snap{pointer-events:none}
+.slot .snapc{cursor:pointer;border-radius:16px;position:relative}
+.slot .snapc::after{content:"Tap to make this figure live";position:absolute;right:12px;top:12px;font-size:12px;color:var(--mut);background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:2px 10px}
+.slot .figs{display:grid;gap:10px}
+.slot .ro{margin-top:10px}
+@media(max-width:600px){.slot .ro{grid-template-columns:minmax(0,1fr)}}
+.n3d{position:absolute;inset:0;display:grid;place-items:center;color:var(--mut);font-size:14px;margin:0}
+.rd.hide3d .f3d{display:none}.rd.hide3d .slot[data-s="try"] .f3d{display:block}.rd .slot[data-s="try"] .fbar{display:none}
+.fbar{display:flex;justify-content:flex-end;margin:0 0 8px}.pill3{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:0 14px;min-height:36px;font:500 14px var(--f);cursor:pointer}.pill3:hover{border-color:var(--teal)}
+@media(max-width:600px){.slot .fig{height:calc(var(--h) * .72)!important}}
+.co{display:grid;grid-template-columns:22px 1fr;gap:10px;font-size:15.5px;line-height:1.6;padding:10px 14px;border-left:3px solid;border-radius:0 10px 10px 0;margin:14px 0}
+.co svg{width:20px;height:20px;margin-top:2px}.co b{display:block;font-weight:600}.co p{margin:0}
+.co.warn{border-color:var(--red);background:color-mix(in srgb,var(--red) 8%,var(--bg))}.co.warn svg{color:var(--red)}
+.co.tip{border-color:var(--amber);background:var(--sun)}.co.tip svg{color:var(--amber)}
+.rd .task{display:flex;gap:10px;align-items:flex-start;background:var(--sun);border-radius:12px;padding:10px 14px;font-size:15.5px;margin:10px 0 0}
+.rd .task::before{content:"Your turn";font:700 11px var(--f);letter-spacing:.06em;text-transform:uppercase;color:var(--amber);padding-top:4px;white-space:nowrap}
+.rd .box{border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:18px 0}
+.rd .box h3{margin:0 0 8px;font-size:19px}
+.exx{border:1px solid var(--line);border-radius:16px;margin:20px 0}
+.exx .exh{border-radius:16px 16px 0 0;background:var(--panel);padding:12px 18px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.exx .exh b{font-family:var(--d);font-size:17px}
+.exx .tag{font-size:12.5px;color:var(--mut);border:1px solid var(--line);border-radius:99px;padding:1px 9px;background:var(--bg)}
+.exx .exb{padding:14px 18px}
+.exx .steps li{animation:none}
+.expert{display:none}
+body.refresher .novice{display:none}
+body.refresher .expert{display:block}
+.rd .katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.rd table.kt{display:block;overflow-x:auto}
+.rd p:has(.katex),.rd ul>li:has(.katex),.rd .keyb:has(.katex){overflow-x:auto;overflow-y:hidden}
+.ladder>li{overflow:visible!important}
+
+.ladder{list-style:none;padding:0;margin:14px 0;counter-reset:st}
+.ladder>li{counter-increment:st;position:relative;padding:4px 0 14px 42px;border-left:2px solid var(--line);margin-left:14px}
+.ladder>li::before{content:counter(st);position:absolute;left:-14px;top:4px;width:26px;height:26px;border-radius:50%;background:var(--teal);color:var(--onteal);font:700 13px/26px var(--f);text-align:center}
+.ladder>li.hid{display:none}.ladder>li.more{border:0;padding-left:0;margin-left:0}.ladder>li.more::before{display:none}
+.why{font-size:15px;margin-top:6px}.why .q{color:var(--mut);font-size:14px}
+.why .chips .chip{font-size:14px;min-height:36px;padding:0 12px}
+.why .chip.good{border-color:var(--teal);background:var(--tint);color:var(--ink)}.why .chip.bad{border-color:var(--red);background:color-mix(in srgb,var(--red) 10%,var(--bg));color:var(--ink)}
+.why .exw{display:none;background:var(--panel);border-radius:10px;padding:8px 12px;margin-top:8px}.why.done .exw{display:block}
+body.refresher .ladder>li{display:list-item}body.refresher .ladder>li.hid{display:block}body.refresher .ladder .more,body.refresher .why .chips,body.refresher .why .q{display:none}body.refresher .why .exw{display:block}
+.dsteps{padding-left:20px;margin:8px 0 0}.dsteps>li{margin-bottom:12px}
+.blank{background:var(--sun);border-radius:10px;padding:10px 12px}.blank .ans{width:9em}
+.adapt{font-size:14px;color:var(--teal);margin:0 0 6px}
+.lnk{background:none;border:0;color:var(--mut);font:14px var(--f);text-decoration:underline;cursor:pointer;padding:6px}
+.fbk{margin-top:8px;font-size:15.5px}
+.lv{color:var(--teal);font-weight:600;border-bottom:2px dotted var(--teal);cursor:ew-resize;padding:0 2px;border-radius:3px;user-select:none;touch-action:none;white-space:nowrap}
+.lv:hover,.lv.drag{background:var(--tint)}
+.out{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.xtra{margin-top:4px}
+.co.stop{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 7%,var(--bg))}.co.stop svg{color:var(--blue)}
+
+.mini{margin:20px 0}.mini .fig{height:auto}
+.msv svg{display:block;width:100%;height:auto}
+.mini .ftool{gap:6px 14px}
+.mc{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;color:var(--mut)}
+.mc input[type=range]{width:140px}
+.mc b{color:var(--ink);font-weight:600;min-width:4.2em;font-variant-numeric:tabular-nums}
+.mpills{display:inline-flex;flex-wrap:wrap;gap:6px;align-items:center}
+.mini .pill{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:0 12px;min-height:34px;font:500 13.5px var(--f);cursor:pointer}
+.mini .pill[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.mro{border:0;border-top:1px solid var(--line);border-radius:0;margin:0;background:transparent}
+.mmsg{padding:0 16px 12px;font-size:15px;line-height:1.55}.mmsg:empty{display:none}
+@media(max-width:600px){.mc input[type=range]{width:110px}.mini .mro{grid-template-columns:minmax(0,1fr)}}
+.itag{font-size:12px;color:var(--blue);border:1px solid var(--line);border-radius:99px;padding:1px 8px;margin-left:6px}
 </style>
 <div class="shell">
-<nav class="rail" id="rail" aria-label="Chapters"></nav>
 <main id="view"><article class="pre"><h1>Stress–strain & Hooke’s law</h1><p class="lede">Pull a bar until it breaks and watch its stress–strain curve trace out live, from elastic stretch to the neck that finally snaps.</p><h2>Why it matters</h2><p>Every design code, every material datasheet and every safety factor starts from one simple experiment: pull a bar until it breaks, and record what happens on the way.</p><section><h2>Stress and strain</h2><div>A bigger bar carries more load, and a longer bar stretches more. To compare materials rather than sizes, divide them out. <b>Stress</b> is force per unit area (MPa = N/mm²). <b>Strain</b> is the stretch per unit length, with no units.</div><div class="eq">\[\sigma=\frac{F}{A_0},\qquad \varepsilon=\frac{\Delta L}{L_0}\]</div></section><section><h2>Hooke’s law</h2><div>At first the curve is a straight line: stress is proportional to strain. The slope is <b>Young’s modulus E</b>, the material’s stiffness: about 200 GPa for steel, 70 GPa for aluminium and 30 GPa for concrete. Combining the definitions gives the bar-stretch formula.</div><div class="eq">\[\sigma=E\,\varepsilon\quad\Rightarrow\quad \delta=\frac{PL}{AE}\]</div></section><section><h2>Poisson’s ratio</h2><div>A bar that stretches also gets thinner. The ratio of sideways to lengthwise strain is Poisson’s ratio ν: about 0.3 for metals and 0.5 for rubber, which keeps its volume.</div><div class="eq">\[\varepsilon_{lat}=-\nu\,\varepsilon\]</div></section><section><h2>Yield: where elastic ends</h2><div>At the <b class="ca">yield stress</b>, mild steel suddenly stretches with no extra load: the flat plateau. Unload now and it no longer returns to its original length. The dashed line shows the <b>permanent set</b> left behind. Metals without a clear plateau, like aluminium, use the 0.2% offset rule.</div><p><b>Design keeps working stresses below yield.</b></p></section><section><h2>Strain hardening</h2><div>Past the plateau, the metal’s crystal structure tangles and it gets stronger as it deforms. The curve climbs to the <b class="cr">ultimate tensile strength</b> (UTS), the highest engineering stress it can take.</div></section><section><h2>Necking and fracture</h2><div>After the UTS, deformation concentrates in one spot: a neck forms. The cross-section there shrinks fast, so the load (and the engineering stress F/A₀) falls until the bar breaks. Measured on the true, shrinking area, the stress keeps rising to fracture.</div></section><section><h2>Energy: resilience and toughness</h2><div>The area under the curve is energy absorbed per unit volume. Up to yield it is the <b>resilience</b>, recoverable like a spring. Up to fracture it is the <b>toughness</b>, which is what lets a structure absorb a crash or an impact.</div><div class="eq">\[u_r=\frac{\sigma_y^2}{2E},\qquad u_t=\int_0^{\varepsilon_f}\sigma\,d\varepsilon\]</div></section><section><h2>Ductile vs brittle</h2><div>Cast iron breaks with almost no plastic strain and little warning. Ductile metals stretch, sag and give warning first. This is why structural steel is preferred where safety matters, and why brittle materials like concrete are used mainly in compression.</div></section><section><h2>Allowable stress</h2><div>Designers never work at the yield stress. They divide it by a <b>factor of safety</b> to cover uncertain loads, flaws and corrosion. Typical factors run from 1.5 to 3.</div><div class="eq">\[\sigma_{allow}=\frac{\sigma_y}{n}\]</div></section><h2>Worked examples</h2><section><h3>Stretch of a steel rod</h3><p>A 20 mm diameter steel rod (E = 200 GPa), 2 m long, carries 50 kN. Find the stress, strain and elongation.</p><ol><li>\(A = \pi(20)^2/4 = 314.2\) mm², so \(\sigma = 50000/314.2 = 159.2\) MPa. That is below yield (250 MPa), so Hooke’s law applies.</li><li>\(\varepsilon = \sigma/E = 159.2/200000 = 7.96\times10^{-4}\).</li><li>\(\delta = \varepsilon L = 7.96\times10^{-4}\times2000 = 1.59\) mm.</li></ol></section><section><h3>Sizing a rod</h3><p>What diameter does the rod need to carry 50 kN with a factor of safety of 2? (σy = 250 MPa)</p><ol><li>\(\sigma_{allow} = 250/2 = 125\) MPa.</li><li>\(A = 50000/125 = 400\) mm².</li><li>\(d = \sqrt{4A/\pi} = 22.6\) mm, so choose a standard 24 mm rod.</li></ol></section><h2>Cheat sheet</h2><div class="eq">\[\sigma=\frac{F}{A_0},\qquad \varepsilon=\frac{\Delta L}{L_0},\qquad \sigma = E\,\varepsilon\ \text{(elastic)}\]\[\delta=\frac{PL}{AE}\]\[u_r=\frac{\sigma_y^2}{2E}\ \text{(modulus of resilience)}\]</div><h2>Common mistakes</h2><ul><li>Using Hooke’s law beyond the yield point.</li><li>Mixing up strength (the peak stress) with stiffness (the slope E).</li></ul><nav class="next"><a class="btn" href="energy/">← Work, energy & impulse</a><a class="btn" href="thermal/">Thermal stress →</a></nav></article><noscript><p>FreeBody’s figures and practice need JavaScript turned on.</p></noscript></main>
 </div>
 
@@ -246,6 +352,13 @@ textarea{width:100%;font:16px/1.5 var(--f);padding:10px 12px;border:1px solid va
 <script src="wraps3d.js"></script>
 <script src="chapters-a.js"></script>
 <script src="chapters-b.js"></script>
+<script src="fig-core.js"></script>
+<script src="fig-em.js"></script>
+<script src="fig-som.js"></script>
+<script src="fig-vib.js"></script>
+<script src="deep-em.js"></script>
+<script src="deep-som.js"></script>
+<script src="deep-vib.js"></script>
 <script src="config.js"></script>
 <script>window.FB_START="tensile"</script>
 <script src="app.js"></script>
