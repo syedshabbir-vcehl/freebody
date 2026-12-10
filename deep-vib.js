@@ -6,8 +6,9 @@ const MF=(r,z)=>1/Math.sqrt((1-r*r)**2+(2*z*r)**2),TR=(r,z)=>Math.sqrt(1+(2*z*r)
 /* ================= Free vibration ================= */
 G.sdof={
  out:{wn:v=>f(Math.sqrt(v.k/v.m),2)+' rad/s',fn:v=>f(Math.sqrt(v.k/v.m)/TAU,2)+' Hz',cc:v=>f(2*Math.sqrt(v.k*v.m),1)+' N·s/m'},
- sec:{
-  1:{lad:{o:['Free-body diagram','Newton\'s 2nd law','Material law','Algebra'],st:[
+  sec:{
+  0:{fig:false},3:{fig:false},
+  1:{fig:false,lad:{o:['Free-body diagram','Newton\'s 2nd law','Material law','Algebra'],st:[
     {t:'Displace the mass by x and give it velocity ẋ. Forces on it: spring \\(-kx\\), damper \\(-c\\dot x\\).',a:0,e:'Measure x from the static equilibrium position so that gravity and the static spring stretch cancel.'},
     {t:'The spring and damper laws:',m:'F_s = -kx,\\qquad F_d = -c\\dot x',a:2,e:'Linear spring and viscous damper, both resisting motion.'},
     {t:'Newton\'s second law:',m:'m\\ddot x = -kx - c\\dot x',a:1,e:'Sum of forces = mass × acceleration.'},
@@ -16,8 +17,8 @@ G.sdof={
     {t:'With c = 0, try \\(x = A\\cos\\omega t\\):',m:'-m\\omega^2A\\cos\\omega t + kA\\cos\\omega t = 0',a:0,e:'Substitute into \\(m\\ddot x + kx = 0\\).'},
     {t:'A non-trivial solution needs',m:'\\omega^2 = \\frac{k}{m}',a:1,e:'Divide through by \\(A\\cos\\omega t\\).'},
     {t:'Natural frequency and period:',m:'\\omega_n = \\sqrt{\\frac{k}{m}},\\qquad f_n = \\frac{\\omega_n}{2\\pi},\\qquad T_n = \\frac{1}{f_n}',a:2,e:'Stiffer means faster; heavier means slower.'}]},x:`<p>Live: \\(m\\) = ${lv('m')} on \\(k\\) = ${lv('k')} gives \\(\\omega_n\\) = ${out('wn')}, or ${out('fn')}.</p>`},
-  5:{x:`<p>For this system critical damping is \\(c_c\\) = ${out('cc')}; set \\(\\zeta\\) = ${lv('z')} to 1 and watch the oscillation vanish.</p>`,co:[{k:'tip',b:'Static deflection shortcut',p:'Since \\(k\\delta_{st} = mg\\), \\(\\omega_n = \\sqrt{g/\\delta_{st}}\\). A machine that sags 10 mm on its mounts has \\(f_n \\approx 5\\) Hz, whatever its mass.'}]},
-  7:{lad:{o:['Damped solution','Definition','Algebra','Approximation'],st:[
+  5:{fig:false,co:[{k:'tip',b:'Static deflection shortcut',p:'Since \\(k\\delta_{st} = mg\\), \\(\\omega_n = \\sqrt{g/\\delta_{st}}\\). A machine that sags 10 mm on its mounts has \\(f_n \\approx 5\\) Hz, whatever its mass.'}]},
+  7:{fig:false,lad:{o:['Damped solution','Definition','Algebra','Approximation'],st:[
     {t:'Under-damped motion decays as \\(e^{-\\zeta\\omega_nt}\\). Two peaks one period apart have the ratio',m:'\\frac{x_1}{x_2} = e^{\\zeta\\omega_nT_d}',a:0,e:'The cosine repeats; only the envelope changes.'},
     {t:'Define the logarithmic decrement:',m:'\\delta = \\ln\\frac{x_1}{x_2} = \\frac{2\\pi\\zeta}{\\sqrt{1-\\zeta^2}}',a:1,e:'With \\(T_d = 2\\pi/(\\omega_n\\sqrt{1-\\zeta^2})\\).'},
     {t:'For light damping:',m:'\\zeta \\approx \\frac{\\delta}{2\\pi}',a:3,e:'Good to 1% for ζ < 0.1. Over n cycles use \\(\\delta = \\tfrac1n\\ln(x_0/x_n)\\).'}]}}},
@@ -49,12 +50,13 @@ G.sdof={
 G.forced={
  out:{mf:v=>f(MF(v.r,v.z),2),tr:v=>f(TR(v.r,v.z),3),ph:v=>f(Math.atan2(2*v.z*v.r,1-v.r*v.r)/R,1)+'°'},
  sec:{
+  0:{fig:false},3:{fig:false},6:{fig:false},
   1:{lad:{o:['Equation of motion','Trial solution','Algebra','Definition'],st:[
     {t:'Add a harmonic force to the free-vibration equation:',m:'m\\ddot x + c\\dot x + kx = F_0\\cos\\omega t',a:0,e:'Newton\'s second law with the extra force.'},
     {t:'After the transient dies away, the response has the forcing frequency, with a lag φ:',m:'x = X\\cos(\\omega t - \\phi)',a:1,e:'The steady state.'},
     {t:'Substitute and match the cos and sin terms. With \\(r = \\omega/\\omega_n\\):',m:'\\frac{X}{F_0/k} = \\frac{1}{\\sqrt{(1-r^2)^2 + (2\\zeta r)^2}}',a:2,e:'Magnification factor: how many times the static deflection the motion is.'},
     {t:'and the phase lag',m:'\\tan\\phi = \\frac{2\\zeta r}{1-r^2}',a:2,e:'0° well below resonance, 90° at resonance, 180° well above.'}]},x:`<p>Live: at \\(r\\) = ${lv('r')} with \\(\\zeta\\) = ${lv('z')}, the magnification is ${out('mf')} and the lag ${out('ph')}.</p>`},
-  2:{co:[{k:'warn',b:'Resonance is about damping',p:'At r = 1 the magnification is exactly \\(1/2\\zeta\\). With 2% damping that is 25 times the static deflection: only damping limits it.'}]},
+  2:{fig:false,co:[{k:'warn',b:'Resonance is about damping',p:'At r = 1 the magnification is exactly \\(1/2\\zeta\\). With 2% damping that is 25 times the static deflection: only damping limits it.'}]},
   5:{lad:{o:['Kinematics','Equation of motion','Algebra'],st:[
     {t:'If the base moves as \\(y = Y\\cos\\omega t\\), the spring and damper feel the relative motion:',m:'m\\ddot x + c(\\dot x-\\dot y) + k(x-y) = 0',a:1,e:'Only stretching of the spring and damper produces force.'},
     {t:'Solving as before gives the transmissibility:',m:'T = \\frac{X}{Y} = \\frac{\\sqrt{1+(2\\zeta r)^2}}{\\sqrt{(1-r^2)^2+(2\\zeta r)^2}}',a:2,e:'The same expression gives the force passed to the floor by a vibrating machine.'},
@@ -89,11 +91,12 @@ G.forced={
 G.rayleigh={
  out:{k:v=>f(3*v.EI/v.L**3,0)+' N/m',me:v=>f(v.M+33/140*v.mb,3)+' kg',fr:v=>f(Math.sqrt(3*v.EI/v.L**3/(v.M+33/140*v.mb))/TAU,2)+' Hz'},
  sec:{
-  1:{lad:{o:['Energy conservation','Kinematics','Algebra'],st:[
+  3:{fig:false},4:{fig:false},
+  1:{fig:false,lad:{o:['Energy conservation','Kinematics','Algebra'],st:[
     {t:'For harmonic motion \\(x = X\\sin\\omega t\\), the maximum kinetic energy (at mid-swing) is',m:'T_{max} = \\tfrac12m\\omega^2X^2',a:1,e:'Maximum speed is ωX.'},
     {t:'and the maximum potential energy (at the extremes) is',m:'U_{max} = \\tfrac12kX^2',a:1,e:'All in the spring when the velocity is zero.'},
     {t:'With no losses they must be equal:',m:'\\tfrac12m\\omega^2X^2 = \\tfrac12kX^2 \\;\\Rightarrow\\; \\omega^2 = \\frac km',a:0,e:'The frequency follows without writing any equation of motion.'}]}},
-  2:{lad:{o:['Assumed shape','Energy','Calculus','Algebra'],st:[
+  2:{fig:false,lad:{o:['Assumed shape','Energy','Calculus','Algebra'],st:[
     {t:'A spring of mass \\(m_s\\) and length L: assume the velocity at distance s from the fixed end is proportional to s:',m:'v(s) = \\dot x\\,\\frac sL',a:0,e:'The fixed end does not move; the free end moves with the mass.'},
     {t:'Kinetic energy of the spring:',m:'T_s = \\int_0^L \\tfrac12\\frac{m_s}{L}\\left(\\dot x\\frac sL\\right)^2 ds = \\tfrac12\\frac{m_s}{3}\\dot x^2',a:2,e:'Integrate over the coils.'},
     {t:'So the spring adds a third of its mass:',m:'\\omega_n = \\sqrt{\\frac{k}{m + m_s/3}}',a:3,e:'An excellent approximation for any reasonable spring.'}]}},
@@ -126,7 +129,8 @@ const UB=(r,z)=>r*r*MF(r,z);
 G.unbalance={
  out:{ratio:v=>f(UB(v.r,v.z),3),X:v=>f(v.me/v.M*UB(v.r,v.z)*1000,3)+' mm'},
  sec:{
-  0:{co:[{k:'tip',b:'Unbalance in g·mm',p:'Balancing standards quote unbalance as mass × radius, often in g·mm. A 10 g mass 100 mm off-centre is 1000 g·mm = 0.001 kg·m.'}]},
+  3:{fig:false},5:{fig:false},6:{fig:false},
+  0:{fig:false,co:[{k:'tip',b:'Unbalance in g·mm',p:'Balancing standards quote unbalance as mass × radius, often in g·mm. A 10 g mass 100 mm off-centre is 1000 g·mm = 0.001 kg·m.'}]},
   1:{lad:{o:['Kinematics','Equation of motion','Algebra'],st:[
     {t:'An unbalanced mass \\(m_0\\) at radius e spins at ω inside a machine of total mass M. Its centripetal acceleration gives a rotating force on the machine of size',m:'F = m_0e\\,\\omega^2',a:0,e:'The vertical component \\(m_0e\\omega^2\\sin\\omega t\\) drives vertical motion.'},
     {t:'Equation of motion of the machine:',m:'M\\ddot x + c\\dot x + kx = m_0e\\omega^2\\sin\\omega t',a:1,e:'Like forced vibration, but the force amplitude grows with ω².'},
@@ -159,7 +163,8 @@ const eig=v=>{const a=(v.k1+v.k2)/v.m1,b=v.k2/v.m1,c=v.k2/v.m2,d=(v.k2+v.k3)/v.m
 G.twodof={
  out:{f1:v=>f(Math.sqrt(eig(v)[0])/TAU,2)+' Hz',f2:v=>f(Math.sqrt(eig(v)[1])/TAU,2)+' Hz'},
  sec:{
-  0:{lad:{o:['Free-body diagram','Newton\'s 2nd law','Matrix form'],st:[
+  2:{fig:false},6:{fig:false},
+  0:{fig:false,lad:{o:['Free-body diagram','Newton\'s 2nd law','Matrix form'],st:[
     {t:'Mass 1 feels spring 1 (to ground) and spring 2 (stretched by x₂ − x₁):',m:'m_1\\ddot x_1 = -k_1x_1 + k_2(x_2-x_1)',a:1,e:'Each spring pulls according to its own stretch.'},
     {t:'Mass 2 feels spring 2 and spring 3 (to the far wall):',m:'m_2\\ddot x_2 = -k_2(x_2-x_1) - k_3x_2',a:1,e:'Equal and opposite spring-2 force.'},
     {t:'In matrix form:',m:'\\begin{bmatrix}m_1&0\\\\0&m_2\\end{bmatrix}\\ddot{\\mathbf x} + \\begin{bmatrix}k_1+k_2&-k_2\\\\-k_2&k_2+k_3\\end{bmatrix}\\mathbf x = \\mathbf 0',a:2,e:'\\(M\\ddot x + Kx = 0\\): the template for any number of masses.'}]}},
@@ -167,7 +172,7 @@ G.twodof={
     {t:'Try \\(\\mathbf x = \\boldsymbol\\phi\\cos\\omega t\\), both masses in step:',m:'(K - \\omega^2M)\\boldsymbol\\phi = \\mathbf 0',a:0,e:'A normal mode: everything moves at one frequency.'},
     {t:'A non-zero φ needs a singular matrix:',m:'\\det(K - \\omega^2M) = 0',a:2,e:'The characteristic equation: a quadratic in ω².'},
     {t:'Each root ω² gives a mode shape from either row, e.g.',m:'\\frac{\\phi_2}{\\phi_1} = \\frac{k_1+k_2-\\omega^2m_1}{k_2}',a:1,e:'Only the ratio is fixed; the size is arbitrary.'}]},x:`<p>Live: with \\(m_1\\) = ${lv('m1')}, \\(m_2\\) = ${lv('m2')}, \\(k_1\\) = ${lv('k1')}, \\(k_2\\) = ${lv('k2')}, the two natural frequencies are ${out('f1')} and ${out('f2')}.</p>`},
-  5:{co:[{k:'tip',b:'Why modes matter',p:'Mode shapes are orthogonal with respect to M and K. Writing the motion as a sum of modes splits a coupled system into independent single-DOF systems: modal analysis.'}]}},
+  5:{fig:false,co:[{k:'tip',b:'Why modes matter',p:'Mode shapes are orthogonal with respect to M and K. Writing the motion as a sum of modes splits a coupled system into independent single-DOF systems: modal analysis.'}]}},
  ex:[
   (()=>{const v={m1:2,m2:1,k1:1000,k2:500,k3:0},[a,b]=eig(v);return {h:'An unsymmetric chain',set:{m1:2,m2:1,k1:1000,k2:500,k3:0,mode:'1'},q:'m₁ = 2 kg, m₂ = 1 kg, k₁ = 1000 N/m (to ground), k₂ = 500 N/m (between them), no k₃. Find both natural frequencies and mode shapes.',steps:[
     {s:'\\(K - \\omega^2M = \\begin{bmatrix}1500-2\\omega^2 & -500\\\\ -500 & 500-\\omega^2\\end{bmatrix}\\).',w:Y('Why does k₂ appear off the diagonal?',['It couples the two masses','It is negative stiffness','By convention'],0,'Coupling terms come from springs between masses.')},
@@ -197,7 +202,8 @@ G.twodof={
 G.absorber={
  out:{fo:v=>f(1/(1+v.mu),3),zo:v=>f(Math.sqrt(3*v.mu/(8*(1+v.mu)**3)),3)},
  sec:{
-  1:{lad:{o:['Equation of motion','Trial solution','Algebra'],st:[
+  3:{fig:false},5:{fig:false},
+  1:{fig:false,lad:{o:['Equation of motion','Trial solution','Algebra'],st:[
     {t:'Main mass M on spring K, forced by \\(F_0\\cos\\omega t\\); absorber m on spring k attached to it. Undamped:',m:'(K+k-M\\omega^2)X_1 - kX_2 = F_0,\\quad -kX_1 + (k-m\\omega^2)X_2 = 0',a:0,e:'Steady-state amplitudes for harmonic forcing.'},
     {t:'Solve for the main mass amplitude:',m:'X_1 = \\frac{F_0(k - m\\omega^2)}{(K+k-M\\omega^2)(k-m\\omega^2)-k^2}',a:2,e:'Cramer\'s rule.'},
     {t:'X₁ = 0 when the absorber is tuned to the forcing frequency:',m:'\\omega = \\sqrt{\\frac km}',a:2,e:'The absorber spring then pushes on M with a force exactly cancelling F₀.'}]},co:[{k:'tip',b:'Where the force goes',p:'At perfect tuning, the absorber mass moves with amplitude \\(X_2 = -F_0/k\\). Its spring must handle that stroke: size it for the motion, not just the frequency.'}]},
@@ -235,11 +241,12 @@ const BL=[1.875,4.694,7.855,10.996,14.137];
 G.modes={
  out:{c:v=>f(Math.sqrt(v.T/v.mul),1)+' m/s',f1:v=>f(Math.sqrt(v.T/v.mul)/(2*v.L),1)+' Hz'},
  sec:{
+  1:{fig:false},5:{fig:false},6:{fig:false},
   0:{lad:{o:['Newton\'s 2nd law','Geometry','Approximation'],st:[
     {t:'A small element dx of string, tension T, mass per length μ. The tension pulls along the string at slightly different angles at its two ends:',m:'\\mu\\,dx\\,\\frac{\\partial^2y}{\\partial t^2} = T\\sin\\theta_2 - T\\sin\\theta_1',a:0,e:'Vertical Newton\'s law on the element.'},
     {t:'For small angles \\(\\sin\\theta \\approx \\partial y/\\partial x\\):',m:'\\mu\\frac{\\partial^2y}{\\partial t^2} = T\\frac{\\partial^2y}{\\partial x^2}',a:2,e:'The difference in slopes over dx is the curvature times dx.'},
     {t:'The wave equation, with wave speed',m:'c = \\sqrt{\\frac T\\mu}',a:1,e:'Tighter or lighter strings carry faster waves.'}]},x:`<p>Live: tension ${lv('T')} on a string of ${lv('mul')} gives \\(c\\) = ${out('c')}; at length ${lv('L')} the fundamental is ${out('f1')}.</p>`},
-  2:{lad:{o:['Boundary conditions','Algebra','Definition'],st:[
+  2:{fig:false,lad:{o:['Boundary conditions','Algebra','Definition'],st:[
     {t:'Standing wave \\(y = \\sin(kx)\\cos\\omega t\\). Both ends fixed: y(0) = y(L) = 0 needs',m:'kL = n\\pi',a:0,e:'A whole number of half-waves fits the string.'},
     {t:'With \\(\\omega = ck\\):',m:'f_n = \\frac{n}{2L}\\sqrt{\\frac T\\mu}',a:1,e:'Harmonics are exact multiples of the fundamental.'},
     {t:'Mode n has n − 1 nodes inside the span, at',m:'x = \\frac{jL}{n},\\quad j = 1,\\dots,n-1',a:2,e:'Pluck at a node of a mode and that mode is not excited.'}]}},
@@ -277,6 +284,7 @@ G.modes={
 G.fft={
  out:{ny:v=>f(v.fs/2,1)+' Hz',df:v=>f(1/v.T,3)+' Hz'},
  sec:{
+  6:{fig:false},
   2:{x:`<p>Live: sampling at ${lv('fs')} gives a Nyquist frequency of ${out('ny')}; recording for ${lv('T')} gives a resolution of ${out('df')}.</p>`,lad:{o:['Definition','Sampling','Algebra'],st:[
     {t:'You need at least two samples per cycle to see a sine wave at all:',m:'f_s > 2f_{max}',a:1,e:'The Nyquist criterion.'},
     {t:'The highest frequency you can represent is the Nyquist frequency:',m:'f_N = \\frac{f_s}{2}',a:0,e:'Anything above it is not lost; it is misrepresented (aliased).'},

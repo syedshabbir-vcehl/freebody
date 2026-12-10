@@ -13,19 +13,19 @@ G.forces={
  out:{fx:v=>f(v.F1*Math.cos(v.a1*R))+' N',fy:v=>f(v.F1*Math.sin(v.a1*R))+' N',
   R:v=>{const x=v.F1*Math.cos(v.a1*R)+v.F2*Math.cos(v.a2*R)+v.F3*Math.cos(v.a3*R),y=v.F1*Math.sin(v.a1*R)+v.F2*Math.sin(v.a2*R)+v.F3*Math.sin(v.a3*R);return f(Math.hypot(x,y))+' N at '+f(ang(Math.atan2(y,x)/R),0)+'°'}},
  sec:{
-  1:{x:`<p>Try it: a force of ${lv('F1')} at ${lv('a1')} has \\(F_x\\) = ${out('fx')} and \\(F_y\\) = ${out('fy')}. Drag either number and watch the dashed projections follow.</p>`},
-  2:{lad:{o:['Components','Pythagoras','Trig identity','Equilibrium','Algebra'],st:[
+  1:{fig:false,x:`<p>The figure below takes you from the arrow to the formulas in four steps. Click through them in order.</p>`},
+  2:{fig:false,lad:{o:['Components','Pythagoras','Trig identity','Equilibrium','Algebra'],st:[
     {t:'Lay \\(F_1\\) along x and let \\(F_2\\) make an angle \\(\\alpha\\) with it. Add the x-parts:',m:'R_x = F_1 + F_2\\cos\\alpha',a:0,e:'Each force contributes its own x-component. \\(F_1\\) is all x; \\(F_2\\) contributes \\(F_2\\cos\\alpha\\).'},
     {t:'Add the y-parts:',m:'R_y = F_2\\sin\\alpha',a:0,e:'\\(F_1\\) has no y-part, so only \\(F_2\\) contributes.'},
     {t:'Combine them:',m:'R^2 = R_x^2+R_y^2 = F_1^2 + 2F_1F_2\\cos\\alpha + F_2^2(\\cos^2\\alpha+\\sin^2\\alpha)',a:1,e:'The two components are perpendicular, so the resultant is the hypotenuse.'},
     {t:'Tidy up:',m:'R^2 = F_1^2+F_2^2+2F_1F_2\\cos\\alpha',a:2,e:'\\(\\cos^2\\alpha+\\sin^2\\alpha = 1\\). This is the cosine rule, written with the angle <i>between the forces</i> rather than inside the triangle, which is why the sign is plus.'}]}},
   3:{x:`<p>With the three forces in the figure right now, \\(R\\) = ${out('R')}.</p>`,co:[{k:'tip',b:'Make a table',p:'For three or more forces, tabulate F, θ, F cos θ and F sin θ in columns and add each column. It is slower to write but almost impossible to get wrong, and examiners can follow it.'}]},
-  4:{co:[{k:'warn',b:'Calculator trap',p:'tan⁻¹ only returns −90° to +90°. If \\(R_x<0\\), add 180°. If \\(R_x>0\\) and \\(R_y<0\\), add 360° to get a bearing from +x.'}]},
-  6:{lad:{o:['Equilibrium','Sine rule','Geometry','Algebra'],st:[
+  4:{fig:false,co:[{k:'warn',b:'Calculator trap',p:'tan⁻¹ only returns −90° to +90°. If \\(R_x<0\\), add 180°. If \\(R_x>0\\) and \\(R_y<0\\), add 360° to get a bearing from +x.'}]},
+  6:{fig:false,lad:{o:['Equilibrium','Sine rule','Geometry','Algebra'],st:[
     {t:'Three forces in equilibrium close into a triangle when drawn head to tail.',a:0,e:'Zero resultant means the polygon closes, and three arrows make a triangle.'},
     {t:'Each interior angle of that triangle is 180° minus the angle between the two forces that meet there.',a:2,e:'Head-to-tail drawing turns the angle between two forces into its supplement inside the triangle.'},
-    {t:'Apply the sine rule to the triangle, using \\(\\sin(180^\\circ-x)=\\sin x\\):',m:'\\frac{F_1}{\\sin\\alpha}=\\frac{F_2}{\\sin\\beta}=\\frac{F_3}{\\sin\\gamma}',a:1,e:'Each side over the sine of the opposite angle is constant. α is the angle between the <i>other two</i> forces.'}]},task:'Set three forces of 50 N at 0°, 120° and 240° in the figure. The resultant should vanish. Then change one angle by 10° and see how far R moves.'}},
- add:[{after:6,h:'Two cables and a weight',set:{F1:60,a1:30,F2:60,a2:150,F3:60,a3:270},b:'<p>The most common statics question of all: a weight hangs from two cables. Each cable can only <b>pull</b>, along its own length. Draw the knot as a particle, write \\(\\sum F_x=0\\) and \\(\\sum F_y=0\\), and solve two equations for the two tensions.</p><p>For cables at angles \\(a\\) and \\(b\\) above the horizontal on either side, eliminating one tension gives a neat closed form.</p>',eq:'T_a = \\frac{W\\cos b}{\\sin(a+b)},\\qquad T_b = \\frac{W\\cos a}{\\sin(a+b)}',key:'Flatter cables carry far more than the weight itself.',co:[{k:'warn',b:'A negative tension',p:'If you solve and get a negative tension, the cable would have to push. Real cables go slack, so the assumed arrangement is impossible.'}]}],
+    {t:'Apply the sine rule to the triangle, using \\(\\sin(180^\\circ-x)=\\sin x\\):',m:'\\frac{F_1}{\\sin\\alpha}=\\frac{F_2}{\\sin\\beta}=\\frac{F_3}{\\sin\\gamma}',a:1,e:'Each side over the sine of the opposite angle is constant. α is the angle between the <i>other two</i> forces.'}]},task:'In the figure, pick each force in turn and move the ropes. The three ratios in the readout stay equal to each other whatever you do. That constant ratio is Lami\'s theorem.'}},
+ add:[{after:6,fig:false,h:'Two cables and a weight',set:{F1:60,a1:30,F2:60,a2:150,F3:60,a3:270},b:'<p>The most common statics question of all: a weight hangs from two cables. Each cable can only <b>pull</b>, along its own length. Draw the knot as a particle, write \\(\\sum F_x=0\\) and \\(\\sum F_y=0\\), and solve two equations for the two tensions.</p><p>For cables at angles \\(a\\) and \\(b\\) above the horizontal on either side, eliminating one tension gives a neat closed form.</p>',eq:'T_a = \\frac{W\\cos b}{\\sin(a+b)},\\qquad T_b = \\frac{W\\cos a}{\\sin(a+b)}',key:'Flatter cables carry far more than the weight itself.',co:[{k:'warn',b:'A negative tension',p:'If you solve and get a negative tension, the cable would have to push. Real cables go slack, so the assumed arrangement is impossible.'}]}],
  ex:[
   (()=>{const F=[[50,0],[80,120],[40,250]],x=F.reduce((s,[a,b])=>s+a*Math.cos(b*R),0),y=F.reduce((s,[a,b])=>s+a*Math.sin(b*R),0),r=Math.hypot(x,y),t=ang(Math.atan2(y,x)/R);
    return {h:'Three forces on a gusset',set:{F1:50,a1:0,F2:80,a2:120,F3:40,a3:250},q:'Forces of 50 N at 0°, 80 N at 120° and 40 N at 250° act at one point. Find the resultant.',steps:[
@@ -64,11 +64,14 @@ G.moments={
  out:{M1:v=>{const m=v.F1*(v.p-v.x1);return f(Math.abs(m))+' N·m '+(m>0?'anticlockwise':m<0?'clockwise':'')},d1:v=>f(Math.abs(v.x1-v.p))+' m'},
  sec:{
   0:{x:`<p>Right now ${lv('F1')} acts ${out('d1')} from the pivot, so its moment is ${out('M1')}. Drag the force or its position ${lv('x1')} and compare.</p>`},
-  3:{lad:{o:['Definition','Geometry','Components','Equilibrium','Algebra'],st:[
+  2:{fig:false},
+  3:{fig:false,lad:{o:['Definition','Geometry','Components','Equilibrium','Algebra'],st:[
     {t:'The moment is force times the perpendicular distance to its line of action:',m:'M = F\\,d',a:0,e:'This is the definition. Only the perpendicular distance counts.'},
     {t:'With the force at angle θ to the bar and applied at distance r along it:',m:'d = r\\sin\\theta',a:1,e:'Drop a perpendicular from the pivot to the line of action: a right triangle with hypotenuse r.'},
     {t:'So',m:'M = F r\\sin\\theta = (F\\sin\\theta)\\,r',a:4,e:'The same product read two ways: full force times short arm, or the perpendicular component times the full distance.'}]},co:[{k:'warn',b:'Distance along the bar is not the moment arm',p:'Unless the force is perpendicular to the bar, multiplying by the distance along the bar overestimates the moment.'}]},
-  6:{co:[{k:'tip',b:'Couples can be moved',p:'A couple has the same moment about every point, so you can slide it anywhere on a rigid body without changing its effect. A single force cannot be moved without adding a couple.'}]},
+  4:{fig:false},5:{fig:false},
+  6:{fig:false,co:[{k:'tip',b:'Couples can be moved',p:'A couple has the same moment about every point, so you can slide it anywhere on a rigid body without changing its effect. A single force cannot be moved without adding a couple.'}]},
+  8:{fig:false},
   7:{co:[{k:'stop',b:'More unknowns than equations',p:'In 2D you have only three equations. A beam on three supports has four unknown reactions: statically indeterminate. You then need deformation (see Deflection methods).'}]}},
  add:[{after:7,h:'Distributed loads',fig:false,b:'<p>Real loads are often spread out: the weight of a floor, wind on a wall, water against a dam. For equilibrium, replace a distributed load by a single force equal to its <b>total</b>, acting at the <b>centroid</b> of the load diagram.</p><ul><li>Uniform load \\(w\\) over length \\(L\\): resultant \\(wL\\) at the middle.</li><li>Triangular load rising to \\(w\\): resultant \\(wL/2\\) at \\(L/3\\) from the large end.</li></ul>',eq:'R = \\int w(x)\\,dx,\\qquad \\bar x = \\frac{\\int x\\,w(x)\\,dx}{\\int w(x)\\,dx}',key:'For reactions, a distributed load acts like one force at its centroid. For internal forces, it does not: cut first, then replace.',lad:{o:['Definition','Equilibrium','Algebra','Calculus'],st:[
    {t:'A strip dx carries a force \\(w\\,dx\\). The total force is the sum of all strips:',m:'R = \\int_0^L w\\,dx',a:3,e:'Integration is summing infinitely many small forces.'},
@@ -107,14 +110,15 @@ const ladN=(v,s)=>(v.W/2+v.Wp*s)/Math.tan(v.th*R);
 G.fbd={
  out:{Nw:v=>f(ladN(v,v.s/100),0)+' N',mu:v=>f(ladN(v,v.s/100)/(v.W+v.Wp),3)},
  sec:{
-  4:{x:`<p>Live: with the person ${lv('s')} of the way up a ladder at ${lv('th')}, the wall pushes with ${out('Nw')} and the floor must supply friction coefficient at least ${out('mu')}.</p>`,lad:{o:['Free-body diagram','Force equilibrium','Moment equilibrium','Friction law','Algebra'],st:[
+  4:{fig:false,lad:{o:['Free-body diagram','Force equilibrium','Moment equilibrium','Friction law','Algebra'],st:[
     {t:'Forces on the ladder: weight W at mid-length, person \\(W_p\\) at fraction s, floor normal \\(N_A\\) and friction \\(F_A\\), smooth-wall push \\(N_B\\).',a:0,e:'Every contact replaced by its reaction; the smooth wall can only push perpendicular to itself.'},
     {t:'Vertical forces: only the floor holds the weights up.',m:'N_A = W + W_p',a:1,e:'\\(\\sum F_y = 0\\); the smooth wall has no vertical part.'},
     {t:'Moments about the foot A remove \\(N_A\\) and \\(F_A\\):',m:'N_B L\\sin\\theta = W\\tfrac{L}{2}\\cos\\theta + W_p\\,sL\\cos\\theta',a:2,e:'Each moment arm is a horizontal or vertical distance from A.'},
     {t:'Horizontal forces: friction balances the wall push.',m:'F_A = N_B = \\left(\\tfrac{W}{2}+sW_p\\right)\\cot\\theta',a:1,e:'\\(\\sum F_x = 0\\).'},
     {t:'It does not slip while',m:'F_A \\le \\mu N_A',a:3,e:'Static friction can supply anything up to \\(\\mu N\\).'}]}},
   5:{co:[{k:'warn',b:'Climbing makes it worse',p:'As the person climbs, s grows, so \\(N_B\\) and the friction needed grow too. A ladder that is safe at the bottom rung can slip near the top.'}]},
-  3:{co:[{k:'tip',b:'Count before you calculate',p:'In 2D a body gives 3 equations. Count unknown reactions first: 3 means solvable by statics; more means indeterminate; fewer means it is a mechanism and will move.'}]}},
+  0:{fig:false},1:{fig:false},2:{fig:false},6:{fig:false},
+  3:{fig:false,co:[{k:'tip',b:'Count before you calculate',p:'In 2D a body gives 3 equations. Count unknown reactions first: 3 means solvable by statics; more means indeterminate; fewer means it is a mechanism and will move.'}]}},
  ex:[
   (()=>{const v={L:5,th:60,W:200,Wp:700},Nb=ladN(v,.75),mu=Nb/900;return {h:'Is the ladder safe?',set:{L:5,th:60,W:200,Wp:700,s:75,mu:0.3},q:'A 5 m, 200 N ladder leans at 60° against a smooth wall. A 700 N person stands three quarters of the way up. The floor has μ = 0.3. Does it slip?',steps:[
     {s:'Floor normal: \\(N_A = 200 + 700 = 900\\) N.',w:Y('Why does the floor carry all the weight?',['The smooth wall cannot push vertically','The wall is too far away','Friction carries the rest'],0,'A smooth surface reacts only perpendicular to itself.')},
@@ -152,8 +156,9 @@ G.friction={
     {t:'If the block is still, friction balances the pull:',m:'f = W\\sin\\theta',a:1,e:'\\(\\sum F = 0\\) along the slope.'},
     {t:'Static friction cannot exceed its limit:',m:'W\\sin\\theta \\le \\mu_s W\\cos\\theta',a:2,e:'\\(f \\le \\mu_s N\\).'},
     {t:'So the block holds as long as',m:'\\tan\\theta \\le \\mu_s',a:3,e:'Divide by \\(W\\cos\\theta\\). The weight and the area cancel.'}]}},
-  5:{x:`<p>For this block: to start it moving up needs ${out('up')}; to stop it sliding down needs ${out('hold')}.</p>`,co:[{k:'warn',b:'Which way does friction point?',p:'Friction opposes the motion that <i>would</i> happen. Decide the impending direction first, then draw friction against it. Getting this backwards is the most common error in friction problems.'}]},
-  3:{co:[{k:'tip',b:'Static first, kinetic only if it moves',p:'Always test whether the block moves using μs. Only once you know it slides do you switch to μk to find the acceleration.'}]}},
+  5:{fig:false,co:[{k:'warn',b:'Which way does friction point?',p:'Friction opposes the motion that <i>would</i> happen. Decide the impending direction first, then draw friction against it. Getting this backwards is the most common error in friction problems.'}]},
+  0:{fig:false},1:{fig:false},4:{fig:false},6:{fig:false},
+  3:{fig:false,co:[{k:'tip',b:'Static first, kinetic only if it moves',p:'Always test whether the block moves using μs. Only once you know it slides do you switch to μk to find the acceleration.'}]}},
  add:[{after:6,h:'Belts, ropes and the capstan',fig:false,b:'<p>Wrap a rope around a post and friction builds up along the whole contact. Each small arc dθ adds friction in proportion to the local normal force, which itself grows with the tension. The result is exponential: a sailor holding a few hundred newtons can stop a ship.</p>',eq:'\\frac{T_2}{T_1} = e^{\\mu\\beta}',key:'Every extra half-turn multiplies the holding power by \\(e^{\\mu\\pi}\\): about 2.6 for μ = 0.3.',lad:{o:['Equilibrium','Friction law','Calculus','Geometry'],st:[
    {t:'On an element dθ, the tension changes from T to T + dT. Radially, the two tensions press the rope on the post:',m:'dN = T\\,d\\theta',a:0,e:'Resolving the two nearly opposite tensions towards the centre.'},
    {t:'Tangentially, the tension difference is carried by friction:',m:'dT = \\mu\\,dN = \\mu T\\,d\\theta',a:1,e:'Limiting friction on the element.'},
@@ -188,14 +193,15 @@ G.friction={
 /* ================= Trusses ================= */
 G.truss={
  sec:{
-  3:{lad:{o:['Equilibrium of the joint','Geometry','Sign convention','Algebra'],st:[
+  0:{fig:false},1:{fig:false},
+  3:{fig:false,lad:{o:['Equilibrium of the joint','Geometry','Sign convention','Algebra'],st:[
     {t:'At a support joint of a symmetric triangular truss: reaction R = P/2 up, top member at angle α to the horizontal, bottom chord horizontal. Assume both members in tension (pulling away from the joint).',a:2,e:'Assuming tension everywhere means a negative answer automatically signals compression.'},
     {t:'Vertical balance:',m:'F_{AC}\\sin\\alpha + R = 0 \\;\\Rightarrow\\; F_{AC} = -\\frac{R}{\\sin\\alpha}',a:0,e:'Only the sloping member and the reaction have vertical parts.'},
     {t:'Horizontal balance:',m:'F_{AB} + F_{AC}\\cos\\alpha = 0 \\;\\Rightarrow\\; F_{AB} = R\\cot\\alpha',a:0,e:'The bottom chord must cancel the horizontal part of the sloping member.'},
     {t:'With \\(\\tan\\alpha = h/(L/2)\\): a shallow truss (small h) has small α, so both forces blow up.',a:1,e:'cot α grows without bound as the truss flattens.'}]},co:[{k:'tip',b:'Start where two unknowns meet',p:'A joint gives only two equations. Begin at a support joint with two members and work inwards, joint by joint.'}]},
-  4:{co:[{k:'tip',b:'Spotting zero-force members',p:'At an unloaded joint with two non-collinear members, both carry zero. At an unloaded joint with three members, two of them collinear, the third carries zero.'}]},
+  4:{fig:false,co:[{k:'tip',b:'Spotting zero-force members',p:'At an unloaded joint with two non-collinear members, both carry zero. At an unloaded joint with three members, two of them collinear, the third carries zero.'}]},
   5:{x:`<p>Watch the readouts as you change the depth ${lv('h')}: halve it and the chord forces roughly double.</p>`},
-  6:{co:[{k:'tip',b:'Method of sections in one line',p:'Cut through at most three members whose forces you do not know, then take moments about the point where two of them meet. The third drops out alone.'}]}},
+  6:{fig:false,co:[{k:'tip',b:'Method of sections in one line',p:'Cut through at most three members whose forces you do not know, then take moments about the point where two of them meet. The third drops out alone.'}]}},
  ex:[
   {h:'A roof truss support joint',q:'A symmetric triangular roof truss spans 8 m with a rise of 2 m and carries 30 kN at its apex. Find the forces in the rafter and the tie at a support.',steps:[
     {s:'Reactions: by symmetry each support carries 15 kN up.',w:Y('Why is the load shared equally?',['The truss and the load are symmetric','Pins always share equally','Because it is a triangle'],0,'Moments about either support give 15 kN at each.')},
@@ -226,14 +232,15 @@ G.truss={
 /* ================= Frames & machines ================= */
 G.frames={
  sec:{
-  1:{co:[{k:'tip',b:'Two-force members first',p:'Find every member loaded only at two pins. Its force lies along the pin-to-pin line, which removes one unknown per member before you start.'}]},
+  0:{fig:false},2:{fig:false},5:{fig:false},
+  1:{fig:false,co:[{k:'tip',b:'Two-force members first',p:'Find every member loaded only at two pins. Its force lies along the pin-to-pin line, which removes one unknown per member before you start.'}]},
   3:{lad:{o:['Free-body diagram','Moment equilibrium','Force equilibrium','Geometry'],st:[
     {t:'Isolate the horizontal beam: pin A at the wall, strut force S along the strut at angle φ, load P at the tip, distance L from A.',a:0,e:'The strut is a two-force member, so its force direction is known.'},
     {t:'Moments about A:',m:'S\\sin\\phi\\;c = P\\,a',a:1,e:'Only the strut and the load have moments about A; c is where the strut attaches, a where the load acts.'},
     {t:'So',m:'S = \\frac{P\\,a}{c\\sin\\phi}',a:3,e:'A steeper strut (larger φ) or an attachment further out (larger c) reduces the strut force.'},
     {t:'Then the pin at A:',m:'A_x = S\\cos\\phi,\\qquad A_y = P - S\\sin\\phi',a:2,e:'Force balance on the beam. A negative \\(A_y\\) means the pin pulls down.'}]}},
   4:{x:`<p>Try it: raise the strut's wall point ${lv('hD')} and watch the strut force fall.</p>`},
-  6:{co:[{k:'warn',b:'Mechanical advantage is not free',p:'A machine that multiplies force divides distance by the same ratio. Work in equals work out (minus friction).'}]}},
+  6:{fig:false,co:[{k:'warn',b:'Mechanical advantage is not free',p:'A machine that multiplies force divides distance by the same ratio. Work in equals work out (minus friction).'}]}},
  ex:[
   (()=>{const phi=Math.atan(1.5/2.1),S=10*3/(2.1*Math.sin(phi));return {h:'Wall bracket',set:{L:3,a:100,c:70,hD:1.5,P:10},q:'A 3 m horizontal beam is pinned to a wall at A. A strut from a point 1.5 m below A meets the beam 2.1 m out. A 10 kN load hangs at the tip. Find the strut force.',steps:[
     {s:`Strut angle: \\(\\tan\\phi = 1.5/2.1\\), \\(\\phi = ${f(phi/R,1)}^\\circ\\).`,w:Y('Why is the strut force along the strut?',['It is a two-force member','Struts are always at 45°','The wall pushes that way'],0,'Pinned at both ends with no load between: force along the pin line.')},
@@ -259,16 +266,17 @@ G.frames={
 /* ================= Centroid & moment of inertia ================= */
 G.section={
  sec:{
-  2:{lad:{o:['Definition','Integration','Algebra','Geometry'],st:[
+  0:{fig:false},5:{fig:false},6:{fig:false},
+  2:{fig:false,lad:{o:['Definition','Integration','Algebra','Geometry'],st:[
     {t:'Second moment of area about the centroidal axis:',m:'I = \\int_A y^2\\,dA',a:0,e:'Each bit of area weighted by the square of its distance from the axis.'},
     {t:'For a rectangle b × h, take strips of width b and height dy:',m:'I = \\int_{-h/2}^{h/2} y^2\\,b\\,dy',a:1,e:'\\(dA = b\\,dy\\).'},
     {t:'Integrate:',m:'I = b\\left[\\tfrac{y^3}{3}\\right]_{-h/2}^{h/2} = \\frac{bh^3}{12}',a:2,e:'\\(2\\times(h/2)^3/3 = h^3/12\\).'}]}},
-  3:{lad:{o:['Definition','Algebra','Centroid property','Geometry'],st:[
+  3:{fig:false,lad:{o:['Definition','Algebra','Centroid property','Geometry'],st:[
     {t:'Measure y from the centroid and shift the axis a distance d:',m:'I_{axis} = \\int (y+d)^2\\,dA',a:0,e:'Every point is now d further from the new axis.'},
     {t:'Expand:',m:'= \\int y^2 dA + 2d\\int y\\,dA + d^2\\int dA',a:1,e:'Ordinary algebra inside the integral.'},
     {t:'The middle term vanishes because y is measured from the centroid:',m:'I_{axis} = I_c + A d^2',a:2,e:'\\(\\int y\\,dA = 0\\) about a centroidal axis: that is what the centroid is.'}]},co:[{k:'warn',b:'Only from the centroid',p:'\\(I = I_c + Ad^2\\) shifts <i>from the centroidal axis</i>. Shifting between two non-centroidal axes needs two steps.'}]},
   4:{x:`<p>Try it: with flange width ${lv('B')} and depth ${lv('H')}, compare how much I changes for a 10% change in each.</p>`},
-  1:{co:[{k:'tip',b:'Use a table',p:'Columns: part, A, ȳ, Aȳ, I_c, d, Ad². Sum the columns. It is the single most reliable way to do composite sections in an exam.'}]}},
+  1:{fig:false,co:[{k:'tip',b:'Use a table',p:'Columns: part, A, ȳ, Aȳ, I_c, d, Ad². Sum the columns. It is the single most reliable way to do composite sections in an exam.'}]}},
  ex:[
   (()=>{const p=[[150*20,140,150*20**3/12],[20*130,65,20*130**3/12]],A=p.reduce((s,x)=>s+x[0],0),yb=p.reduce((s,x)=>s+x[0]*x[1],0)/A,I=p.reduce((s,x)=>s+x[2]+x[0]*(x[1]-yb)**2,0);
    return {h:'Centroid and I of a T',set:{sh:'T',B:150,H:150,tf:20,tw:20},q:'A T-section has a 150 × 20 mm flange on a 20 × 130 mm web. Find its centroid and its second moment of area about the centroidal axis.',steps:[
@@ -306,8 +314,9 @@ G.virtual={
     {t:'Give θ a small virtual change δθ:',m:'\\delta y_B = L\\cos\\theta\\,\\delta\\theta,\\qquad \\delta x_C = -2L\\sin\\theta\\,\\delta\\theta',a:2,e:'Differentiate each coordinate.'},
     {t:'Total virtual work is zero in equilibrium:',m:'-P\\,\\delta y_B - Q\\,\\delta x_C = 0',a:0,e:'P acts down (opposite to +y), Q acts in −x.'},
     {t:'Substitute and cancel δθ:',m:'Q = \\frac{P\\cos\\theta}{2\\sin\\theta} = \\frac{P}{2\\tan\\theta}',a:3,e:'One equation, no reactions needed.'}]},x:`<p>Live: at θ = ${lv('th')} with P = ${lv('P')}, it takes Q = ${out('Q')}.</p>`},
-  3:{co:[{k:'tip',b:'Why reactions vanish',p:'A smooth support does no work because it moves only perpendicular to its own reaction. Only active forces appear in the equation.'}]},
-  6:{co:[{k:'warn',b:'Near-flat linkages',p:'As θ → 0, Q → ∞ in the formula. Toggle clamps exploit this, but small manufacturing errors then cause huge forces.'}]}},
+  0:{fig:false},1:{fig:false},4:{fig:false},5:{fig:false},
+  3:{fig:false,co:[{k:'tip',b:'Why reactions vanish',p:'A smooth support does no work because it moves only perpendicular to its own reaction. Only active forces appear in the equation.'}]},
+  6:{fig:false,co:[{k:'warn',b:'Near-flat linkages',p:'As θ → 0, Q → ∞ in the formula. Toggle clamps exploit this, but small manufacturing errors then cause huge forces.'}]}},
  ex:[
   (()=>{const Q=500/(2*Math.tan(40*R));return {h:'Holding the linkage',set:{th:40,P:500,L:1},q:'Two 1 m bars form a linkage at θ = 40°. A 500 N load acts down at the middle pin. What horizontal force at the slider holds it?',steps:[
     {s:'Coordinates: \\(y_B = \\sin\\theta\\), \\(x_C = 2\\cos\\theta\\) (L = 1 m).',w:Y('Why write positions first?',['Virtual displacements are their derivatives','The forces are unknown','To find the reactions'],0,'Geometry first, then differentiate.')},
@@ -336,7 +345,8 @@ const kR=v=>{const vx=v.v0*Math.cos(v.ang*R),vy=v.v0*Math.sin(v.ang*R),T=(vy+Mat
 G.kinematics={
  out:{R:v=>f(kR(v).R,1)+' m',H:v=>f(kR(v).H,1)+' m'},
  sec:{
-  1:{lad:{o:['Definition','Calculus','Algebra','Substitution'],st:[
+  0:{fig:false},2:{fig:false},6:{fig:false},
+  1:{fig:false,lad:{o:['Definition','Calculus','Algebra','Substitution'],st:[
     {t:'Constant acceleration means',m:'\\frac{dv}{dt} = a \\;\\Rightarrow\\; v = u + at',a:1,e:'Integrate once with \\(v(0)=u\\).'},
     {t:'Velocity is the rate of change of position:',m:'\\frac{ds}{dt} = u + at \\;\\Rightarrow\\; s = ut + \\tfrac12at^2',a:1,e:'Integrate again with \\(s(0)=0\\).'},
     {t:'Eliminate t between the two:',m:'v^2 = u^2 + 2as',a:3,e:'Substitute \\(t = (v-u)/a\\) into the second equation.'}]},co:[{k:'warn',b:'Only for constant acceleration',p:'These three equations fail the moment a changes, for example with air drag or a spring. Then integrate a(t) directly.'}]},
@@ -344,7 +354,7 @@ G.kinematics={
     {t:'Time to land back at launch height: \\(y = v_0\\sin\\theta\\,t - \\tfrac12gt^2 = 0\\):',m:'T = \\frac{2v_0\\sin\\theta}{g}',a:0,e:'The non-zero root of the quadratic.'},
     {t:'Range is horizontal speed times flight time:',m:'R = v_0\\cos\\theta\\cdot T = \\frac{2v_0^2\\sin\\theta\\cos\\theta}{g}',a:1,e:'Horizontal velocity is constant.'},
     {t:'Use \\(2\\sin\\theta\\cos\\theta = \\sin2\\theta\\):',m:'R = \\frac{v_0^2\\sin2\\theta}{g}',a:2,e:'Maximum at 45°, and complementary angles (30° and 60°) give the same range.'}]}},
-  5:{co:[{k:'tip',b:'Curvature from n–t components',p:'At the top of a trajectory the velocity is horizontal and all of g is normal, so \\(\\rho = v_x^2/g\\).'}]}},
+  5:{fig:false,co:[{k:'tip',b:'Curvature from n–t components',p:'At the top of a trajectory the velocity is horizontal and all of g is normal, so \\(\\rho = v_x^2/g\\).'}]}},
  ex:[
   (()=>{const v=20,R0=v*v/9.81,H=v*v*0.5/(2*9.81),T=2*v*Math.sin(45*R)/9.81;return {h:'A 45° throw',set:{v0:20,ang:45,h0:0},q:'A ball leaves the ground at 20 m/s and 45°. Find its range, maximum height and flight time.',steps:[
     {s:'Components: \\(v_x = v_y = 20\\cos45^\\circ = 14.14\\) m/s.',w:Y('Why split the motion?',['Horizontal and vertical motions are independent','Gravity acts at 45°','To get smaller numbers'],0,'Gravity acts only vertically, so x and y can be treated separately.')},
@@ -373,13 +383,14 @@ G.kinematics={
 G.energy={
  out:{E:v=>f(0.5*v.k*v.x*v.x,2)+' J',v:v=>f(Math.sqrt(v.k*v.x*v.x/v.m),2)+' m/s'},
  sec:{
-  1:{lad:{o:['Newton\'s 2nd law','Calculus','Definition','Algebra'],st:[
+  0:{fig:false},4:{fig:false},5:{fig:false},
+  1:{fig:false,lad:{o:['Newton\'s 2nd law','Calculus','Definition','Algebra'],st:[
     {t:'Start from Newton\'s second law along the path:',m:'F = m\\frac{dv}{dt}',a:0,e:'Only the tangential force changes speed.'},
     {t:'Use the chain rule to swap time for distance:',m:'\\frac{dv}{dt} = \\frac{dv}{ds}\\frac{ds}{dt} = v\\frac{dv}{ds}',a:1,e:'The speed is ds/dt.'},
     {t:'Integrate along the path:',m:'\\int F\\,ds = \\int m v\\,dv = \\tfrac12mv_2^2 - \\tfrac12mv_1^2',a:3,e:'Left side is the work; right side is the change in kinetic energy.'}]}},
   2:{x:`<p>Live: a spring with \\(k\\) = ${lv('k')} compressed ${lv('x')} stores ${out('E')}. Released into a ${lv('m')} block on a smooth floor, that becomes ${out('v')}.</p>`},
-  3:{co:[{k:'tip',b:'An energy ledger',p:'Write: energy at start + work by non-conservative forces = energy at end. Friction work is always negative and turns into heat.'}]},
-  6:{lad:{o:['Newton\'s 2nd law','Calculus','Definition'],st:[
+  3:{fig:false,co:[{k:'tip',b:'An energy ledger',p:'Write: energy at start + work by non-conservative forces = energy at end. Friction work is always negative and turns into heat.'}]},
+  6:{fig:false,lad:{o:['Newton\'s 2nd law','Calculus','Definition'],st:[
     {t:'Newton\'s second law in rate form:',m:'F = \\frac{d(mv)}{dt}',a:0,e:'Force is the rate of change of momentum.'},
     {t:'Integrate over the time the force acts:',m:'\\int_{t_1}^{t_2}F\\,dt = mv_2 - mv_1',a:1,e:'The left side is the impulse.'},
     {t:'For a short, large force the average force is impulse over time:',m:'\\bar F = \\frac{m\\,\\Delta v}{\\Delta t}',a:2,e:'Halve the contact time and you double the force: why helmets crush and cars crumple.'}]}}},

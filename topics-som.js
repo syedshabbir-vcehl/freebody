@@ -187,7 +187,7 @@ draw(v){
   if(v.T>0.05)g+=arc(x1+ex+16,cy,Rp*0.9,-70,70,'var(--red)',3)+`<text class="k" x="${x1+ex+16}" y="${cy-Rp-8}" text-anchor="middle">T</text>`;
   g+=`<text class="k" x="44" y="22">twist at free end θ = ${fmt(th/D2R)}°</text>`;
   s.innerHTML=g;
-  const s2=$('#to2'),W2=s2.clientWidth,H2=s2.clientHeight,cx=W2/2,cy2=H2/2+8,Rs=Math.min(W2,H2)*0.34;
+  const s2=$('#to2'),W2=s2.clientWidth,H2=s2.clientHeight,cx=W2/2,cy2=H2/2+16,Rs=Math.min(W2,H2)*0.29;
   let q=`<circle cx="${cx}" cy="${cy2}" r="${Rs}" style="fill:var(--blue);fill-opacity:.18;stroke:var(--ink);stroke-width:2"/>`;
   if(v.ri>0.01)q+=`<circle cx="${cx}" cy="${cy2}" r="${Rs*v.ri}" style="fill:var(--bg);stroke:var(--ink);stroke-width:1.5"/>`;
   if(v.T>0.05)for(let k=0;k<8;k++){const a=k*Math.PI/4;for(let j=1;j<=4;j++){const r=Rs*(v.ri+(1-v.ri)*j/4*0.92);if(r<Rs*v.ri+2)continue;const px=cx+r*Math.cos(a),py=cy2-r*Math.sin(a),tx=-Math.sin(a),ty=-Math.cos(a),L=Rs*0.26*r/Rs;q+=arrow(px-tx*L/2,py-ty*L/2,px+tx*L/2,py+ty*L/2,'var(--blue)',2,7)}}
@@ -239,13 +239,13 @@ draw(v){
   const k=Math.min((pw2-80)/span,(ph2-80)/Math.max(2*R,1e-6)),mx=(lo+hi)/2,cxm=ox+pw2/2,cym=oy+ph2/2+10,S=z=>cxm+(z-mx)*k,T=z=>cym+z*k;
   g+=(wide?`<line x1="${pw}" x2="${pw}" y1="14" y2="${H-14}" class="gl"/>`:`<line x1="14" x2="${W-14}" y1="${ph}" y2="${ph}" class="gl"/>`)+`<text x="${ox+16}" y="${oy+24}" class="k">Mohr's circle</text>`;
   g+=arrow(ox+16,cym,ox+pw2-14,cym,'var(--mut)',1.2,8)+`<text x="${ox+pw2-16}" y="${cym-12}" text-anchor="end">σ</text>`;
-  const s0=S(0);g+=arrow(s0,oy+34,s0,oy+ph2-10,'var(--mut)',1.2,8)+`<text x="${s0+8}" y="${oy+ph2-14}">τ (+ down)</text>`;
+  const s0=S(0);g+=arrow(s0,oy+34,s0,oy+ph2-10,'var(--mut)',1.2,8)+`<text x="${s0-8}" y="${oy+ph2-14}" text-anchor="end">τ (+ down)</text>`;
   g+=`<circle cx="${S(C).toFixed(1)}" cy="${cym}" r="${(R*k).toFixed(1)}" style="fill:var(--blue);fill-opacity:.07;stroke:var(--ink);stroke-width:2"/>`;
   const Xp=[S(sx),T(t)],Yp=[S(sy),T(-t)],X2=[S(sxp),T(txp)],Y2=[S(syp),T(-txp)];
   if(R>1e-6&&Math.abs(v.th)>0.2){const a0=Math.atan2(-(Xp[1]-cym),Xp[0]-S(C))/D2R;g+=arc(S(C),cym,Math.min(R*k*0.35,40),a0,a0+2*v.th,'var(--amber)',2)}
   g+=`<line x1="${Xp[0].toFixed(1)}" y1="${Xp[1].toFixed(1)}" x2="${Yp[0].toFixed(1)}" y2="${Yp[1].toFixed(1)}" style="stroke:var(--mut);stroke-width:1.5"/><line x1="${X2[0].toFixed(1)}" y1="${X2[1].toFixed(1)}" x2="${Y2[0].toFixed(1)}" y2="${Y2[1].toFixed(1)}" style="stroke:var(--amber);stroke-width:2.5"/>`;
   const dot=(p,c,lab,r=5,below)=>{const dx=below?0:p[0]-S(C),dy=below?1:p[1]-cym,L=Math.hypot(dx,dy)||1;return `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${r}" style="fill:${c};stroke:var(--bg);stroke-width:2"/>`+(lab?`<text class="k" x="${(p[0]+dx/L*18).toFixed(1)}" y="${(p[1]+dy/L*18+5).toFixed(1)}" text-anchor="middle">${lab}</text>`:'')};
-  if(R>1e-6){g+=dot([S(C+R),cym],'var(--blue)','σ₁',5,1)+dot([S(C-R),cym],'var(--blue)','σ₂',5,1)+dot([S(C),T(-R)],'var(--mut)','τmax',4)+dot([S(C),T(R)],'var(--mut)','',4)}
+  if(R>1e-6){g+=dot([S(C+R),cym],'var(--blue)','σ₁',5,1)+dot([S(C-R),cym],'var(--blue)','σ₂',5,1)+dot([S(C),T(-R)],'var(--mut)','',4)+`<text x="${S(C)-10}" y="${T(-R)+4}" text-anchor="end" style="fill:var(--mut);font-size:12px">τmax</text>`+dot([S(C),T(R)],'var(--mut)','',4)}
   g+=dot([S(C),cym],'var(--ink)','',3.5)+dot(Xp,'var(--ink)','X')+dot(Yp,'var(--ink)','Y')+dot(X2,'var(--amber)','x′',6)+dot(Y2,'var(--amber)','y′',6);
   s.innerHTML=g;
   return{ro:[['Principal σ₁',fmt(C+R),'MPa',1],['Principal σ₂',fmt(C-R),'MPa'],['Max shear τmax',fmt(R),'MPa'],['Principal angle θp',fmt(tp),'°'],['Centre C',fmt(C),'MPa'],['On rotated face: σx′',fmt(sxp),'MPa'],['σy′',fmt(syp),'MPa'],['τx′y′',fmt(txp),'MPa']]}

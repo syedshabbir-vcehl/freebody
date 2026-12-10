@@ -27,21 +27,23 @@ fig:()=>fig('fv',400)+`<p class="cap">Blue F₁, red F₂, dark F₃, amber the 
 draw(v){
   const s=$('#fv'),W=s.clientWidth,H=s.clientHeight,wide=W>=560,cols=['var(--blue)','var(--red)','var(--ink)'];
   const F=[1,2,3].map(i=>{const f=v['F'+i],a=v['a'+i]*D2R;return{f,x:f*Math.cos(a),y:f*Math.sin(a)}});
-  const Rx=F.reduce((s,p)=>s+p.x,0),Ry=F.reduce((s,p)=>s+p.y,0),R=Math.hypot(Rx,Ry);let th=Math.atan2(Ry,Rx)/D2R;if(th<0)th+=360;
-  const pw=wide?W/2:W,ph=wide?H:H/2;let g='';
+  let Rx=F.reduce((s,p)=>s+p.x,0),Ry=F.reduce((s,p)=>s+p.y,0);const tol=0.002*F.reduce((s,p)=>s+p.f,0)+0.05;if(Math.abs(Rx)<tol)Rx=0;if(Math.abs(Ry)<tol)Ry=0;const R=Math.hypot(Rx,Ry);let th=Math.atan2(Ry,Rx)/D2R;if(th<0)th+=360;
+  const pw=wide?W/2:W,ph=wide?H:H/2,one=F.filter(p=>p.f>=0.01).length===1;let g='';
   const c1x=pw/2,c1y=ph/2+12,k1=(Math.min(pw,ph)/2-38)/Math.max(...F.map(p=>p.f),R,1);
   g+=`<text x="16" y="24" class="k">Forces at a point</text><line x1="20" x2="${pw-20}" y1="${c1y}" y2="${c1y}" class="gl z"/><line x1="${c1x}" x2="${c1x}" y1="36" y2="${ph-12}" class="gl z"/><text x="${pw-22}" y="${c1y-6}" text-anchor="end">x</text><text x="${c1x+6}" y="48">y</text>`;
-  F.forEach((p,i)=>{if(p.f<0.01)return;const x2=c1x+p.x*k1,y2=c1y-p.y*k1;g+=`<line x1="${c1x}" y1="${c1y}" x2="${x2.toFixed(1)}" y2="${c1y}" style="stroke:${cols[i]};stroke-width:1;stroke-dasharray:3 4;opacity:.6"/><line x1="${x2.toFixed(1)}" y1="${c1y}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" style="stroke:${cols[i]};stroke-width:1;stroke-dasharray:3 4;opacity:.6"/>`+arrow(c1x,c1y,x2,y2,cols[i],2.5)+tip(c1x,c1y,x2,y2,`F${sub[i+1]}`)});
-  if(R>0.01){const x2=c1x+Rx*k1,y2=c1y-Ry*k1;g+=arrow(c1x,c1y,x2,y2,'var(--amber)',4.5,13)+tip(c1x,c1y,x2,y2,'R')}
+  F.forEach((p,i)=>{if(p.f<0.01)return;const x2=c1x+p.x*k1,y2=c1y-p.y*k1;g+=`<line x1="${c1x}" y1="${c1y}" x2="${x2.toFixed(1)}" y2="${c1y}" style="stroke:${cols[i]};stroke-width:1;stroke-dasharray:3 4;opacity:.6"/><line x1="${x2.toFixed(1)}" y1="${c1y}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" style="stroke:${cols[i]};stroke-width:1;stroke-dasharray:3 4;opacity:.6"/>`+arrow(c1x,c1y,x2,y2,cols[i],2.5)+tip(c1x,c1y,x2,y2,`F${sub[i+1]}`+(one?' = R':''))});
+  if(R>0.01){const x2=c1x+Rx*k1,y2=c1y-Ry*k1;g+=arrow(c1x,c1y,x2,y2,'var(--amber)',4.5,13)+(one?'':tip(c1x,c1y,x2,y2,'R'))}
   g+=`<circle cx="${c1x}" cy="${c1y}" r="4" style="fill:var(--ink)"/>`;
   const ox=wide?pw:0,oy=wide?0:ph,pts=[[0,0]];F.forEach(p=>{const l=pts[pts.length-1];pts.push([l[0]+p.x,l[1]+p.y])});
   const X=pts.map(p=>p[0]),Y=pts.map(p=>p[1]),bx0=Math.min(...X),bx1=Math.max(...X),by0=Math.min(...Y),by1=Math.max(...Y);
   const k2=Math.min((pw-90)/Math.max(bx1-bx0,1e-6),(ph-90)/Math.max(by1-by0,1e-6),k1*1.6),mxp=(bx0+bx1)/2,myp=(by0+by1)/2,cx2=ox+pw/2,cy2=oy+ph/2+12;
   const P=p=>[cx2+(p[0]-mxp)*k2,cy2-(p[1]-myp)*k2];
   g+=(wide?`<line x1="${pw}" x2="${pw}" y1="14" y2="${H-14}" class="gl"/>`:`<line x1="14" x2="${W-14}" y1="${ph}" y2="${ph}" class="gl"/>`)+`<text x="${ox+16}" y="${oy+24}" class="k">Force polygon (head to tail)</text>`;
-  F.forEach((p,i)=>{if(p.f<0.01)return;const a=P(pts[i]),b=P(pts[i+1]),L=Math.hypot(b[0]-a[0],b[1]-a[1])||1,nx=(b[1]-a[1])/L,ny=-(b[0]-a[0])/L;g+=arrow(a[0],a[1],b[0],b[1],cols[i],2.5)+`<text class="k" x="${((a[0]+b[0])/2+nx*16).toFixed(1)}" y="${((a[1]+b[1])/2+ny*16+5).toFixed(1)}" text-anchor="middle">F${sub[i+1]}</text>`});
+  const SP=pts.map(P),gc=[SP.reduce((s,q)=>s+q[0],0)/SP.length,SP.reduce((s,q)=>s+q[1],0)/SP.length];
+  const lab=(a,b,txt,sg)=>{const L=Math.hypot(b[0]-a[0],b[1]-a[1])||1;let nx=(b[1]-a[1])/L,ny=-(b[0]-a[0])/L;const mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2,d=nx*(mx-gc[0])+ny*(my-gc[1]);if(Math.abs(d)>3){if(d<0){nx=-nx;ny=-ny}}else if(sg<0){nx=-nx;ny=-ny}return `<text class="k" x="${(mx+nx*16).toFixed(1)}" y="${(my+ny*16+5).toFixed(1)}" text-anchor="middle">${txt}</text>`};
+  F.forEach((p,i)=>{if(p.f<0.01)return;const a=P(pts[i]),b=P(pts[i+1]);g+=arrow(a[0],a[1],b[0],b[1],cols[i],2.5)+lab(a,b,`F${sub[i+1]}`,1)});
   const a0=P(pts[0]),a3=P(pts[3]);
-  if(R>0.5)g+=arrow(a0[0],a0[1],a3[0],a3[1],'var(--amber)',4.5,13)+`<text class="k" x="${((a0[0]+a3[0])/2).toFixed(1)}" y="${((a0[1]+a3[1])/2-10).toFixed(1)}" text-anchor="middle">R</text>`;
+  if(R>0.5)g+=arrow(a0[0],a0[1],a3[0],a3[1],'var(--amber)',4.5,13)+lab(a0,a3,'R',-1);
   else g+=`<text class="k" x="${cx2}" y="${oy+ph-16}" text-anchor="middle">Polygon closes: R = 0</text>`;
   g+=`<circle cx="${a0[0].toFixed(1)}" cy="${a0[1].toFixed(1)}" r="4" style="fill:var(--ink)"/>`;
   s.innerHTML=g;
@@ -63,7 +65,7 @@ function paintMoments(){
     g+=`<line x1="${(p[0]-dx*900).toFixed(1)}" y1="${(p[1]-dy*900).toFixed(1)}" x2="${(p[0]+dx*900).toFixed(1)}" y2="${(p[1]+dy*900).toFixed(1)}" style="stroke:var(--blue);stroke-width:1;stroke-dasharray:4 6;opacity:.55"/>`;
     const t=(px-p[0])*dx+(cy-p[1])*dy,fx=p[0]+dx*t,fy=p[1]+dy*t,dd=Math.hypot(fx-px,fy-cy);
     if(dd>6){g+=`<line x1="${px}" y1="${cy}" x2="${fx.toFixed(1)}" y2="${fy.toFixed(1)}" style="stroke:var(--amber);stroke-width:2;stroke-dasharray:6 4"/><text class="k" x="${((px+fx)/2+8).toFixed(1)}" y="${((cy+fy)/2-8).toFixed(1)}" style="fill:var(--amber)">d = ${fmt(Math.abs(d.arm))} m</text>`}
-    g+=arrow(t0[0],t0[1],p[0],p[1],'var(--blue)',3.5,12)+`<text class="k" x="${(t0[0]+8).toFixed(1)}" y="${(t0[1]-6).toFixed(1)}">F₂ = ${fmt(v.F2)} N</text>`}
+    g+=arrow(t0[0],t0[1],p[0],p[1],'var(--blue)',3.5,12)+`<text class="k" x="${(t0[0]+(t0[0]>W-110?-8:8)).toFixed(1)}" y="${(t0[1]-6).toFixed(1)}" text-anchor="${t0[0]>W-110?'end':'start'}">F₂ = ${fmt(v.F2)} N</text>`}
   const Mm=Math.max(Math.abs(M1),Math.abs(M2),1);
   [[M1,'var(--red)',30],[M2,'var(--blue)',44]].forEach(([M,c,r])=>{if(Math.abs(M)<0.05)return;const sw=30+110*Math.abs(M)/Mm;g+=M>0?arc(px,cy,r,75,75+sw,c,2.5):arc(px,cy,r,105,105-sw,c,2.5)});
   if(Ry>0.5)g+=arrow(px,cy+96,px,cy+46,'var(--amber)',3,11)+`<text class="k" x="${px+10}" y="${cy+88}">R = ${fmt(Math.hypot(Rx,Ry))} N</text>`;
@@ -187,7 +189,7 @@ draw(v){
   const pA=P(0),pD=P(3);
   g+=`<polygon points="${pA[0]},${pA[1]+9} ${pA[0]-15},${pA[1]+30} ${pA[0]+15},${pA[1]+30}" style="fill:var(--panel);stroke:var(--ink);stroke-width:1.5"/><line x1="${pA[0]-24}" x2="${pA[0]+24}" y1="${pA[1]+31}" y2="${pA[1]+31}" style="stroke:var(--ink);stroke-width:2"/>`;
   g+=`<polygon points="${pD[0]},${pD[1]+9} ${pD[0]-13},${pD[1]+24} ${pD[0]+13},${pD[1]+24}" style="fill:var(--panel);stroke:var(--ink);stroke-width:1.5"/><circle cx="${pD[0]-7}" cy="${pD[1]+28}" r="4" style="fill:none;stroke:var(--ink)"/><circle cx="${pD[0]+7}" cy="${pD[1]+28}" r="4" style="fill:none;stroke:var(--ink)"/><line x1="${pD[0]-24}" x2="${pD[0]+24}" y1="${pD[1]+33}" y2="${pD[1]+33}" style="stroke:var(--ink);stroke-width:2"/>`;
-  [[pA,x[12],'end',-8],[pD,x[13],'start',8]].forEach(([p,r,an,dx])=>{if(!(Math.abs(r)>1e-6))return;g+=r>0?arrow(p[0],p[1]+82,p[0],p[1]+40,'var(--amber)',3):arrow(p[0],p[1]+40,p[0],p[1]+82,'var(--amber)',3);g+=`<text class="k" x="${p[0]+dx}" y="${p[1]+70}" text-anchor="${an}">${fmt(Math.abs(r))} kN</text>`});
+  [[pA,x[12],'start',8],[pD,x[13],'end',-8]].forEach(([p,r,an,dx])=>{if(!(Math.abs(r)>1e-6))return;g+=r>0?arrow(p[0],p[1]+82,p[0],p[1]+40,'var(--amber)',3):arrow(p[0],p[1]+40,p[0],p[1]+82,'var(--amber)',3);g+=`<text class="k" x="${p[0]+dx}" y="${p[1]+70}" text-anchor="${an}">${fmt(Math.abs(r))} kN</text>`});
   if(v.P>0)ld.forEach(n=>{const p=P(n);if(n>=4)g+=arrow(p[0],p[1]-62,p[0],p[1]-11,'var(--ink)',3,12)+`<text class="k" x="${p[0]-8}" y="${p[1]-50}" text-anchor="end">${fmt(v.P)} kN</text>`;else g+=arrow(p[0],p[1]+11,p[0],p[1]+62,'var(--ink)',3,12)+`<text class="k" x="${p[0]+8}" y="${p[1]+58}">${fmt(v.P)} kN</text>`});
   nd.forEach((_,n)=>{const p=P(n),top=n>=4;g+=`<circle class="nd" data-n="${n}" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="9" style="fill:var(--bg);stroke:var(--ink);stroke-width:2"/><text class="k" x="${(p[0]+(n===0?-22:n===3?22:12)).toFixed(1)}" y="${(p[1]+(top?-12:n===0||n===3?-6:22)).toFixed(1)}" text-anchor="${n===0?'end':'start'}">${nm[n]}</text>`});
   s.innerHTML=g;

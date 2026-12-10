@@ -108,25 +108,31 @@ function wireLV(){view.querySelectorAll('.lv').forEach(e=>{const k=e.dataset.k,c
   const end=()=>{d=false;e.classList.remove('drag')};e.addEventListener('pointerup',end);e.addEventListener('pointercancel',end);
   e.addEventListener('keydown',ev=>{const s=ev.key==='ArrowRight'||ev.key==='ArrowUp'?1:ev.key==='ArrowLeft'||ev.key==='ArrowDown'?-1:0;if(s){ev.preventDefault();bring();setv(+vals(cur)[k]+s*Math.max(c.st,span*4)*(ev.shiftKey?5:1))}})})}
 function miniHTML(m){const ctl=(m.c||[]).map(c=>c.opts?`<span class="mpills"><span class="lab">${c.l}</span>${c.opts.map(([v,l])=>`<button class="pill" type="button" data-k="${c.k}" data-val="${v}" aria-pressed="${v==c.v}">${l}</button>`).join('')}</span>`:`<label class="mc"><span>${c.l}</span><input type="range" data-k="${c.k}" min="${c.min}" max="${c.max}" step="${c.st}" value="${c.v}" aria-label="${c.l}"><b class="mv" data-k="${c.k}"></b></label>`).join('');
-  return `<figure class="wide mini" data-m="${m.id}"><div class="fig">${ctl?`<div class="ftool">${ctl}</div>`:''}<div class="msv"><svg role="img" aria-label="${esc(m.title)}"></svg></div><div class="ro mro"></div><div class="mmsg"></div></div><figcaption><b>${m.title}${/[?!.]$/.test(m.title)?'':'.'}</b> ${m.cap||''}</figcaption>${m.task?`<p class="task">${m.task}</p>`:''}</figure>`}
+  const act=m.act?`<span class="mact">${Object.entries(m.act).map(([k,a],i)=>`${a.br?'<span class="mbr"></span>':''}<button class="btn sm${(Object.values(m.act).some(x=>x.pri)?a.pri:!i)?' pri':''}" type="button" data-act="${k}">${a.l}</button>`).join('')}</span>`:'';
+  return `<figure class="wide mini${m.drag?' mdrag':''}" data-m="${m.id}"><div class="fig">${m.gate?'<div class="mgate">Make your guess above, then this figure unlocks.</div>':''}${ctl?`<div class="ftool">${ctl}</div>`:''}<div class="msv"><svg role="img" aria-label="${esc(m.title)}"></svg></div><div class="ro mro"></div><div class="mmsg"></div>${act?`<div class="mactw">${act}</div>`:''}</div><figcaption><b>${m.title}${/[?!.]$/.test(m.title)?'':'.'}</b> ${m.cap||''}</figcaption>${m.task?`<p class="task">${m.task}</p>`:''}</figure>`}
 const MV={};
 function drawMini(fig){const id=fig.dataset.m,m=((FB.MINI||{})[cur&&cur.id]||[]).find(x=>x.id===id);if(!m)return;const v=MV[cur.id+':'+id];const nar=innerWidth<700,W=nar?460:900,H=(m.h||[320,420])[nar?1:0];
-  let o;try{o=m.draw({v,W,H,nar})||{}}catch(e){console.error(e);o={svg:''}}
+  const pred=!!P(cur.id).pred;fig.classList.toggle('locked',!!m.gate&&!pred);fig.querySelectorAll('.ftool input,.ftool button,.mact button').forEach(b=>b.disabled=!!m.gate&&!pred);
+  let o;try{o=m.draw({v,W,H,nar,pred})||{}}catch(e){console.error(e);o={svg:''}}
   const svg=fig.querySelector('svg');svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=o.svg||'';
   fig.querySelector('.mro').innerHTML=(o.ro||[]).map(([l,val])=>`<div><span>${l}</span><b>${val}</b></div>`).join('');
-  const mm=fig.querySelector('.mmsg');mm.innerHTML=o.msg||'';if(o.msg)math(mm);
+  fig.querySelectorAll('.mact [data-act]').forEach(b=>{if(o.on)b.classList.toggle('on',o.on.includes(b.dataset.act))});const mm=fig.querySelector('.mmsg');mm.innerHTML=o.msg||'';if(o.msg)math(mm);
   (m.c||[]).forEach(c=>{if(c.opts){fig.querySelectorAll(`.pill[data-k="${c.k}"]`).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.val==v[c.k])))}else{const b=fig.querySelector(`.mv[data-k="${c.k}"]`);if(b)b.textContent=fx2(v[c.k])+(c.u?' '+c.u:'')}})}
 const fx2=x=>{const a=Math.abs(x);return (+(+x).toFixed(a>=100?0:a>=10?1:a>=1?2:3)).toLocaleString('en-US')};
 function wireMinis(){view.querySelectorAll('figure.mini').forEach(fig=>{const id=fig.dataset.m,m=FB.MINI[cur.id].find(x=>x.id===id),key=cur.id+':'+id;MV[key]=MV[key]||Object.fromEntries((m.c||[]).map(c=>[c.k,c.v]));
   fig.addEventListener('input',e=>{const el=e.target.closest('input[data-k]');if(!el)return;MV[key][el.dataset.k]=+el.value;drawMini(fig)});
-  fig.addEventListener('click',e=>{const b=e.target.closest('.pill[data-k]');if(!b)return;const c=m.c.find(c=>c.k===b.dataset.k);MV[key][c.k]=typeof c.v==='number'?+b.dataset.val:b.dataset.val;drawMini(fig)});
+  fig.addEventListener('click',e=>{const ab=e.target.closest('[data-act]');if(ab&&m.act){const k=ab.dataset.act,a=m.act[k],vv=MV[key];if(a.f)a.f(vv);else{vv.on=vv.on||[];const i=vv.on.indexOf(k);if(i<0)vv.on.push(k);else vv.on.splice(i,1);vv.chk=0}drawMini(fig);return}const b=e.target.closest('.pill[data-k]');if(!b)return;const c=m.c.find(c=>c.k===b.dataset.k);MV[key][c.k]=typeof c.v==='number'?+b.dataset.val:b.dataset.val;drawMini(fig)});
+  if(m.drag){const svg=fig.querySelector('svg');let on=false;const pt=e=>{const q=svg.createSVGPoint();q.x=e.clientX;q.y=e.clientY;const r=q.matrixTransform(svg.getScreenCTM().inverse());return {x:r.x,y:r.y,nar:innerWidth<700}};
+    svg.addEventListener('pointerdown',e=>{if(fig.classList.contains('locked'))return;if(m.drag(MV[key],pt(e),'start')){on=true;svg.setPointerCapture(e.pointerId);e.preventDefault();drawMini(fig)}});
+    svg.addEventListener('pointermove',e=>{if(on){m.drag(MV[key],pt(e),'move');drawMini(fig)}});
+    const end=()=>{if(on){on=false;m.drag(MV[key],{},'end');drawMini(fig)}};svg.addEventListener('pointerup',end);svg.addEventListener('pointercancel',end)}
   drawMini(fig)})}
 let miniNar=innerWidth<700;window.addEventListener('resize',()=>{const n=innerWidth<700;if(n!==miniNar&&cur){miniNar=n;view.querySelectorAll('figure.mini').forEach(drawMini)}});
 function showTopic(t){
   cur=t;tw=null;active=-1;liveK=null;snaps={};const p=P(t.id),C=FB.CH[t.id]||{ch:[],ex:[],hook:''},D=(FB.DEEP&&FB.DEEP[t.id])||null;S.last=t.id;save();
   // sections: chapter text, with deep additions merged and extra sections inserted
   let secs=C.ch.map((s,j)=>Object.assign({},s,D&&D.sec&&D.sec[j]||{},{mini:((FB.MINI||{})[t.id]||[]).filter(m=>m.after===j)}));
-  if(D&&D.add)[...D.add].sort((a,b)=>b.after-a.after).forEach(a=>secs.splice(a.after+1,0,Object.assign({set:{}},a)));
+  if(D&&D.add)[...D.add].sort((a,b)=>b.after-a.after).forEach(a=>secs.splice(a.after+1,0,Object.assign({set:{}},a,{mini:((FB.MINI||{})[t.id]||[]).filter(m=>m.after==='+'+a.after)})));
   const exs=D&&D.ex?D.ex:C.ex;
   steps=[{set:{}},...secs,...exs.map(e=>({set:e.set||{}}))];
   const i=PATH.indexOf(t.id),pv=T[PATH[i-1]],nx=T[PATH[i+1]],subj=SUBJ.find(s=>s.t.some(y=>y[0]===t.id)),num=subj.t.findIndex(y=>y[0]===t.id)+1;
@@ -141,7 +147,7 @@ function showTopic(t){
   </header>
   <div class="expert keyb" style="font-weight:400"><b style="display:block;margin-bottom:4px">Refresher: the chapter in brief</b>${D&&D.sum?`<ul style="margin:0;padding-left:20px">${D.sum.map(x=>`<li>${x}</li>`).join('')}</ul>`:t.eq}<p style="margin:8px 0 0"><a href="#s${sEx}">Jump to the examples</a> · <a href="#s${sPr}">Jump to the problems</a></p></div>
   <section class="s novice" id="s0"><h2><span class="n">0</span>Try this first</h2><p>${C.hook}</p>
-   <div class="box" id="pred"><h3>Predict before you read</h3><p class="small" style="margin-bottom:8px">Commit to a guess. Wrestling with a question before the explanation makes the explanation stick better, even when the guess is wrong.</p><p class="qq">${t.predict.q}</p><div class="opts">${t.predict.o.map((o,j)=>`<button class="opt" data-i="${j}" type="button">${o}</button>`).join('')}</div><div class="fbx"></div></div></section>
+   <div class="box" id="pred"><h3>Predict before you read</h3><p class="small" style="margin-bottom:8px">Commit to a guess. Wrestling with a question before the explanation makes the explanation stick better, even when the guess is wrong.</p><p class="qq">${t.predict.q}</p><div class="opts">${t.predict.o.map((o,j)=>`<button class="opt" data-i="${j}" type="button">${o}</button>`).join('')}</div><div class="fbx"></div></div>${((FB.MINI||{})[t.id]||[]).filter(m=>m.after===-1).map(miniHTML).join('')}</section>
   ${secs.map((s,j)=>`<section class="s" id="s${j+1}" data-k="${k}"><h2><span class="n">${j+1}</span>${s.h}</h2><div class="sbody novice">${s.b}${s.x?`<div class="xtra">${s.x}</div>`:''}</div>${s.fig===false?'':`<div class="slot wide" data-s="${k}"></div>`}${(k++,'')}${s.eq?`<div class="eqb">\\[${s.eq}\\]</div>`:''}${s.key?`<p class="keyb">${s.key}</p>`:''}${(s.mini||[]).map(miniHTML).join('')}${s.lad?`<p class="small novice" style="margin-top:6px">Step through the reasoning. Before each explanation, pick the idea you think the step uses.</p>${ladHTML(s.lad)}`:''}${(s.co||[]).map(coHTML).join('')}${s.task?`<p class="task">${s.task}</p>`:''}</section>`).join('')}
   <section class="s" id="s${sMis}"><h2><span class="n">${sMis}</span>Watch out for</h2>${t.mis.map(m=>coHTML({k:'warn',b:'Common mistake',p:m})).join('')}</section>
   ${sLim?`<section class="s" id="s${sLim}"><h2><span class="n">${sLim}</span>Where it breaks down</h2><p>Every result in this chapter rests on assumptions. Knowing when they fail is what separates using a formula from understanding it.</p>${D.lim.map(c=>coHTML({k:'stop',b:c.b,p:c.p})).join('')}</section>`:''}
@@ -185,7 +191,7 @@ function wire(t,p){
   const pr=$('#pred'),q=t.predict;
   pr.querySelector('.opts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;const i=+b.dataset.i;
     pr.querySelectorAll('.opt').forEach((x,j)=>{x.disabled=true;if(j===q.a)x.classList.add('good');else if(j===i)x.classList.add('bad')});
-    pr.querySelector('.fbx').innerHTML=`<div class="fb ${i===q.a?'good':'bad'}"><b>${i===q.a?'Good instinct.':'Not quite, and that’s useful.'}</b> ${q.why}</div>`;math(pr);P(t.id).pred=1;save()});
+    pr.querySelector('.fbx').innerHTML=`<div class="fb ${i===q.a?'good':'bad'}"><b>${i===q.a?'Good instinct.':'Not quite, and that’s useful.'}</b> ${q.why}</div>`;math(pr);P(t.id).pred=1;save();view.querySelectorAll('figure.mini').forEach(drawMini)});
   const lbl=(n,m)=>m<n?(m===n-1?'Show the answer':'Show the next step'):'All steps shown';
   view.querySelectorAll('.exx').forEach(ex=>{const ol=ex.querySelector('.steps');if(!ol)return;const li=ol.children,n=li.length;
     const rv=ex.querySelector('.reveal');if(rv)rv.addEventListener('click',()=>{const m=+ol.dataset.n;if(m<n){li[m].hidden=false;ol.dataset.n=m+1}const mm=+ol.dataset.n;rv.textContent=lbl(n,mm);rv.disabled=mm>=n;rv.classList.toggle('pri',mm<n)});

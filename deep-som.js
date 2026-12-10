@@ -5,15 +5,16 @@ const G=FB.DEEP=FB.DEEP||{},{ri,pick}=FB,{f,lv,out,Y}=FB.dh,R=Math.PI/180;
 /* ================= Stress–strain ================= */
 G.tensile={
  sec:{
-  0:{co:[{k:'tip',b:'Engineering vs true stress',p:'Engineering stress divides by the original area. Once the bar necks, the real (true) stress in the neck is much higher, which is why the engineering curve appears to fall before fracture.'}]},
-  1:{lad:{o:['Definition','Material law','Algebra','Compatibility'],st:[
+  7:{fig:false},
+  0:{fig:false,co:[{k:'tip',b:'Engineering vs true stress',p:'Engineering stress divides by the original area. Once the bar necks, the real (true) stress in the neck is much higher, which is why the engineering curve appears to fall before fracture.'}]},
+  1:{fig:false,lad:{o:['Definition','Material law','Algebra','Compatibility'],st:[
     {t:'Stress is force per original area:',m:'\\sigma = \\frac{P}{A}',a:0,e:'Uniform over the cross-section of a straight bar under axial load.'},
     {t:'Strain is extension per original length:',m:'\\varepsilon = \\frac{\\delta}{L}',a:0,e:'Dimensionless; often in micro-strain (10⁻⁶).'},
     {t:'In the elastic range the two are proportional:',m:'\\sigma = E\\varepsilon',a:1,e:'Hooke\'s law; E is the slope of the initial straight line.'},
     {t:'Combine to get the extension of a bar:',m:'\\delta = \\frac{PL}{AE}',a:2,e:'The most used formula in axially loaded members. Note the parallel with a spring: \\(k = AE/L\\).'}]}},
-  2:{co:[{k:'warn',b:'Poisson is not optional',p:'Stretching a bar makes it thinner: \\(\\varepsilon_{lat} = -\\nu\\varepsilon\\). Bolted joints, press fits and strain-gauge readings all depend on it. For steel ν ≈ 0.3.'}]},
-  6:{co:[{k:'tip',b:'Two energies, two uses',p:'Resilience (area up to yield, \\(\\sigma_y^2/2E\\)) is energy you get back, so springs want it. Toughness (area to fracture) is energy absorbed before breaking, so crash structures want it.'}]},
-  8:{lad:{o:['Definition','Design rule','Algebra'],st:[
+  2:{fig:false,co:[{k:'warn',b:'Poisson is not optional',p:'Stretching a bar makes it thinner: \\(\\varepsilon_{lat} = -\\nu\\varepsilon\\). Bolted joints, press fits and strain-gauge readings all depend on it. For steel ν ≈ 0.3.'}]},
+  6:{fig:false,co:[{k:'tip',b:'Two energies, two uses',p:'Resilience (area up to yield, \\(\\sigma_y^2/2E\\)) is energy you get back, so springs want it. Toughness (area to fracture) is energy absorbed before breaking, so crash structures want it.'}]},
+  8:{fig:false,lad:{o:['Definition','Design rule','Algebra'],st:[
     {t:'Pick a factor of safety n for the application (typically 1.5–3 for steel structures):',m:'\\sigma_{allow} = \\frac{\\sigma_y}{n}',a:1,e:'n covers uncertainty in loads, material and analysis.'},
     {t:'Require the working stress to stay below it:',m:'\\frac{P}{A} \\le \\sigma_{allow}',a:0,e:'Stress check.'},
     {t:'Size the bar:',m:'A \\ge \\frac{nP}{\\sigma_y}',a:2,e:'For a round bar, \\(d = \\sqrt{4A/\\pi}\\).'}]}}},
@@ -48,6 +49,7 @@ const TM={steel:[12e-6,200],al:[23e-6,70],cu:[17e-6,110],conc:[10e-6,30]};
 G.thermal={
  out:{free:v=>f(TM[v.mat][0]*v.L*1000*v.dT,2)+' mm',sig:v=>{const[a,E]=TM[v.mat],fr=a*v.L*1000*v.dT,ex=Math.max(0,fr-v.gap);return f(E*1000*ex/(v.L*1000),1)+' MPa'}},
  sec:{
+  0:{fig:false},5:{fig:false},
   1:{x:`<p>Live: a ${lv('L')} bar heated by ${lv('dT')} grows ${out('free')} if nothing stops it.</p>`},
   2:{lad:{o:['Compatibility','Material law','Superposition','Algebra'],st:[
     {t:'Imagine the bar free: heating would lengthen it by',m:'\\delta_T = \\alpha\\,\\Delta T\\,L',a:2,e:'Split the problem: first let it expand freely…'},
@@ -55,7 +57,7 @@ G.thermal={
     {t:'The walls do not move, so the two must cancel:',m:'\\alpha\\,\\Delta T\\,L = \\frac{PL}{AE}',a:0,e:'Compatibility: total change in length = 0.'},
     {t:'Divide by A:',m:'\\sigma = \\frac{P}{A} = E\\alpha\\,\\Delta T',a:3,e:'The length and the area cancel. A short rail and a long rail get the same stress.'}]}},
   3:{x:`<p>With a ${lv('gap')} gap, the stress is ${out('sig')}.</p>`,co:[{k:'tip',b:'Gap problems in two stages',p:'First find the ΔT that closes the gap: \\(\\Delta T_c = \\delta_{gap}/(\\alpha L)\\). Only the temperature rise beyond that causes stress.'}]},
-  6:{lad:{o:['Equilibrium','Compatibility','Material law','Algebra'],st:[
+  6:{fig:false,lad:{o:['Equilibrium','Compatibility','Material law','Algebra'],st:[
     {t:'A steel bolt through an aluminium sleeve, heated together: the aluminium wants to grow more. With no external load:',m:'P_s = P_a',a:0,e:'The bolt is pulled in tension by exactly the force that compresses the sleeve.'},
     {t:'They end up the same length:',m:'\\alpha_s\\Delta T L + \\frac{P L}{A_sE_s} = \\alpha_a\\Delta T L - \\frac{P L}{A_aE_a}',a:1,e:'Each member: free thermal growth plus its mechanical change.'},
     {t:'Solve:',m:'P = \\frac{(\\alpha_a-\\alpha_s)\\,\\Delta T}{\\frac{1}{A_sE_s}+\\frac{1}{A_aE_a}}',a:3,e:'Only the <i>difference</i> in α matters.'}]}}},
@@ -87,16 +89,17 @@ G.thermal={
 /* ================= Shear force & bending moment ================= */
 G.beam={
  sec:{
-  1:{lad:{o:['Free-body diagram','Equilibrium','Sign convention','Algebra'],st:[
+  0:{fig:false},3:{fig:false},7:{fig:false},
+  1:{fig:false,lad:{o:['Free-body diagram','Equilibrium','Sign convention','Algebra'],st:[
     {t:'Cut the beam at x and keep the left piece. At the cut, the right piece acts on it with a shear force V and a moment M.',a:0,e:'Internal forces become external on the free body you keep.'},
     {t:'Choose a convention: V positive upward on the left face, M positive sagging.',a:2,e:'Any convention works if you stick to it. Sagging-positive matches what the beam looks like.'},
     {t:'Vertical balance of the left piece:',m:'V = R_A - \\sum(\\text{loads left of }x)',a:1,e:'\\(\\sum F_y = 0\\).'},
     {t:'Moments about the cut:',m:'M = R_A\\,x - \\sum(\\text{load}\\times\\text{distance to }x)',a:1,e:'\\(\\sum M = 0\\) about the cut eliminates V.'}]}},
-  4:{lad:{o:['Equilibrium','Calculus','Definition'],st:[
+  4:{fig:false,lad:{o:['Equilibrium','Calculus','Definition'],st:[
     {t:'Take a slice dx carrying load w per metre. Vertical balance:',m:'V - (V + dV) - w\\,dx = 0 \\;\\Rightarrow\\; \\frac{dV}{dx} = -w',a:0,e:'The load per metre is the slope of the shear diagram.'},
     {t:'Moments about the right face (dropping the second-order term \\(w\\,dx^2/2\\)):',m:'\\frac{dM}{dx} = V',a:0,e:'The shear is the slope of the moment diagram.'},
     {t:'So M is largest where V crosses zero, and the change in M between two points is the area of the shear diagram between them.',a:1,e:'Integrating dM/dx = V.'}]},co:[{k:'tip',b:'Sketch without equations',p:'Point load: V jumps, M kinks. UDL: V slopes, M is a parabola. No load: V flat, M straight. Check that M = 0 at pin and free ends.'}]},
-  6:{co:[{k:'warn',b:'Cantilever moments are hogging',p:'For a cantilever with downward loads, M is negative (hogging) everywhere and largest at the wall. Many students draw it the wrong way up.'}]}},
+  6:{fig:false,co:[{k:'warn',b:'Cantilever moments are hogging',p:'For a cantilever with downward loads, M is negative (hogging) everywhere and largest at the wall. Many students draw it the wrong way up.'}]}},
  ex:[
   (()=>{const RB=(30*2.8+5*8*4)/8,RA=30+40-RB,x0=RA/5;return {h:'Point load plus UDL',set:{sp:'ss',L:8,P:30,ap:35,w:5},q:'An 8 m simply supported beam carries a 30 kN point load 2.8 m from A plus 5 kN/m over the whole span. Find the reactions and the maximum moment.',steps:[
     {s:`Moments about A: \\(8R_B = 30\\times2.8 + 40\\times4\\), so \\(R_B = ${f(RB,2)}\\) kN and \\(R_A = ${f(RA,2)}\\) kN.`,w:Y('Why replace the UDL by 40 kN at 4 m?',['For reactions, a UDL acts like its total at its centroid','UDLs always act at the middle','To simplify the shear diagram'],0,'Equivalent force system for the whole beam.')},
@@ -124,9 +127,10 @@ G.beam={
 
 /* ================= Shear stress in beams ================= */
 G.shear={
- out:{tm:v=>{const A=v.b*v.h;return v.sh==='rect'?f(1.5*v.V*1000/A,2)+' MPa':'(see figure)'}},
+ out:{tm:v=>f(1.5*v.V*1000/(v.b*v.h),2)+' MPa'},
  sec:{
-  2:{lad:{o:['Equilibrium','Bending formula','Definition','Algebra'],st:[
+  0:{fig:false},1:{fig:false},6:{fig:false},
+  2:{fig:false,lad:{o:['Equilibrium','Bending formula','Definition','Algebra'],st:[
     {t:'Cut a slice dx long and keep the part above level y. The bending stresses on its two ends differ because M changes along the beam:',m:'dF = \\int_{y}^{c}\\frac{dM\\,y\'}{I}\\,dA = \\frac{dM}{I}Q',a:1,e:'Bending stress \\(My/I\\) on each face; Q is the first moment of the area above the cut.'},
     {t:'Only a horizontal shear on the cut face of width b can balance it:',m:'\\tau\\,b\\,dx = \\frac{dM}{I}Q',a:0,e:'Horizontal equilibrium of the slice.'},
     {t:'Divide by dx and use dM/dx = V:',m:'\\tau = \\frac{VQ}{Ib}',a:3,e:'The shear formula. Q is largest at the neutral axis, so τ is too.'}]}},
@@ -134,8 +138,8 @@ G.shear={
     {t:'For a rectangle, the area above y is \\(b(h/2-y)\\), with its centroid halfway up it:',m:'Q = b\\left(\\tfrac h2 - y\\right)\\cdot\\tfrac12\\left(\\tfrac h2 + y\\right) = \\tfrac b2\\left(\\tfrac{h^2}{4}-y^2\\right)',a:0,e:'First moment = area × distance of its centroid from the neutral axis.'},
     {t:'Substitute with \\(I = bh^3/12\\):',m:'\\tau = \\frac{6V}{bh^3}\\left(\\frac{h^2}{4}-y^2\\right)',a:1,e:'A parabola, zero at top and bottom.'},
     {t:'At y = 0:',m:'\\tau_{max} = \\frac{3V}{2bh} = 1.5\\,\\frac{V}{A}',a:1,e:'50% above the average.'}]}},
-  4:{co:[{k:'tip',b:'Quick web check for I-beams',p:'The web carries nearly all the shear, almost uniformly. A good estimate: \\(\\tau \\approx V/(t_w d)\\), using the full depth d and web thickness \\(t_w\\).'}]},
-  5:{co:[{k:'tip',b:'Shear flow designs the connections',p:'\\(q = VQ/I\\) (N/mm) is the force each millimetre of a joint must carry. Divide the bolt or weld capacity by q to get the spacing.'}]}},
+  4:{fig:false,co:[{k:'tip',b:'Quick web check for I-beams',p:'The web carries nearly all the shear, almost uniformly. A good estimate: \\(\\tau \\approx V/(t_w d)\\), using the full depth d and web thickness \\(t_w\\).'}]},
+  5:{fig:false,co:[{k:'tip',b:'Shear flow designs the connections',p:'\\(q = VQ/I\\) (N/mm) is the force each millimetre of a joint must carry. Divide the bolt or weld capacity by q to get the spacing.'}]}},
  ex:[
   {h:'A rectangular beam',set:{V:60,sh:'rect',b:150,h:300},q:'A 150 × 300 mm rectangular beam carries a shear force of 60 kN. Find the average and maximum shear stress.',steps:[
     {s:'Average: \\(V/A = 60\\,000/45\\,000 = 1.33\\) MPa.',w:Y('Why isn\'t this the design value?',['Shear stress is not uniform: it peaks at the neutral axis','It is too small','Bending dominates'],0,'τ varies as a parabola over a rectangle.')},
@@ -166,14 +170,15 @@ const Jof=v=>{const ro=v.d/2,rin=v.ri*ro;return Math.PI/2*(ro**4-rin**4)};
 G.torsion={
  out:{tau:v=>f(v.T*1e6*(v.d/2)/Jof(v),1)+' MPa',th:v=>f(v.T*1e6*v.L*1000/(v.G*1000*Jof(v))/R,2)+'°'},
  sec:{
+  0:{fig:false},2:{fig:false},
   1:{co:[{k:'tip',b:'Plane sections stay plane, again',p:'For circular shafts, cross-sections stay flat and rotate as rigid discs. That single observation gives everything in this chapter, just as it did for bending.'}]},
   3:{lad:{o:['Geometry','Material law','Equilibrium','Definition'],st:[
     {t:'A line on the surface of length dx rotates as the end twists by dφ. At radius r its shear strain is',m:'\\gamma = r\\frac{d\\phi}{dx}',a:0,e:'Arc length r dφ over length dx: strain grows linearly with r.'},
     {t:'Hooke\'s law in shear:',m:'\\tau = G\\gamma = G r\\frac{d\\phi}{dx}',a:1,e:'G is the shear modulus; for steel about 80 GPa.'},
     {t:'The shear stresses on the cross-section add up to the torque:',m:'T = \\int_A \\tau r\\,dA = G\\frac{d\\phi}{dx}\\int_A r^2\\,dA',a:2,e:'Each bit of area carries τ dA at lever arm r.'},
     {t:'Name the integral \\(J\\) and combine:',m:'\\frac{T}{J} = \\frac{\\tau}{r} = \\frac{G\\phi}{L}',a:3,e:'The torsion formula. Compare \\(M/I = \\sigma/y = E/\\rho\\) for bending.'}]},x:`<p>Live: ${lv('T')} on a ${lv('d')} shaft gives \\(\\tau_{max}\\) = ${out('tau')} and twists ${out('th')} over its length.</p>`},
-  5:{co:[{k:'tip',b:'Why hollow shafts win',p:'The material near the centre carries almost no stress. Removing it saves weight for little loss of strength: a tube with inner diameter 0.6× outer keeps 87% of the strength with 64% of the material.'}]},
-  6:{lad:{o:['Definition','Algebra','Units'],st:[
+  5:{fig:false,co:[{k:'tip',b:'Why hollow shafts win',p:'The material near the centre carries almost no stress. Removing it saves weight for little loss of strength: a tube with inner diameter 0.6× outer keeps 87% of the strength with 64% of the material.'}]},
+  6:{fig:false,lad:{o:['Definition','Algebra','Units'],st:[
     {t:'Power is torque times angular speed:',m:'P = T\\omega',a:0,e:'The rotational form of P = Fv.'},
     {t:'With speed N in rpm:',m:'\\omega = \\frac{2\\pi N}{60}',a:2,e:'Revolutions per minute to radians per second.'},
     {t:'So the torque a shaft must carry is',m:'T = \\frac{60P}{2\\pi N}',a:1,e:'Low speed means high torque for the same power: why gearbox output shafts are thick.'}]}}},
@@ -207,7 +212,8 @@ const mc=v=>{const C=(v.sx+v.sy)/2,Rr=Math.hypot((v.sx-v.sy)/2,v.tx);return{C,R:
 G.mohr={
  out:{s1:v=>f(mc(v).s1,1)+' MPa',s2:v=>f(mc(v).s2,1)+' MPa',tm:v=>f(mc(v).R,1)+' MPa'},
  sec:{
-  1:{lad:{o:['Equilibrium','Geometry','Trig identity','Algebra'],st:[
+  5:{fig:false},6:{fig:false},
+  1:{fig:false,lad:{o:['Equilibrium','Geometry','Trig identity','Algebra'],st:[
     {t:'Cut a small wedge with one face at angle θ. Balance forces normal to the inclined face, using face areas \\(dA\\cos\\theta\\) and \\(dA\\sin\\theta\\):',m:'\\sigma_{x\'} = \\sigma_x\\cos^2\\theta + \\sigma_y\\sin^2\\theta + 2\\tau_{xy}\\sin\\theta\\cos\\theta',a:0,e:'Stresses times areas give forces; resolve them normal to the cut.'},
     {t:'Use double-angle identities:',m:'\\sigma_{x\'} = \\frac{\\sigma_x+\\sigma_y}{2} + \\frac{\\sigma_x-\\sigma_y}{2}\\cos2\\theta + \\tau_{xy}\\sin2\\theta',a:2,e:'\\(\\cos^2\\theta = (1+\\cos2\\theta)/2\\), \\(2\\sin\\theta\\cos\\theta = \\sin2\\theta\\).'},
     {t:'Balancing along the face gives',m:'\\tau_{x\'y\'} = -\\frac{\\sigma_x-\\sigma_y}{2}\\sin2\\theta + \\tau_{xy}\\cos2\\theta',a:0,e:'Tangential equilibrium of the same wedge.'},
@@ -243,17 +249,18 @@ G.mohr={
 /* ================= Deflection ================= */
 G.deflection={
  sec:{
+  5:{fig:false},6:{fig:false},
   0:{lad:{o:['Geometry','Bending result','Calculus','Approximation'],st:[
     {t:'From bending, the curvature of the beam is',m:'\\frac{1}{\\rho} = \\frac{M}{EI}',a:1,e:'Derived in Bending stress in beams.'},
     {t:'Exact curvature of a curve y(x):',m:'\\frac{1}{\\rho} = \\frac{y\'\'}{(1+y\'^2)^{3/2}}',a:0,e:'Pure geometry.'},
     {t:'Real beams have tiny slopes, so \\(y\'^2 \\ll 1\\):',m:'EI\\,\\frac{d^2y}{dx^2} = M(x)',a:3,e:'The small-slope approximation: the basis of every method in this chapter.'}]}},
-  1:{lad:{o:['Bending moment','Calculus','Boundary conditions','Algebra'],st:[
+  1:{fig:false,lad:{o:['Bending moment','Calculus','Boundary conditions','Algebra'],st:[
     {t:'Simply supported beam, UDL w: \\(M = \\tfrac{wx}{2}(L-x)\\). Integrate once:',m:'EI\\,y\' = \\frac{wLx^2}{4} - \\frac{wx^3}{6} + C_1',a:1,e:'First integration gives the slope.'},
     {t:'Integrate again:',m:'EI\\,y = \\frac{wLx^3}{12} - \\frac{wx^4}{24} + C_1x + C_2',a:1,e:'Second integration gives the deflection.'},
     {t:'Supports: y(0) = 0 gives C₂ = 0; y(L) = 0 gives',m:'C_1 = -\\frac{wL^3}{24}',a:2,e:'One condition for each constant.'},
     {t:'At mid-span:',m:'y_{max} = -\\frac{5wL^4}{384EI}',a:3,e:'Substitute x = L/2. The famous 5/384.'}]}},
-  4:{co:[{k:'tip',b:'Superposition in practice',p:'Deflections from separate loads simply add, as long as the beam stays elastic and deflections are small. Look up each standard case and sum them.'}]},
-  3:{co:[{k:'warn',b:'Units, units, units',p:'Most deflection errors are unit slips. Work in N and mm (E in N/mm², I in mm⁴), or in kN and m with EI in kN·m². Never mix.'}]}},
+  4:{fig:false,co:[{k:'tip',b:'Superposition in practice',p:'Deflections from separate loads simply add, as long as the beam stays elastic and deflections are small. Look up each standard case and sum them.'}]},
+  3:{fig:false,co:[{k:'warn',b:'Units, units, units',p:'Most deflection errors are unit slips. Work in N and mm (E in N/mm², I in mm⁴), or in kN and m with EI in kN·m². Never mix.'}]}},
  ex:[
   (()=>{const EI=20000,d1=20*6**3/(48*EI)*1000,d2=5*5*6**4/(384*EI)*1000;return {h:'Two loads, one beam',set:{sp:'ss',L:6,P:20,ap:50,w:5,EI:20000},q:'A 6 m simply supported beam (EI = 20 000 kN·m²) carries 20 kN at mid-span and 5 kN/m along its length. Find the mid-span deflection.',steps:[
     {s:`Point load: \\(PL^3/48EI = 20\\times216/(48\\times20\\,000) = ${f(d1,2)}\\) mm.`,w:Y('Why can we treat the loads separately?',['The beam is linear-elastic, so effects add','Because both are downward','The loads are far apart'],0,'Superposition holds for linear systems.')},
@@ -283,13 +290,14 @@ G.deflection={
 G.buckling={
  out:{Pcr:v=>{const I=Math.PI*v.d**4/64,Le=(+v.K)*v.L*1000;return f(Math.PI**2*v.E*1000*I/Le**2/1000,1)+' kN'}},
  sec:{
+  0:{fig:false},2:{fig:false},3:{fig:false},5:{fig:false},
   1:{lad:{o:['Equilibrium of the bent shape','Bending result','Differential equations','Boundary conditions'],st:[
     {t:'A pinned column bent slightly into shape y(x) under load P has a bending moment at x of',m:'M = -P\\,y',a:0,e:'The load\'s lever arm about the section is the deflection itself.'},
     {t:'Combine with the beam equation \\(EIy\'\' = M\\):',m:'EI\\,y\'\' + P\\,y = 0',a:1,e:'Bending deflection relation from the last chapter.'},
     {t:'With \\(k^2 = P/EI\\), the solution is',m:'y = A\\sin kx + B\\cos kx',a:2,e:'Simple harmonic, like a mass on a spring.'},
     {t:'y(0) = 0 gives B = 0. y(L) = 0 needs \\(\\sin kL = 0\\) for a non-zero bent shape, so \\(kL = \\pi\\):',m:'P_{cr} = \\frac{\\pi^2EI}{L^2}',a:3,e:'The smallest load that allows a bent equilibrium.'}]},x:`<p>Live: a ${lv('d')} steel bar ${lv('L')} long with end condition ${lv('K')} buckles at ${out('Pcr')}.</p>`},
   4:{co:[{k:'tip',b:'Buckle about the weak axis',p:'Use the smaller I (and smaller r) of the section unless the column is braced in that direction. An I-section column almost always buckles about its minor axis.'}]},
-  6:{co:[{k:'warn',b:'Euler is unconservative near λc',p:'Real columns have imperfections and residual stresses. Near the transition slenderness, real capacity is well below both Euler and squash; design codes use curves (e.g. Perry–Robertson, Johnson).'}]}},
+  6:{fig:false,co:[{k:'warn',b:'Euler is unconservative near λc',p:'Real columns have imperfections and residual stresses. Near the transition slenderness, real capacity is well below both Euler and squash; design codes use curves (e.g. Perry–Robertson, Johnson).'}]}},
  ex:[
   (()=>{const I=Math.PI*60**4/64,P=Math.PI**2*200000*I/3000**2/1000,sq=250*Math.PI*900/1000;return {h:'A pinned steel strut',set:{K:'1',L:3,d:60,E:200,fy:250},q:'A 60 mm solid steel strut, 3 m long, pinned at both ends (E = 200 GPa, σy = 250 MPa). Will it buckle or crush, and at what load?',steps:[
     {s:`\\(I = \\pi d^4/64 = ${f(I/1e4,1)}\\times10^4\\) mm⁴.`},
@@ -321,7 +329,8 @@ G.buckling={
 G.thin={
  out:{h:v=>f(v.p*v.d/(2*v.t),1)+' MPa',l:v=>f(v.p*v.d/(4*v.t),1)+' MPa'},
  sec:{
-  1:{lad:{o:['Free-body diagram','Equilibrium','Geometry','Algebra'],st:[
+  4:{fig:false},6:{fig:false},
+  1:{fig:false,lad:{o:['Free-body diagram','Equilibrium','Geometry','Algebra'],st:[
     {t:'Cut the cylinder in half lengthwise and keep one half, of length L.',a:0,e:'The two cut walls now carry the hoop stress as an external force.'},
     {t:'The pressure acting on the curved inside surface has a net force equal to pressure times the projected area:',m:'F_p = p\\,d\\,L',a:2,e:'Only the component perpendicular to the cut survives; its total equals p times the flat projected area.'},
     {t:'Two walls, each of area tL, resist it:',m:'2\\sigma_h t L = p d L',a:1,e:'\\(\\sum F = 0\\) on the half-cylinder.'},
@@ -330,8 +339,8 @@ G.thin={
     {t:'Cut across the cylinder. Pressure on the end cap pushes with',m:'F = p\\,\\frac{\\pi d^2}{4}',a:2,e:'Pressure times the circular area.'},
     {t:'The ring of wall, area \\(\\pi d t\\), resists:',m:'\\sigma_l\\,\\pi d t = p\\,\\frac{\\pi d^2}{4}',a:1,e:'Axial equilibrium.'},
     {t:'So',m:'\\sigma_l = \\frac{pd}{4t} = \\tfrac12\\sigma_h',a:3,e:'Half the hoop stress: why sausages and pipes split lengthwise.'}]}},
-  0:{co:[{k:'tip',b:'When is a wall thin?',p:'Thin-wall formulas are within about 5% when t < d/20. Beyond that, the stress varies through the wall and you need Lamé\'s thick-cylinder equations.'}]},
-  5:{co:[{k:'warn',b:'Sudden loads double the stress',p:'A load applied suddenly (not gradually) gives twice the static stress and extension. Impact from a height gives more still: the energy method shows how much.'}]}},
+  0:{fig:false,co:[{k:'tip',b:'When is a wall thin?',p:'Thin-wall formulas are within about 5% when t < d/20. Beyond that, the stress varies through the wall and you need Lamé\'s thick-cylinder equations.'}]},
+  5:{fig:false,co:[{k:'warn',b:'Sudden loads double the stress',p:'A load applied suddenly (not gradually) gives twice the static stress and extension. Impact from a height gives more still: the energy method shows how much.'}]}},
  ex:[
   (()=>{const h=2*1000/(2*10),l=h/2;return {h:'A pressure pipe',set:{shape:'cyl',p:2,d:1000,t:10,L:3},q:'A 1 m diameter pipe with 10 mm walls carries water at 2 MPa. Find the hoop and longitudinal stresses.',steps:[
     {s:'Thin? \\(t/d = 1/100\\): yes.',w:Y('Why check?',['The formulas assume uniform stress through the wall','Pipes are always thin','For the units'],0,'Thin-wall theory is only accurate when t is small compared with d.')},

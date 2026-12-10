@@ -22,7 +22,7 @@ fig:()=>fig('lad',380)+`<p class="cap">Left: the real situation. Right: the ladd
 draw(v){
   const t=v.th*D2R,s=v.s/100,NA=v.W+v.Wp,NB=(v.W/2+v.Wp*s)/Math.tan(t),FA=NB,avail=v.mu*NA,safe=FA<=avail+1e-9,tmin=Math.atan((v.W/2+v.Wp*s)/Math.max(v.mu*NA,1e-9))/D2R;
   const sv=$('#lad'),W=sv.clientWidth,H=sv.clientHeight,P=panels(W,H);let g=divider(W,H,P);
-  const lay=(ox,oy,pw,ph)=>{const k=Math.min((pw-120)/(v.L*Math.cos(t)+0.6),(ph-90)/(v.L*Math.sin(t))),wx=ox+60,fy=oy+ph-36;return{k,wx,fy,A:[wx+v.L*Math.cos(t)*k,fy],B:[wx,fy-v.L*Math.sin(t)*k]}};
+  const lay=(ox,oy,pw,ph)=>{const k=Math.min((pw-120)/(v.L*Math.cos(t)+0.6),(ph-110)/(v.L*Math.sin(t))),wx=ox+60,fy=oy+ph-36;return{k,wx,fy,A:[wx+v.L*Math.cos(t)*k,fy],B:[wx,fy-v.L*Math.sin(t)*k]}};
   const l1=lay(0,0,P.pw,P.ph);
   g+=`<text class="k" x="16" y="24">The situation</text>`+hatch(l1.wx-16,l1.fy-v.L*Math.sin(t)*l1.k-30,16,v.L*Math.sin(t)*l1.k+30)+`<line x1="${l1.wx-16}" x2="${P.pw-16}" y1="${l1.fy}" y2="${l1.fy}" style="stroke:var(--ink);stroke-width:2"/>`;
   g+=`<line x1="${l1.A[0]}" y1="${l1.A[1]}" x2="${l1.B[0]}" y2="${l1.B[1]}" style="stroke:var(--amber);stroke-width:7;stroke-linecap:round"/>`;
@@ -32,9 +32,9 @@ draw(v){
   g+=`<text class="k" x="${ox+16}" y="${oy+24}">Free-body diagram of the ladder</text><line x1="${l2.A[0]}" y1="${l2.A[1]}" x2="${l2.B[0]}" y2="${l2.B[1]}" style="stroke:var(--ink);stroke-width:4;stroke-linecap:round"/>`;
   const M=[(l2.A[0]+l2.B[0])/2,(l2.A[1]+l2.B[1])/2];g+=arrow(M[0],M[1],M[0],M[1]+v.W*kf,'var(--red)',3)+`<text class="k" x="${M[0]+8}" y="${M[1]+v.W*kf}" >W</text>`;
   if(v.Wp>0){const p=[l2.A[0]+(l2.B[0]-l2.A[0])*s,l2.A[1]+(l2.B[1]-l2.A[1])*s];g+=arrow(p[0],p[1],p[0],p[1]+v.Wp*kf,'var(--red)',3)+`<text class="k" x="${p[0]-8}" y="${p[1]+v.Wp*kf}" text-anchor="end">Wₚ</text>`}
-  g+=arrow(l2.A[0],l2.A[1]+NA*kf,l2.A[0],l2.A[1],'var(--ink)',3)+`<text class="k" x="${l2.A[0]+8}" y="${l2.A[1]+Math.min(NA*kf,30)}">N_A</text>`;
-  g+=arrow(l2.A[0]+FA*kf,l2.A[1],l2.A[0],l2.A[1],'var(--amber)',3.5)+`<text class="k" x="${l2.A[0]+FA*kf/2}" y="${l2.A[1]+18}" text-anchor="middle" style="fill:${safe?'var(--ink)':'var(--red)'}">F_A</text>`;
-  g+=arrow(l2.B[0],l2.B[1],l2.B[0]+NB*kf,l2.B[1],'var(--blue)',3.5)+`<text class="k" x="${l2.B[0]+NB*kf+6}" y="${l2.B[1]+5}">N_B</text>`;
+  g+=arrow(l2.A[0],l2.A[1]+NA*kf,l2.A[0],l2.A[1],'var(--ink)',3)+`<text class="k" x="${l2.A[0]-8}" y="${l2.A[1]+Math.min(NA*kf,40)*0.7+4}" text-anchor="end">N<tspan dy="4" style="font-size:.75em">A</tspan></text>`;
+  g+=arrow(l2.A[0]+FA*kf,l2.A[1],l2.A[0],l2.A[1],'var(--amber)',3.5)+`<text class="k" x="${l2.A[0]+Math.max(FA*kf,24)/2+4}" y="${l2.A[1]-9}" text-anchor="middle" style="fill:${safe?'var(--ink)':'var(--red)'}">F<tspan dy="4" style="font-size:.75em">A</tspan></text>`;
+  g+=arrow(l2.B[0],l2.B[1],l2.B[0]+NB*kf,l2.B[1],'var(--blue)',3.5)+`<text class="k" x="${l2.B[0]+NB*kf+6}" y="${l2.B[1]+5}">N<tspan dy="4" style="font-size:.75em">B</tspan></text>`;
   if(!safe)g+=`<text class="k" x="${ox+16}" y="${oy+44}" style="fill:var(--red)">Slips: needs ${fmt(FA)} N of friction, only ${fmt(avail)} N available</text>`;
   sv.innerHTML=g;
   return{ro:[['Verdict',safe?'Safe: friction is enough':'Slips: not enough friction','',1],['Floor normal N_A',fmt(NA),'N'],['Wall reaction N_B',fmt(NB),'N'],['Friction needed F_A',fmt(FA),'N'],['Friction available μN_A',fmt(avail),'N'],['Smallest safe angle',v.mu>0?fmt(tmin):'none','°']]}
@@ -70,7 +70,7 @@ fig:()=>fig('frm',380)+`<p class="cap">Left: the bracket. Right: the beam taken 
 draw(v){
   const a=v.a/100*v.L,c=v.c/100*v.L,ell=Math.hypot(c,v.hD),F=c>1e-6?v.P*a*ell/(c*v.hD):0,Ax=-F*c/ell,Ay=v.P-F*v.hD/ell;
   const sv=$('#frm'),W=sv.clientWidth,H=sv.clientHeight,P=panels(W,H);let g=divider(W,H,P);
-  const lay=(ox,oy,pw,ph)=>{const k=Math.min((pw-110)/v.L,(ph-100)/v.hD),wx=ox+46,ay=oy+56;return{k,wx,ay,X:x=>wx+x*k,D:[wx,ay+v.hD*k]}};
+  const lay=(ox,oy,pw,ph)=>{const k=Math.min((pw-130)/v.L,(ph-124)/v.hD),wx=ox+80,ay=oy+84;return{k,wx,ay,X:x=>wx+x*k,D:[wx,ay+v.hD*k]}};
   const l=lay(0,0,P.pw,P.ph);
   g+=`<text class="k" x="16" y="24">The bracket</text>`+hatch(l.wx-16,l.ay-24,16,v.hD*l.k+48);
   g+=`<line x1="${l.wx}" y1="${l.ay}" x2="${l.X(v.L)}" y2="${l.ay}" style="stroke:var(--blue);stroke-width:9;stroke-linecap:round"/><line x1="${l.D[0]}" y1="${l.D[1]}" x2="${l.X(c)}" y2="${l.ay}" style="stroke:var(--teal);stroke-width:7;stroke-linecap:round"/>`;
@@ -79,10 +79,10 @@ draw(v){
   g+=`<text x="${(l.D[0]+l.X(c))/2+10}" y="${(l.D[1]+l.ay)/2+14}">strut (two-force member)</text><text x="${l.X(v.L/2)}" y="${l.ay+24}" text-anchor="middle">beam (multi-force member)</text>`;
   const [ox,oy]=P.o2,r=lay(ox,oy,P.pw,P.ph),kf=Math.min(70,P.ph*0.25)/Math.max(Math.abs(F),Math.abs(Ax),Math.abs(Ay),v.P,1);
   g+=`<text class="k" x="${ox+16}" y="${oy+24}">Beam on its own</text><line x1="${r.wx}" y1="${r.ay}" x2="${r.X(v.L)}" y2="${r.ay}" style="stroke:var(--blue);stroke-width:9;stroke-linecap:round"/>`;
-  if(v.P>0)g+=arrow(r.X(a),r.ay-58,r.X(a),r.ay-8,'var(--red)',3,12);
+  if(v.P>0)g+=arrow(r.X(a),r.ay-52,r.X(a),r.ay-8,'var(--red)',3,12)+`<text class="k" x="${r.X(a)-8}" y="${r.ay-38}" text-anchor="end">P</text>`;
   const ux=c/ell,uy=v.hD/ell,Cx=r.X(c),Cy=r.ay;if(F>0)g+=arrow(Cx-ux*F*kf,Cy+uy*F*kf,Cx,Cy+6,'var(--red)',3.5,12)+`<text class="k" x="${Cx-ux*F*kf-6}" y="${Cy+uy*F*kf+16}" text-anchor="end">${fmt(F)} kN</text>`;
-  if(Math.abs(Ax)>1e-6)g+=arrow(r.wx+Math.abs(Ax)*kf,r.ay+16,r.wx,r.ay+16,'var(--amber)',3)+`<text class="k" x="${r.wx+Math.abs(Ax)*kf+6}" y="${r.ay+20}">Aₓ ${fmt(Math.abs(Ax))}</text>`;
-  if(Math.abs(Ay)>1e-6)g+=(Ay>0?arrow(r.wx-14,r.ay+Ay*kf,r.wx-14,r.ay,'var(--amber)',3):arrow(r.wx-14,r.ay,r.wx-14,r.ay-Ay*kf,'var(--amber)',3))+`<text class="k" x="${r.wx-4}" y="${r.ay+(Ay>0?-12:Math.abs(Ay)*kf+18)}">Aᵧ ${fmt(Math.abs(Ay))}</text>`;
+  if(Math.abs(Ax)>1e-6)g+=arrow(r.wx+Math.abs(Ax)*kf,r.ay+16,r.wx,r.ay+16,'var(--amber)',3)+`<text class="k" x="${r.wx+Math.abs(Ax)*kf/2}" y="${r.ay+36}" text-anchor="middle">Aₓ ${fmt(Math.abs(Ax))}</text>`;
+  if(Math.abs(Ay)>1e-6)g+=(Ay>0?arrow(r.wx-14,r.ay+Ay*kf,r.wx-14,r.ay,'var(--amber)',3):arrow(r.wx-14,r.ay,r.wx-14,r.ay-Ay*kf,'var(--amber)',3))+`<text class="k" x="${r.wx-22}" y="${r.ay+Math.abs(Ay)*kf/2+5}" text-anchor="end">Aᵧ ${fmt(Math.abs(Ay))}</text>`;
   sv.innerHTML=g;
   return{ro:[['Strut force',`${fmt(F)} kN compression`,'',1],['Pin A, horizontal',`${fmt(Math.abs(Ax))} kN toward wall`,''],['Pin A, vertical',`${fmt(Math.abs(Ay))} kN ${Ay>=0?'up':'down'}`,''],['Resultant pin force at A',fmt(Math.hypot(Ax,Ay)),'kN'],['Strut angle',fmt(Math.atan2(v.hD,c)/D2R),'°']]}
 }});
@@ -126,9 +126,9 @@ draw(v){
   const B=[X(p0.B[0]),Y(p0.B[1])];if(v.P>0)g+=arrow(B[0],B[1]-70,B[0],B[1]-10,'var(--red)',3.5,12)+`<text class="k" x="${B[0]+8}" y="${B[1]-56}">P</text>`;
   const C=[X(p0.C[0]),Y(0)];if(Q>0.5)g+=arrow(C[0]+80,C[1],C[0]+20,C[1],'var(--blue)',3.5,12)+`<text class="k" x="${C[0]+60}" y="${C[1]-12}">Q</text>`;
   g+=arrow(B[0]+16,B[1],B[0]+16,Y(p1.B[1]),'var(--amber)',2.5,8)+`<text x="${B[0]+22}" y="${(B[1]+Y(p1.B[1]))/2+4}" style="fill:var(--amber)">δy</text>`;
-  g+=arrow(C[0],C[1]+24,X(p1.C[0]),C[1]+24,'var(--amber)',2.5,8)+`<text x="${(C[0]+X(p1.C[0]))/2}" y="${C[1]+42}" text-anchor="middle" style="fill:var(--amber)">δx</text>`;
+  g+=arrow(C[0],C[1]+24,X(p1.C[0]),C[1]+24,'var(--amber)',2.5,8)+`<text x="${Math.min(C[0],X(p1.C[0]))-6}" y="${C[1]+29}" text-anchor="end" style="fill:var(--amber)">δx</text>`;
   const mx=Math.max(Math.abs(WP),Math.abs(WQ),1e-9),bw=Math.min(180,W*0.3),by=H-30,bx=W/2;
-  g+=`<line x1="${bx}" x2="${bx}" y1="${by-26}" y2="${by+18}" style="stroke:var(--ink)"/><rect x="${bx-bw*Math.abs(WP)/mx}" y="${by-22}" width="${bw*Math.abs(WP)/mx}" height="14" style="fill:var(--red)"/><rect x="${bx}" y="${by-2}" width="${bw*Math.abs(WQ)/mx}" height="14" style="fill:var(--blue)"/><text x="${bx-8}" y="${by-28}" text-anchor="end">work by P</text><text x="${bx+8}" y="${by+30}">work by Q</text>`;
+  g+=`<line x1="${bx}" x2="${bx}" y1="${by-26}" y2="${by+18}" style="stroke:var(--ink)"/><rect x="${bx-bw*Math.abs(WP)/mx}" y="${by-22}" width="${bw*Math.abs(WP)/mx}" height="14" style="fill:var(--red)"/><rect x="${bx}" y="${by-2}" width="${bw*Math.abs(WQ)/mx}" height="14" style="fill:var(--blue)"/><text x="${bx-bw*Math.abs(WP)/mx-8}" y="${by-11}" text-anchor="end">work by P</text><text x="${bx+bw*Math.abs(WQ)/mx+8}" y="${by+10}">work by Q</text>`;
   sv.innerHTML=g;
   return{ro:[['Force Q to hold it',fmt(Q),'N',1],['Q / P',fmt(Q/Math.max(v.P,1e-9)),''],['δy at B',fmt(dyB*1000),'mm'],['δx at C',fmt(dxC*1000),'mm'],['Work by P',fmt(WP),'J'],['Work by Q',fmt(WQ),'J']],note:'Total virtual work = 0 at equilibrium.'}
 }});
@@ -163,7 +163,7 @@ fig:()=>fig('pj',400)+`<p class="cap">Blue: the velocity, with dashed components
 draw(v){
   const g0=9.81,a=v.ang*D2R,vx=v.v0*Math.cos(a),vy0=v.v0*Math.sin(a),tf=(vy0+Math.sqrt(vy0*vy0+2*g0*v.h0))/g0,R=vx*tf,Hm=v.h0+vy0*vy0/(2*g0),t=v.tp/100*tf;
   const x=vx*t,y=v.h0+vy0*t-g0*t*t/2,vy=vy0-g0*t,sp=Math.hypot(vx,vy),rho=vx>1e-6?sp**3/(g0*vx):Infinity;
-  const sv=$('#pj'),W=sv.clientWidth,H=sv.clientHeight,k=Math.min((W-90)/Math.max(R,1),(H-90)/Math.max(Hm,1)),ox=50,gy=H-40,X=q=>ox+q*k,Y=q=>gy-q*k;
+  const sv=$('#pj'),W=sv.clientWidth,H=sv.clientHeight,k=Math.min((W-110)/Math.max(R,1),(H-90)/Math.max(Hm,v.h0>0?0:vx*vx/(2*g0),1)),ox=50,gy=H-40,X=q=>ox+q*k,Y=q=>gy-q*k;
   let g=`<line x1="16" x2="${W-16}" y1="${gy}" y2="${gy}" style="stroke:var(--ink);stroke-width:2"/>`;
   if(v.h0>0)g+=`<rect x="${ox-30}" y="${Y(v.h0)}" width="30" height="${v.h0*k}" style="fill:var(--mut);fill-opacity:.25"/>`;
   if(v.h0<1e-6&&Math.abs(v.ang-45)>1){const a2=(90-v.ang)*D2R,vx2=v.v0*Math.cos(a2),vy2=v.v0*Math.sin(a2),t2=2*vy2/g0;let d='';for(let i=0;i<=60;i++){const tt=t2*i/60,px=vx2*tt,py=vy2*tt-g0*tt*tt/2;if(X(px)>W-10)break;d+=(i?'L':'M')+X(px).toFixed(1)+','+Y(py).toFixed(1)}g+=`<path d="${d}" style="fill:none;stroke:var(--mut);stroke-width:1.5;opacity:.5"/>`}
@@ -183,7 +183,7 @@ CH.kinematics={hook:'A cricket ball, a jet of water, a car on a bend. Kinematics
 ch:[
  {h:'Position, velocity, acceleration',set:{v0:20,ang:45,h0:0,tp:20},b:'Velocity is the rate of change of position. Acceleration is the rate of change of velocity. Both are vectors: the velocity arrow is always tangent to the path.',eq:'\\mathbf v=\\frac{d\\mathbf r}{dt},\\qquad \\mathbf a=\\frac{d\\mathbf v}{dt}'},
  {h:'Constant acceleration',set:{},b:'When acceleration is constant, as gravity is near the ground, integrating twice gives the familiar equations of motion. They apply separately in each direction.',eq:'v=u+at,\\qquad s=ut+\\tfrac12at^2,\\qquad v^2=u^2+2as'},
- {h:'Two motions in one',set:{tp:50},b:'Ignoring air drag, horizontal velocity never changes, and vertical velocity falls steadily at g. Watch the dashed components: v<sub>x</sub> stays the same length while v<sub>y</sub> shrinks, vanishes at the top, then reverses.',key:'Horizontal: constant velocity. Vertical: constant acceleration.'},
+ {h:'Two motions in one',set:{tp:50},b:'Ignoring air drag, horizontal velocity never changes, and vertical velocity falls steadily at g. In the strobe picture below, a ball fired sideways stays level with a dropped one at every flash: its sideways speed has no effect on how fast it falls.',key:'Horizontal: constant velocity. Vertical: constant acceleration.'},
  {h:'The path is a parabola',set:{tp:75},b:'Eliminate t between x and y and you get a quadratic: every projectile follows a parabola.',eq:'y=x\\tan\\theta-\\frac{g\\,x^2}{2v_0^2\\cos^2\\theta}'},
  {h:'Range and height',set:{ang:30,tp:100},b:'From level ground, range depends on sin 2θ. It peaks at 45°, and complementary angles (30° and 60°) land at the same spot. The faint path shows the complementary launch.',eq:'R=\\frac{v_0^2\\sin2\\theta}{g},\\qquad H=\\frac{v_0^2\\sin^2\\theta}{2g}'},
  {h:'Normal and tangential components',set:{ang:45,tp:50},b:'Split acceleration along the path (tangential, changes speed) and toward the centre of curvature (normal, changes direction). At the top, all of g is normal, so ρ = v<sub>x</sub>²/g.',eq:'a_t=\\frac{dv}{dt},\\qquad a_n=\\frac{v^2}{\\rho}'},
@@ -221,7 +221,7 @@ draw(v){
   const cr=(p,q)=>[Bc[0]+u[0]*p*bs/2+n[0]*q*bs/2,Bc[1]+u[1]*p*bs/2+n[1]*q*bs/2].map(z=>z.toFixed(1)).join(',');
   g+=`<polygon points="${cr(-1,-1)} ${cr(1,-1)} ${cr(1,1)} ${cr(-1,1)}" style="fill:var(--blue)"/>`;
   if(spd>0.01)g+=arrow(Bc[0]+u[0]*(bs/2+4),Bc[1]+u[1]*(bs/2+4),Bc[0]+u[0]*(bs/2+4+Math.min(60,spd*8)),Bc[1]+u[1]*(bs/2+4+Math.min(60,spd*8)),'var(--teal)',3,10);
-  const items=[['Spring',Ve,'var(--ink)'],['Kinetic',T,'var(--teal)'],['Height',Vg,'var(--blue)'],['Heat',Q,'var(--red)']],bx=bars?aw+20:16,bw=(bars?W-aw-40:W*0.42)-62,by=bars?52:46,rowH=bars?34:20;
+  const items=[['Spring',Ve,'var(--ink)'],['Kinetic',T,'var(--teal)'],['Height',Vg,'var(--blue)'],['Heat',Q,'var(--red)']],bx=bars?aw+20:16,bw=(bars?W-aw-40:W*0.42)-100,by=bars?52:46,rowH=bars?34:20;
   g+=`<text class="k" x="${bx}" y="${by-12}">Energy (J), total ${fmt(E0)}</text>`;
   items.forEach(([l,e,cl],i)=>{const y=by+i*rowH,w=Math.max(0,bw*e/Math.max(E0,1e-9));g+=`<text x="${bx}" y="${y+11}">${l}</text><rect x="${bx+60}" y="${y}" width="${w.toFixed(1)}" height="14" rx="3" style="fill:${cl};opacity:.85"/><text class="k" x="${bx+66+w}" y="${y+11}">${fmt(e)}</text>`});
   sv.innerHTML=g;

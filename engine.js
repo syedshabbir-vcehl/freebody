@@ -3,7 +3,7 @@ window.FB=(()=>{
 const $=s=>document.querySelector(s),D2R=Math.PI/180;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fmt=(v,p=3)=>{if(v==null||!isFinite(v))return '—';if(Math.abs(v)<1e-9)return '0';const a=Math.abs(v);if(a>=1e6||a<1e-3)return v.toExponential(2).replace('e+','e').replace('-','−');return String(+v.toPrecision(p)).replace('-','−')};
-const n0=v=>Math.round(v).toLocaleString('en-IN');
+const n0=v=>Math.round(v).toLocaleString('en-US');
 function nice(lo,hi,n){const span=hi-lo,st0=span/n,mag=10**Math.floor(Math.log10(st0)),f=st0/mag,st=(f<1.5?1:f<3?2:f<7?5:10)*mag;const a=Math.floor(lo/st+1e-9)*st,b=Math.ceil(hi/st-1e-9)*st,t=[];for(let v=a;v<=b+st*1e-6;v+=st)t.push(+v.toFixed(10));return{lo:a,hi:b,t}}
 const F1=x=>x.toFixed(1);
 function arrow(x1,y1,x2,y2,c,w=2,h=10){const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy);if(L<2)return '';const hh=Math.min(h,L*0.6),ux=dx/L,uy=dy/L,bx=x2-ux*hh,by=y2-uy*hh,px=-uy*hh*0.45,py=ux*hh*0.45;return `<line x1="${F1(x1)}" y1="${F1(y1)}" x2="${F1(bx)}" y2="${F1(by)}" style="stroke:${c};stroke-width:${w};stroke-linecap:round"/><polygon points="${F1(x2)},${F1(y2)} ${F1(bx+px)},${F1(by+py)} ${F1(bx-px)},${F1(by-py)}" style="fill:${c}"/>`}
