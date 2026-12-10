@@ -167,6 +167,49 @@ body.refresher .ladder>li{display:list-item}body.refresher .ladder>li.hid{displa
 
 .deeper{margin:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:0}.deeper[open]{padding-bottom:6px}.deeper>summary{cursor:pointer;list-style:none;padding:12px 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}.deeper>summary::-webkit-details-marker{display:none}.deeper>summary::before{content:'▸';color:var(--teal);font-weight:700;transition:transform .15s}.deeper[open]>summary::before{transform:rotate(90deg)}.deeper .dl{font-weight:600;color:var(--teal)}.deeper .dn{font-size:14px;color:var(--mut)}.deeper .dt{flex-basis:100%;font-size:13.5px;color:var(--mut);line-height:1.4}.deeper[open]>summary .dt{display:none}.deeper>summary:focus-visible{outline:2px solid var(--teal);outline-offset:2px;border-radius:6px}
 .mini{margin:20px 0}
+/* ---- feedback + about + footer ---- */
+.chfb{border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:20px 0;background:var(--panel)}
+.chfb b{display:block;font:700 17px var(--d)}.chfb p{margin:4px 0 10px;font-size:15px;color:var(--mut)}
+.about{margin:56px 0 8px;max-width:760px}.about p{color:var(--mut);font-size:16px;line-height:1.6}
+footer.site{border-top:1px solid var(--line);margin-top:24px}
+footer.site .fin{max-width:1300px;margin:0 auto;padding:18px max(3vw,16px) 28px;font-size:13.5px;color:var(--mut)}
+footer.site p{margin:2px 0}footer.site a{color:var(--teal)}
+
+/* ---- home ---- */
+.hero2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:44px;align-items:center;margin:8px 0 56px}
+.eyebrow{font:600 13px var(--f);letter-spacing:.06em;text-transform:uppercase;color:var(--teal);margin:0 0 10px}
+.hero2 .lede{font-size:18px}
+.facts{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:24px 0 0}
+.facts li{border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-size:14px;color:var(--mut);background:var(--bg)}
+.facts b{color:var(--teal);font-weight:700}
+.mine{margin-top:14px}
+.demo{border:1px solid var(--line);border-radius:20px;background:var(--panel);padding:14px 16px 16px;box-shadow:0 10px 30px -18px rgba(0,0,0,.25)}
+.dtabs{display:flex;gap:6px;flex-wrap:wrap}
+.dtabs button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:0 14px;min-height:36px;font:500 14px var(--f);cursor:pointer}
+.dtabs button[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.dtabs button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.dsay{margin:12px 2px 0;font-size:15px;color:var(--ink)}
+.dfig .mini{margin:6px 0 0}.dfig .mini .fig{border:0;background:transparent;box-shadow:none}
+.dfig .mini .msv svg{max-height:420px}
+.dgo{display:inline-block;margin:8px 2px 0;font-weight:600;color:var(--teal);text-decoration:none}.dgo:hover{text-decoration:underline}
+.around{margin-bottom:52px}
+.acards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:14px}
+.acard{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:16px;padding:12px 14px 14px;text-decoration:none;color:var(--ink);background:var(--bg);transition:border-color .15s,transform .15s}
+.acard:hover{border-color:var(--teal);transform:translateY(-2px)}
+.ath{aspect-ratio:460/240;overflow:hidden;border-radius:10px;background:var(--panel);margin-bottom:4px}.ath svg{width:100%;height:100%;display:block}
+.acard b{font:650 16px/1.35 var(--f)}
+.acard span{font-size:13.5px;color:var(--teal);margin-top:auto}
+.how{margin-bottom:52px}
+.how .steps{padding:0}.steps{list-style:none;padding:0;margin:14px 0 12px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;counter-reset:st}
+.steps li{counter-increment:st;background:var(--panel);border-radius:14px;padding:14px 14px 16px}
+.steps li::before{content:counter(st);display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--teal);color:#fff;font:700 13px var(--f);margin-bottom:8px}
+.steps b{display:block;font:700 16px var(--d);margin-bottom:2px}
+.steps span{font-size:14px;color:var(--mut);line-height:1.45}
+#chapters{scroll-margin-top:84px}
+@media (max-width:1100px){.acards{grid-template-columns:repeat(3,minmax(0,1fr))}.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:900px){.hero2{grid-template-columns:minmax(0,1fr);gap:28px}.acards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.acards{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.acard{padding:8px 9px 10px}.acard b{font-size:14px}.acard span{font-size:12.5px}.steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.map small{display:none}.demo{padding:12px 10px 14px;border-radius:16px}}
+
 /* ---- wide-screen layout: margin notes, wider figures, side outline ---- */
 .snotes,.sidetoc{display:none}
 @media (min-width:1100px){
@@ -217,6 +260,7 @@ body.refresher .ladder>li{display:list-item}body.refresher .ladder>li.hid{displa
 </style>
 <div class="shell">
 <main id="view"><article class="pre"><h1>Mohr's circle</h1><p class="lede">Set the stresses on an element, then rotate it. Its point travels around Mohr’s circle, twice as fast as the element turns.</p><h2>Why it matters</h2><p>A part doesn’t care which way you drew your axes. It fails on whichever plane carries the worst stress. Mohr’s circle finds that plane in one picture.</p><section><h2>Plane stress</h2><div>At a point in a thin plate or on a shaft surface, three numbers describe the stress: σ<sub>x</sub>, σ<sub>y</sub> and τ<sub>xy</sub>. Tension is positive. These act on faces aligned with your chosen x and y axes.</div></section><section><h2>Stresses on a tilted plane</h2><div>Rotate the element by θ and the stresses on its faces change. Equilibrium of a small wedge gives the transformation equations. They depend on 2θ, not θ.</div><div class="eq">\[\sigma_{x'}=\frac{\sigma_x+\sigma_y}{2}+\frac{\sigma_x-\sigma_y}{2}\cos2\theta+\tau_{xy}\sin2\theta\]</div></section><section><h2>Maximum shear</h2><div>Keep turning. At 45° from the principal planes the shear stress peaks, equal to the radius R. The normal stress there equals the centre C. Ductile metals usually fail by shear, so this plane matters.</div><div class="eq">\[\tau_{max}=R\]</div></section><section><h2>The circle</h2><div>Plotted as (σ, τ) pairs, every orientation lies on one circle. Its centre and radius come straight from the three stresses.</div><div class="eq">\[C=\frac{\sigma_x+\sigma_y}{2},\qquad R=\sqrt{\left(\frac{\sigma_x-\sigma_y}{2}\right)^2+\tau_{xy}^2}\]</div><p><b>Turn the element by θ, move 2θ around the circle.</b></p></section><section><h2>Principal stresses</h2><div>Where the circle crosses the σ axis, the shear is zero. These are the <b class="cb">principal planes</b>, carrying the largest and smallest normal stresses. Brittle materials crack perpendicular to σ₁.</div><div class="eq">\[\sigma_{1,2}=C\pm R,\qquad \tan2\theta_p=\frac{2\tau_{xy}}{\sigma_x-\sigma_y}\]</div></section><section><h2>Drawing it by hand</h2><div><ol class="tight"><li>Plot X at (σ<sub>x</sub>, τ<sub>xy</sub>) and Y at (σ<sub>y</sub>, −τ<sub>xy</sub>).</li><li>Join them: the line crosses the σ axis at C.</li><li>Draw the circle through X and Y.</li><li>Read σ₁ and σ₂ where it crosses the axis, and 2θ<sub>p</sub> as the angle from X.</li></ol></div></section><section><h2>Pure shear</h2><div>A twisted shaft carries pure shear. The circle is centred at the origin, so σ₁ = +τ and σ₂ = −τ, on planes at 45°. Twist a stick of chalk and it breaks along exactly that 45° spiral.</div></section><section><h2>Uniaxial tension</h2><div>Even a simple pulled bar has shear inside it: τ<sub>max</sub> = σ/2 on 45° planes. The slip lines you see on a yielding steel specimen run at that angle.</div></section><h2>Worked examples</h2><section><h3>Principal stresses</h3><p>σx = 80, σy = −40 and τxy = 50 MPa. Find σ₁, σ₂, τmax and θp.</p><ol><li>\(C = (80-40)/2 = 20\) MPa.</li><li>\(R = \sqrt{60^2 + 50^2} = 78.1\) MPa.</li><li>\(\sigma_1 = 98.1\) MPa and \(\sigma_2 = -58.1\) MPa, with \(\tau_{max} = 78.1\) MPa.</li><li>\(\tan2\theta_p = 100/120\), so \(\theta_p = 19.9^\circ\). Rotate the figure’s element there: the shear vanishes.</li></ol></section><section><h3>A shaft in bending and torsion</h3><p>On a shaft surface, bending gives σ = 60 MPa and torsion gives τ = 40 MPa. Find the principal stresses.</p><ol><li>\(C = 30\) MPa and \(R = \sqrt{30^2+40^2} = 50\) MPa.</li><li>\(\sigma_1 = 80\) MPa, \(\sigma_2 = -20\) MPa, \(\tau_{max} = 50\) MPa.</li><li>\(\theta_p = \tfrac12\tan^{-1}(80/60) = 26.6^\circ\). Design checks use these, not the 60 and 40 separately.</li></ol></section><h2>Cheat sheet</h2><div class="eq">\[C=\frac{\sigma_x+\sigma_y}{2},\qquad R=\sqrt{\left(\frac{\sigma_x-\sigma_y}{2}\right)^2+\tau_{xy}^2}\]\[\sigma_{1,2}=C\pm R,\quad \tau_{max}=R,\quad \tan 2\theta_p=\frac{2\tau_{xy}}{\sigma_x-\sigma_y}\]</div><h2>Common mistakes</h2><ul><li>Turning the element by θ but moving only θ (not 2θ) on the circle.</li><li>Mixing shear sign conventions between the element and the circle. Here τ is plotted positive downward.</li></ul><nav class="next"><a class="btn" href="torsion/">← Torsion of shafts</a><a class="btn" href="deflection/">Deflection methods →</a></nav></article><noscript><p>FreeBody’s figures and practice need JavaScript turned on.</p></noscript></main>
+<footer class="site" id="foot"></footer>
 </div>
 
 <style>

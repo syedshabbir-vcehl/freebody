@@ -167,6 +167,49 @@ body.refresher .ladder>li{display:list-item}body.refresher .ladder>li.hid{displa
 
 .deeper{margin:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:0}.deeper[open]{padding-bottom:6px}.deeper>summary{cursor:pointer;list-style:none;padding:12px 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}.deeper>summary::-webkit-details-marker{display:none}.deeper>summary::before{content:'▸';color:var(--teal);font-weight:700;transition:transform .15s}.deeper[open]>summary::before{transform:rotate(90deg)}.deeper .dl{font-weight:600;color:var(--teal)}.deeper .dn{font-size:14px;color:var(--mut)}.deeper .dt{flex-basis:100%;font-size:13.5px;color:var(--mut);line-height:1.4}.deeper[open]>summary .dt{display:none}.deeper>summary:focus-visible{outline:2px solid var(--teal);outline-offset:2px;border-radius:6px}
 .mini{margin:20px 0}
+/* ---- feedback + about + footer ---- */
+.chfb{border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:20px 0;background:var(--panel)}
+.chfb b{display:block;font:700 17px var(--d)}.chfb p{margin:4px 0 10px;font-size:15px;color:var(--mut)}
+.about{margin:56px 0 8px;max-width:760px}.about p{color:var(--mut);font-size:16px;line-height:1.6}
+footer.site{border-top:1px solid var(--line);margin-top:24px}
+footer.site .fin{max-width:1300px;margin:0 auto;padding:18px max(3vw,16px) 28px;font-size:13.5px;color:var(--mut)}
+footer.site p{margin:2px 0}footer.site a{color:var(--teal)}
+
+/* ---- home ---- */
+.hero2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:44px;align-items:center;margin:8px 0 56px}
+.eyebrow{font:600 13px var(--f);letter-spacing:.06em;text-transform:uppercase;color:var(--teal);margin:0 0 10px}
+.hero2 .lede{font-size:18px}
+.facts{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:24px 0 0}
+.facts li{border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-size:14px;color:var(--mut);background:var(--bg)}
+.facts b{color:var(--teal);font-weight:700}
+.mine{margin-top:14px}
+.demo{border:1px solid var(--line);border-radius:20px;background:var(--panel);padding:14px 16px 16px;box-shadow:0 10px 30px -18px rgba(0,0,0,.25)}
+.dtabs{display:flex;gap:6px;flex-wrap:wrap}
+.dtabs button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:0 14px;min-height:36px;font:500 14px var(--f);cursor:pointer}
+.dtabs button[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.dtabs button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.dsay{margin:12px 2px 0;font-size:15px;color:var(--ink)}
+.dfig .mini{margin:6px 0 0}.dfig .mini .fig{border:0;background:transparent;box-shadow:none}
+.dfig .mini .msv svg{max-height:420px}
+.dgo{display:inline-block;margin:8px 2px 0;font-weight:600;color:var(--teal);text-decoration:none}.dgo:hover{text-decoration:underline}
+.around{margin-bottom:52px}
+.acards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:14px}
+.acard{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:16px;padding:12px 14px 14px;text-decoration:none;color:var(--ink);background:var(--bg);transition:border-color .15s,transform .15s}
+.acard:hover{border-color:var(--teal);transform:translateY(-2px)}
+.ath{aspect-ratio:460/240;overflow:hidden;border-radius:10px;background:var(--panel);margin-bottom:4px}.ath svg{width:100%;height:100%;display:block}
+.acard b{font:650 16px/1.35 var(--f)}
+.acard span{font-size:13.5px;color:var(--teal);margin-top:auto}
+.how{margin-bottom:52px}
+.how .steps{padding:0}.steps{list-style:none;padding:0;margin:14px 0 12px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;counter-reset:st}
+.steps li{counter-increment:st;background:var(--panel);border-radius:14px;padding:14px 14px 16px}
+.steps li::before{content:counter(st);display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--teal);color:#fff;font:700 13px var(--f);margin-bottom:8px}
+.steps b{display:block;font:700 16px var(--d);margin-bottom:2px}
+.steps span{font-size:14px;color:var(--mut);line-height:1.45}
+#chapters{scroll-margin-top:84px}
+@media (max-width:1100px){.acards{grid-template-columns:repeat(3,minmax(0,1fr))}.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:900px){.hero2{grid-template-columns:minmax(0,1fr);gap:28px}.acards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.acards{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.acard{padding:8px 9px 10px}.acard b{font-size:14px}.acard span{font-size:12.5px}.steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.map small{display:none}.demo{padding:12px 10px 14px;border-radius:16px}}
+
 /* ---- wide-screen layout: margin notes, wider figures, side outline ---- */
 .snotes,.sidetoc{display:none}
 @media (min-width:1100px){
@@ -217,6 +260,7 @@ body.refresher .ladder>li{display:list-item}body.refresher .ladder>li.hid{displa
 </style>
 <div class="shell">
 <main id="view"><article class="pre"><h1>Frames & machines</h1><p class="lede">A shelf bracket: a beam pinned to the wall, held up by an inclined strut. Take it apart, member by member, to find the force in every pin.</p><h2>Why it matters</h2><p>Shelf brackets, excavator arms, pliers and bicycle brakes: when some members carry loads along their length and bend as well, you have a frame or a machine.</p><section><h2>Trusses, frames and machines</h2><div>In a truss every member is a two-force member. A <b>frame</b> has at least one multi-force member: the beam here carries forces at A, C and B, so it bends. A <b>machine</b> is a frame with moving parts that turns an input force into an output force.</div></section><section><h2>Spot two-force members first</h2><div>The strut is pinned at both ends and loaded nowhere else, so its force acts along the line D–C. That reduces its unknowns from four to one: just the size of the force.</div><p><b>Find the two-force members first; they simplify everything else.</b></p></section><section><h2>Take the frame apart</h2><div>Draw a free-body diagram of each member separately. At a shared pin, the force on one member is equal and opposite to the force on the other (Newton’s third law). Then solve member by member.</div></section><section><h2>Solve the beam</h2><div>Take moments about A for the beam alone. Only the strut force and the load have moments, so one equation gives the strut force. Force balance then gives both components at A.</div><div class="eq">\[F\,\frac{h_D}{\ell}\,c = P\,a\]</div></section><section><h2>A steeper strut works less</h2><div>Move the strut base lower. Its force drops, because more of it points upward where it is needed and its lever arm about A grows.</div></section><section><h2>Attach the strut under the load</h2><div>With the strut directly under the load, the beam no longer acts as a lever beyond C. The strut force falls and so does the bending in the beam.</div></section><section><h2>Machines and mechanical advantage</h2><div>For pliers, take moments about the pivot. A handle force a long way out produces a much bigger jaw force close in. The ratio is the <b>mechanical advantage</b>.</div><div class="eq">\[MA=\frac{F_{out}}{F_{in}}=\frac{a}{b}\]</div></section><h2>Worked examples</h2><section><h3>Forces in the bracket</h3><p>A 3 m beam is pinned at A with 10 kN at its tip. The strut joins at C (2.1 m from A) and meets the wall 1.5 m below A. Find the strut force and the pin reaction at A.</p><ol><li>Strut length \(\ell = \sqrt{2.1^2+1.5^2} = 2.581\) m.</li><li>Moments about A: \(F\times(1.5/2.581)\times2.1 = 10\times3\), so \(F = 24.6\) kN compression.</li><li>\(A_x = F\times2.1/2.581 = 20.0\) kN toward the wall. (Check: \(Pa/h_D = 30/1.5\).)</li><li>\(A_y = 10 - 24.6\times1.5/2.581 = -4.29\) kN, so the pin pulls the beam down.</li></ol></section><section><h3>Pliers</h3><p>You squeeze pliers with 100 N, 90 mm from the pivot. The jaws are 20 mm from the pivot. Find the grip force.</p><ol><li>Moments about the pivot: \(F_{out}\times20 = 100\times90\).</li><li>\(F_{out} = 450\) N.</li><li>Mechanical advantage \(= 90/20 = 4.5\).</li></ol></section><h2>Cheat sheet</h2><div class="eq">\[F_{strut}=\frac{P\,a\,\ell}{c\,h_D}\quad(\ell=\sqrt{c^2+h_D^2})\]\[A_x=\frac{P\,a}{h_D},\qquad MA=\frac{F_{out}}{F_{in}}=\frac{a}{b}\]</div><h2>Common mistakes</h2><ul><li>Treating a multi-force member as a two-force member.</li><li>Forgetting Newton’s third law at a shared pin: equal and opposite forces on the two members.</li></ul><nav class="next"><a class="btn" href="truss/">← Trusses: method of joints</a><a class="btn" href="section/">Centroid & moment of inertia →</a></nav></article><noscript><p>FreeBody’s figures and practice need JavaScript turned on.</p></noscript></main>
+<footer class="site" id="foot"></footer>
 </div>
 
 <style>

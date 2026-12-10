@@ -167,6 +167,49 @@ body.refresher .ladder>li{display:list-item}body.refresher .ladder>li.hid{displa
 
 .deeper{margin:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:0}.deeper[open]{padding-bottom:6px}.deeper>summary{cursor:pointer;list-style:none;padding:12px 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}.deeper>summary::-webkit-details-marker{display:none}.deeper>summary::before{content:'▸';color:var(--teal);font-weight:700;transition:transform .15s}.deeper[open]>summary::before{transform:rotate(90deg)}.deeper .dl{font-weight:600;color:var(--teal)}.deeper .dn{font-size:14px;color:var(--mut)}.deeper .dt{flex-basis:100%;font-size:13.5px;color:var(--mut);line-height:1.4}.deeper[open]>summary .dt{display:none}.deeper>summary:focus-visible{outline:2px solid var(--teal);outline-offset:2px;border-radius:6px}
 .mini{margin:20px 0}
+/* ---- feedback + about + footer ---- */
+.chfb{border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:20px 0;background:var(--panel)}
+.chfb b{display:block;font:700 17px var(--d)}.chfb p{margin:4px 0 10px;font-size:15px;color:var(--mut)}
+.about{margin:56px 0 8px;max-width:760px}.about p{color:var(--mut);font-size:16px;line-height:1.6}
+footer.site{border-top:1px solid var(--line);margin-top:24px}
+footer.site .fin{max-width:1300px;margin:0 auto;padding:18px max(3vw,16px) 28px;font-size:13.5px;color:var(--mut)}
+footer.site p{margin:2px 0}footer.site a{color:var(--teal)}
+
+/* ---- home ---- */
+.hero2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:44px;align-items:center;margin:8px 0 56px}
+.eyebrow{font:600 13px var(--f);letter-spacing:.06em;text-transform:uppercase;color:var(--teal);margin:0 0 10px}
+.hero2 .lede{font-size:18px}
+.facts{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:24px 0 0}
+.facts li{border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-size:14px;color:var(--mut);background:var(--bg)}
+.facts b{color:var(--teal);font-weight:700}
+.mine{margin-top:14px}
+.demo{border:1px solid var(--line);border-radius:20px;background:var(--panel);padding:14px 16px 16px;box-shadow:0 10px 30px -18px rgba(0,0,0,.25)}
+.dtabs{display:flex;gap:6px;flex-wrap:wrap}
+.dtabs button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:0 14px;min-height:36px;font:500 14px var(--f);cursor:pointer}
+.dtabs button[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.dtabs button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.dsay{margin:12px 2px 0;font-size:15px;color:var(--ink)}
+.dfig .mini{margin:6px 0 0}.dfig .mini .fig{border:0;background:transparent;box-shadow:none}
+.dfig .mini .msv svg{max-height:420px}
+.dgo{display:inline-block;margin:8px 2px 0;font-weight:600;color:var(--teal);text-decoration:none}.dgo:hover{text-decoration:underline}
+.around{margin-bottom:52px}
+.acards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:14px}
+.acard{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:16px;padding:12px 14px 14px;text-decoration:none;color:var(--ink);background:var(--bg);transition:border-color .15s,transform .15s}
+.acard:hover{border-color:var(--teal);transform:translateY(-2px)}
+.ath{aspect-ratio:460/240;overflow:hidden;border-radius:10px;background:var(--panel);margin-bottom:4px}.ath svg{width:100%;height:100%;display:block}
+.acard b{font:650 16px/1.35 var(--f)}
+.acard span{font-size:13.5px;color:var(--teal);margin-top:auto}
+.how{margin-bottom:52px}
+.how .steps{padding:0}.steps{list-style:none;padding:0;margin:14px 0 12px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;counter-reset:st}
+.steps li{counter-increment:st;background:var(--panel);border-radius:14px;padding:14px 14px 16px}
+.steps li::before{content:counter(st);display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--teal);color:#fff;font:700 13px var(--f);margin-bottom:8px}
+.steps b{display:block;font:700 16px var(--d);margin-bottom:2px}
+.steps span{font-size:14px;color:var(--mut);line-height:1.45}
+#chapters{scroll-margin-top:84px}
+@media (max-width:1100px){.acards{grid-template-columns:repeat(3,minmax(0,1fr))}.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:900px){.hero2{grid-template-columns:minmax(0,1fr);gap:28px}.acards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.acards{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.acard{padding:8px 9px 10px}.acard b{font-size:14px}.acard span{font-size:12.5px}.steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.map small{display:none}.demo{padding:12px 10px 14px;border-radius:16px}}
+
 /* ---- wide-screen layout: margin notes, wider figures, side outline ---- */
 .snotes,.sidetoc{display:none}
 @media (min-width:1100px){
@@ -217,6 +260,7 @@ body.refresher .ladder>li{display:list-item}body.refresher .ladder>li.hid{displa
 </style>
 <div class="shell">
 <main id="view"><article class="pre"><h1>Forced vibration & resonance</h1><p class="lede">Shake the system at different frequencies. Find resonance, watch the phase lag change, then shake the base instead to see how isolation works.</p><h2>Why it matters</h2><p>In 1940 the Tacoma Narrows bridge twisted itself apart in a steady wind, and rotating machines shake their foundations every day. Forced vibration explains both, and tells you how to design around them.</p><section><h2>Harmonic forcing</h2><div>An unbalanced rotor, a pump, footsteps: many loads repeat as F₀ sin ωt. The response is a start-up transient (which damping kills) plus a steady vibration at the forcing frequency.</div><div class="eq">\[m\ddot x+c\dot x+kx=F_0\sin\omega t\]</div></section><section><h2>Steady-state amplitude</h2><div>The steady amplitude, compared with the static deflection F₀/k, depends only on the frequency ratio r = ω/ω<sub>n</sub> and ζ. This magnification factor is the red curve.</div><div class="eq">\[\frac{X}{F_0/k}=\frac{1}{\sqrt{(1-r^2)^2+(2\zeta r)^2}}\]</div></section><section><h2>Resonance</h2><div>Near r = 1, the spring and inertia forces cancel and only damping is left. The amplitude climbs to about 1/(2ζ) times static: 5 times here, and 50 times for a lightly damped steel structure.</div><div class="eq">\[MF_{peak}\approx\frac{1}{2\zeta}\ \text{at}\ r=\sqrt{1-2\zeta^2}\]</div><p><b>At resonance, damping is the only thing holding the amplitude back.</b></p></section><section><h2>Phase tells you the regime</h2><div>Below resonance the mass moves with the force (stiffness-controlled). At resonance it lags by 90° (damping-controlled). Far above, it moves opposite to the force with small amplitude (mass-controlled).</div><div class="eq">\[\tan\phi=\frac{2\zeta r}{1-r^2}\]</div></section><section><h2>Effect of damping</h2><div>More damping flattens the peak dramatically, but has little effect far from resonance. That is why dampers are tuned to the problem frequency.</div></section><section><h2>Base excitation and isolation</h2><div>Now the ground shakes and the mass sits on mounts. Transmissibility compares the mass’s motion with the base’s. Every curve crosses 1 at r = √2, and above it the mass moves less: <b>isolation</b>. The same ratio governs force transmitted to the floor by a machine.</div><div class="eq">\[TR=\frac{\sqrt{1+(2\zeta r)^2}}{\sqrt{(1-r^2)^2+(2\zeta r)^2}}\]</div></section><section><h2>Designing an isolator</h2><div>Make mounts soft, so that ω<sub>n</sub> is well below the running speed (r of 2–4). Here extra damping <i>raises</i> transmission, so use just enough to get safely through resonance during start-up.</div></section><h2>Worked examples</h2><section><h3>A machine on springs</h3><p>A 50 kg machine on springs with k = 200 kN/m and ζ = 0.1 has a 500 N unbalance force at 1200 rpm. Find the vibration amplitude.</p><ol><li>\(\omega_n = \sqrt{200000/50} = 63.2\) rad/s and \(\omega = 2\pi\times1200/60 = 125.7\) rad/s, so \(r = 1.99\).</li><li>\(MF = 1/\sqrt{(1-3.95)^2+(0.398)^2} = 0.336\).</li><li>\(X = 0.336\times500/200000 = 0.84\) mm. Above resonance, so it is small.</li></ol></section><section><h3>How much reaches the floor?</h3><p>For the same machine, what fraction of the 500 N force is transmitted to the floor?</p><ol><li>\(TR = \sqrt{1+0.398^2}/2.975 = 0.362\).</li><li>Transmitted force \(= 0.362\times500 = 181\) N: about 36%.</li><li>Softer mounts (a higher r) would cut this further.</li></ol></section><h2>Cheat sheet</h2><div class="eq">\[m\ddot x+c\dot x+kx=F_0\sin\omega t\]\[\frac{X}{F_0/k}=\frac{1}{\sqrt{(1-r^2)^2+(2\zeta r)^2}},\quad \tan\phi=\frac{2\zeta r}{1-r^2}\]\[TR=\frac{\sqrt{1+(2\zeta r)^2}}{\sqrt{(1-r^2)^2+(2\zeta r)^2}}\]</div><h2>Common mistakes</h2><ul><li>Thinking the peak is exactly at r = 1. With damping it sits at r = √(1 − 2ζ²).</li><li>Adding damping to improve isolation at high r. It helps at resonance but hurts above √2.</li></ul><nav class="next"><a class="btn" href="sdof/">← Free vibration & damping</a><a class="btn" href="rayleigh/">Energy (Rayleigh) method →</a></nav></article><noscript><p>FreeBody’s figures and practice need JavaScript turned on.</p></noscript></main>
+<footer class="site" id="foot"></footer>
 </div>
 
 <style>

@@ -167,6 +167,49 @@ body.refresher .ladder>li{display:list-item}body.refresher .ladder>li.hid{displa
 
 .deeper{margin:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:0}.deeper[open]{padding-bottom:6px}.deeper>summary{cursor:pointer;list-style:none;padding:12px 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}.deeper>summary::-webkit-details-marker{display:none}.deeper>summary::before{content:'▸';color:var(--teal);font-weight:700;transition:transform .15s}.deeper[open]>summary::before{transform:rotate(90deg)}.deeper .dl{font-weight:600;color:var(--teal)}.deeper .dn{font-size:14px;color:var(--mut)}.deeper .dt{flex-basis:100%;font-size:13.5px;color:var(--mut);line-height:1.4}.deeper[open]>summary .dt{display:none}.deeper>summary:focus-visible{outline:2px solid var(--teal);outline-offset:2px;border-radius:6px}
 .mini{margin:20px 0}
+/* ---- feedback + about + footer ---- */
+.chfb{border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:20px 0;background:var(--panel)}
+.chfb b{display:block;font:700 17px var(--d)}.chfb p{margin:4px 0 10px;font-size:15px;color:var(--mut)}
+.about{margin:56px 0 8px;max-width:760px}.about p{color:var(--mut);font-size:16px;line-height:1.6}
+footer.site{border-top:1px solid var(--line);margin-top:24px}
+footer.site .fin{max-width:1300px;margin:0 auto;padding:18px max(3vw,16px) 28px;font-size:13.5px;color:var(--mut)}
+footer.site p{margin:2px 0}footer.site a{color:var(--teal)}
+
+/* ---- home ---- */
+.hero2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:44px;align-items:center;margin:8px 0 56px}
+.eyebrow{font:600 13px var(--f);letter-spacing:.06em;text-transform:uppercase;color:var(--teal);margin:0 0 10px}
+.hero2 .lede{font-size:18px}
+.facts{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:24px 0 0}
+.facts li{border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-size:14px;color:var(--mut);background:var(--bg)}
+.facts b{color:var(--teal);font-weight:700}
+.mine{margin-top:14px}
+.demo{border:1px solid var(--line);border-radius:20px;background:var(--panel);padding:14px 16px 16px;box-shadow:0 10px 30px -18px rgba(0,0,0,.25)}
+.dtabs{display:flex;gap:6px;flex-wrap:wrap}
+.dtabs button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:0 14px;min-height:36px;font:500 14px var(--f);cursor:pointer}
+.dtabs button[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.dtabs button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.dsay{margin:12px 2px 0;font-size:15px;color:var(--ink)}
+.dfig .mini{margin:6px 0 0}.dfig .mini .fig{border:0;background:transparent;box-shadow:none}
+.dfig .mini .msv svg{max-height:420px}
+.dgo{display:inline-block;margin:8px 2px 0;font-weight:600;color:var(--teal);text-decoration:none}.dgo:hover{text-decoration:underline}
+.around{margin-bottom:52px}
+.acards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:14px}
+.acard{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:16px;padding:12px 14px 14px;text-decoration:none;color:var(--ink);background:var(--bg);transition:border-color .15s,transform .15s}
+.acard:hover{border-color:var(--teal);transform:translateY(-2px)}
+.ath{aspect-ratio:460/240;overflow:hidden;border-radius:10px;background:var(--panel);margin-bottom:4px}.ath svg{width:100%;height:100%;display:block}
+.acard b{font:650 16px/1.35 var(--f)}
+.acard span{font-size:13.5px;color:var(--teal);margin-top:auto}
+.how{margin-bottom:52px}
+.how .steps{padding:0}.steps{list-style:none;padding:0;margin:14px 0 12px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;counter-reset:st}
+.steps li{counter-increment:st;background:var(--panel);border-radius:14px;padding:14px 14px 16px}
+.steps li::before{content:counter(st);display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--teal);color:#fff;font:700 13px var(--f);margin-bottom:8px}
+.steps b{display:block;font:700 16px var(--d);margin-bottom:2px}
+.steps span{font-size:14px;color:var(--mut);line-height:1.45}
+#chapters{scroll-margin-top:84px}
+@media (max-width:1100px){.acards{grid-template-columns:repeat(3,minmax(0,1fr))}.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:900px){.hero2{grid-template-columns:minmax(0,1fr);gap:28px}.acards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.acards{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.acard{padding:8px 9px 10px}.acard b{font-size:14px}.acard span{font-size:12.5px}.steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.map small{display:none}.demo{padding:12px 10px 14px;border-radius:16px}}
+
 /* ---- wide-screen layout: margin notes, wider figures, side outline ---- */
 .snotes,.sidetoc{display:none}
 @media (min-width:1100px){
@@ -217,6 +260,7 @@ body.refresher .ladder>li{display:list-item}body.refresher .ladder>li.hid{displa
 </style>
 <div class="shell">
 <main id="view"><article class="pre"><h1>Free vibration & damping</h1><p class="lede">Pull the mass aside and let go. Change the mass, stiffness and damping, and watch the motion and its time history together.</p><h2>Why it matters</h2><p>Every structure has natural frequencies: a fingerprint of its mass and stiffness. Engineers use them to avoid resonance, and even to detect damage, because a crack lowers stiffness and the frequency drops.</p><section><h2>The model</h2><div>Many real systems reduce to a mass on a spring with a damper: a building floor on its columns, a car body on its suspension, a machine on mounts. Springs in parallel add (k₁ + k₂). Springs in series combine like resistors in parallel.</div><div class="eq">\[k_{par}=k_1+k_2,\qquad \frac{1}{k_{ser}}=\frac{1}{k_1}+\frac{1}{k_2}\]</div></section><section><h2>Equation of motion</h2><div>Displace the mass by x. The spring pulls back with kx and the damper resists with cẋ. Newton’s second law gives the equation every vibration course starts from.</div><div class="eq">\[m\ddot x+c\dot x+kx=0\]</div></section><section><h2>Simple harmonic motion</h2><div>With no damping, the solution is a sine wave that never decays. Its frequency depends only on stiffness and mass, not on how far you pull it.</div><div class="eq">\[x=A\cos\omega_nt+B\sin\omega_nt,\qquad \omega_n=\sqrt{\frac{k}{m}},\quad f_n=\frac{\omega_n}{2\pi}\]</div><p><b>Stiffer means faster; heavier means slower.</b></p></section><section><h2>Stiffness and mass</h2><div>Four times the stiffness doubles the frequency. A quick estimate from static sag: ω<sub>n</sub> = √(g/δ<sub>st</sub>). A machine that sags 1 mm on its mounts vibrates at about 16 Hz.</div><div class="eq">\[\omega_n=\sqrt{g/\delta_{st}}\]</div></section><section><h2>Adding damping</h2><div>Damping removes energy each cycle. Measure it against the critical value with the damping ratio ζ. Light damping keeps the frequency almost unchanged but makes the motion decay exponentially.</div><div class="eq">\[\zeta=\frac{c}{2\sqrt{km}},\qquad \omega_d=\omega_n\sqrt{1-\zeta^2},\qquad x\propto e^{-\zeta\omega_nt}\]</div></section><section><h2>Critical damping</h2><div>At ζ = 1 the mass returns to rest as fast as possible without overshooting. Door closers and measuring instruments aim near here. Car suspensions sit lower, around ζ ≈ 0.3, for comfort.</div></section><section><h2>Over-damping</h2><div>Too much damping and the mass creeps back slowly, with no oscillation at all. More damping is not always better.</div></section><section><h2>Measuring damping</h2><div>Real structures are lightly damped, ζ ≈ 0.01–0.05. Record a free vibration and compare successive peaks: the logarithmic decrement gives ζ directly. Engineers do this on real bridges after a tap or a passing truck.</div><div class="eq">\[\delta=\ln\frac{x_n}{x_{n+1}}=\frac{2\pi\zeta}{\sqrt{1-\zeta^2}}\approx2\pi\zeta\]</div></section><h2>Worked examples</h2><section><h3>Frequencies of a simple system</h3><p>A 2 kg mass on an 800 N/m spring has ζ = 0.08. Find ωn, fn, the damping coefficient and ωd.</p><ol><li>\(\omega_n = \sqrt{800/2} = 20\) rad/s, so \(f_n = 3.18\) Hz and \(T = 0.314\) s.</li><li>\(c_c = 2\sqrt{800\times2} = 80\) N·s/m, so \(c = 0.08\times80 = 6.4\) N·s/m.</li><li>\(\omega_d = 20\sqrt{1-0.0064} = 19.94\) rad/s. Damping barely changes the frequency.</li></ol></section><section><h3>From sag to frequency</h3><p>A machine sags 5 mm when placed on its mounts. Estimate its natural frequency.</p><ol><li>\(\omega_n = \sqrt{g/\delta_{st}} = \sqrt{9.81/0.005} = 44.3\) rad/s.</li><li>\(f_n = 44.3/2\pi = 7.05\) Hz.</li><li>No mass or stiffness needed: the sag captures their ratio.</li></ol></section><h2>Cheat sheet</h2><div class="eq">\[m\ddot x+c\dot x+kx=0\]\[\omega_n=\sqrt{k/m},\quad \zeta=\frac{c}{2\sqrt{km}},\quad \omega_d=\omega_n\sqrt{1-\zeta^2}\]\[\delta=\ln\frac{x_n}{x_{n+1}}=\frac{2\pi\zeta}{\sqrt{1-\zeta^2}}\]</div><h2>Common mistakes</h2><ul><li>Mixing up ω (rad/s) and f (Hz): f = ω/2π.</li><li>Expecting damping to change the frequency much. At ζ = 0.1, ωd is still 99.5% of ωn.</li></ul><nav class="next"><a class="btn" href="thin/">← Thin cylinders & strain energy</a><a class="btn" href="forced/">Forced vibration & resonance →</a></nav></article><noscript><p>FreeBody’s figures and practice need JavaScript turned on.</p></noscript></main>
+<footer class="site" id="foot"></footer>
 </div>
 
 <style>

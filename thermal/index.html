@@ -167,6 +167,49 @@ body.refresher .ladder>li{display:list-item}body.refresher .ladder>li.hid{displa
 
 .deeper{margin:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:0}.deeper[open]{padding-bottom:6px}.deeper>summary{cursor:pointer;list-style:none;padding:12px 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}.deeper>summary::-webkit-details-marker{display:none}.deeper>summary::before{content:'▸';color:var(--teal);font-weight:700;transition:transform .15s}.deeper[open]>summary::before{transform:rotate(90deg)}.deeper .dl{font-weight:600;color:var(--teal)}.deeper .dn{font-size:14px;color:var(--mut)}.deeper .dt{flex-basis:100%;font-size:13.5px;color:var(--mut);line-height:1.4}.deeper[open]>summary .dt{display:none}.deeper>summary:focus-visible{outline:2px solid var(--teal);outline-offset:2px;border-radius:6px}
 .mini{margin:20px 0}
+/* ---- feedback + about + footer ---- */
+.chfb{border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:20px 0;background:var(--panel)}
+.chfb b{display:block;font:700 17px var(--d)}.chfb p{margin:4px 0 10px;font-size:15px;color:var(--mut)}
+.about{margin:56px 0 8px;max-width:760px}.about p{color:var(--mut);font-size:16px;line-height:1.6}
+footer.site{border-top:1px solid var(--line);margin-top:24px}
+footer.site .fin{max-width:1300px;margin:0 auto;padding:18px max(3vw,16px) 28px;font-size:13.5px;color:var(--mut)}
+footer.site p{margin:2px 0}footer.site a{color:var(--teal)}
+
+/* ---- home ---- */
+.hero2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:44px;align-items:center;margin:8px 0 56px}
+.eyebrow{font:600 13px var(--f);letter-spacing:.06em;text-transform:uppercase;color:var(--teal);margin:0 0 10px}
+.hero2 .lede{font-size:18px}
+.facts{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:24px 0 0}
+.facts li{border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-size:14px;color:var(--mut);background:var(--bg)}
+.facts b{color:var(--teal);font-weight:700}
+.mine{margin-top:14px}
+.demo{border:1px solid var(--line);border-radius:20px;background:var(--panel);padding:14px 16px 16px;box-shadow:0 10px 30px -18px rgba(0,0,0,.25)}
+.dtabs{display:flex;gap:6px;flex-wrap:wrap}
+.dtabs button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:0 14px;min-height:36px;font:500 14px var(--f);cursor:pointer}
+.dtabs button[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.dtabs button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.dsay{margin:12px 2px 0;font-size:15px;color:var(--ink)}
+.dfig .mini{margin:6px 0 0}.dfig .mini .fig{border:0;background:transparent;box-shadow:none}
+.dfig .mini .msv svg{max-height:420px}
+.dgo{display:inline-block;margin:8px 2px 0;font-weight:600;color:var(--teal);text-decoration:none}.dgo:hover{text-decoration:underline}
+.around{margin-bottom:52px}
+.acards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:14px}
+.acard{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:16px;padding:12px 14px 14px;text-decoration:none;color:var(--ink);background:var(--bg);transition:border-color .15s,transform .15s}
+.acard:hover{border-color:var(--teal);transform:translateY(-2px)}
+.ath{aspect-ratio:460/240;overflow:hidden;border-radius:10px;background:var(--panel);margin-bottom:4px}.ath svg{width:100%;height:100%;display:block}
+.acard b{font:650 16px/1.35 var(--f)}
+.acard span{font-size:13.5px;color:var(--teal);margin-top:auto}
+.how{margin-bottom:52px}
+.how .steps{padding:0}.steps{list-style:none;padding:0;margin:14px 0 12px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;counter-reset:st}
+.steps li{counter-increment:st;background:var(--panel);border-radius:14px;padding:14px 14px 16px}
+.steps li::before{content:counter(st);display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--teal);color:#fff;font:700 13px var(--f);margin-bottom:8px}
+.steps b{display:block;font:700 16px var(--d);margin-bottom:2px}
+.steps span{font-size:14px;color:var(--mut);line-height:1.45}
+#chapters{scroll-margin-top:84px}
+@media (max-width:1100px){.acards{grid-template-columns:repeat(3,minmax(0,1fr))}.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:900px){.hero2{grid-template-columns:minmax(0,1fr);gap:28px}.acards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.acards{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.acard{padding:8px 9px 10px}.acard b{font-size:14px}.acard span{font-size:12.5px}.steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.map small{display:none}.demo{padding:12px 10px 14px;border-radius:16px}}
+
 /* ---- wide-screen layout: margin notes, wider figures, side outline ---- */
 .snotes,.sidetoc{display:none}
 @media (min-width:1100px){
@@ -217,6 +260,7 @@ body.refresher .ladder>li{display:list-item}body.refresher .ladder>li.hid{displa
 </style>
 <div class="shell">
 <main id="view"><article class="pre"><h1>Thermal stress</h1><p class="lede">Heat a bar sitting between two walls. Free, it simply grows. Blocked, it builds up stress with no load applied at all.</p><h2>Why it matters</h2><p>Railway lines buckle on hot days, bridges sit on rollers, and long pipelines have loops in them. Heat makes materials grow, and if you stop them growing, stress appears from nowhere.</p><section><h2>Thermal strain</h2><div>Warm a material and its atoms vibrate harder and sit slightly further apart. The strain is proportional to the temperature change, set by the coefficient α.<table class="kt"><tr><td>Steel</td><td>12 ×10⁻⁶ /°C</td></tr><tr><td>Aluminium</td><td>23 ×10⁻⁶ /°C</td></tr><tr><td>Concrete</td><td>10 ×10⁻⁶ /°C</td></tr></table></div><div class="eq">\[\varepsilon_T=\alpha\,\Delta T\]</div></section><section><h2>Free expansion: no stress</h2><div>With a big gap, the bar simply grows by αΔTL. It is longer, but nothing resists it, so the stress is zero. Strain without stress is perfectly possible.</div><div class="eq">\[\delta_T=\alpha\,\Delta T\,L\]</div></section><section><h2>Fully restrained</h2><div>Now fix both ends. The walls push the bar back to its original length, squeezing out the thermal strain with an equal mechanical strain. The stress depends only on E, α and ΔT, not on length.</div><div class="eq">\[\sigma=-E\,\alpha\,\Delta T\]</div><p><b>Restrained thermal stress does not depend on length.</b></p></section><section><h2>Gaps and expansion joints</h2><div>A gap lets the bar grow freely until it touches. Only the expansion beyond the gap is squeezed out, so the stress line in the graph stays flat, then kinks upward.</div><div class="eq">\[\sigma=-\frac{E\,(\alpha\Delta TL-\text{gap})}{L}\]</div></section><section><h2>Cooling a restrained bar</h2><div>If the bar is attached at both ends and cools, it wants to shrink but can’t. It is held stretched: tension. Brittle materials like concrete crack this way, which is why pavements have joints.</div></section><section><h2>Different materials, different stresses</h2><div>Aluminium expands twice as much as steel but is a third as stiff, so its restrained stress is lower than you might guess. Bolting aluminium to steel builds up stress at the joint every time the temperature changes.</div></section><section><h2>Compound bars</h2><div>Bond two materials together (concrete and steel, a bimetallic strip) and they must share one length. The one that wants to grow more is squeezed, the other stretched, and the forces balance. A bimetallic strip bends: that is how old thermostats switched.</div></section><h2>Worked examples</h2><section><h3>A restrained rail</h3><p>A steel rail (E = 200 GPa, α = 12 ×10⁻⁶ /°C) is fully restrained and warms by 40 °C. Find the stress.</p><ol><li>\(\sigma = E\alpha\Delta T = 200000\times12\times10^{-6}\times40\).</li><li>\(\sigma = 96\) MPa compression.</li><li>On a 7000 mm² rail that is about 670 kN, which is why rails are anchored to heavy sleepers.</li></ol></section><section><h3>With a 2 mm gap</h3><p>The same 10 m rail has a 2 mm gap at one end. Find the stress at ΔT = 40 °C.</p><ol><li>Free expansion: \(12\times10^{-6}\times40\times10000 = 4.8\) mm.</li><li>Excess over the gap: \(4.8 - 2 = 2.8\) mm.</li><li>\(\sigma = 200000\times2.8/10000 = 56\) MPa compression.</li></ol></section><h2>Cheat sheet</h2><div class="eq">\[\varepsilon_T=\alpha\,\Delta T,\qquad \delta_T=\alpha\,\Delta T\,L\]\[\sigma=-E\alpha\Delta T\ \text{(fully restrained)}\]\[\sigma=-\frac{E\,(\alpha\Delta T L-\text{gap})}{L}\ \text{(once the gap closes)}\]</div><h2>Common mistakes</h2><ul><li>Expecting stress in a bar that is free to expand. Stress appears only when expansion is resisted.</li><li>Forgetting to convert the gap and length into the same units.</li></ul><nav class="next"><a class="btn" href="tensile/">← Stress–strain & Hooke’s law</a><a class="btn" href="beam/">Shear force & bending moment →</a></nav></article><noscript><p>FreeBody’s figures and practice need JavaScript turned on.</p></noscript></main>
+<footer class="site" id="foot"></footer>
 </div>
 
 <style>

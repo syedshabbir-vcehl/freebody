@@ -167,6 +167,49 @@ body.refresher .ladder>li{display:list-item}body.refresher .ladder>li.hid{displa
 
 .deeper{margin:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:0}.deeper[open]{padding-bottom:6px}.deeper>summary{cursor:pointer;list-style:none;padding:12px 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}.deeper>summary::-webkit-details-marker{display:none}.deeper>summary::before{content:'▸';color:var(--teal);font-weight:700;transition:transform .15s}.deeper[open]>summary::before{transform:rotate(90deg)}.deeper .dl{font-weight:600;color:var(--teal)}.deeper .dn{font-size:14px;color:var(--mut)}.deeper .dt{flex-basis:100%;font-size:13.5px;color:var(--mut);line-height:1.4}.deeper[open]>summary .dt{display:none}.deeper>summary:focus-visible{outline:2px solid var(--teal);outline-offset:2px;border-radius:6px}
 .mini{margin:20px 0}
+/* ---- feedback + about + footer ---- */
+.chfb{border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:20px 0;background:var(--panel)}
+.chfb b{display:block;font:700 17px var(--d)}.chfb p{margin:4px 0 10px;font-size:15px;color:var(--mut)}
+.about{margin:56px 0 8px;max-width:760px}.about p{color:var(--mut);font-size:16px;line-height:1.6}
+footer.site{border-top:1px solid var(--line);margin-top:24px}
+footer.site .fin{max-width:1300px;margin:0 auto;padding:18px max(3vw,16px) 28px;font-size:13.5px;color:var(--mut)}
+footer.site p{margin:2px 0}footer.site a{color:var(--teal)}
+
+/* ---- home ---- */
+.hero2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:44px;align-items:center;margin:8px 0 56px}
+.eyebrow{font:600 13px var(--f);letter-spacing:.06em;text-transform:uppercase;color:var(--teal);margin:0 0 10px}
+.hero2 .lede{font-size:18px}
+.facts{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:24px 0 0}
+.facts li{border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-size:14px;color:var(--mut);background:var(--bg)}
+.facts b{color:var(--teal);font-weight:700}
+.mine{margin-top:14px}
+.demo{border:1px solid var(--line);border-radius:20px;background:var(--panel);padding:14px 16px 16px;box-shadow:0 10px 30px -18px rgba(0,0,0,.25)}
+.dtabs{display:flex;gap:6px;flex-wrap:wrap}
+.dtabs button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:0 14px;min-height:36px;font:500 14px var(--f);cursor:pointer}
+.dtabs button[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.dtabs button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.dsay{margin:12px 2px 0;font-size:15px;color:var(--ink)}
+.dfig .mini{margin:6px 0 0}.dfig .mini .fig{border:0;background:transparent;box-shadow:none}
+.dfig .mini .msv svg{max-height:420px}
+.dgo{display:inline-block;margin:8px 2px 0;font-weight:600;color:var(--teal);text-decoration:none}.dgo:hover{text-decoration:underline}
+.around{margin-bottom:52px}
+.acards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:14px}
+.acard{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:16px;padding:12px 14px 14px;text-decoration:none;color:var(--ink);background:var(--bg);transition:border-color .15s,transform .15s}
+.acard:hover{border-color:var(--teal);transform:translateY(-2px)}
+.ath{aspect-ratio:460/240;overflow:hidden;border-radius:10px;background:var(--panel);margin-bottom:4px}.ath svg{width:100%;height:100%;display:block}
+.acard b{font:650 16px/1.35 var(--f)}
+.acard span{font-size:13.5px;color:var(--teal);margin-top:auto}
+.how{margin-bottom:52px}
+.how .steps{padding:0}.steps{list-style:none;padding:0;margin:14px 0 12px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;counter-reset:st}
+.steps li{counter-increment:st;background:var(--panel);border-radius:14px;padding:14px 14px 16px}
+.steps li::before{content:counter(st);display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--teal);color:#fff;font:700 13px var(--f);margin-bottom:8px}
+.steps b{display:block;font:700 16px var(--d);margin-bottom:2px}
+.steps span{font-size:14px;color:var(--mut);line-height:1.45}
+#chapters{scroll-margin-top:84px}
+@media (max-width:1100px){.acards{grid-template-columns:repeat(3,minmax(0,1fr))}.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:900px){.hero2{grid-template-columns:minmax(0,1fr);gap:28px}.acards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.acards{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.acard{padding:8px 9px 10px}.acard b{font-size:14px}.acard span{font-size:12.5px}.steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.map small{display:none}.demo{padding:12px 10px 14px;border-radius:16px}}
+
 /* ---- wide-screen layout: margin notes, wider figures, side outline ---- */
 .snotes,.sidetoc{display:none}
 @media (min-width:1100px){
@@ -217,6 +260,7 @@ body.refresher .ladder>li{display:list-item}body.refresher .ladder>li.hid{displa
 </style>
 <div class="shell">
 <main id="view"><article class="pre"><h1>Thin cylinders & strain energy</h1><p class="lede">Gas cylinders, boilers and pipelines are thin shells under pressure. Two short force balances explain why they always split lengthwise.</p><h2>Why it matters</h2><p>Gas cylinders, boilers, pipelines, aircraft fuselages, even soda cans: all are thin shells holding pressure. Two short force balances explain why a cylinder always splits lengthwise and never around.</p><section><h2>What makes a wall thin</h2><div>When the wall thickness is under about a twentieth of the diameter, the stress barely varies through the wall. Treat it as uniform and simple force balances give the answer.</div></section><section><h2>Hoop stress</h2><div>Cut the cylinder lengthwise and keep the top half. The pressure pushes up on a projected area d·L. The two cut walls pull down with σ<sub>h</sub>·t·L each.</div><div class="eq">\[p\,d\,L=2\,\sigma_h\,t\,L\ \Rightarrow\ \sigma_h=\frac{pd}{2t}\]</div></section><section><h2>Longitudinal stress</h2><div>Cut across instead. Pressure on the end cap, p·πd²/4, is resisted by the ring of wall, σ<sub>l</sub>·πd·t.</div><div class="eq">\[\sigma_l=\frac{pd}{4t}\]</div><p><b>Hoop stress is twice longitudinal stress, so cylinders split lengthwise.</b></p></section><section><h2>Spheres are twice as efficient</h2><div>A sphere has no preferred direction: every cut looks like the end-cap cut. Its stress is pd/4t in all directions, so it needs half the wall thickness of a cylinder. That’s why large gas tanks are often spheres.</div></section><section><h2>How much does it grow?</h2><div>Each stress causes strain, reduced by the Poisson effect of the other. The diameter and length grow, and the volume increases. This matters for pipelines and for measuring pressure with strain gauges.</div><div class="eq">\[\varepsilon_h=\frac{\sigma_h-\nu\sigma_l}{E},\qquad \varepsilon_V=2\varepsilon_h+\varepsilon_l\]</div></section><section><h2>Strain energy</h2><div>A loaded elastic body stores energy, like a spring: σ²/2E per unit volume for simple tension. Pressure tests use water rather than air because water is nearly incompressible, so very little energy is stored in it. A failure then leaks instead of exploding.</div><div class="eq">\[u=\frac{\sigma^2}{2E}\]</div></section><section><h2>Sudden and impact loads</h2><div>Drop a load onto a bar instead of easing it on. Its energy must be stored as strain energy, and the result is twice the static stress for a suddenly applied load, and far more if it falls from a height. Energy methods make this a one-line calculation.</div><div class="eq">\[\sigma_{sudden}=2\frac{P}{A}\]</div></section><h2>Worked examples</h2><section><h3>A pressure pipe</h3><p>A 1 m diameter pipe with a 10 mm wall carries 2 MPa. Find the hoop and longitudinal stresses.</p><ol><li>\(\sigma_h = 2\times1000/(2\times10) = 100\) MPa.</li><li>\(\sigma_l = 2\times1000/(4\times10) = 50\) MPa.</li><li>d/t = 100, so thin-wall theory applies.</li></ol></section><section><h3>Sizing the wall</h3><p>What thickness keeps the hoop stress at 120 MPa? What would a sphere of the same diameter need?</p><ol><li>Cylinder: \(t = pd/(2\sigma) = 2\times1000/240 = 8.33\) mm.</li><li>Sphere: \(t = pd/(4\sigma) = 4.17\) mm.</li><li>The sphere uses half the wall for the same pressure.</li></ol></section><h2>Cheat sheet</h2><div class="eq">\[\sigma_h=\frac{pd}{2t},\qquad \sigma_l=\frac{pd}{4t}\]\[\sigma_{sphere}=\frac{pd}{4t}\]\[U=\frac{\sigma^2}{2E}\times\text{volume}\ \text{(uniaxial)}\]</div><h2>Common mistakes</h2><ul><li>Using the radius in pd/2t, or the diameter in pr/t: be consistent.</li><li>Applying thin-wall formulas when t is more than about d/20.</li></ul><nav class="next"><a class="btn" href="buckling/">← Column buckling</a><a class="btn" href="sdof/">Free vibration & damping →</a></nav></article><noscript><p>FreeBody’s figures and practice need JavaScript turned on.</p></noscript></main>
+<footer class="site" id="foot"></footer>
 </div>
 
 <style>

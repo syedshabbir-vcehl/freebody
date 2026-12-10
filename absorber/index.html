@@ -167,6 +167,49 @@ body.refresher .ladder>li{display:list-item}body.refresher .ladder>li.hid{displa
 
 .deeper{margin:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:0}.deeper[open]{padding-bottom:6px}.deeper>summary{cursor:pointer;list-style:none;padding:12px 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}.deeper>summary::-webkit-details-marker{display:none}.deeper>summary::before{content:'▸';color:var(--teal);font-weight:700;transition:transform .15s}.deeper[open]>summary::before{transform:rotate(90deg)}.deeper .dl{font-weight:600;color:var(--teal)}.deeper .dn{font-size:14px;color:var(--mut)}.deeper .dt{flex-basis:100%;font-size:13.5px;color:var(--mut);line-height:1.4}.deeper[open]>summary .dt{display:none}.deeper>summary:focus-visible{outline:2px solid var(--teal);outline-offset:2px;border-radius:6px}
 .mini{margin:20px 0}
+/* ---- feedback + about + footer ---- */
+.chfb{border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:20px 0;background:var(--panel)}
+.chfb b{display:block;font:700 17px var(--d)}.chfb p{margin:4px 0 10px;font-size:15px;color:var(--mut)}
+.about{margin:56px 0 8px;max-width:760px}.about p{color:var(--mut);font-size:16px;line-height:1.6}
+footer.site{border-top:1px solid var(--line);margin-top:24px}
+footer.site .fin{max-width:1300px;margin:0 auto;padding:18px max(3vw,16px) 28px;font-size:13.5px;color:var(--mut)}
+footer.site p{margin:2px 0}footer.site a{color:var(--teal)}
+
+/* ---- home ---- */
+.hero2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:44px;align-items:center;margin:8px 0 56px}
+.eyebrow{font:600 13px var(--f);letter-spacing:.06em;text-transform:uppercase;color:var(--teal);margin:0 0 10px}
+.hero2 .lede{font-size:18px}
+.facts{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:24px 0 0}
+.facts li{border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-size:14px;color:var(--mut);background:var(--bg)}
+.facts b{color:var(--teal);font-weight:700}
+.mine{margin-top:14px}
+.demo{border:1px solid var(--line);border-radius:20px;background:var(--panel);padding:14px 16px 16px;box-shadow:0 10px 30px -18px rgba(0,0,0,.25)}
+.dtabs{display:flex;gap:6px;flex-wrap:wrap}
+.dtabs button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:0 14px;min-height:36px;font:500 14px var(--f);cursor:pointer}
+.dtabs button[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.dtabs button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.dsay{margin:12px 2px 0;font-size:15px;color:var(--ink)}
+.dfig .mini{margin:6px 0 0}.dfig .mini .fig{border:0;background:transparent;box-shadow:none}
+.dfig .mini .msv svg{max-height:420px}
+.dgo{display:inline-block;margin:8px 2px 0;font-weight:600;color:var(--teal);text-decoration:none}.dgo:hover{text-decoration:underline}
+.around{margin-bottom:52px}
+.acards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:14px}
+.acard{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:16px;padding:12px 14px 14px;text-decoration:none;color:var(--ink);background:var(--bg);transition:border-color .15s,transform .15s}
+.acard:hover{border-color:var(--teal);transform:translateY(-2px)}
+.ath{aspect-ratio:460/240;overflow:hidden;border-radius:10px;background:var(--panel);margin-bottom:4px}.ath svg{width:100%;height:100%;display:block}
+.acard b{font:650 16px/1.35 var(--f)}
+.acard span{font-size:13.5px;color:var(--teal);margin-top:auto}
+.how{margin-bottom:52px}
+.how .steps{padding:0}.steps{list-style:none;padding:0;margin:14px 0 12px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;counter-reset:st}
+.steps li{counter-increment:st;background:var(--panel);border-radius:14px;padding:14px 14px 16px}
+.steps li::before{content:counter(st);display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--teal);color:#fff;font:700 13px var(--f);margin-bottom:8px}
+.steps b{display:block;font:700 16px var(--d);margin-bottom:2px}
+.steps span{font-size:14px;color:var(--mut);line-height:1.45}
+#chapters{scroll-margin-top:84px}
+@media (max-width:1100px){.acards{grid-template-columns:repeat(3,minmax(0,1fr))}.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:900px){.hero2{grid-template-columns:minmax(0,1fr);gap:28px}.acards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.acards{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.acard{padding:8px 9px 10px}.acard b{font-size:14px}.acard span{font-size:12.5px}.steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.map small{display:none}.demo{padding:12px 10px 14px;border-radius:16px}}
+
 /* ---- wide-screen layout: margin notes, wider figures, side outline ---- */
 .snotes,.sidetoc{display:none}
 @media (min-width:1100px){
@@ -217,6 +260,7 @@ body.refresher .ladder>li{display:list-item}body.refresher .ladder>li.hid{displa
 </style>
 <div class="shell">
 <main id="view"><article class="pre"><h1>Vibration absorber</h1><p class="lede">A machine shaking at resonance. Hang a small, tuned mass-spring on it and the machine goes still, as long as you mind the two new peaks this creates.</p><h2>Why it matters</h2><p>Taipei 101 and Shanghai Tower hide giant pendulums near their tops, and power lines carry little dumbbell-shaped weights. A small, tuned mass can calm a big structure’s vibration. This is the tuned mass damper.</p><section><h2>A machine stuck at resonance</h2><div>Suppose a machine must run at exactly its natural frequency. Without help its response is limited only by its tiny damping: the dashed curve shoots off the chart at r = 1.</div></section><section><h2>Add a tuned absorber</h2><div>Attach a small mass mₐ on a spring kₐ, tuned so √(kₐ/mₐ) equals the forcing frequency. At that frequency the main mass stands still. The absorber swings in anti-phase, and its spring force exactly cancels the applied force.</div><div class="eq">\[k_aX_2=-F_0\ \Rightarrow\ X_1=0\]</div><p><b>At the tuned frequency, the absorber cancels the force; the main mass stays still.</b></p></section><section><h2>The catch: two new peaks</h2><div>You now have a two-DOF system, so there are two natural frequencies either side of the old one. Drift off the tuned speed and the response climbs to a new resonance. Undamped absorbers suit constant-speed machines only.</div></section><section><h2>A bigger absorber spreads the peaks</h2><div>A larger mass ratio pushes the two peaks further apart, giving a wider calm band, at the cost of more added mass and a bigger stroke for the absorber.</div></section><section><h2>Damping the absorber</h2><div>Add damping to the absorber and the two peaks flatten, but the perfect zero at r = 1 disappears. Den Hartog found the optimum tuning and damping that make both peaks equal and as low as possible.</div><div class="eq">\[f_{opt}=\frac{1}{1+\mu},\qquad \zeta_{opt}=\sqrt{\frac{3\mu}{8(1+\mu)^3}}\]</div></section><section><h2>Tuned mass dampers in the real world</h2><div>Tall buildings use tuned pendulums or sloshing water tanks against wind sway. London’s Millennium Bridge was retrofitted with dampers after it wobbled under footsteps. Stockbridge dampers stop power lines galloping in the wind.</div></section><h2>Worked examples</h2><section><h3>Tuning an absorber</h3><p>A 100 kg machine runs at 3000 rpm, right at resonance, with a 200 N unbalance force. Design a 10 kg absorber.</p><ol><li>\(\omega = 2\pi\times3000/60 = 314.2\) rad/s.</li><li>\(k_a = m_a\omega^2 = 10\times314.2^2 = 987\) kN/m.</li><li>Absorber amplitude: \(X_2 = F_0/k_a = 200/987000 = 0.20\) mm. The machine stands still.</li></ol></section><section><h3>Optimum damped absorber</h3><p>For μ = 0.1, find Den Hartog’s optimum tuning and damping.</p><ol><li>\(f_{opt} = 1/1.1 = 0.909\).</li><li>\(\zeta_{opt} = \sqrt{0.3/(8\times1.331)} = 0.168\).</li><li>The peak response is now only about \(\sqrt{1+2/\mu} = 4.6\) times static, at every speed.</li></ol></section><h2>Cheat sheet</h2><div class="eq">\[\omega_a=\sqrt{k_a/m_a}=\omega\ \Rightarrow\ X_1=0,\quad X_2=-\frac{F_0}{k_a}\]\[f_{opt}=\frac{1}{1+\mu},\qquad \zeta_{opt}=\sqrt{\frac{3\mu}{8(1+\mu)^3}}\]</div><h2>Common mistakes</h2><ul><li>Expecting an undamped absorber to help at all speeds. It creates two new resonances either side.</li><li>Forgetting that the absorber mass itself moves a lot and needs room.</li></ul><nav class="next"><a class="btn" href="twodof/">← Two-DOF systems & modes</a><a class="btn" href="modes/">Strings & beam modes →</a></nav></article><noscript><p>FreeBody’s figures and practice need JavaScript turned on.</p></noscript></main>
+<footer class="site" id="foot"></footer>
 </div>
 
 <style>

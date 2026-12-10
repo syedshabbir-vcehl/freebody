@@ -167,6 +167,49 @@ body.refresher .ladder>li{display:list-item}body.refresher .ladder>li.hid{displa
 
 .deeper{margin:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:0}.deeper[open]{padding-bottom:6px}.deeper>summary{cursor:pointer;list-style:none;padding:12px 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}.deeper>summary::-webkit-details-marker{display:none}.deeper>summary::before{content:'▸';color:var(--teal);font-weight:700;transition:transform .15s}.deeper[open]>summary::before{transform:rotate(90deg)}.deeper .dl{font-weight:600;color:var(--teal)}.deeper .dn{font-size:14px;color:var(--mut)}.deeper .dt{flex-basis:100%;font-size:13.5px;color:var(--mut);line-height:1.4}.deeper[open]>summary .dt{display:none}.deeper>summary:focus-visible{outline:2px solid var(--teal);outline-offset:2px;border-radius:6px}
 .mini{margin:20px 0}
+/* ---- feedback + about + footer ---- */
+.chfb{border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:20px 0;background:var(--panel)}
+.chfb b{display:block;font:700 17px var(--d)}.chfb p{margin:4px 0 10px;font-size:15px;color:var(--mut)}
+.about{margin:56px 0 8px;max-width:760px}.about p{color:var(--mut);font-size:16px;line-height:1.6}
+footer.site{border-top:1px solid var(--line);margin-top:24px}
+footer.site .fin{max-width:1300px;margin:0 auto;padding:18px max(3vw,16px) 28px;font-size:13.5px;color:var(--mut)}
+footer.site p{margin:2px 0}footer.site a{color:var(--teal)}
+
+/* ---- home ---- */
+.hero2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:44px;align-items:center;margin:8px 0 56px}
+.eyebrow{font:600 13px var(--f);letter-spacing:.06em;text-transform:uppercase;color:var(--teal);margin:0 0 10px}
+.hero2 .lede{font-size:18px}
+.facts{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:24px 0 0}
+.facts li{border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-size:14px;color:var(--mut);background:var(--bg)}
+.facts b{color:var(--teal);font-weight:700}
+.mine{margin-top:14px}
+.demo{border:1px solid var(--line);border-radius:20px;background:var(--panel);padding:14px 16px 16px;box-shadow:0 10px 30px -18px rgba(0,0,0,.25)}
+.dtabs{display:flex;gap:6px;flex-wrap:wrap}
+.dtabs button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:0 14px;min-height:36px;font:500 14px var(--f);cursor:pointer}
+.dtabs button[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.dtabs button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.dsay{margin:12px 2px 0;font-size:15px;color:var(--ink)}
+.dfig .mini{margin:6px 0 0}.dfig .mini .fig{border:0;background:transparent;box-shadow:none}
+.dfig .mini .msv svg{max-height:420px}
+.dgo{display:inline-block;margin:8px 2px 0;font-weight:600;color:var(--teal);text-decoration:none}.dgo:hover{text-decoration:underline}
+.around{margin-bottom:52px}
+.acards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:14px}
+.acard{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:16px;padding:12px 14px 14px;text-decoration:none;color:var(--ink);background:var(--bg);transition:border-color .15s,transform .15s}
+.acard:hover{border-color:var(--teal);transform:translateY(-2px)}
+.ath{aspect-ratio:460/240;overflow:hidden;border-radius:10px;background:var(--panel);margin-bottom:4px}.ath svg{width:100%;height:100%;display:block}
+.acard b{font:650 16px/1.35 var(--f)}
+.acard span{font-size:13.5px;color:var(--teal);margin-top:auto}
+.how{margin-bottom:52px}
+.how .steps{padding:0}.steps{list-style:none;padding:0;margin:14px 0 12px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;counter-reset:st}
+.steps li{counter-increment:st;background:var(--panel);border-radius:14px;padding:14px 14px 16px}
+.steps li::before{content:counter(st);display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--teal);color:#fff;font:700 13px var(--f);margin-bottom:8px}
+.steps b{display:block;font:700 16px var(--d);margin-bottom:2px}
+.steps span{font-size:14px;color:var(--mut);line-height:1.45}
+#chapters{scroll-margin-top:84px}
+@media (max-width:1100px){.acards{grid-template-columns:repeat(3,minmax(0,1fr))}.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:900px){.hero2{grid-template-columns:minmax(0,1fr);gap:28px}.acards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.acards{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.acard{padding:8px 9px 10px}.acard b{font-size:14px}.acard span{font-size:12.5px}.steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.map small{display:none}.demo{padding:12px 10px 14px;border-radius:16px}}
+
 /* ---- wide-screen layout: margin notes, wider figures, side outline ---- */
 .snotes,.sidetoc{display:none}
 @media (min-width:1100px){
@@ -217,6 +260,7 @@ body.refresher .ladder>li{display:list-item}body.refresher .ladder>li.hid{displa
 </style>
 <div class="shell">
 <main id="view"><article class="pre"><h1>Trusses: method of joints</h1><p class="lede">A Warren truss with a pin at A and a roller at D. Change its shape and load, or click a joint to move the load. Every member force is solved instantly.</p><h2>Why it matters</h2><p>Bridges, roof frames, electricity pylons and crane booms are all trusses: slender members joined into triangles. They carry huge loads with very little material, because every member is simply pulled or pushed.</p><section><h2>The ideal truss</h2><div>Four assumptions make analysis simple: members are straight, joints are frictionless pins, loads act only at joints, and member weight is ignored. Each member is then a <b>two-force member</b>, in pure tension or pure compression.</div><p><b>Blue members are pulled (tension), red are pushed (compression).</b></p></section><section><h2>Why triangles?</h2><div>A square of pinned bars folds flat under the slightest push. A triangle cannot change shape without changing a member’s length. Trusses are built from triangles, so they are rigid.</div><div class="eq">\[m + r = 2j\quad\text{(statically determinate)}\]</div></section><section><h2>Step 1: support reactions</h2><div>Treat the whole truss as one body. Taking moments about A removes A’s reactions and gives D’s. Vertical balance then gives A. With the load at mid-span, each support takes 20 kN.</div></section><section><h2>Step 2: method of joints</h2><div>Each joint is a particle in equilibrium, with two equations (ΣF<sub>x</sub> = 0 and ΣF<sub>y</sub> = 0). Start at a joint with at most two unknown members, usually a support. Assume every member is in tension; a negative answer means compression. Then move to the next joint.</div></section><section><h2>Zero-force members</h2><div>Spot them before you calculate:<ol class="tight"><li>Two non-collinear members at an unloaded joint: both carry zero.</li><li>Three members at an unloaded joint, two of them collinear: the third carries zero.</li></ol>They are not useless. They brace the truss and carry load when the loading changes.</div></section><section><h2>Depth makes a truss efficient</h2><div>Double the height and the chord forces roughly halve. The top and bottom chords act as a couple that resists the bending moment, so chord force ≈ M/h.</div><div class="eq">\[F_{chord} \approx \frac{M}{h}\]</div></section><section><h2>Method of sections</h2><div>To find one member deep inside the truss, cut through at most three members and keep one side. Take moments about the point where the other two cut members meet, and the one you want falls out in a single equation.</div><p><b>Joints for every member; sections for one member, fast.</b></p></section><h2>Worked examples</h2><section><h3>Forces at the support joint</h3><p>The truss spans 9 m (panels of 3 m) and is 2 m high, with 40 kN at F. Find the forces in AE and AB.</p><ol><li>By symmetry, \(R_A = 20\) kN upward.</li><li>Diagonal AE rises 2 m over 1.5 m, so \(\tan\alpha = 2/1.5\), \(\alpha = 53.1^\circ\).</li><li>Vertical balance at A: \(F_{AE}\sin53.1^\circ + 20 = 0\), so \(F_{AE} = -25\) kN, i.e. 25 kN compression.</li><li>Horizontal balance: \(F_{AB} + F_{AE}\cos53.1^\circ = 0\), so \(F_{AB} = +15\) kN, i.e. 15 kN tension.</li></ol></section><section><h3>One cut, one answer</h3><p>With 40 kN on each top joint, use a section to find the force in bottom chord BC.</p><ol><li>Reactions: \(R_A = R_D = 60\) kN.</li><li>Cut through EF, BF and BC, and keep the left part. Take moments about F (x = 4.5 m, y = 2 m): EF and BF both pass through F.</li><li>\(60\times4.5 - 40\times3 = F_{BC}\times2\), so \(F_{BC} = 75\) kN tension.</li></ol></section><h2>Cheat sheet</h2><div class="eq">\[\textstyle\sum F_x = 0,\quad \sum F_y = 0\ \text{at every joint}\]\[m + r = 2j\ \Rightarrow\ 11 + 3 = 2\times7\ \text{(statically determinate)}\]</div><h2>Common mistakes</h2><ul><li>Guessing each member’s sense. Assume tension; a negative answer means compression.</li><li>Starting at a joint with more than two unknowns.</li></ul><nav class="next"><a class="btn" href="friction/">← Friction on an incline</a><a class="btn" href="frames/">Frames & machines →</a></nav></article><noscript><p>FreeBody’s figures and practice need JavaScript turned on.</p></noscript></main>
+<footer class="site" id="foot"></footer>
 </div>
 
 <style>

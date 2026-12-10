@@ -167,6 +167,49 @@ body.refresher .ladder>li{display:list-item}body.refresher .ladder>li.hid{displa
 
 .deeper{margin:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:0}.deeper[open]{padding-bottom:6px}.deeper>summary{cursor:pointer;list-style:none;padding:12px 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}.deeper>summary::-webkit-details-marker{display:none}.deeper>summary::before{content:'▸';color:var(--teal);font-weight:700;transition:transform .15s}.deeper[open]>summary::before{transform:rotate(90deg)}.deeper .dl{font-weight:600;color:var(--teal)}.deeper .dn{font-size:14px;color:var(--mut)}.deeper .dt{flex-basis:100%;font-size:13.5px;color:var(--mut);line-height:1.4}.deeper[open]>summary .dt{display:none}.deeper>summary:focus-visible{outline:2px solid var(--teal);outline-offset:2px;border-radius:6px}
 .mini{margin:20px 0}
+/* ---- feedback + about + footer ---- */
+.chfb{border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:20px 0;background:var(--panel)}
+.chfb b{display:block;font:700 17px var(--d)}.chfb p{margin:4px 0 10px;font-size:15px;color:var(--mut)}
+.about{margin:56px 0 8px;max-width:760px}.about p{color:var(--mut);font-size:16px;line-height:1.6}
+footer.site{border-top:1px solid var(--line);margin-top:24px}
+footer.site .fin{max-width:1300px;margin:0 auto;padding:18px max(3vw,16px) 28px;font-size:13.5px;color:var(--mut)}
+footer.site p{margin:2px 0}footer.site a{color:var(--teal)}
+
+/* ---- home ---- */
+.hero2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:44px;align-items:center;margin:8px 0 56px}
+.eyebrow{font:600 13px var(--f);letter-spacing:.06em;text-transform:uppercase;color:var(--teal);margin:0 0 10px}
+.hero2 .lede{font-size:18px}
+.facts{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:24px 0 0}
+.facts li{border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-size:14px;color:var(--mut);background:var(--bg)}
+.facts b{color:var(--teal);font-weight:700}
+.mine{margin-top:14px}
+.demo{border:1px solid var(--line);border-radius:20px;background:var(--panel);padding:14px 16px 16px;box-shadow:0 10px 30px -18px rgba(0,0,0,.25)}
+.dtabs{display:flex;gap:6px;flex-wrap:wrap}
+.dtabs button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:0 14px;min-height:36px;font:500 14px var(--f);cursor:pointer}
+.dtabs button[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.dtabs button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.dsay{margin:12px 2px 0;font-size:15px;color:var(--ink)}
+.dfig .mini{margin:6px 0 0}.dfig .mini .fig{border:0;background:transparent;box-shadow:none}
+.dfig .mini .msv svg{max-height:420px}
+.dgo{display:inline-block;margin:8px 2px 0;font-weight:600;color:var(--teal);text-decoration:none}.dgo:hover{text-decoration:underline}
+.around{margin-bottom:52px}
+.acards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:14px}
+.acard{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:16px;padding:12px 14px 14px;text-decoration:none;color:var(--ink);background:var(--bg);transition:border-color .15s,transform .15s}
+.acard:hover{border-color:var(--teal);transform:translateY(-2px)}
+.ath{aspect-ratio:460/240;overflow:hidden;border-radius:10px;background:var(--panel);margin-bottom:4px}.ath svg{width:100%;height:100%;display:block}
+.acard b{font:650 16px/1.35 var(--f)}
+.acard span{font-size:13.5px;color:var(--teal);margin-top:auto}
+.how{margin-bottom:52px}
+.how .steps{padding:0}.steps{list-style:none;padding:0;margin:14px 0 12px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;counter-reset:st}
+.steps li{counter-increment:st;background:var(--panel);border-radius:14px;padding:14px 14px 16px}
+.steps li::before{content:counter(st);display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--teal);color:#fff;font:700 13px var(--f);margin-bottom:8px}
+.steps b{display:block;font:700 16px var(--d);margin-bottom:2px}
+.steps span{font-size:14px;color:var(--mut);line-height:1.45}
+#chapters{scroll-margin-top:84px}
+@media (max-width:1100px){.acards{grid-template-columns:repeat(3,minmax(0,1fr))}.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:900px){.hero2{grid-template-columns:minmax(0,1fr);gap:28px}.acards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.acards{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.acard{padding:8px 9px 10px}.acard b{font-size:14px}.acard span{font-size:12.5px}.steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.map small{display:none}.demo{padding:12px 10px 14px;border-radius:16px}}
+
 /* ---- wide-screen layout: margin notes, wider figures, side outline ---- */
 .snotes,.sidetoc{display:none}
 @media (min-width:1100px){
@@ -217,6 +260,7 @@ body.refresher .ladder>li{display:list-item}body.refresher .ladder>li.hid{displa
 </style>
 <div class="shell">
 <main id="view"><article class="pre"><h1>Free-body diagrams</h1><p class="lede">A ladder against a smooth wall, with someone climbing it. Draw it free of everything it touches and the forces tell you whether it slips.</p><h2>Why it matters</h2><p>Engineers never analyse the real object in one go. They draw it alone, cut free from everything it touches, with every force acting on it. Get the free-body diagram right and the maths almost writes itself.</p><section><h2>Isolate the body</h2><div>Choose one body: here, the ladder. Imagine the wall and floor vanishing. Wherever they touched the ladder, they pushed on it, so each contact becomes a force arrow on the diagram.</div></section><section><h2>Gravity acts at the centre of gravity</h2><div>The ladder’s weight acts at its midpoint, because it is uniform. Every body on Earth gets a weight arrow, pointing straight down.</div></section><section><h2>Every contact becomes a reaction</h2><div><table class="kt"><tr><td>Smooth surface</td><td>normal force only</td></tr><tr><td>Rough surface</td><td>normal + friction</td></tr><tr><td>Cable or rope</td><td>tension, along the cable</td></tr><tr><td>Pin</td><td>two force components</td></tr><tr><td>Roller</td><td>one force, perpendicular to the surface</td></tr><tr><td>Fixed support</td><td>two forces + a moment</td></tr></table>The wall is smooth, so it pushes straight out. The floor is rough, so it pushes up and sideways.</div><p><b>Each kind of support gives a fixed set of reactions. Learn the table.</b></p></section><section><h2>Count unknowns and equations</h2><div>In 2D you get three equations: ΣF<sub>x</sub> = 0, ΣF<sub>y</sub> = 0, ΣM = 0. The ladder has three unknowns (N<sub>A</sub>, F<sub>A</sub>, N<sub>B</sub>), so it can be solved. More unknowns than equations means statics alone isn’t enough.</div></section><section><h2>Pick the moment point wisely</h2><div>Take moments about the foot A. Both N<sub>A</sub> and F<sub>A</sub> pass through it and vanish from the equation, leaving one equation for N<sub>B</sub>. Then horizontal balance gives F<sub>A</sub> = N<sub>B</sub>.</div><div class="eq">\[N_B\,L\sin\theta=W\tfrac{L}{2}\cos\theta+W_p\,sL\cos\theta\]</div></section><section><h2>Climbing changes everything</h2><div>Move the person up. Their weight now has a long moment arm about A, the wall pushes harder, and the floor must supply more friction to stop the foot sliding out.</div></section><section><h2>Assume, solve, then check</h2><div>Friction is solved by assuming equilibrium, then checked against its limit μN. If the friction needed exceeds what is available, the assumption fails: the ladder slips.</div><p><b>Solve assuming it holds; then check the friction it needed.</b></p></section><h2>Worked examples</h2><section><h3>Is the ladder safe?</h3><p>A 5 m, 200 N ladder leans at 60° on a smooth wall, with μ = 0.3 at the floor. A 700 N person stands halfway up. Is it safe?</p><ol><li>\(N_A = 200+700 = 900\) N.</li><li>Moments about A: \(N_B = (100 + 350)\cot60^\circ = 259.8\) N, so \(F_A = 259.8\) N.</li><li>Available: \(0.3\times900 = 270\) N > 259.8 N. Safe, just.</li></ol></section><section><h3>Near the top</h3><p>The person climbs to 90% of the ladder. Is it still safe? If not, what angle is needed?</p><ol><li>\(N_B = (100 + 630)\cot60^\circ = 421.5\) N. More than 270 N, so it slips.</li><li>For no slip: \(\tan\theta \ge (100+630)/(0.3\times900) = 2.70\).</li><li>\(\theta \ge 69.7^\circ\). Ladder labels recommend about 75° for good reason.</li></ol></section><h2>Cheat sheet</h2><div class="eq">\[N_A=W+W_p,\qquad F_A=N_B\]\[N_B=\left(\tfrac{W}{2}+W_p\,s\right)\cot\theta\]\[\text{safe if } F_A\le\mu N_A\]</div><h2>Common mistakes</h2><ul><li>Drawing forces the body exerts on its surroundings instead of the forces acting on it.</li><li>Forgetting a reaction, or giving a smooth surface a friction force.</li></ul><nav class="next"><a class="btn" href="moments/">← Moments & equilibrium</a><a class="btn" href="friction/">Friction on an incline →</a></nav></article><noscript><p>FreeBody’s figures and practice need JavaScript turned on.</p></noscript></main>
+<footer class="site" id="foot"></footer>
 </div>
 
 <style>

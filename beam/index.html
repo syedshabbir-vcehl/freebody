@@ -167,6 +167,49 @@ body.refresher .ladder>li{display:list-item}body.refresher .ladder>li.hid{displa
 
 .deeper{margin:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:0}.deeper[open]{padding-bottom:6px}.deeper>summary{cursor:pointer;list-style:none;padding:12px 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}.deeper>summary::-webkit-details-marker{display:none}.deeper>summary::before{content:'▸';color:var(--teal);font-weight:700;transition:transform .15s}.deeper[open]>summary::before{transform:rotate(90deg)}.deeper .dl{font-weight:600;color:var(--teal)}.deeper .dn{font-size:14px;color:var(--mut)}.deeper .dt{flex-basis:100%;font-size:13.5px;color:var(--mut);line-height:1.4}.deeper[open]>summary .dt{display:none}.deeper>summary:focus-visible{outline:2px solid var(--teal);outline-offset:2px;border-radius:6px}
 .mini{margin:20px 0}
+/* ---- feedback + about + footer ---- */
+.chfb{border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:20px 0;background:var(--panel)}
+.chfb b{display:block;font:700 17px var(--d)}.chfb p{margin:4px 0 10px;font-size:15px;color:var(--mut)}
+.about{margin:56px 0 8px;max-width:760px}.about p{color:var(--mut);font-size:16px;line-height:1.6}
+footer.site{border-top:1px solid var(--line);margin-top:24px}
+footer.site .fin{max-width:1300px;margin:0 auto;padding:18px max(3vw,16px) 28px;font-size:13.5px;color:var(--mut)}
+footer.site p{margin:2px 0}footer.site a{color:var(--teal)}
+
+/* ---- home ---- */
+.hero2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:44px;align-items:center;margin:8px 0 56px}
+.eyebrow{font:600 13px var(--f);letter-spacing:.06em;text-transform:uppercase;color:var(--teal);margin:0 0 10px}
+.hero2 .lede{font-size:18px}
+.facts{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:24px 0 0}
+.facts li{border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-size:14px;color:var(--mut);background:var(--bg)}
+.facts b{color:var(--teal);font-weight:700}
+.mine{margin-top:14px}
+.demo{border:1px solid var(--line);border-radius:20px;background:var(--panel);padding:14px 16px 16px;box-shadow:0 10px 30px -18px rgba(0,0,0,.25)}
+.dtabs{display:flex;gap:6px;flex-wrap:wrap}
+.dtabs button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:0 14px;min-height:36px;font:500 14px var(--f);cursor:pointer}
+.dtabs button[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.dtabs button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.dsay{margin:12px 2px 0;font-size:15px;color:var(--ink)}
+.dfig .mini{margin:6px 0 0}.dfig .mini .fig{border:0;background:transparent;box-shadow:none}
+.dfig .mini .msv svg{max-height:420px}
+.dgo{display:inline-block;margin:8px 2px 0;font-weight:600;color:var(--teal);text-decoration:none}.dgo:hover{text-decoration:underline}
+.around{margin-bottom:52px}
+.acards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:14px}
+.acard{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:16px;padding:12px 14px 14px;text-decoration:none;color:var(--ink);background:var(--bg);transition:border-color .15s,transform .15s}
+.acard:hover{border-color:var(--teal);transform:translateY(-2px)}
+.ath{aspect-ratio:460/240;overflow:hidden;border-radius:10px;background:var(--panel);margin-bottom:4px}.ath svg{width:100%;height:100%;display:block}
+.acard b{font:650 16px/1.35 var(--f)}
+.acard span{font-size:13.5px;color:var(--teal);margin-top:auto}
+.how{margin-bottom:52px}
+.how .steps{padding:0}.steps{list-style:none;padding:0;margin:14px 0 12px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;counter-reset:st}
+.steps li{counter-increment:st;background:var(--panel);border-radius:14px;padding:14px 14px 16px}
+.steps li::before{content:counter(st);display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--teal);color:#fff;font:700 13px var(--f);margin-bottom:8px}
+.steps b{display:block;font:700 16px var(--d);margin-bottom:2px}
+.steps span{font-size:14px;color:var(--mut);line-height:1.45}
+#chapters{scroll-margin-top:84px}
+@media (max-width:1100px){.acards{grid-template-columns:repeat(3,minmax(0,1fr))}.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:900px){.hero2{grid-template-columns:minmax(0,1fr);gap:28px}.acards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.acards{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.acard{padding:8px 9px 10px}.acard b{font-size:14px}.acard span{font-size:12.5px}.steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.map small{display:none}.demo{padding:12px 10px 14px;border-radius:16px}}
+
 /* ---- wide-screen layout: margin notes, wider figures, side outline ---- */
 .snotes,.sidetoc{display:none}
 @media (min-width:1100px){
@@ -217,6 +260,7 @@ body.refresher .ladder>li{display:list-item}body.refresher .ladder>li.hid{displa
 </style>
 <div class="shell">
 <main id="view"><article class="pre"><h1>Shear force & bending moment</h1><p class="lede">Drag the red load along the beam. The shear force diagram, bending moment diagram and deflected shape all redraw as you move it.</p><h2>Why it matters</h2><p>Every floor you stand on, every bridge deck and every shelf is a beam. Shear force and bending moment diagrams show where a beam works hardest, and that is where it will crack, sag or snap first.</p><section><h2>Supports and reactions</h2><div>A pin stops movement in both directions. A roller stops only vertical movement. A fixed support also stops rotation. For a simply supported beam, take moments about one support to find the other reaction.</div><div class="eq">\[R_B=\frac{P\,a}{L},\qquad R_A=P-R_B\]</div></section><section><h2>Cut the beam</h2><div>Imagine slicing the beam at a point x. To keep the left piece in equilibrium, the cut face must carry a <b class="cb">shear force V</b> (the net vertical force on the left piece) and a <b class="cr">bending moment M</b> (the net moment of the left-piece forces about the cut).</div><p><b>V and M are what the beam feels inside, at every x.</b></p></section><section><h2>Shear force diagram</h2><div>Walk from left to right. V jumps up at each upward reaction and down at each point load, and it is flat where nothing acts. Here: +20 kN, then a 40 kN drop under the load, to −20 kN.</div></section><section><h2>Bending moment diagram</h2><div>M is the running area under the shear diagram. It climbs while V is positive and falls while V is negative, so it <b>peaks where V crosses zero</b>. Under a central point load that peak is PL/4.</div><div class="eq">\[M_{max}=\frac{PL}{4}=\frac{40\times8}{4}=80\ \text{kN}\cdot\text{m}\]</div></section><section><h2>Load, shear and moment</h2><div>Under a uniform load w, V slopes down steadily and M becomes a parabola. These two relations let you sketch any SFD and BMD without writing equations.</div><div class="eq">\[\frac{dV}{dx}=-w,\qquad \frac{dM}{dx}=V,\qquad M_{max}=\frac{wL^2}{8}\]</div></section><section><h2>Moving the load</h2><div>Slide a point load toward a support. The peak moment follows it and shrinks. For a load a from one end and b from the other, the moment under it is Pab/L. That is why the mid-span position is the worst case.</div><div class="eq">\[M=\frac{Pab}{L}\]</div></section><section><h2>Cantilevers</h2><div>A beam fixed at one end and free at the other carries everything back to the wall. The moment there is largest and hogging (negative): the top is stretched, which is where reinforcing steel goes in a concrete balcony.</div><div class="eq">\[M_{wall}=-\frac{wL^2}{2},\qquad M_{wall}=-PL\ \ \text{(tip load)}\]</div></section><section><h2>Deflection</h2><div>The bending moment curves the beam, and EI resists the curvature. Integrate twice and apply the support conditions to get the deflected shape. Doubling EI halves the deflection but leaves V and M unchanged, because they come from statics alone.</div><div class="eq">\[EI\frac{d^2y}{dx^2}=M,\qquad \delta_{max}=\frac{PL^3}{48EI}\ \text{(central P)}\]</div></section><h2>Worked examples</h2><section><h3>Point load plus UDL</h3><p>A 6 m simply supported beam carries 20 kN at 2 m from A and a UDL of 5 kN/m over the whole span. Find the reactions and the maximum moment.</p><ol><li>\(\sum M_A=0:\ R_B\times6 = 20\times2 + 30\times3\), so \(R_B = 21.67\) kN and \(R_A = 50 - 21.67 = 28.33\) kN.</li><li>Just left of the load, \(V = 28.33 - 5\times2 = 18.33\). Just right, \(V = -1.67\). So V crosses zero at the load.</li><li>\(M_{max} = 28.33\times2 - 5\times2^2/2 = 46.7\) kN·m at x = 2 m.</li></ol></section><section><h3>Balcony cantilever</h3><p>A 3 m cantilever carries 4 kN/m along its length and 10 kN at the tip. Find the wall reaction and moment.</p><ol><li>Reaction: \(R = 10 + 4\times3 = 22\) kN.</li><li>Moment: \(M = -(10\times3 + 4\times3^2/2) = -48\) kN·m (hogging).</li><li>The top fibres at the wall are in tension: reinforce there.</li></ol></section><h2>Cheat sheet</h2><div class="eq">\[\frac{dV}{dx}=-w,\qquad \frac{dM}{dx}=V,\qquad EI\frac{d^2y}{dx^2}=M\]\[M_{max}=\frac{PL}{4},\ \ \delta=\frac{PL^3}{48EI}\ \ (\text{central }P)\]\[M_{max}=\frac{wL^2}{8},\ \ \delta=\frac{5wL^4}{384EI}\ \ (\text{UDL})\]</div><h2>Common mistakes</h2><ul><li>Forgetting the jump in the SFD under a point load. It equals the load.</li><li>Assuming the largest moment is always at mid-span. Look for where V = 0.</li></ul><nav class="next"><a class="btn" href="thermal/">← Thermal stress</a><a class="btn" href="bending/">Bending stress in beams →</a></nav></article><noscript><p>FreeBody’s figures and practice need JavaScript turned on.</p></noscript></main>
+<footer class="site" id="foot"></footer>
 </div>
 
 <style>

@@ -167,6 +167,49 @@ body.refresher .ladder>li{display:list-item}body.refresher .ladder>li.hid{displa
 
 .deeper{margin:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:0}.deeper[open]{padding-bottom:6px}.deeper>summary{cursor:pointer;list-style:none;padding:12px 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}.deeper>summary::-webkit-details-marker{display:none}.deeper>summary::before{content:'▸';color:var(--teal);font-weight:700;transition:transform .15s}.deeper[open]>summary::before{transform:rotate(90deg)}.deeper .dl{font-weight:600;color:var(--teal)}.deeper .dn{font-size:14px;color:var(--mut)}.deeper .dt{flex-basis:100%;font-size:13.5px;color:var(--mut);line-height:1.4}.deeper[open]>summary .dt{display:none}.deeper>summary:focus-visible{outline:2px solid var(--teal);outline-offset:2px;border-radius:6px}
 .mini{margin:20px 0}
+/* ---- feedback + about + footer ---- */
+.chfb{border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:20px 0;background:var(--panel)}
+.chfb b{display:block;font:700 17px var(--d)}.chfb p{margin:4px 0 10px;font-size:15px;color:var(--mut)}
+.about{margin:56px 0 8px;max-width:760px}.about p{color:var(--mut);font-size:16px;line-height:1.6}
+footer.site{border-top:1px solid var(--line);margin-top:24px}
+footer.site .fin{max-width:1300px;margin:0 auto;padding:18px max(3vw,16px) 28px;font-size:13.5px;color:var(--mut)}
+footer.site p{margin:2px 0}footer.site a{color:var(--teal)}
+
+/* ---- home ---- */
+.hero2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:44px;align-items:center;margin:8px 0 56px}
+.eyebrow{font:600 13px var(--f);letter-spacing:.06em;text-transform:uppercase;color:var(--teal);margin:0 0 10px}
+.hero2 .lede{font-size:18px}
+.facts{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:24px 0 0}
+.facts li{border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-size:14px;color:var(--mut);background:var(--bg)}
+.facts b{color:var(--teal);font-weight:700}
+.mine{margin-top:14px}
+.demo{border:1px solid var(--line);border-radius:20px;background:var(--panel);padding:14px 16px 16px;box-shadow:0 10px 30px -18px rgba(0,0,0,.25)}
+.dtabs{display:flex;gap:6px;flex-wrap:wrap}
+.dtabs button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:0 14px;min-height:36px;font:500 14px var(--f);cursor:pointer}
+.dtabs button[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.dtabs button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.dsay{margin:12px 2px 0;font-size:15px;color:var(--ink)}
+.dfig .mini{margin:6px 0 0}.dfig .mini .fig{border:0;background:transparent;box-shadow:none}
+.dfig .mini .msv svg{max-height:420px}
+.dgo{display:inline-block;margin:8px 2px 0;font-weight:600;color:var(--teal);text-decoration:none}.dgo:hover{text-decoration:underline}
+.around{margin-bottom:52px}
+.acards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:14px}
+.acard{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:16px;padding:12px 14px 14px;text-decoration:none;color:var(--ink);background:var(--bg);transition:border-color .15s,transform .15s}
+.acard:hover{border-color:var(--teal);transform:translateY(-2px)}
+.ath{aspect-ratio:460/240;overflow:hidden;border-radius:10px;background:var(--panel);margin-bottom:4px}.ath svg{width:100%;height:100%;display:block}
+.acard b{font:650 16px/1.35 var(--f)}
+.acard span{font-size:13.5px;color:var(--teal);margin-top:auto}
+.how{margin-bottom:52px}
+.how .steps{padding:0}.steps{list-style:none;padding:0;margin:14px 0 12px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;counter-reset:st}
+.steps li{counter-increment:st;background:var(--panel);border-radius:14px;padding:14px 14px 16px}
+.steps li::before{content:counter(st);display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--teal);color:#fff;font:700 13px var(--f);margin-bottom:8px}
+.steps b{display:block;font:700 16px var(--d);margin-bottom:2px}
+.steps span{font-size:14px;color:var(--mut);line-height:1.45}
+#chapters{scroll-margin-top:84px}
+@media (max-width:1100px){.acards{grid-template-columns:repeat(3,minmax(0,1fr))}.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:900px){.hero2{grid-template-columns:minmax(0,1fr);gap:28px}.acards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.acards{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.acard{padding:8px 9px 10px}.acard b{font-size:14px}.acard span{font-size:12.5px}.steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.map small{display:none}.demo{padding:12px 10px 14px;border-radius:16px}}
+
 /* ---- wide-screen layout: margin notes, wider figures, side outline ---- */
 .snotes,.sidetoc{display:none}
 @media (min-width:1100px){
@@ -217,6 +260,7 @@ body.refresher .ladder>li{display:list-item}body.refresher .ladder>li.hid{displa
 </style>
 <div class="shell">
 <main id="view"><article class="pre"><h1>Resultant of forces</h1><p class="lede">Three forces pull on one point. Watch how they combine into a single resultant, and when they cancel out completely.</p><h2>Why it matters</h2><p>A crane hook, a bridge joint, a tent peg: several pushes and pulls meet at one point. Before you can ask whether anything breaks, you need to know what they add up to.</p><section><h2>A force is an arrow</h2><div>A force has a <b>size</b> (in newtons) and a <b>direction</b>, and it acts at a point. That makes it a vector, drawn as an arrow: its length shows the size and its heading shows the direction.</div><p><b>Forces add like arrows, not like numbers.</b></p></section><section><h2>Splitting a force into components</h2><div>Any force can be replaced by two perpendicular parts along x and y. The dashed lines in the figure are those projections. Angles here are measured anticlockwise from +x.</div><div class="eq">\[F_x = F\cos\theta,\qquad F_y = F\sin\theta,\qquad F=\sqrt{F_x^2+F_y^2}\]</div></section><section><h2>Adding two forces</h2><div>Put the second arrow at the tip of the first (head to tail). The resultant <b class="ca">R</b> runs from the start to the end. The parallelogram rule gives the same arrow. If the angle between the two forces is α, the cosine rule gives its size directly.</div><div class="eq">\[R^2 = F_1^2+F_2^2+2F_1F_2\cos\alpha\]</div></section><section><h2>Many forces: the polygon</h2><div>With more forces the triangle becomes a polygon, built the same way. In numbers, add all the x-components, add all the y-components, then recombine. The order you add them in makes no difference to R.</div><div class="eq">\[R_x=\textstyle\sum F_x,\qquad R_y=\sum F_y,\qquad R=\sqrt{R_x^2+R_y^2}\]</div></section><section><h2>Which way does R point?</h2><div>A calculator’s tan⁻¹(R<sub>y</sub>/R<sub>x</sub>) only returns angles between −90° and 90°. Here R<sub>x</sub> is negative, so R points into the second quadrant. Always sketch R from the signs of its components before trusting the angle.</div><p><b>Signs of Rₓ and Rᵧ first, angle second.</b></p></section><section><h2>Equilibrium of a particle</h2><div>A point is in equilibrium when the resultant is zero. In the drawing, the force polygon <b>closes</b>. The single force that would close an open polygon is the <b>equilibrant</b>: equal to R and opposite to it.</div><div class="eq">\[\textstyle\sum F_x = 0,\qquad \sum F_y = 0\]</div></section><section><h2>Lami’s theorem</h2><div>For exactly three forces in equilibrium, each force is proportional to the sine of the angle between the other two. It is a quick shortcut for hanging-weight and two-cable problems.</div><div class="eq">\[\frac{F_1}{\sin\alpha}=\frac{F_2}{\sin\beta}=\frac{F_3}{\sin\gamma}\]</div></section><h2>Worked examples</h2><section><h3>Two cables on a hook</h3><p>One cable pulls a hook with 60 N horizontally, another with 45 N vertically. Find the resultant.</p><ol><li>Components: \(R_x = 60\) N and \(R_y = 45\) N.</li><li>Size: \(R = \sqrt{60^2+45^2} = 75\) N.</li><li>Direction: \(\theta = \tan^{-1}(45/60) = 36.9^\circ\) above +x. Both components are positive, so this is the first quadrant.</li></ol></section><section><h3>Three forces with a surprise</h3><p>Forces of 40 N at 30°, 60 N at 150° and 50 N at 270° act on a point. Find R.</p><ol><li>\(R_x = 40\cos30^\circ + 60\cos150^\circ + 50\cos270^\circ = 34.64 - 51.96 + 0 = -17.32\) N.</li><li>\(R_y = 40\sin30^\circ + 60\sin150^\circ + 50\sin270^\circ = 20 + 30 - 50 = 0\).</li><li>So \(R = 17.3\) N pointing along −x, at 180°. The y-components cancel exactly.</li></ol></section><h2>Cheat sheet</h2><div class="eq">\[F_x = F\cos\theta,\qquad F_y = F\sin\theta\]\[R_x=\textstyle\sum F_x,\quad R_y=\sum F_y,\quad R=\sqrt{R_x^2+R_y^2}\]\[\theta_R=\tan^{-1}\frac{R_y}{R_x}\ \text{(check the quadrant)}\]</div><h2>Common mistakes</h2><ul><li>Taking tan⁻¹(R<sub>y</sub>/R<sub>x</sub>) straight from a calculator without checking which quadrant R lies in.</li><li>Adding magnitudes (10 + 10 = 20 N) instead of adding components.</li></ul><nav class="next"><a class="btn" href="moments/">Moments & equilibrium →</a></nav></article><noscript><p>FreeBody’s figures and practice need JavaScript turned on.</p></noscript></main>
+<footer class="site" id="foot"></footer>
 </div>
 
 <style>

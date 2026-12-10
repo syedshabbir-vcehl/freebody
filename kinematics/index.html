@@ -167,6 +167,49 @@ body.refresher .ladder>li{display:list-item}body.refresher .ladder>li.hid{displa
 
 .deeper{margin:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:0}.deeper[open]{padding-bottom:6px}.deeper>summary{cursor:pointer;list-style:none;padding:12px 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}.deeper>summary::-webkit-details-marker{display:none}.deeper>summary::before{content:'▸';color:var(--teal);font-weight:700;transition:transform .15s}.deeper[open]>summary::before{transform:rotate(90deg)}.deeper .dl{font-weight:600;color:var(--teal)}.deeper .dn{font-size:14px;color:var(--mut)}.deeper .dt{flex-basis:100%;font-size:13.5px;color:var(--mut);line-height:1.4}.deeper[open]>summary .dt{display:none}.deeper>summary:focus-visible{outline:2px solid var(--teal);outline-offset:2px;border-radius:6px}
 .mini{margin:20px 0}
+/* ---- feedback + about + footer ---- */
+.chfb{border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:20px 0;background:var(--panel)}
+.chfb b{display:block;font:700 17px var(--d)}.chfb p{margin:4px 0 10px;font-size:15px;color:var(--mut)}
+.about{margin:56px 0 8px;max-width:760px}.about p{color:var(--mut);font-size:16px;line-height:1.6}
+footer.site{border-top:1px solid var(--line);margin-top:24px}
+footer.site .fin{max-width:1300px;margin:0 auto;padding:18px max(3vw,16px) 28px;font-size:13.5px;color:var(--mut)}
+footer.site p{margin:2px 0}footer.site a{color:var(--teal)}
+
+/* ---- home ---- */
+.hero2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:44px;align-items:center;margin:8px 0 56px}
+.eyebrow{font:600 13px var(--f);letter-spacing:.06em;text-transform:uppercase;color:var(--teal);margin:0 0 10px}
+.hero2 .lede{font-size:18px}
+.facts{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:24px 0 0}
+.facts li{border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-size:14px;color:var(--mut);background:var(--bg)}
+.facts b{color:var(--teal);font-weight:700}
+.mine{margin-top:14px}
+.demo{border:1px solid var(--line);border-radius:20px;background:var(--panel);padding:14px 16px 16px;box-shadow:0 10px 30px -18px rgba(0,0,0,.25)}
+.dtabs{display:flex;gap:6px;flex-wrap:wrap}
+.dtabs button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:0 14px;min-height:36px;font:500 14px var(--f);cursor:pointer}
+.dtabs button[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.dtabs button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.dsay{margin:12px 2px 0;font-size:15px;color:var(--ink)}
+.dfig .mini{margin:6px 0 0}.dfig .mini .fig{border:0;background:transparent;box-shadow:none}
+.dfig .mini .msv svg{max-height:420px}
+.dgo{display:inline-block;margin:8px 2px 0;font-weight:600;color:var(--teal);text-decoration:none}.dgo:hover{text-decoration:underline}
+.around{margin-bottom:52px}
+.acards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:14px}
+.acard{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:16px;padding:12px 14px 14px;text-decoration:none;color:var(--ink);background:var(--bg);transition:border-color .15s,transform .15s}
+.acard:hover{border-color:var(--teal);transform:translateY(-2px)}
+.ath{aspect-ratio:460/240;overflow:hidden;border-radius:10px;background:var(--panel);margin-bottom:4px}.ath svg{width:100%;height:100%;display:block}
+.acard b{font:650 16px/1.35 var(--f)}
+.acard span{font-size:13.5px;color:var(--teal);margin-top:auto}
+.how{margin-bottom:52px}
+.how .steps{padding:0}.steps{list-style:none;padding:0;margin:14px 0 12px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;counter-reset:st}
+.steps li{counter-increment:st;background:var(--panel);border-radius:14px;padding:14px 14px 16px}
+.steps li::before{content:counter(st);display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--teal);color:#fff;font:700 13px var(--f);margin-bottom:8px}
+.steps b{display:block;font:700 16px var(--d);margin-bottom:2px}
+.steps span{font-size:14px;color:var(--mut);line-height:1.45}
+#chapters{scroll-margin-top:84px}
+@media (max-width:1100px){.acards{grid-template-columns:repeat(3,minmax(0,1fr))}.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:900px){.hero2{grid-template-columns:minmax(0,1fr);gap:28px}.acards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.acards{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.acard{padding:8px 9px 10px}.acard b{font-size:14px}.acard span{font-size:12.5px}.steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.map small{display:none}.demo{padding:12px 10px 14px;border-radius:16px}}
+
 /* ---- wide-screen layout: margin notes, wider figures, side outline ---- */
 .snotes,.sidetoc{display:none}
 @media (min-width:1100px){
@@ -217,6 +260,7 @@ body.refresher .ladder>li{display:list-item}body.refresher .ladder>li.hid{displa
 </style>
 <div class="shell">
 <main id="view"><article class="pre"><h1>Kinematics of particles</h1><p class="lede">Launch a projectile and freeze it at any moment. See its velocity split into components, gravity always pulling straight down, and the path it is bound to follow.</p><h2>Why it matters</h2><p>A cricket ball, a jet of water, a car on a bend. Kinematics describes how things move (position, velocity, acceleration) before dynamics asks why.</p><section><h2>Position, velocity, acceleration</h2><div>Velocity is the rate of change of position. Acceleration is the rate of change of velocity. Both are vectors: the velocity arrow is always tangent to the path.</div><div class="eq">\[\mathbf v=\frac{d\mathbf r}{dt},\qquad \mathbf a=\frac{d\mathbf v}{dt}\]</div></section><section><h2>Constant acceleration</h2><div>When acceleration is constant, as gravity is near the ground, integrating twice gives the familiar equations of motion. They apply separately in each direction.</div><div class="eq">\[v=u+at,\qquad s=ut+\tfrac12at^2,\qquad v^2=u^2+2as\]</div></section><section><h2>Two motions in one</h2><div>Ignoring air drag, horizontal velocity never changes, and vertical velocity falls steadily at g. In the strobe picture below, a ball fired sideways stays level with a dropped one at every flash: its sideways speed has no effect on how fast it falls.</div><p><b>Horizontal: constant velocity. Vertical: constant acceleration.</b></p></section><section><h2>The path is a parabola</h2><div>Eliminate t between x and y and you get a quadratic: every projectile follows a parabola.</div><div class="eq">\[y=x\tan\theta-\frac{g\,x^2}{2v_0^2\cos^2\theta}\]</div></section><section><h2>Range and height</h2><div>From level ground, range depends on sin 2θ. It peaks at 45°, and complementary angles (30° and 60°) land at the same spot. The faint path shows the complementary launch.</div><div class="eq">\[R=\frac{v_0^2\sin2\theta}{g},\qquad H=\frac{v_0^2\sin^2\theta}{2g}\]</div></section><section><h2>Normal and tangential components</h2><div>Split acceleration along the path (tangential, changes speed) and toward the centre of curvature (normal, changes direction). At the top, all of g is normal, so ρ = v<sub>x</sub>²/g.</div><div class="eq">\[a_t=\frac{dv}{dt},\qquad a_n=\frac{v^2}{\rho}\]</div></section><section><h2>Launching from a height</h2><div>From a height, the ball gains extra flight time on the way down, so the best angle for maximum range drops below 45°. That’s why shot-putters release at around 37–40°.</div></section><h2>Worked examples</h2><section><h3>A 45° throw</h3><p>A ball is thrown at 20 m/s and 45° from level ground. Find its range, maximum height and time of flight.</p><ol><li>\(R = 20^2\sin90^\circ/9.81 = 40.8\) m.</li><li>\(H = 20^2\sin^2 45^\circ/(2\times9.81) = 10.2\) m.</li><li>\(t = 2\times20\sin45^\circ/9.81 = 2.88\) s.</li></ol></section><section><h3>Off a cliff</h3><p>A stone is thrown horizontally at 15 m/s from a 20 m cliff. Where does it land, and how fast is it going?</p><ol><li>Fall time: \(t = \sqrt{2\times20/9.81} = 2.02\) s.</li><li>Distance: \(x = 15\times2.02 = 30.3\) m.</li><li>Impact: \(v_y = 9.81\times2.02 = 19.8\) m/s, so \(v = \sqrt{15^2+19.8^2} = 24.9\) m/s.</li></ol></section><h2>Cheat sheet</h2><div class="eq">\[x=v_0\cos\theta\,t,\qquad y=h_0+v_0\sin\theta\,t-\tfrac12gt^2\]\[R=\frac{v_0^2\sin2\theta}{g},\quad H=\frac{v_0^2\sin^2\theta}{2g}\ (h_0=0)\]\[a_n=\frac{v^2}{\rho},\qquad a_t=\frac{dv}{dt}\]</div><h2>Common mistakes</h2><ul><li>Setting acceleration to zero at the top. Only the vertical velocity is zero there.</li><li>Using R = v₀² sin 2θ / g when launching from a height. It assumes landing at launch level.</li></ul><nav class="next"><a class="btn" href="virtual/">← Virtual work</a><a class="btn" href="energy/">Work, energy & impulse →</a></nav></article><noscript><p>FreeBody’s figures and practice need JavaScript turned on.</p></noscript></main>
+<footer class="site" id="foot"></footer>
 </div>
 
 <style>

@@ -167,6 +167,49 @@ body.refresher .ladder>li{display:list-item}body.refresher .ladder>li.hid{displa
 
 .deeper{margin:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:0}.deeper[open]{padding-bottom:6px}.deeper>summary{cursor:pointer;list-style:none;padding:12px 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}.deeper>summary::-webkit-details-marker{display:none}.deeper>summary::before{content:'▸';color:var(--teal);font-weight:700;transition:transform .15s}.deeper[open]>summary::before{transform:rotate(90deg)}.deeper .dl{font-weight:600;color:var(--teal)}.deeper .dn{font-size:14px;color:var(--mut)}.deeper .dt{flex-basis:100%;font-size:13.5px;color:var(--mut);line-height:1.4}.deeper[open]>summary .dt{display:none}.deeper>summary:focus-visible{outline:2px solid var(--teal);outline-offset:2px;border-radius:6px}
 .mini{margin:20px 0}
+/* ---- feedback + about + footer ---- */
+.chfb{border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:20px 0;background:var(--panel)}
+.chfb b{display:block;font:700 17px var(--d)}.chfb p{margin:4px 0 10px;font-size:15px;color:var(--mut)}
+.about{margin:56px 0 8px;max-width:760px}.about p{color:var(--mut);font-size:16px;line-height:1.6}
+footer.site{border-top:1px solid var(--line);margin-top:24px}
+footer.site .fin{max-width:1300px;margin:0 auto;padding:18px max(3vw,16px) 28px;font-size:13.5px;color:var(--mut)}
+footer.site p{margin:2px 0}footer.site a{color:var(--teal)}
+
+/* ---- home ---- */
+.hero2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:44px;align-items:center;margin:8px 0 56px}
+.eyebrow{font:600 13px var(--f);letter-spacing:.06em;text-transform:uppercase;color:var(--teal);margin:0 0 10px}
+.hero2 .lede{font-size:18px}
+.facts{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:24px 0 0}
+.facts li{border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-size:14px;color:var(--mut);background:var(--bg)}
+.facts b{color:var(--teal);font-weight:700}
+.mine{margin-top:14px}
+.demo{border:1px solid var(--line);border-radius:20px;background:var(--panel);padding:14px 16px 16px;box-shadow:0 10px 30px -18px rgba(0,0,0,.25)}
+.dtabs{display:flex;gap:6px;flex-wrap:wrap}
+.dtabs button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:0 14px;min-height:36px;font:500 14px var(--f);cursor:pointer}
+.dtabs button[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.dtabs button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.dsay{margin:12px 2px 0;font-size:15px;color:var(--ink)}
+.dfig .mini{margin:6px 0 0}.dfig .mini .fig{border:0;background:transparent;box-shadow:none}
+.dfig .mini .msv svg{max-height:420px}
+.dgo{display:inline-block;margin:8px 2px 0;font-weight:600;color:var(--teal);text-decoration:none}.dgo:hover{text-decoration:underline}
+.around{margin-bottom:52px}
+.acards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:14px}
+.acard{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:16px;padding:12px 14px 14px;text-decoration:none;color:var(--ink);background:var(--bg);transition:border-color .15s,transform .15s}
+.acard:hover{border-color:var(--teal);transform:translateY(-2px)}
+.ath{aspect-ratio:460/240;overflow:hidden;border-radius:10px;background:var(--panel);margin-bottom:4px}.ath svg{width:100%;height:100%;display:block}
+.acard b{font:650 16px/1.35 var(--f)}
+.acard span{font-size:13.5px;color:var(--teal);margin-top:auto}
+.how{margin-bottom:52px}
+.how .steps{padding:0}.steps{list-style:none;padding:0;margin:14px 0 12px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;counter-reset:st}
+.steps li{counter-increment:st;background:var(--panel);border-radius:14px;padding:14px 14px 16px}
+.steps li::before{content:counter(st);display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--teal);color:#fff;font:700 13px var(--f);margin-bottom:8px}
+.steps b{display:block;font:700 16px var(--d);margin-bottom:2px}
+.steps span{font-size:14px;color:var(--mut);line-height:1.45}
+#chapters{scroll-margin-top:84px}
+@media (max-width:1100px){.acards{grid-template-columns:repeat(3,minmax(0,1fr))}.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:900px){.hero2{grid-template-columns:minmax(0,1fr);gap:28px}.acards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.acards{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.acard{padding:8px 9px 10px}.acard b{font-size:14px}.acard span{font-size:12.5px}.steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.map small{display:none}.demo{padding:12px 10px 14px;border-radius:16px}}
+
 /* ---- wide-screen layout: margin notes, wider figures, side outline ---- */
 .snotes,.sidetoc{display:none}
 @media (min-width:1100px){
@@ -217,6 +260,7 @@ body.refresher .ladder>li{display:list-item}body.refresher .ladder>li.hid{displa
 </style>
 <div class="shell">
 <main id="view"><article class="pre"><h1>Energy (Rayleigh) method</h1><p class="lede">A cantilever with a mass on its tip. Its energy sloshes between motion and bending. Balance the two peaks and the natural frequency appears, including the beam’s own mass.</p><h2>Why it matters</h2><p>Lord Rayleigh found a shortcut: you don’t need the equation of motion to find a natural frequency. Balance the peak kinetic and peak strain energies and the frequency drops out, even for awkward systems like heavy beams.</p><section><h2>Energy sloshes back and forth</h2><div>With no damping, total energy stays constant. At the extremes the system is momentarily still and all the energy is strain energy. At the centre it moves fastest and it is all kinetic. The bars show the trade.</div></section><section><h2>Peak kinetic = peak potential</h2><div>Assume harmonic motion x = X sin ωt. The peak kinetic energy is ½mω²X² and the peak potential energy is ½kX². Equate them and X cancels, leaving the natural frequency.</div><div class="eq">\[\tfrac12 m\omega^2X^2=\tfrac12kX^2\ \Rightarrow\ \omega_n=\sqrt{k/m}\]</div><p><b>Equate the two energy peaks and the amplitude cancels.</b></p></section><section><h2>Massive springs</h2><div>A real spring has mass too. Its coils near the fixed end barely move, while those near the mass move fully. Assuming the motion varies linearly along the spring, it adds a third of its mass.</div><div class="eq">\[m_{eff}=m+\tfrac13 m_{spring}\]</div></section><section><h2>Assume a shape</h2><div>For a beam, guess its vibration shape. The static deflection curve is a good guess. Integrating the beam’s kinetic energy along that shape gives its effective mass at the tip: 33/140 of the beam mass for a cantilever.</div><div class="eq">\[T=\tfrac12\int_0^L \mu\,\dot y^2dx\ \Rightarrow\ m_{eff}=M+\tfrac{33}{140}m_b\]</div></section><section><h2>Rayleigh’s quotient</h2><div>Any reasonable assumed shape gives a frequency at or slightly above the true one, because a wrong shape constrains the system and makes it seem stiffer. The better the guess, the closer the answer.</div><div class="eq">\[\omega^2=\frac{V_{max}}{T^{*}}\ \ge\ \omega_{true}^2\]</div></section><section><h2>When the beam’s mass matters</h2><div>With a heavy beam and a light tip mass, ignoring the beam overestimates the frequency badly (see the dashed line). Rayleigh’s correction is almost free and catches most of the error.</div></section><h2>Worked examples</h2><section><h3>Cantilever with a tip mass</h3><p>A 1 m cantilever (EI = 200 N·m², mass 2 kg) carries 1 kg at its tip. Estimate fₙ with and without the beam’s mass.</p><ol><li>\(k = 3EI/L^3 = 600\) N/m.</li><li>Ignoring the beam: \(\omega = \sqrt{600/1} = 24.5\) rad/s (3.90 Hz).</li><li>Rayleigh: \(m_{eff} = 1 + 0.236\times2 = 1.47\) kg, so \(\omega = 20.2\) rad/s (3.21 Hz).</li><li>The simple answer was 21% too high.</li></ol></section><section><h3>Heavy spring</h3><p>A 4 kg mass hangs on a 2000 N/m spring that itself weighs 1.5 kg. Find ωn.</p><ol><li>\(m_{eff} = 4 + 1.5/3 = 4.5\) kg.</li><li>\(\omega_n = \sqrt{2000/4.5} = 21.1\) rad/s.</li><li>Ignoring the spring’s mass gives 22.4 rad/s, about 6% high.</li></ol></section><h2>Cheat sheet</h2><div class="eq">\[T_{max}=V_{max}\ \Rightarrow\ \omega_n^2=\frac{k}{m_{eff}}\]\[k_{cant}=\frac{3EI}{L^3},\qquad m_{eff}=M+\tfrac{33}{140}m_b\]\[m_{eff}=m+\tfrac13 m_s\ \text{(spring mass)}\]</div><h2>Common mistakes</h2><ul><li>Ignoring a heavy beam’s or spring’s own mass.</li><li>Treating the effective mass as the full beam mass: most of the beam moves much less than the tip.</li></ul><nav class="next"><a class="btn" href="forced/">← Forced vibration & resonance</a><a class="btn" href="unbalance/">Rotating unbalance →</a></nav></article><noscript><p>FreeBody’s figures and practice need JavaScript turned on.</p></noscript></main>
+<footer class="site" id="foot"></footer>
 </div>
 
 <style>

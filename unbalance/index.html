@@ -167,6 +167,49 @@ body.refresher .ladder>li{display:list-item}body.refresher .ladder>li.hid{displa
 
 .deeper{margin:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:0}.deeper[open]{padding-bottom:6px}.deeper>summary{cursor:pointer;list-style:none;padding:12px 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}.deeper>summary::-webkit-details-marker{display:none}.deeper>summary::before{content:'▸';color:var(--teal);font-weight:700;transition:transform .15s}.deeper[open]>summary::before{transform:rotate(90deg)}.deeper .dl{font-weight:600;color:var(--teal)}.deeper .dn{font-size:14px;color:var(--mut)}.deeper .dt{flex-basis:100%;font-size:13.5px;color:var(--mut);line-height:1.4}.deeper[open]>summary .dt{display:none}.deeper>summary:focus-visible{outline:2px solid var(--teal);outline-offset:2px;border-radius:6px}
 .mini{margin:20px 0}
+/* ---- feedback + about + footer ---- */
+.chfb{border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:20px 0;background:var(--panel)}
+.chfb b{display:block;font:700 17px var(--d)}.chfb p{margin:4px 0 10px;font-size:15px;color:var(--mut)}
+.about{margin:56px 0 8px;max-width:760px}.about p{color:var(--mut);font-size:16px;line-height:1.6}
+footer.site{border-top:1px solid var(--line);margin-top:24px}
+footer.site .fin{max-width:1300px;margin:0 auto;padding:18px max(3vw,16px) 28px;font-size:13.5px;color:var(--mut)}
+footer.site p{margin:2px 0}footer.site a{color:var(--teal)}
+
+/* ---- home ---- */
+.hero2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:44px;align-items:center;margin:8px 0 56px}
+.eyebrow{font:600 13px var(--f);letter-spacing:.06em;text-transform:uppercase;color:var(--teal);margin:0 0 10px}
+.hero2 .lede{font-size:18px}
+.facts{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:24px 0 0}
+.facts li{border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-size:14px;color:var(--mut);background:var(--bg)}
+.facts b{color:var(--teal);font-weight:700}
+.mine{margin-top:14px}
+.demo{border:1px solid var(--line);border-radius:20px;background:var(--panel);padding:14px 16px 16px;box-shadow:0 10px 30px -18px rgba(0,0,0,.25)}
+.dtabs{display:flex;gap:6px;flex-wrap:wrap}
+.dtabs button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:0 14px;min-height:36px;font:500 14px var(--f);cursor:pointer}
+.dtabs button[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.dtabs button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.dsay{margin:12px 2px 0;font-size:15px;color:var(--ink)}
+.dfig .mini{margin:6px 0 0}.dfig .mini .fig{border:0;background:transparent;box-shadow:none}
+.dfig .mini .msv svg{max-height:420px}
+.dgo{display:inline-block;margin:8px 2px 0;font-weight:600;color:var(--teal);text-decoration:none}.dgo:hover{text-decoration:underline}
+.around{margin-bottom:52px}
+.acards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:14px}
+.acard{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:16px;padding:12px 14px 14px;text-decoration:none;color:var(--ink);background:var(--bg);transition:border-color .15s,transform .15s}
+.acard:hover{border-color:var(--teal);transform:translateY(-2px)}
+.ath{aspect-ratio:460/240;overflow:hidden;border-radius:10px;background:var(--panel);margin-bottom:4px}.ath svg{width:100%;height:100%;display:block}
+.acard b{font:650 16px/1.35 var(--f)}
+.acard span{font-size:13.5px;color:var(--teal);margin-top:auto}
+.how{margin-bottom:52px}
+.how .steps{padding:0}.steps{list-style:none;padding:0;margin:14px 0 12px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;counter-reset:st}
+.steps li{counter-increment:st;background:var(--panel);border-radius:14px;padding:14px 14px 16px}
+.steps li::before{content:counter(st);display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--teal);color:#fff;font:700 13px var(--f);margin-bottom:8px}
+.steps b{display:block;font:700 16px var(--d);margin-bottom:2px}
+.steps span{font-size:14px;color:var(--mut);line-height:1.45}
+#chapters{scroll-margin-top:84px}
+@media (max-width:1100px){.acards{grid-template-columns:repeat(3,minmax(0,1fr))}.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:900px){.hero2{grid-template-columns:minmax(0,1fr);gap:28px}.acards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.acards{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.acard{padding:8px 9px 10px}.acard b{font-size:14px}.acard span{font-size:12.5px}.steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.map small{display:none}.demo{padding:12px 10px 14px;border-radius:16px}}
+
 /* ---- wide-screen layout: margin notes, wider figures, side outline ---- */
 .snotes,.sidetoc{display:none}
 @media (min-width:1100px){
@@ -217,6 +260,7 @@ body.refresher .ladder>li{display:list-item}body.refresher .ladder>li.hid{displa
 </style>
 <div class="shell">
 <main id="view"><article class="pre"><h1>Rotating unbalance</h1><p class="lede">A machine with an off-centre mass on its rotor, sitting on springs. Speed it up through resonance and watch how much it shakes, and how hard it pushes on the floor.</p><h2>Why it matters</h2><p>Washing machines walk across the floor, ceiling fans wobble and car wheels need balancing weights. A tiny off-centre mass on a fast rotor creates a surprisingly large rotating force.</p><section><h2>The unbalance force</h2><div>A mass m₀ at radius e, spinning at ω, needs a centripetal force m₀eω² to stay on its circle. The rotor supplies it, and the reaction shakes the machine. Because it grows with ω², fast machines must be balanced carefully.</div><div class="eq">\[F=m_0e\,\omega^2\]</div></section><section><h2>Equation of motion</h2><div>Only the vertical component shakes a machine that can only move vertically. It is a harmonic force, but its amplitude depends on speed.</div><div class="eq">\[M\ddot x+c\dot x+kx=m_0e\,\omega^2\sin\omega t\]</div></section><section><h2>The response curve</h2><div>Divide through and the steady amplitude depends only on r and ζ. At low speed there is hardly any force, so hardly any motion.</div><div class="eq">\[\frac{MX}{m_0e}=\frac{r^2}{\sqrt{(1-r^2)^2+(2\zeta r)^2}}\]</div></section><section><h2>Through resonance</h2><div>At r = 1 the amplitude peaks, limited only by damping. Machines must pass through this speed quickly on start-up and shut-down. That’s the thud you hear from a washing machine starting its spin.</div><p><b>Unbalanced machines shake hardest while passing through resonance.</b></p></section><section><h2>Far above resonance</h2><div>At high speed the amplitude settles to m₀e/M: the whole machine circles around the combined centre of mass. Adding mass to the machine (a heavy concrete base) cuts this directly.</div></section><section><h2>Force on the foundation</h2><div>What the floor feels is the spring and damper force, not the unbalance force itself. Above r = √2 it is less than m₀eω², which is the same isolation idea as base excitation.</div><div class="eq">\[F_T=m_0e\,\omega^2\cdot TR(r,\zeta)\]</div></section><section><h2>Fixing it</h2><div>Three levers. Balance the rotor (cut m₀e at the source). Run far from resonance (change k or M). Isolate with soft mounts and enough damping to get through resonance safely.</div></section><h2>Worked examples</h2><section><h3>Below resonance</h3><p>A 50 kg machine has an unbalance of 0.1 kg·m and ζ = 0.1, and runs at r = 0.8. Find its amplitude.</p><ol><li>\(MX/(m_0e) = 0.64/\sqrt{0.36^2 + 0.16^2} = 0.64/0.394 = 1.62\).</li><li>\(X = 1.62\times0.1/50 = 3.25\) mm.</li><li>Approaching resonance: the response is already above its high-speed value of 2 mm.</li></ol></section><section><h3>Well above resonance</h3><p>The same machine runs at r = 3. Find the amplitude.</p><ol><li>\(MX/(m_0e) = 9/\sqrt{64+0.36} = 1.12\).</li><li>\(X = 1.12\times0.1/50 = 2.24\) mm.</li><li>Close to the limit m₀e/M = 2 mm.</li></ol></section><h2>Cheat sheet</h2><div class="eq">\[F=m_0e\,\omega^2\]\[\frac{MX}{m_0e}=\frac{r^2}{\sqrt{(1-r^2)^2+(2\zeta r)^2}}\]\[F_T=m_0e\,\omega^2\,\frac{\sqrt{1+(2\zeta r)^2}}{\sqrt{(1-r^2)^2+(2\zeta r)^2}}\]</div><h2>Common mistakes</h2><ul><li>Using the forced-vibration magnification curve: the unbalance force itself grows with ω².</li><li>Mixing up rpm and rad/s: ω = 2πN/60.</li></ul><nav class="next"><a class="btn" href="rayleigh/">← Energy (Rayleigh) method</a><a class="btn" href="twodof/">Two-DOF systems & modes →</a></nav></article><noscript><p>FreeBody’s figures and practice need JavaScript turned on.</p></noscript></main>
+<footer class="site" id="foot"></footer>
 </div>
 
 <style>

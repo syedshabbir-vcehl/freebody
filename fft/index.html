@@ -167,6 +167,49 @@ body.refresher .ladder>li{display:list-item}body.refresher .ladder>li.hid{displa
 
 .deeper{margin:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:0}.deeper[open]{padding-bottom:6px}.deeper>summary{cursor:pointer;list-style:none;padding:12px 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}.deeper>summary::-webkit-details-marker{display:none}.deeper>summary::before{content:'▸';color:var(--teal);font-weight:700;transition:transform .15s}.deeper[open]>summary::before{transform:rotate(90deg)}.deeper .dl{font-weight:600;color:var(--teal)}.deeper .dn{font-size:14px;color:var(--mut)}.deeper .dt{flex-basis:100%;font-size:13.5px;color:var(--mut);line-height:1.4}.deeper[open]>summary .dt{display:none}.deeper>summary:focus-visible{outline:2px solid var(--teal);outline-offset:2px;border-radius:6px}
 .mini{margin:20px 0}
+/* ---- feedback + about + footer ---- */
+.chfb{border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:20px 0;background:var(--panel)}
+.chfb b{display:block;font:700 17px var(--d)}.chfb p{margin:4px 0 10px;font-size:15px;color:var(--mut)}
+.about{margin:56px 0 8px;max-width:760px}.about p{color:var(--mut);font-size:16px;line-height:1.6}
+footer.site{border-top:1px solid var(--line);margin-top:24px}
+footer.site .fin{max-width:1300px;margin:0 auto;padding:18px max(3vw,16px) 28px;font-size:13.5px;color:var(--mut)}
+footer.site p{margin:2px 0}footer.site a{color:var(--teal)}
+
+/* ---- home ---- */
+.hero2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:44px;align-items:center;margin:8px 0 56px}
+.eyebrow{font:600 13px var(--f);letter-spacing:.06em;text-transform:uppercase;color:var(--teal);margin:0 0 10px}
+.hero2 .lede{font-size:18px}
+.facts{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:24px 0 0}
+.facts li{border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-size:14px;color:var(--mut);background:var(--bg)}
+.facts b{color:var(--teal);font-weight:700}
+.mine{margin-top:14px}
+.demo{border:1px solid var(--line);border-radius:20px;background:var(--panel);padding:14px 16px 16px;box-shadow:0 10px 30px -18px rgba(0,0,0,.25)}
+.dtabs{display:flex;gap:6px;flex-wrap:wrap}
+.dtabs button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:0 14px;min-height:36px;font:500 14px var(--f);cursor:pointer}
+.dtabs button[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.dtabs button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.dsay{margin:12px 2px 0;font-size:15px;color:var(--ink)}
+.dfig .mini{margin:6px 0 0}.dfig .mini .fig{border:0;background:transparent;box-shadow:none}
+.dfig .mini .msv svg{max-height:420px}
+.dgo{display:inline-block;margin:8px 2px 0;font-weight:600;color:var(--teal);text-decoration:none}.dgo:hover{text-decoration:underline}
+.around{margin-bottom:52px}
+.acards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:14px}
+.acard{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:16px;padding:12px 14px 14px;text-decoration:none;color:var(--ink);background:var(--bg);transition:border-color .15s,transform .15s}
+.acard:hover{border-color:var(--teal);transform:translateY(-2px)}
+.ath{aspect-ratio:460/240;overflow:hidden;border-radius:10px;background:var(--panel);margin-bottom:4px}.ath svg{width:100%;height:100%;display:block}
+.acard b{font:650 16px/1.35 var(--f)}
+.acard span{font-size:13.5px;color:var(--teal);margin-top:auto}
+.how{margin-bottom:52px}
+.how .steps{padding:0}.steps{list-style:none;padding:0;margin:14px 0 12px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;counter-reset:st}
+.steps li{counter-increment:st;background:var(--panel);border-radius:14px;padding:14px 14px 16px}
+.steps li::before{content:counter(st);display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--teal);color:#fff;font:700 13px var(--f);margin-bottom:8px}
+.steps b{display:block;font:700 16px var(--d);margin-bottom:2px}
+.steps span{font-size:14px;color:var(--mut);line-height:1.45}
+#chapters{scroll-margin-top:84px}
+@media (max-width:1100px){.acards{grid-template-columns:repeat(3,minmax(0,1fr))}.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:900px){.hero2{grid-template-columns:minmax(0,1fr);gap:28px}.acards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.acards{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.acard{padding:8px 9px 10px}.acard b{font-size:14px}.acard span{font-size:12.5px}.steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.map small{display:none}.demo{padding:12px 10px 14px;border-radius:16px}}
+
 /* ---- wide-screen layout: margin notes, wider figures, side outline ---- */
 .snotes,.sidetoc{display:none}
 @media (min-width:1100px){
@@ -217,6 +260,7 @@ body.refresher .ladder>li{display:list-item}body.refresher .ladder>li.hid{displa
 </style>
 <div class="shell">
 <main id="view"><article class="pre"><h1>Measuring vibration: FFT</h1><p class="lede">A vibration signal looks like a scribble in time. The FFT turns it into a few clean peaks. Here’s how to sample it so those peaks tell the truth.</p><h2>Why it matters</h2><p>Bridges, engines and wind turbines are watched by accelerometers. The raw signal looks like noise, but the Fourier transform turns it into a few sharp peaks. Each one is a frequency that tells you something about the structure.</p><section><h2>Any signal is a sum of sines</h2><div>Fourier’s insight: any repeating signal can be built from sine waves of different frequencies. Start with just one: a single peak at 10 Hz.</div></section><section><h2>From time to frequency</h2><div>Add a second sine and the time trace gets messy, but the spectrum shows two clean peaks at the right heights. The FFT is a fast algorithm for computing this spectrum from samples.</div><p><b>Messy in time, simple in frequency.</b></p></section><section><h2>Sampling and Nyquist</h2><div>A logger records samples (the dots), not a continuous signal. To capture a frequency you need more than two samples per cycle. The highest frequency you can trust is half the sampling rate.</div><div class="eq">\[f_{max}<\frac{f_s}{2}\]</div></section><section><h2>Aliasing</h2><div>Push frequency 2 to 130 Hz with fs = 200 Hz. Its samples look exactly like a 70 Hz wave, and the spectrum shows a false peak there. Once sampled, there’s no way to tell. That’s why loggers filter out high frequencies before sampling.</div><div class="eq">\[f_{alias}=|f-f_s|=70\ \text{Hz}\]</div><p><b>Sampled too slowly, fast vibrations disguise themselves as slow ones.</b></p></section><section><h2>Frequency resolution</h2><div>The FFT’s frequency bins are 1/T apart. With a 0.3 s record they are 3.3 Hz apart, and 10 Hz and 13 Hz smear into one lump. Record longer to separate close peaks.</div><div class="eq">\[\Delta f=\frac1T\]</div></section><section><h2>Leakage and windows</h2><div>If the record doesn’t hold a whole number of cycles, the cut-off ends create a jump, and energy leaks into neighbouring frequencies (wide skirts on the peak). Switch on the Hann window: the ends taper to zero and the leakage drops.</div></section><section><h2>Noise and averaging</h2><div>Real signals are noisy, but noise spreads thinly over all frequencies while a real vibration concentrates in one bin. Longer records, and averaging many spectra, make true peaks stand out. Modal testing of bridges relies on exactly this.</div></section><h2>Worked examples</h2><section><h3>Choosing a sampling rate</h3><p>A motor runs at 1500 rpm and you expect vibration at 1× and 2× running speed. Choose a sampling rate.</p><ol><li>1× = 1500/60 = 25 Hz, so 2× = 50 Hz.</li><li>Nyquist needs fs > 100 Hz. In practice use 2.5–10× the highest frequency.</li><li>fs = 250 Hz is a safe choice; check the two peaks in the spectrum.</li></ol></section><section><h3>Separating close peaks</h3><p>Two modes sit at 10 Hz and 10.5 Hz. How long must you record to separate them?</p><ol><li>Resolution needed: Δf ≤ 0.5 Hz, so T ≥ 1/0.5 = 2 s.</li><li>A window widens peaks by about one or two bins, so allow 2–4 times more: about 4–8 s.</li><li>At T = 4 s (shown) the two peaks are distinct.</li></ol></section><h2>Cheat sheet</h2><div class="eq">\[f_{Nyquist}=\frac{f_s}{2},\qquad \Delta f=\frac{1}{T}\]\[f_{alias}=|f-kf_s|\]</div><h2>Common mistakes</h2><ul><li>Sampling just above twice the highest frequency. In practice use 2.5–10 times, with an anti-aliasing filter.</li><li>Expecting fine frequency detail from a short record: resolution is 1/T.</li></ul><nav class="next"><a class="btn" href="modes/">← Strings & beam modes</a></nav></article><noscript><p>FreeBody’s figures and practice need JavaScript turned on.</p></noscript></main>
+<footer class="site" id="foot"></footer>
 </div>
 
 <style>

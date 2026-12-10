@@ -167,6 +167,49 @@ body.refresher .ladder>li{display:list-item}body.refresher .ladder>li.hid{displa
 
 .deeper{margin:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:0}.deeper[open]{padding-bottom:6px}.deeper>summary{cursor:pointer;list-style:none;padding:12px 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}.deeper>summary::-webkit-details-marker{display:none}.deeper>summary::before{content:'▸';color:var(--teal);font-weight:700;transition:transform .15s}.deeper[open]>summary::before{transform:rotate(90deg)}.deeper .dl{font-weight:600;color:var(--teal)}.deeper .dn{font-size:14px;color:var(--mut)}.deeper .dt{flex-basis:100%;font-size:13.5px;color:var(--mut);line-height:1.4}.deeper[open]>summary .dt{display:none}.deeper>summary:focus-visible{outline:2px solid var(--teal);outline-offset:2px;border-radius:6px}
 .mini{margin:20px 0}
+/* ---- feedback + about + footer ---- */
+.chfb{border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:20px 0;background:var(--panel)}
+.chfb b{display:block;font:700 17px var(--d)}.chfb p{margin:4px 0 10px;font-size:15px;color:var(--mut)}
+.about{margin:56px 0 8px;max-width:760px}.about p{color:var(--mut);font-size:16px;line-height:1.6}
+footer.site{border-top:1px solid var(--line);margin-top:24px}
+footer.site .fin{max-width:1300px;margin:0 auto;padding:18px max(3vw,16px) 28px;font-size:13.5px;color:var(--mut)}
+footer.site p{margin:2px 0}footer.site a{color:var(--teal)}
+
+/* ---- home ---- */
+.hero2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:44px;align-items:center;margin:8px 0 56px}
+.eyebrow{font:600 13px var(--f);letter-spacing:.06em;text-transform:uppercase;color:var(--teal);margin:0 0 10px}
+.hero2 .lede{font-size:18px}
+.facts{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:24px 0 0}
+.facts li{border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-size:14px;color:var(--mut);background:var(--bg)}
+.facts b{color:var(--teal);font-weight:700}
+.mine{margin-top:14px}
+.demo{border:1px solid var(--line);border-radius:20px;background:var(--panel);padding:14px 16px 16px;box-shadow:0 10px 30px -18px rgba(0,0,0,.25)}
+.dtabs{display:flex;gap:6px;flex-wrap:wrap}
+.dtabs button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:0 14px;min-height:36px;font:500 14px var(--f);cursor:pointer}
+.dtabs button[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.dtabs button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.dsay{margin:12px 2px 0;font-size:15px;color:var(--ink)}
+.dfig .mini{margin:6px 0 0}.dfig .mini .fig{border:0;background:transparent;box-shadow:none}
+.dfig .mini .msv svg{max-height:420px}
+.dgo{display:inline-block;margin:8px 2px 0;font-weight:600;color:var(--teal);text-decoration:none}.dgo:hover{text-decoration:underline}
+.around{margin-bottom:52px}
+.acards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:14px}
+.acard{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:16px;padding:12px 14px 14px;text-decoration:none;color:var(--ink);background:var(--bg);transition:border-color .15s,transform .15s}
+.acard:hover{border-color:var(--teal);transform:translateY(-2px)}
+.ath{aspect-ratio:460/240;overflow:hidden;border-radius:10px;background:var(--panel);margin-bottom:4px}.ath svg{width:100%;height:100%;display:block}
+.acard b{font:650 16px/1.35 var(--f)}
+.acard span{font-size:13.5px;color:var(--teal);margin-top:auto}
+.how{margin-bottom:52px}
+.how .steps{padding:0}.steps{list-style:none;padding:0;margin:14px 0 12px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;counter-reset:st}
+.steps li{counter-increment:st;background:var(--panel);border-radius:14px;padding:14px 14px 16px}
+.steps li::before{content:counter(st);display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--teal);color:#fff;font:700 13px var(--f);margin-bottom:8px}
+.steps b{display:block;font:700 16px var(--d);margin-bottom:2px}
+.steps span{font-size:14px;color:var(--mut);line-height:1.45}
+#chapters{scroll-margin-top:84px}
+@media (max-width:1100px){.acards{grid-template-columns:repeat(3,minmax(0,1fr))}.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:900px){.hero2{grid-template-columns:minmax(0,1fr);gap:28px}.acards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.acards{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.acard{padding:8px 9px 10px}.acard b{font-size:14px}.acard span{font-size:12.5px}.steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.map small{display:none}.demo{padding:12px 10px 14px;border-radius:16px}}
+
 /* ---- wide-screen layout: margin notes, wider figures, side outline ---- */
 .snotes,.sidetoc{display:none}
 @media (min-width:1100px){
@@ -217,6 +260,7 @@ body.refresher .ladder>li{display:list-item}body.refresher .ladder>li.hid{displa
 </style>
 <div class="shell">
 <main id="view"><article class="pre"><h1>Column buckling</h1><p class="lede">A solid round column under axial load. Change its ends, length and size, and see whether it buckles sideways or crushes first.</p><h2>Why it matters</h2><p>A long, thin column doesn’t crush. Long before the material yields, it suddenly bows sideways and collapses. Buckling is a failure of stability, not of strength.</p><section><h2>Stable, neutral, unstable</h2><div>Think of a ball in a bowl (stable), on a flat table (neutral) or on a hilltop (unstable). A straight column under a small load springs back if nudged. At the critical load it can rest in a bent shape: neutral equilibrium. Beyond that, the slightest nudge grows.</div></section><section><h2>Euler’s derivation</h2><div>Bend the pinned column slightly. The load times the sideways deflection y is a bending moment, so EI y″ = −Py. The solution is a sine wave, and the end conditions allow only certain loads. The smallest one is Euler’s critical load.</div><div class="eq">\[y''+\frac{P}{EI}y=0\ \Rightarrow\ y=A\sin\frac{\pi x}{L},\qquad P_{cr}=\frac{\pi^2EI}{L^2}\]</div></section><section><h2>Effective length</h2><div>Different ends give different buckled shapes. A flagpole (fixed at the base, free at the top) bends like half of a pinned column twice as long, so its effective length is 2L.</div><div class="eq">\[P_{cr}=\frac{\pi^2EI}{(KL)^2}\]</div></section><section><h2>The K table</h2><div><table class="kt"><tr><td>Pinned–pinned</td><td>K = 1</td></tr><tr><td>Fixed–free</td><td>K = 2</td></tr><tr><td>Fixed–pinned</td><td>K ≈ 0.7</td></tr><tr><td>Fixed–fixed</td><td>K = 0.5</td></tr></table>Fixing both ends gives 16 times the capacity of a flagpole.</div><p><b>Shorter effective length, much stronger column: Pcr ∝ 1/(KL)².</b></p></section><section><h2>Slenderness ratio</h2><div>Divide P<sub>cr</sub> by area to get a critical stress. It depends only on E and the slenderness λ, the effective length measured in radii of gyration.</div><div class="eq">\[\lambda=\frac{KL}{r},\qquad \sigma_{cr}=\frac{\pi^2E}{\lambda^2}\]</div></section><section><h2>Short columns crush</h2><div>When λ falls below λ<sub>c</sub>, Euler’s stress would exceed yield. The column crushes instead, and Euler’s formula overestimates its strength. Real intermediate columns fall between the two, which is why codes use blended formulas such as Rankine’s.</div><div class="eq">\[\lambda_c=\pi\sqrt{E/\sigma_y},\qquad \frac{1}{P}=\frac{1}{P_{crush}}+\frac{1}{P_{Euler}}\]</div></section><section><h2>Designing against buckling</h2><div>Use the <b>smallest</b> I, because columns buckle the easy way. Prefer hollow tubes, which have a large r for little area. Add bracing to cut the effective length. Watch long compression members in trusses: they are often the critical ones.</div></section><h2>Worked examples</h2><section><h3>A pinned steel strut</h3><p>A pinned 60 mm solid steel strut is 3 m long (E = 200 GPa, σy = 250 MPa). Find Pcr and check that Euler applies.</p><ol><li>\(I = \pi\times60^4/64 = 636{,}000\) mm⁴ and \(r = d/4 = 15\) mm.</li><li>\(P_{cr} = \pi^2\times200000\times636000/3000^2 = 139.5\) kN.</li><li>\(\lambda = 3000/15 = 200 > \lambda_c = 88.9\), so it is a long column and Euler applies.</li></ol></section><section><h3>Same strut as a flagpole</h3><p>The same strut is fixed at the base and free at the top. What is its buckling load now?</p><ol><li>\(K = 2\), so \(KL = 6\) m.</li><li>\(P_{cr} = 139.5/4 = 34.9\) kN.</li><li>A quarter of the capacity, just from the end conditions.</li></ol></section><h2>Cheat sheet</h2><div class="eq">\[P_{cr}=\frac{\pi^2 EI}{(KL)^2}\]\[\lambda=\frac{KL}{r},\quad \sigma_{cr}=\frac{\pi^2E}{\lambda^2},\quad r=\sqrt{I/A}\]\[\lambda_c=\pi\sqrt{E/\sigma_y}\]</div><h2>Common mistakes</h2><ul><li>Using Euler’s formula for short columns, where it overestimates the strength.</li><li>Using the larger I of a non-circular section. Columns buckle about the weaker axis.</li></ul><nav class="next"><a class="btn" href="deflection/">← Deflection methods</a><a class="btn" href="thin/">Thin cylinders & strain energy →</a></nav></article><noscript><p>FreeBody’s figures and practice need JavaScript turned on.</p></noscript></main>
+<footer class="site" id="foot"></footer>
 </div>
 
 <style>

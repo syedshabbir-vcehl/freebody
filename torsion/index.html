@@ -167,6 +167,49 @@ body.refresher .ladder>li{display:list-item}body.refresher .ladder>li.hid{displa
 
 .deeper{margin:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:0}.deeper[open]{padding-bottom:6px}.deeper>summary{cursor:pointer;list-style:none;padding:12px 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}.deeper>summary::-webkit-details-marker{display:none}.deeper>summary::before{content:'▸';color:var(--teal);font-weight:700;transition:transform .15s}.deeper[open]>summary::before{transform:rotate(90deg)}.deeper .dl{font-weight:600;color:var(--teal)}.deeper .dn{font-size:14px;color:var(--mut)}.deeper .dt{flex-basis:100%;font-size:13.5px;color:var(--mut);line-height:1.4}.deeper[open]>summary .dt{display:none}.deeper>summary:focus-visible{outline:2px solid var(--teal);outline-offset:2px;border-radius:6px}
 .mini{margin:20px 0}
+/* ---- feedback + about + footer ---- */
+.chfb{border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:20px 0;background:var(--panel)}
+.chfb b{display:block;font:700 17px var(--d)}.chfb p{margin:4px 0 10px;font-size:15px;color:var(--mut)}
+.about{margin:56px 0 8px;max-width:760px}.about p{color:var(--mut);font-size:16px;line-height:1.6}
+footer.site{border-top:1px solid var(--line);margin-top:24px}
+footer.site .fin{max-width:1300px;margin:0 auto;padding:18px max(3vw,16px) 28px;font-size:13.5px;color:var(--mut)}
+footer.site p{margin:2px 0}footer.site a{color:var(--teal)}
+
+/* ---- home ---- */
+.hero2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:44px;align-items:center;margin:8px 0 56px}
+.eyebrow{font:600 13px var(--f);letter-spacing:.06em;text-transform:uppercase;color:var(--teal);margin:0 0 10px}
+.hero2 .lede{font-size:18px}
+.facts{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:24px 0 0}
+.facts li{border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-size:14px;color:var(--mut);background:var(--bg)}
+.facts b{color:var(--teal);font-weight:700}
+.mine{margin-top:14px}
+.demo{border:1px solid var(--line);border-radius:20px;background:var(--panel);padding:14px 16px 16px;box-shadow:0 10px 30px -18px rgba(0,0,0,.25)}
+.dtabs{display:flex;gap:6px;flex-wrap:wrap}
+.dtabs button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:0 14px;min-height:36px;font:500 14px var(--f);cursor:pointer}
+.dtabs button[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.dtabs button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.dsay{margin:12px 2px 0;font-size:15px;color:var(--ink)}
+.dfig .mini{margin:6px 0 0}.dfig .mini .fig{border:0;background:transparent;box-shadow:none}
+.dfig .mini .msv svg{max-height:420px}
+.dgo{display:inline-block;margin:8px 2px 0;font-weight:600;color:var(--teal);text-decoration:none}.dgo:hover{text-decoration:underline}
+.around{margin-bottom:52px}
+.acards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:14px}
+.acard{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:16px;padding:12px 14px 14px;text-decoration:none;color:var(--ink);background:var(--bg);transition:border-color .15s,transform .15s}
+.acard:hover{border-color:var(--teal);transform:translateY(-2px)}
+.ath{aspect-ratio:460/240;overflow:hidden;border-radius:10px;background:var(--panel);margin-bottom:4px}.ath svg{width:100%;height:100%;display:block}
+.acard b{font:650 16px/1.35 var(--f)}
+.acard span{font-size:13.5px;color:var(--teal);margin-top:auto}
+.how{margin-bottom:52px}
+.how .steps{padding:0}.steps{list-style:none;padding:0;margin:14px 0 12px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;counter-reset:st}
+.steps li{counter-increment:st;background:var(--panel);border-radius:14px;padding:14px 14px 16px}
+.steps li::before{content:counter(st);display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--teal);color:#fff;font:700 13px var(--f);margin-bottom:8px}
+.steps b{display:block;font:700 16px var(--d);margin-bottom:2px}
+.steps span{font-size:14px;color:var(--mut);line-height:1.45}
+#chapters{scroll-margin-top:84px}
+@media (max-width:1100px){.acards{grid-template-columns:repeat(3,minmax(0,1fr))}.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:900px){.hero2{grid-template-columns:minmax(0,1fr);gap:28px}.acards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.acards{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.acard{padding:8px 9px 10px}.acard b{font-size:14px}.acard span{font-size:12.5px}.steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.map small{display:none}.demo{padding:12px 10px 14px;border-radius:16px}}
+
 /* ---- wide-screen layout: margin notes, wider figures, side outline ---- */
 .snotes,.sidetoc{display:none}
 @media (min-width:1100px){
@@ -217,6 +260,7 @@ body.refresher .ladder>li{display:list-item}body.refresher .ladder>li.hid{displa
 </style>
 <div class="shell">
 <main id="view"><article class="pre"><h1>Torsion of shafts</h1><p class="lede">Twist a shaft and watch the lines on its surface wind into helices, while shear stress grows from zero at the centre to a maximum at the surface.</p><h2>Why it matters</h2><p>Car drive shafts, turbine rotors, drill bits and screwdrivers all carry torque. Twist one too far and it shears, often along a surprising 45° spiral.</p><section><h2>What twisting does</h2><div>For circular shafts, three things hold: cross-sections stay flat and circular, radii stay straight, and each section simply rotates relative to the next. Lines drawn along the surface stay straight with no torque.</div></section><section><h2>Shear strain</h2><div>Apply a torque and the surface lines tilt into helices. The tilt angle is the shear strain γ. It grows with radius r and with the twist per unit length.</div><div class="eq">\[\gamma=\frac{r\,\theta}{L}\]</div></section><section><h2>Shear stress grows with radius</h2><div>Within the elastic range, shear stress is proportional to shear strain (τ = Gγ, with G the shear modulus, about 80 GPa for steel). So stress is zero at the centre and largest at the surface.</div><div class="eq">\[\tau=G\gamma=\frac{G\,r\,\theta}{L}\]</div></section><section><h2>The torsion formula</h2><div>Adding up the moment of all the shear stresses around the section gives the torque. The geometry collects into the polar moment of area J, giving the twin of the bending formula.</div><div class="eq">\[\frac{\tau}{r}=\frac{T}{J}=\frac{G\theta}{L},\qquad J=\frac{\pi d^4}{32}\]</div><p><b>τ = Tr/J is to torsion what σ = My/I is to bending.</b></p></section><section><h2>Angle of twist</h2><div>Double the length and the twist doubles, but the stress does not change. Stiffness against twist is GJ/L. Machine shafts are often sized by allowable twist, not stress, to keep gears in mesh.</div><div class="eq">\[\theta=\frac{TL}{GJ}\]</div></section><section><h2>Hollow shafts</h2><div>The core carries little stress, so remove it. With d<sub>i</sub> = 0.6d, the shaft loses 36% of its weight but only 13% of its stiffness. Car drive shafts and bicycle frames are tubes for this reason.</div><div class="eq">\[J=\frac{\pi}{32}\left(d^4-d_i^4\right)\]</div></section><section><h2>Power transmission</h2><div>A shaft transmits power by turning a torque at speed. For a given power, a faster shaft needs less torque, so it can be thinner. That is why motors run fast and gearboxes slow them down.</div><div class="eq">\[P=T\omega=\frac{2\pi N T}{60}\]</div></section><h2>Worked examples</h2><section><h3>Stress and twist</h3><p>A solid 80 mm shaft, 2 m long (G = 80 GPa), carries 5 kN·m. Find τmax and the angle of twist.</p><ol><li>\(J = \pi\times80^4/32 = 4.02\times10^6\) mm⁴.</li><li>\(\tau_{max} = 5\times10^6\times40/4.02\times10^6 = 49.7\) MPa.</li><li>\(\theta = TL/GJ = 5\times10^6\times2000/(80000\times4.02\times10^6) = 0.0311\) rad \(= 1.78^\circ\).</li></ol></section><section><h3>Designing a motor shaft</h3><p>A shaft must transmit 100 kW at 1200 rpm with τallow = 60 MPa. Find the minimum solid diameter.</p><ol><li>\(T = 60P/(2\pi N) = 60\times100000/(2\pi\times1200) = 796\) N·m.</li><li>\(\tau = 16T/(\pi d^3)\), so \(d^3 = 16\times796\times10^3/(\pi\times60) = 67{,}550\) mm³.</li><li>\(d = 40.7\) mm, so choose a 45 mm shaft.</li></ol></section><h2>Cheat sheet</h2><div class="eq">\[\frac{\tau}{r}=\frac{T}{J}=\frac{G\theta}{L}\]\[J=\frac{\pi}{32}\left(d^4-d_i^4\right),\qquad \tau_{max}=\frac{16T}{\pi d^3}\ \text{(solid)}\]\[P=\frac{2\pi N T}{60}\]</div><h2>Common mistakes</h2><ul><li>Using I instead of the polar moment J = 2I.</li><li>Forgetting to convert the angle of twist from radians to degrees, or rpm to rad/s.</li></ul><nav class="next"><a class="btn" href="shear/">← Shear stress in beams</a><a class="btn" href="mohr/">Mohr's circle →</a></nav></article><noscript><p>FreeBody’s figures and practice need JavaScript turned on.</p></noscript></main>
+<footer class="site" id="foot"></footer>
 </div>
 
 <style>

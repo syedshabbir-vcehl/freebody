@@ -167,6 +167,49 @@ body.refresher .ladder>li{display:list-item}body.refresher .ladder>li.hid{displa
 
 .deeper{margin:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:0}.deeper[open]{padding-bottom:6px}.deeper>summary{cursor:pointer;list-style:none;padding:12px 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}.deeper>summary::-webkit-details-marker{display:none}.deeper>summary::before{content:'▸';color:var(--teal);font-weight:700;transition:transform .15s}.deeper[open]>summary::before{transform:rotate(90deg)}.deeper .dl{font-weight:600;color:var(--teal)}.deeper .dn{font-size:14px;color:var(--mut)}.deeper .dt{flex-basis:100%;font-size:13.5px;color:var(--mut);line-height:1.4}.deeper[open]>summary .dt{display:none}.deeper>summary:focus-visible{outline:2px solid var(--teal);outline-offset:2px;border-radius:6px}
 .mini{margin:20px 0}
+/* ---- feedback + about + footer ---- */
+.chfb{border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:20px 0;background:var(--panel)}
+.chfb b{display:block;font:700 17px var(--d)}.chfb p{margin:4px 0 10px;font-size:15px;color:var(--mut)}
+.about{margin:56px 0 8px;max-width:760px}.about p{color:var(--mut);font-size:16px;line-height:1.6}
+footer.site{border-top:1px solid var(--line);margin-top:24px}
+footer.site .fin{max-width:1300px;margin:0 auto;padding:18px max(3vw,16px) 28px;font-size:13.5px;color:var(--mut)}
+footer.site p{margin:2px 0}footer.site a{color:var(--teal)}
+
+/* ---- home ---- */
+.hero2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:44px;align-items:center;margin:8px 0 56px}
+.eyebrow{font:600 13px var(--f);letter-spacing:.06em;text-transform:uppercase;color:var(--teal);margin:0 0 10px}
+.hero2 .lede{font-size:18px}
+.facts{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:24px 0 0}
+.facts li{border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-size:14px;color:var(--mut);background:var(--bg)}
+.facts b{color:var(--teal);font-weight:700}
+.mine{margin-top:14px}
+.demo{border:1px solid var(--line);border-radius:20px;background:var(--panel);padding:14px 16px 16px;box-shadow:0 10px 30px -18px rgba(0,0,0,.25)}
+.dtabs{display:flex;gap:6px;flex-wrap:wrap}
+.dtabs button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:0 14px;min-height:36px;font:500 14px var(--f);cursor:pointer}
+.dtabs button[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.dtabs button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.dsay{margin:12px 2px 0;font-size:15px;color:var(--ink)}
+.dfig .mini{margin:6px 0 0}.dfig .mini .fig{border:0;background:transparent;box-shadow:none}
+.dfig .mini .msv svg{max-height:420px}
+.dgo{display:inline-block;margin:8px 2px 0;font-weight:600;color:var(--teal);text-decoration:none}.dgo:hover{text-decoration:underline}
+.around{margin-bottom:52px}
+.acards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:14px}
+.acard{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:16px;padding:12px 14px 14px;text-decoration:none;color:var(--ink);background:var(--bg);transition:border-color .15s,transform .15s}
+.acard:hover{border-color:var(--teal);transform:translateY(-2px)}
+.ath{aspect-ratio:460/240;overflow:hidden;border-radius:10px;background:var(--panel);margin-bottom:4px}.ath svg{width:100%;height:100%;display:block}
+.acard b{font:650 16px/1.35 var(--f)}
+.acard span{font-size:13.5px;color:var(--teal);margin-top:auto}
+.how{margin-bottom:52px}
+.how .steps{padding:0}.steps{list-style:none;padding:0;margin:14px 0 12px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;counter-reset:st}
+.steps li{counter-increment:st;background:var(--panel);border-radius:14px;padding:14px 14px 16px}
+.steps li::before{content:counter(st);display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--teal);color:#fff;font:700 13px var(--f);margin-bottom:8px}
+.steps b{display:block;font:700 16px var(--d);margin-bottom:2px}
+.steps span{font-size:14px;color:var(--mut);line-height:1.45}
+#chapters{scroll-margin-top:84px}
+@media (max-width:1100px){.acards{grid-template-columns:repeat(3,minmax(0,1fr))}.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:900px){.hero2{grid-template-columns:minmax(0,1fr);gap:28px}.acards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.acards{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.acard{padding:8px 9px 10px}.acard b{font-size:14px}.acard span{font-size:12.5px}.steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.map small{display:none}.demo{padding:12px 10px 14px;border-radius:16px}}
+
 /* ---- wide-screen layout: margin notes, wider figures, side outline ---- */
 .snotes,.sidetoc{display:none}
 @media (min-width:1100px){
@@ -217,6 +260,7 @@ body.refresher .ladder>li{display:list-item}body.refresher .ladder>li.hid{displa
 </style>
 <div class="shell">
 <main id="view"><article class="pre"><h1>Moments & equilibrium</h1><p class="lede">A bar on a pivot with two loads. See why distance matters as much as force, and what the moment arm really is.</p><h2>Why it matters</h2><p>Push a door near its hinges and it barely moves. Push at the handle and it swings open. A force does more than push: it turns things, and how much depends on where it acts.</p><section><h2>The moment of a force</h2><div>The turning effect of a force about a point is its <b>moment</b>: the force times the perpendicular distance from the point to its line of action. Units are N·m. Here anticlockwise is positive.</div><div class="eq">\[M_O = F\,d\]</div><p><b>Same force, twice the distance, twice the turning effect.</b></p></section><section><h2>Balancing moments</h2><div>The right-hand load turns the bar clockwise as strongly as the left one turns it anticlockwise. The net moment is zero, so the bar does not rotate.</div></section><section><h2>Force or distance, it’s the product that counts</h2><div>Half the force at twice the distance gives the same 40 N·m. This trade-off is why spanners, crowbars and wheelbarrows work.</div></section><section><h2>The moment arm is perpendicular</h2><div>Tilt the force and the bar starts to tip, even though the force and the distance along the bar have not changed. Only the perpendicular distance <b class="ca">d</b> to the line of action counts. Equivalently, only the part of the force perpendicular to the bar turns it.</div><div class="eq">\[M = F\,r\sin\theta = F\,d\]</div></section><section><h2>Varignon’s theorem</h2><div>The moment of a force equals the sum of the moments of its components. In practice, split an awkward force into x and y parts, take moments of each and add them. This is often easier than finding d.</div><div class="eq">\[M_O = x\,F_y - y\,F_x\]</div></section><section><h2>Moments are vectors</h2><div>In 3D, a moment is a vector along the axis it turns about. Use the right-hand rule: curl your fingers the way it turns, and your thumb points along the moment. Anticlockwise on the page points out of the page (+z). In the 3D view each moment is an arrow along z, and the net moment is simply their sum.</div><div class="eq">\[\mathbf M_O=\mathbf r\times\mathbf F,\qquad M_z=xF_y-yF_x\]</div><p><b>Right-hand rule: fingers curl with the turning, thumb gives the moment.</b></p></section><section><h2>Couples</h2><div>Two equal, opposite, parallel forces a distance a apart form a <b>couple</b>. Their net force is zero, but they still turn: the moment is F·a about <i>every</i> point. A steering wheel turned with two hands is a couple.</div><p><b>A couple turns without pushing.</b></p></section><section><h2>Equilibrium of a rigid body</h2><div>A body that can rotate needs three conditions in 2D: no net force in x, none in y, and no net moment. Here the pivot supplies an upward reaction equal to the total load.</div><div class="eq">\[\textstyle\sum F_x=0,\quad \sum F_y=0,\quad \sum M_O=0\]</div></section><section><h2>How to solve any statics problem</h2><div><ol class="tight"><li>Isolate the body and draw its free-body diagram, including every support reaction. A pin gives 2 reactions, a roller 1, a fixed support 3.</li><li>Take moments about the point where most unknowns act. They drop out.</li><li>Use the force equations for whatever is left.</li></ol></div></section><h2>Worked examples</h2><section><h3>Balancing a bar</h3><p>A bar pivots at x = 2 m. A 40 N load hangs at x = 1 m. Where must a 20 N load hang to balance it, and what is the pivot reaction?</p><ol><li>Moment of the 40 N load about the pivot: \(40 \times 1 = 40\) N·m, anticlockwise.</li><li>Balance: \(20 \times d = 40\), so \(d = 2\) m right of the pivot, at x = 4 m.</li><li>Vertical forces: \(R = 40 + 20 = 60\) N upward.</li></ol></section><section><h3>An angled force</h3><p>Now a 40 N force acts at x = 3.5 m at 50° to the bar. What is the net moment about the pivot?</p><ol><li>Moment arm of the angled force: \(d = 1.5\sin50^\circ = 1.149\) m.</li><li>Its moment: \(-40 \times 1.149 = -45.96\) N·m (clockwise).</li><li>Net: \(40 - 45.96 = -5.96\) N·m. Clockwise, so the right end drops. Check the figure.</li></ol></section><h2>Cheat sheet</h2><div class="eq">\[M = F\,d,\qquad d = r\sin\theta\]\[\textstyle\sum F_x=0,\quad \sum F_y=0,\quad \sum M_O=0\]\[\text{Couple: } M = F\,a \ \text{(same about every point)}\]</div><h2>Common mistakes</h2><ul><li>Using the distance along the bar instead of the perpendicular distance to the line of action.</li><li>Forgetting that a force passing through the pivot has zero moment about it.</li></ul><nav class="next"><a class="btn" href="forces/">← Resultant of forces</a><a class="btn" href="fbd/">Free-body diagrams →</a></nav></article><noscript><p>FreeBody’s figures and practice need JavaScript turned on.</p></noscript></main>
+<footer class="site" id="foot"></footer>
 </div>
 
 <style>
