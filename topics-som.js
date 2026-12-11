@@ -21,7 +21,7 @@ lesson:[
  {set:{e:88},say:'Past the peak, a <b>neck</b> forms and the area shrinks locally. Engineering stress falls until the bar breaks. The shaded area is the energy absorbed per unit volume: <b>toughness</b>.'},
  {set:{mat:'ci',e:100},say:'Cast iron is <b>brittle</b>. It breaks with almost no plastic strain and absorbs very little energy. Same test, very different behaviour.'}],
 eq:'\\[\\sigma=\\frac{F}{A_0},\\qquad \\varepsilon=\\frac{\\Delta L}{L_0},\\qquad \\sigma = E\\,\\varepsilon\\ \\text{(elastic)}\\]\\[\\delta=\\frac{PL}{AE}\\]\\[u_r=\\frac{\\sigma_y^2}{2E}\\ \\text{(modulus of resilience)}\\]',
-mis:['Using Hooke’s law beyond the yield point.','Mixing up strength (the peak stress) with stiffness (the slope E).'],
+mis:['Using Hooke’s law beyond the yield point.','Mixing up strength (the peak stress) with stiffness (the slope E).','Dividing by the necked area when asked for the engineering stress. Engineering stress always uses the original area.','Thinking a stiffer material is necessarily stronger. E sets stiffness; yield and UTS set strength.','Forgetting that strain has no units: a 1 mm stretch of a 2 m bar is a strain of 0.0005, not 0.5.','Mixing MPa and GPa: E for steel is 200 GPa = 200 000 MPa.'],
 try:['Stop just past yield and read the permanent set.','Compare the toughness of steel and aluminium at fracture.','Switch to cast iron and look for a yield point.'],
 reflect:['Explain the difference between stiffness, strength and toughness with one everyday example of each.','Why might a designer prefer a ductile material to a stronger but brittle one?'],
 quiz:[
