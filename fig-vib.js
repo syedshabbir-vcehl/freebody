@@ -8,7 +8,7 @@ const free=(z,t)=>{if(z<1){const wd=Math.sqrt(1-z*z);return Math.exp(-z*t)*(Math
 
 /* ---------- Free vibration ---------- */
 const zz=(x1,y1,x2,y2,c=INK,n=8,a=7)=>{const dx=x2-x1,dy=y2-y1,l=Math.hypot(dx,dy)||1,ux=dx/l,uy=dy/l,nx=-uy,ny=ux,pts=[[x1,y1],[x1+ux*l*0.12,y1+uy*l*0.12]];for(let i=0;i<n;i++){const s=0.12+0.76*(i+0.5)/n,sg=i%2?-1:1;pts.push([x1+ux*l*s+nx*a*sg,y1+uy*l*s+ny*a*sg])}pts.push([x1+ux*l*0.88,y1+uy*l*0.88],[x2,y2]);return PL(pts,c,1.8)};
-const dpt=(x1,x2,y,c=INK)=>{const c0=x1+12,c1=x1+56,pz=Math.max(c0+8,Math.min(c1-4,x2-34));return L(x1,y,c0,y,c,1.8)+L(c0,y-9,c0,y+9,c,1.8)+L(c0,y-9,c1,y-9,c,1.8)+L(c0,y+9,c1,y+9,c,1.8)+L(pz,y-6,pz,y+6,c,2.4)+L(pz,y,x2,y,c,1.8)};
+const dpt=(x1,x2,y,c=INK,xr)=>{const c0=x1+12,c1=xr?x1+12+(xr-x1-12)*0.72:x1+56,rl=xr?xr-(c0+c1)/2:34,pz=Math.max(c0+8,Math.min(c1-5,x2-rl));return L(x1,y,c0,y,c,1.8)+L(c0,y-9,c0,y+9,c,1.8)+L(c0,y-9,c1,y-9,c,1.8)+L(c0,y+9,c1,y+9,c,1.8)+L(pz,y-6,pz,y+6,c,2.4)+L(pz,y,x2,y,c,1.8)};
 const wl=(x,y1,y2)=>{let g=L(x,y1,x,y2,INK,3);for(let y=y1;y<y2;y+=9)g+=L(x,y,x-8,y+8,MU,1);return g};
 const ceil=(x1,x2,y)=>{let g=L(x1,y,x2,y,INK,3);for(let x=x1;x<x2;x+=9)g+=L(x,y,x+8,y-8,MU,1);return g};
 const dfree=(z,t)=>(free(z,t+1e-5)-free(z,t-1e-5))/2e-5;
@@ -35,9 +35,9 @@ M.sdof=[
 {after:1,id:'fbd',title:'The forces at one instant',cap:'A 2 kg mass on an 800 N/m spring, pulled 30 mm and released. Step through the cycle. The spring always pulls towards the centre; the damper always opposes the velocity; their sum is mass × acceleration.',h:[400,560],
  c:[{k:'th',l:'Time in the cycle ωₙt',min:0,max:720,st:5,v:60,u:'°'},{k:'z',l:'Damping ratio ζ',min:0,max:0.3,st:0.01,v:0.1}],
  draw:({v,W,H,nar})=>{const m=2,k=800,wn=20,c=v.z*80,tau=v.th*RAD,x=0.03*free(v.z,tau),vel=0.03*wn*dfree(v.z,tau),Fs=-k*x,Fd=-c*vel,ma=Fs+Fd;let g='';
-  const x0=nar?30:60,yc=nar?70:80,xe=nar?200:300,sc=nar?1800:2400,xb=xe+x*sc;g+=wl(x0,yc-40,yc+40)+zz(x0,yc-16,xb,yc-16,B,8,6)+dpt(x0,xb,yc+18,AM)+R(xb,yc-30,56,60,MU,0.2,INK,1.6)+L(xe,yc+38,xe,yc+52,MU,1)+A(xe,yc+46,xb,yc+46,TL,1.8,8)+T(xe,yc+66,'x = '+f(x*1000,1)+' mm',{s:12,c:TL,k:1});
+  const x0=nar?30:60,yc=nar?70:80,xe=nar?200:300,sc=nar?1800:2400,xb=xe+x*sc;g+=wl(x0,yc-40,yc+40)+zz(x0,yc-16,xb,yc-16,B,8,6)+dpt(x0,xb,yc+18,AM,xe)+R(xb,yc-30,56,60,MU,0.2,INK,1.6)+L(xe,yc+38,xe,yc+52,MU,1)+A(xe,yc+46,xb,yc+46,TL,1.8,8)+T(xe,yc+66,'x = '+f(x*1000,1)+' mm',{s:12,c:TL,k:1});
   const fx=nar?W/2:700,fy=nar?200:80,s=3.2,bw=44;g+=R(fx-bw/2,fy-bw/2,bw,bw,MU,0.2,INK,1.6)+T(fx,fy+5,'m',{a:'middle',i:1,s:15});
-  const arr=(F,y,col,lab)=>{if(Math.abs(F)<0.3)return T(fx,y-6,lab+' ≈ 0',{a:'middle',s:12,c:col});const x1=F>0?fx+bw/2:fx-bw/2,x2=x1+F*s;return A(x1,y,x2,y,col,2.8,10)+T(x2+(F>0?6:-6),y+4,lab+' '+f(Math.abs(F),1)+' N',{a:F>0?'start':'end',s:12,c:col,k:1})};
+  const arr=(F,y,col,lab)=>{if(Math.abs(F)<0.3)return T(fx-bw/2-8,y+4,lab+' ≈ 0',{a:'end',s:12,c:col});const x1=F>0?fx+bw/2:fx-bw/2,x2=x1+F*s;return A(x1,y,x2,y,col,2.8,10)+T(x2+(F>0?6:-6),y+4,lab+' '+f(Math.abs(F),1)+' N',{a:F>0?'start':'end',s:12,c:col,k:1})};
   g+=arr(Fs,fy-12,B,'kx')+arr(Fd,fy+12,AM,'cẋ')+arr(ma,fy+bw/2+22,RD,'mẍ');g+=T(fx,fy-bw/2-12,'free-body diagram',{a:'middle',s:12,c:MU});
   const pb=nar?{x:50,y:300,w:W-70,h:H-350}:{x:90,y:190,w:W-150,h:H-240},pts=[];for(let d=0;d<=720;d+=4)pts.push([d,30*free(v.z,d*RAD)]);const pl=plot(pb,[0,720],[-32,32],[{pts,c:TL,w:2}],{xt:[0,180,360,540,720],yt:[-30,0,30],xl:'ωₙt (°)',yl:'x (mm)'});
   g+=pl.s+dot(pl.X(v.th),pl.Y(x*1000),RD);

@@ -42,7 +42,7 @@ const fig=(id,h)=>`<div class="fig" style="--h:${h}px;height:var(--h)"><svg id="
 
 /* mass-spring-damper rig used by the vibration topics */
 function rig(s,o){
-  const W=s.clientWidth||600,H=s.clientHeight||170,cy=H/2+4,wx=34,mw=64,xeq=W*0.5,gap=xeq-mw/2-wx-14,amp=Math.max(10,Math.min(W*0.15,80,gap*0.3)),cl=gap*0.62;
+  const W=s.clientWidth||600,H=s.clientHeight||170,cy=H/2+4,wx=34,mw=64,xeq=W*0.5,gap=xeq-mw/2-wx-14,amp=Math.max(10,Math.min(W*0.15,80,gap*0.3)),cl=gap*0.78,rodL=14+gap-cl*0.5;
   s.innerHTML=`<line x1="10" x2="${W-10}" y1="${cy+mw/2+3}" y2="${cy+mw/2+3}" class="ax"/>
   <line x1="${xeq}" x2="${xeq}" y1="${cy-mw/2-14}" y2="${cy+mw/2+10}" style="stroke:var(--mut);stroke-dasharray:3 4"/><text x="${xeq}" y="${cy-mw/2-20}" text-anchor="middle">equilibrium</text>
   <g class="rb"><rect x="${wx-14}" y="${cy-mw/2-8}" width="14" height="${mw+10}" style="fill:${o.base?'var(--amber)':'var(--mut)'};fill-opacity:${o.base?0.9:0.4}"/><rect x="${wx}" y="${cy+12}" width="${F1(cl)}" height="16" rx="2" style="fill:var(--bg);stroke:var(--ink);stroke-width:1.5"/>${o.base?`<text x="${wx-7}" y="${cy+mw/2+24}" text-anchor="middle">base</text>`:''}</g>
@@ -50,7 +50,7 @@ function rig(s,o){
   <line class="rr" style="stroke:var(--ink);stroke-width:2.5"/><line class="rp" style="stroke:var(--ink);stroke-width:4"/>
   <g class="rm"><rect x="${-mw/2}" y="${cy-mw/2}" width="${mw}" height="${mw}" rx="6" style="fill:var(--blue)"/><text x="0" y="${cy+5}" text-anchor="middle" style="fill:#fff;stroke:none;font-weight:700">m</text></g><g class="rf"></g>`;
   const q=c=>s.querySelector('.'+c),rb=q('rb'),rs=q('rs'),rr=q('rr'),rp=q('rp'),rm=q('rm'),rf=q('rf');
-  return{amp,set(u,xm,F){rb.setAttribute('transform',`translate(${F1(u)},0)`);const mx=xeq+xm,ml=mx-mw/2,pis=ml-gap*0.5;
+  return{amp,set(u,xm,F){rb.setAttribute('transform',`translate(${F1(u)},0)`);const mx=xeq+xm,ml=mx-mw/2,pis=Math.min(wx+u+cl-6,Math.max(wx+u+8,ml-rodL));
     rs.setAttribute('d',zig(wx+u,ml,cy-14,7,8));
     rr.setAttribute('x1',F1(pis));rr.setAttribute('x2',F1(ml));rr.setAttribute('y1',cy+20);rr.setAttribute('y2',cy+20);
     rp.setAttribute('x1',F1(pis));rp.setAttribute('x2',F1(pis));rp.setAttribute('y1',cy+14);rp.setAttribute('y2',cy+26);
