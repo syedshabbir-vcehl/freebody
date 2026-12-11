@@ -68,7 +68,7 @@ lesson:[
  {set:{P:0,w:10,ap:50},say:'Swap to a uniform load. V now slopes steadily, \\(dV/dx = -w\\), and M becomes a parabola peaking at \\(wL^2/8 = 80\\) kN·m.'},
  {set:{sp:'cant'},say:'Make it a cantilever. Everything piles up at the wall: \\(M = -wL^2/2 = -320\\) kN·m, hogging. The tip deflects most.'}],
 eq:'\\[\\frac{dV}{dx}=-w,\\qquad \\frac{dM}{dx}=V,\\qquad EI\\frac{d^2y}{dx^2}=M\\]\\[M_{max}=\\frac{PL}{4},\\ \\ \\delta=\\frac{PL^3}{48EI}\\ \\ (\\text{central }P)\\]\\[M_{max}=\\frac{wL^2}{8},\\ \\ \\delta=\\frac{5wL^4}{384EI}\\ \\ (\\text{UDL})\\]',
-mis:['Forgetting the jump in the SFD under a point load. It equals the load.','Assuming the largest moment is always at mid-span. Look for where V = 0.'],
+mis:['Forgetting the jump in the SFD under a point load. It equals the load.','Assuming the largest moment is always at mid-span. Look for where V = 0.','Drawing a non-zero moment at a pin, roller or free end. None of them can hold a moment.','Using the whole UDL at mid-span when cutting the beam. For a cut at x, only the load to the left of the cut counts, acting at x/2.','Drawing a cantilever’s moment diagram the wrong way up. Downward loads make it hog, with the top in tension.','Not checking that the shear diagram closes to zero at the far end. If it doesn’t, a reaction is wrong.'],
 try:['Set w = 0, drag P to mid-span, and check PL/4.','Double EI: deflection halves, but the SFD and BMD don’t change.','Cantilever with a tip load: where is M largest?'],
 reflect:['Explain why the bending moment is largest where the shear force crosses zero.','Why don’t the SFD and BMD depend on what the beam is made of?'],
 quiz:[

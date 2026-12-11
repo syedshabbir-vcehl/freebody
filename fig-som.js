@@ -121,6 +121,9 @@ const Vx=x=>BM.RA-BM.w*x-(x>BM.a?BM.P:0),Mx=x=>BM.RA*x-BM.w*x*x/2-(x>BM.a?BM.P*(
 const arc=(cx,cy,r,a1,a2,c=MU,w=1.5)=>{const n=Math.max(2,Math.ceil(Math.abs(a2-a1)/4)),p=[];for(let i=0;i<=n;i++){const a=(a1+(a2-a1)*i/n)*RAD;p.push([cx+r*Math.cos(a),cy-r*Math.sin(a)])}return PL(p,c,w)};
 const bmBeam=(x0,x1,y,sup=['pin','roller'],c=INK)=>{let g=L(x0,y,x1,y,c,7);const su=(x,k)=>k==='pin'?`<path d="M${x},${y+4} l-11,18 h22z" style="fill:none;stroke:var(--mut);stroke-width:1.6"/>`:k==='roller'?`<path d="M${x},${y+4} l-11,13 h22z" style="fill:none;stroke:var(--mut);stroke-width:1.6"/>`+C(x-6,y+21,3.5,MU)+C(x+6,y+21,3.5,MU):'';if(sup[0])g+=su(x0,sup[0]);if(sup[1])g+=su(x1,sup[1]);return g};
 const wall=(x,y)=>{let g=L(x,y-40,x,y+40,INK,3);for(let yy=y-40;yy<y+40;yy+=9)g+=L(x,yy,x-8,yy+8,MU,1);return g};
+const SKC=[{n:'40 kN at 2 m from A',t:'ss',ld:[[2,40]],m:[0,60,40,20,0]},{n:'10 kN/m over the whole span',t:'ss',w:10,m:[0,60,80,60,0]},{n:'Two 20 kN loads at 2 m and 6 m',t:'ss',ld:[[2,20],[6,20]],m:[0,40,40,40,0]},{n:'Cantilever, 10 kN at the free tip',t:'ca',ld:[[8,10]],m:[-80,-60,-40,-20,0]}];
+const skLay=(nar,W)=>{const x0=nar?60:150,x1=W-(nar?30:150);return {x0,x1,X:x=>x0+x/8*(x1-x0),b:{x:x0,y:nar?140:130,w:x1-x0,h:nar?250:200}}};
+const skCase=v=>SKC[(v.k||0)%SKC.length],skKeys=['m0','m1','m2','m3','m4'];
 const MATCH=[{n:'Point load at mid-span',a:0},{n:'Uniform load over the whole span',a:1},{n:'Two equal loads at the third points',a:2},{n:'Cantilever with a load at its tip',a:3}];
 M.beam=[
 {after:-1,id:'peak',gate:true,title:'Test your guess',cap:'An 8 m simply supported beam with a 40 kN load. Move the load: the moment diagram is always a triangle with its peak right under the load. The dashed curve traces that peak, Pa(L − a)/L, for every position: biggest when the load is at mid-span.',h:[330,480],
@@ -158,6 +161,24 @@ M.beam=[
    g+=R(ox-12,gy[i]-14,cw*0.8+24,chh+38,sel?c:'none',sel?0.08:0,sel?c:'var(--line)',sel?2:1)+L(ox,base,ox+cw*0.8,base,INK,1)+P([[ox,base],...pts,[ox+cw*0.8,base]],RD,0.18,RD,2)+T(ox-4,gy[i]-2,labs[i],{k:1,s:14})});
   const msg=pick?(labs.indexOf(pick)===cs.a?'<b>Right.</b> '+['A single point load gives a triangle peaking under the load.','A uniform load gives a parabola (M changes as the square of x), peak wL²/8 at mid-span.','Two equal loads give a flat top between them: zero shear there, constant moment.','A cantilever hogs, with the largest moment at the wall and zero at the free tip.'][cs.a]:'<b>Not this one.</b> Think about where the shear is zero (M peaks there) and whether the beam sags or hogs.'):'';
   return {svg:g,ro:[['Loading',(v.k%MATCH.length+1)+' of '+MATCH.length]],msg,on:v.on}}},
+{after:4,id:'sketch',drag:true,title:'Your turn: sketch the moment diagram first',cap:'Before any diagram appears, sketch it. Drag the five handles (or use the sliders) to where you think the bending moment is at x = 0, 2, 4, 6 and 8 m, then check. Use the rules above: zero at pins and free ends, straight between point loads, a parabola under a uniform load, a peak where the shear changes sign.',h:[400,480],
+ c:skKeys.map((k,i)=>({k,l:'x = '+2*i+' m',min:-90,max:90,st:5,v:0,u:'kN·m'})),
+ act:{chk:{l:'Check my sketch',pri:1,f:v=>{v.chk=1}},nx:{l:'Next beam',br:1,f:v=>{v.k=(v.k||0)+1;v.chk=0;skKeys.forEach(k=>v[k]=0)}}},
+ drag:(v,p,ph)=>{if(ph==='end')return true;const o=skLay(p.nar,p.nar?460:900),Yv=py=>-90+(o.b.y+o.b.h-py)/o.b.h*180;
+  if(ph==='start'){let best=-1,bd=40;skKeys.forEach((k,i)=>{const hx=o.X(2*i),hy=o.b.y+o.b.h-(v[k]+90)/180*o.b.h,d=Math.hypot(p.x-hx,p.y-hy);if(d<bd){bd=d;best=i}});if(best<0)return false;v._h=best}
+  if(v._h==null)return false;v[skKeys[v._h]]=Math.max(-90,Math.min(90,Math.round(Yv(p.y)/5)*5));v.chk=0;return true},
+ draw:({v,W,nar})=>{const cs=skCase(v),o=skLay(nar,W),y=62;let g='';
+  if(cs.t==='ca')g+=wall(o.x0,y)+L(o.x0,y,o.x1,y,INK,7);else g+=bmBeam(o.x0,o.x1,y);
+  (cs.ld||[]).forEach(([x,P])=>{g+=A(o.X(x),y-50,o.X(x),y-8,RD,3,11)+T(o.X(x)+8,y-38,P+' kN',{c:RD,k:1,s:13})});
+  if(cs.w)for(let i=0;i<=10;i++)g+=A(o.X(i*0.8),y-30,o.X(i*0.8),y-6,RD,1.6,7);
+  g+=T(W/2,y+46,cs.n+(cs.t==='ca'?' (wall at x = 0)':', span 8 m'),{a:'middle',k:1,s:14});
+  const mine=skKeys.map((k,i)=>[2*i,v[k]]),tr=[];for(let i=0;i<=80;i++){const x=i/10;let M;if(cs.w)M=cs.w*x*(8-x)/2;else if(cs.t==='ca')M=-10*(8-x);else{const R=cs.ld.reduce((s,[a,P])=>s+P*(8-a)/8,0);M=R*x-cs.ld.reduce((s,[a,P])=>s+(x>a?P*(x-a):0),0)}tr.push([x,M])}
+  const ser=[{pts:mine,c:AM,w:2.6}];if(v.chk)ser.unshift({pts:tr,c:RD,w:2.4,fill:1,op:0.15});
+  const pl=plot(o.b,[0,8],[-90,90],ser,{xt:[0,2,4,6,8],yt:[-80,-40,0,40,80],xl:'x (m)',yl:'M (kN·m)'});g+=pl.s+L(pl.X(0),pl.Y(0),pl.X(8),pl.Y(0),MU,1);
+  const err=skKeys.map((k,i)=>Math.abs(v[k]-cs.m[i]));skKeys.forEach((k,i)=>{const c=v.chk?(err[i]<=10?TL:RD):AM;g+=dot(pl.X(2*i),pl.Y(v[k]),c,7)});
+  let msg='';if(v.chk){const bad=err.map((e,i)=>e>10?2*i:null).filter(x=>x!==null);
+   msg=!bad.length?'<b>Spot on.</b> '+['A single load gives a triangle: straight lines that turn a corner under the load, peaking at R_A × a = 30 × 2 = 60 kN·m.','A uniform load gives a parabola: 60, 80, 60, symmetric, peaking at wL²/8 = 80 kN·m.','Between two equal loads the shear is zero, so the moment is flat at 20 × 2 = 40 kN·m.','A cantilever hogs: −PL = −80 kN·m at the wall, rising in a straight line to zero at the free tip.'][(v.k||0)%SKC.length]:`<b>Close, but check x = ${bad.join(', ')} m.</b> `+(bad.includes(0)&&cs.t==='ss'||bad.includes(8)?'A pin, a roller and a free end carry no moment. ':'')+'The red shading shows the real diagram. Compare its shape with yours, then try the next beam.'}
+  return {svg:g,ro:[['Beam',((v.k||0)%SKC.length+1)+' of '+SKC.length],['Your values',skKeys.map(k=>v[k]).join(', ')+' kN·m']],msg}}},
 {after:4,id:'area',title:'Moment = area under the shear diagram',cap:'Top: shear force. The shaded area up to x equals the bending moment at x (bottom). Where V crosses zero, M stops rising: that is the maximum.',h:[340,520],
  c:[{k:'x',l:'Position',min:0,max:8,st:0.1,v:3,u:'m'}],
  draw:({v,W,H,nar})=>{const [b1,b2]=nar?stack(true,W,H):[{x:70,y:20,w:W-110,h:(H-80)/2},{x:70,y:20+(H-80)/2+40,w:W-110,h:(H-80)/2}];
