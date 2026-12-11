@@ -54,4 +54,25 @@ push('impact',FB.SKETCH({after:3,id:'skCol',title:'Your turn: sketch the speeds 
  cases:[{n:'Ball B, the one that was hit',f:q=>2*q/(1+q),ok:'2q/(1+q): 0.4, 0.67, 1, 1.33, 1.6. A heavy ball can send a light one off at up to twice its own speed.',hint:'From momentum and e = 1: vB′ = 2mA/(mA + mB) × vA.'},
   {n:'Ball A, the one that hit',f:q=>(q-1)/(q+1),ok:'(q − 1)/(q + 1): a light ball bounces back (negative), equal masses stop dead, a heavy ball carries on more slowly.',hint:'vA′ = (mA − mB)/(mA + mB) × vA. It changes sign at equal masses.'}]}));
 
+
+/* ---------- Energy methods ---------- */
+push('energym',{after:-1,id:'tri',gate:true,title:'Test your guess',cap:'A beam that deflects 1 mm per kN. As the load grows from zero to P, the deflection grows with it. The work done, stored as strain energy, is the shaded area under the line.',h:[300,400],
+ c:[{k:'P',l:'Final load P',min:0,max:10,st:0.1,v:5,u:'kN'}],
+ draw:({v,W,H,nar})=>{const b0={x:nar?54:80,y:24,w:W-(nar?74:130),h:H-80};
+  const pl=plot(b0,[0,10.5],[0,10.5],[{pts:[[0,0],[v.P,v.P]],c:RD,w:2.6,fill:1,op:0.25},{pts:[[0,0],[10,10]],c:MU,w:1.2,dash:1}],{xt:[0,2,4,6,8,10],yt:[0,5,10],xl:'deflection δ (mm)',yl:'load (kN)'});
+  const U=0.5*v.P*v.P;let g=pl.s+dot(pl.X(v.P),pl.Y(v.P),AM,7);if(v.P>1.5)g+=T(pl.X(v.P*0.62),pl.Y(v.P*0.25),'U = ½Pδ',{a:'middle',s:12,c:RD});
+  return {svg:g,ro:[['Deflection',f(v.P,1)+' mm'],['Strain energy U = ½Pδ',f(U,2)+' J'],['Compared with P = 5 kN',f(U/12.5,2)+'×']],msg:Math.abs(v.P-10)<0.05?'<b>Twice the load, four times the energy.</b> Doubling P doubles δ, and the triangle grows in both directions.':''}}});
+
+push('energym',{after:6,id:'drop',title:'Dropping the load',cap:'A weight that would deflect a beam 2 mm if placed gently is dropped from a height h. The energy it brings, W(h + δ), must be stored by the beam as ½kδ². Slide the drop height.',h:[320,440],
+ c:[{k:'h',l:'Drop height h',min:0,max:50,st:0.5,v:0,u:'mm'}],
+ draw:({v,W,H,nar})=>{const st=2,fac=h=>1+Math.sqrt(1+2*h/st),b0={x:nar?54:80,y:24,w:W-(nar?74:130),h:H-80},pts=[];for(let h=0;h<=50.001;h+=0.5)pts.push([h,fac(h)]);
+  const pl=plot(b0,[0,50],[0,9],[{pts,c:RD,w:2.6},{pts:[[0,1],[50,1]],c:MU,w:1.2,dash:1}],{xt:[0,10,20,30,40,50],yt:[0,1,2,4,6,8],xl:'drop height h (mm)',yl:'δmax ÷ δstatic'});
+  const g=pl.s+dot(pl.X(v.h),pl.Y(fac(v.h)),AM,7)+T(pl.X(48),pl.Y(1)-6,'placed gently',{a:'end',s:12,c:MU});
+  return {svg:g,ro:[['Impact factor',f(fac(v.h),2)],['Maximum deflection',f(st*fac(v.h),1)+' mm'],['Peak stress ÷ static stress',f(fac(v.h),2)]],msg:v.h<0.25?'<b>Released from touching (h = 0):</b> twice the static deflection and stress. A suddenly applied load is twice as severe as a gentle one.':v.h>=20?'A drop of only a couple of centimetres multiplies the stress by five or more: why dropped loads damage floors and crane hooks that easily carry the same weight hanging still.':''}}});
+
+push('energym',FB.SKETCH({after:4,id:'skFrame',title:'Your turn: sketch how the tip moves as the post gets taller',cap:'L-frame with a 2 m arm, 10 kN at the tip, EI = 10 000 kN·m². Drag the handles to the deflection you expect for post heights of 1 to 5 m.',
+ xs:[1,2,3,4,5],xr:[0,5.3],yr:[0,30],st:0.1,unit:'mm',xt:[0,1,2,3,4,5],yt:[0,10,20,30],xl:'post height H (m)',yl:'tip deflection (mm)',lab:x=>'H = '+x+' m',fmt:x=>(+x).toFixed(1),
+ cases:[{n:'Vertical deflection',f:H=>(10*8/30000+10*4*H/10000)*1000,ok:'A straight line: 2.67 mm from the arm plus 4 mm for every metre of post (Pa²H/EI).',hint:'The arm’s share Pa³/3EI doesn’t depend on H; the post adds Pa²/EI per metre, because its moment Pa is the same all the way down.'},
+  {n:'Horizontal deflection',f:H=>10*2*H*H/(2*10000)*1000,ok:'A parabola: PaH²/2EI = H² mm. Doubling the post quadruples the sway.',hint:'Only the post bends sideways: m from a horizontal unit load grows down the post, so δh = ∫Pa·y/EI dy.'}]}));
+
 }

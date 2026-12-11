@@ -163,4 +163,18 @@ wrap('impact',230,v=>{const i=FB.v3('x3-impact');if(!i)return;const T3=i.T3;i.cl
   const xa=-S.wa/2-0.02+va*d*S.sc,xb=S.wb/2+0.02+vb*d*S.sc,cl=x=>Math.max(-3.2,Math.min(3.2,x));S.A.position.x=cl(xa);S.B.position.x=cl(xb);
   [[S.aA,S.A,va,S.wa],[S.aB,S.B,vb,S.wb]].forEach(([ar,c,vv,w])=>{ar.visible=Math.abs(vv)>0.05;ar.setDirection(new THREE.Vector3(Math.sign(vv)||1,0,0));const l=0.12+0.9*Math.abs(vv)/Math.max(0.5,Math.abs(S.v.vA),Math.abs(S.v.vB),Math.abs(S.r.a),Math.abs(S.r.b));ar.setLength(l,Math.min(0.18,l*0.4),0.12);ar.position.set(c.position.x-(Math.sign(vv)||1)*l/2,w*0.6+0.35,0)});
   S.flash.visible=hit&&Math.abs(d)<0.12;S.flash.position.set(0,0.35,0)});
+
+/* ---------- Energy methods: the bent structure coloured by strain energy density ---------- */
+wrap('energym',260,v=>{const i=FB.v3('x3-energym');if(!i)return;const T3=i.T3;i.clear();
+  const r=FB.ENM(v),P=v.P,EI=v.EI,Mm=Math.max(r.Mmax,1e-9),dmax=Math.max(Math.abs(r.dv),Math.abs(r.dh),1e-12),sz=Math.max(v.L,v.st==='frame'?v.H:0),k=4/sz,ex=0.5/dmax/k;
+  const mem=(len,d,w)=>new T3.BoxGeometry(len,d,w,Math.max(2,Math.round(len*k*30)),2,2);
+  if(v.st!=='frame'){const L=v.L,g=mem(L*k,0.2,0.45),ys=x=>{if(v.st==='cant')return -P*x*x*(3*L-x)/(6*EI);const xx=x<=L/2?x:L-x;return -P*xx*(3*L*L-4*xx*xx)/(48*EI)};
+   paint(g,x=>{const xm=x/k+L/2,M=v.st==='cant'?P*(L-xm):P*Math.min(xm,L-xm)/2;return heat(i,(M/Mm)**2*1.05)});deform(g,(x,y,z)=>[x,y+ys(x/k+L/2)*ex*k,z]);i.dyn.add(new T3.Mesh(g,i.mat(0xffffff,{vertexColors:true})));
+   if(v.st==='cant'){const w=box(i,0.15,1.2,0.9,i.col('mut'));w.position.x=-L*k/2-0.075;i.dyn.add(w)}else{const c=new T3.Mesh(new T3.ConeGeometry(0.15,0.26,4),i.mat(i.col('mut')));c.position.set(-L*k/2,-0.24,0);i.dyn.add(c);const rl=new T3.Mesh(new T3.CylinderGeometry(0.09,0.09,0.5,18),i.mat(i.col('mut')));rl.rotation.x=PI/2;rl.position.set(L*k/2,-0.2,0);i.dyn.add(rl)}
+   const xl=v.st==='cant'?L*k/2:0;if(P>0)i.arrow(new T3.Vector3(xl,1.1+ys(v.st==='cant'?L:L/2)*ex*k,0),new T3.Vector3(0,-1,0),0.9,i.col('red'));i.fit(6)}
+  else{const a=v.L,Hh=v.H,th=P*a*Hh/EI,uT=P*a*Hh*Hh/(2*EI),bx=-a*k/2,by=-Hh*k/2;
+   const pg=mem(Hh*k,0.2,0.45);paint(pg,()=>heat(i,1.05));deform(pg,(x,y,z)=>{const yy=x/k+Hh/2;return [y+P*a*yy*yy/(2*EI)*ex*k+bx,x+0,z]});const post=new T3.Mesh(pg,i.mat(0xffffff,{vertexColors:true}));post.position.y=0;i.dyn.add(post);
+   const ag=mem(a*k,0.2,0.45);paint(ag,x=>{const s0=x/k+a/2;return heat(i,((a-s0)/a)**2*1.05)});deform(ag,(x,y,z)=>{const s0=x/k+a/2;return [x+a*k/2+bx+uT*ex*k,y+Hh*k/2-(th*s0+P*s0*s0*(3*a-s0)/(6*EI))*ex*k,z]});i.dyn.add(new T3.Mesh(ag,i.mat(0xffffff,{vertexColors:true})));
+   const base=box(i,1.2,0.1,1.0,i.col('mut'));base.position.set(bx,-Hh*k/2-0.05,0);i.dyn.add(base);
+   if(P>0){const tipY=Hh*k/2-(th*a+P*a**3/(3*EI))*ex*k;i.arrow(new T3.Vector3(bx+a*k+uT*ex*k,tipY+1.1,0),new T3.Vector3(0,-1,0),0.9,i.col('red'))}i.root.position.y=-0.35;i.fit(9.5)}});
 }
