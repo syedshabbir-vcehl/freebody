@@ -281,6 +281,16 @@ M.moments=[
   return {svg:g,ro:[['A','Aₓ = 0, Aᵧ = '+(v.st>=4?f(RA,2)+' kN':'?')],['B',v.st>=3?f(RB,2)+' kN':'?']]}}}];
 
 /* ---------- Free-body diagrams ---------- */
+const DIRS=[[0,'→'],[45,'↗'],[90,'↑'],[135,'↖'],[180,'←'],[225,'↙'],[270,'↓'],[315,'↘']];
+const PTC=[
+ {n:'A ladder: rough floor, smooth wall',a:[90,0,180],why:['The floor can only push, and only at right angles to itself: straight up.','The foot wants to slide away from the wall, so friction on it points toward the wall.','A smooth wall can only push, at right angles to itself: away from the wall.'],
+  draw:(cx,y0)=>{const fx=cx-70,tx=cx+120;return {g:L(cx-200,y0+230,cx+140,y0+230,INK,2)+L(tx+6,y0,tx+6,y0+230,INK,2)+L(fx,y0+230,tx,y0+40,INK,7)+A(cx+25,y0+135,cx+25,y0+195,MU,2.2,10)+T(cx+33,y0+190,'W',{c:MU,k:1,s:13}),pts:[[fx-14,y0+230],[fx+14,y0+230],[tx,y0+40]]}}},
+ {n:'A crate you push but can’t move',a:[90,180,270],why:['The floor pushes up on the crate, at right angles to the floor.','You push right and it doesn’t move, so friction pushes left, exactly cancelling your push.','Its weight acts straight down, from the centre of gravity.'],
+  draw:(cx,y0)=>({g:L(cx-200,y0+230,cx+200,y0+230,INK,2)+R(cx-60,y0+130,120,100,MU,0.12,INK,1.6)+A(cx-150,y0+180,cx-66,y0+180,RD,3,11)+T(cx-150,y0+170,'your push',{c:RD,k:1,s:13}),pts:[[cx-20,y0+230],[cx+30,y0+230],[cx,y0+180]]})},
+ {n:'A ball resting in a smooth V-groove',a:[45,135,270],why:['The left face can only push at right angles to itself, into the ball: up and to the right.','The right face pushes at right angles to itself: up and to the left.','Its weight acts straight down through the centre.'],
+  draw:(cx,y0)=>{const by=y0+230-Math.SQRT2*48;return {g:PL([[cx-140,y0+90],[cx,y0+230],[cx+140,y0+90]],INK,2.4)+C(cx,by,48,INK,'var(--panel)',1.6),pts:[[cx-34,by+34],[cx+34,by+34],[cx,by]]}}},
+ {n:'The ring where a lamp’s two cables meet',a:[135,45,270],why:['A cable can only pull, along its own length: toward its left anchor.','The right cable pulls along itself, toward its anchor: up and to the right.','The lamp’s cord pulls the ring straight down.'],
+  draw:(cx,y0)=>({g:L(cx-200,y0+30,cx+200,y0+30,INK,2.4)+L(cx-130,y0+30,cx,y0+160,MU,1.8)+L(cx+130,y0+30,cx,y0+160,MU,1.8)+L(cx,y0+160,cx,y0+225,MU,1.8)+C(cx,y0+230,12,INK,'var(--sun)',1.6)+C(cx,y0+160,7,INK,'var(--panel)',2),pts:[[cx-4,y0+160],[cx+4,y0+160],[cx,y0+166]]})}];
 M.fbd=[
 {after:-1,id:'climb',gate:true,title:'Test your guess',cap:'A 5 m, 200 N ladder at 60° against a smooth wall; a 700 N person climbs; floor μ = 0.3. Move the person up and compare the friction the foot needs (amber) with what the floor can give (dashed).',h:[320,560],
  c:[{k:'s',l:'Person climbed',min:0,max:100,st:1,v:10,u:'%'}],
@@ -315,6 +325,14 @@ M.fbd=[
   const gq=Q(G);g+=C(gq[0],gq[1],6,AM,AM)+A(gq[0],gq[1],gq[0],gq[1]+60,RD,3)+T(gq[0]+8,gq[1]+56,'W',{c:RD,k:1})+T(gq[0]+10,gq[1]-6,'G',{k:1});
   if(!nar)g+=T(560,90,'At rest, the weight W and the pin\'s',{s:15})+T(560,114,'pull must lie on one vertical line,',{s:15})+T(560,138,'or they would form a couple and',{s:15})+T(560,162,'turn the plate.',{s:15});
   return {svg:g,ro:[['CG of the plate','(1.1, 1.1) from the corner'],['Rule','CG hangs directly below the pin']]}}},
+{after:2,id:'point',title:'Your turn: which way does each force point?',cap:'Each scene shows three numbered forces acting on one body, but not their directions. Pick a direction for each, then check. Rules to use: a surface can only push, at right angles to itself; friction opposes the sliding that would happen without it; a cable can only pull, along itself; weight points straight down.',h:[380,420],
+ c:[0,1,2].map(i=>({k:'d'+i,l:'Force '+(i+1),opts:[[-1,'?'],...DIRS.map(([a,s])=>[a,s])],v:-1})),
+ act:{chk:{l:'Check',pri:1,f:v=>{v.chk=1}},nx:{l:'Next scene',br:1,f:v=>{v.k=(v.k||0)+1;v.chk=0;v.d0=v.d1=v.d2=-1}}},
+ draw:({v,W,nar})=>{const cs=PTC[(v.k||0)%PTC.length],cx=W/2,y0=nar?50:40,sc=cs.draw(cx,y0);let g=T(cx,y0-14,cs.n,{a:'middle',k:1,s:14})+sc.g;
+  const ok=[0,1,2].map(i=>+v['d'+i]===cs.a[i]),ar=(p,a,c,dash)=>{const r=a*RAD;return A(p[0],p[1],p[0]+64*Math.cos(r),p[1]-64*Math.sin(r),c,dash?2:3,11)};
+  sc.pts.forEach((p,i)=>{const a=+v['d'+i];if(a<0){g+=C(p[0],p[1],11,B,'var(--panel)',1.8)+T(p[0],p[1]+5,String(i+1),{a:'middle',k:1,s:13,c:B});if(v.chk){const q=cs.a[i]*RAD;g+=`<g opacity="0.55">${A(p[0],p[1],p[0]+64*Math.cos(q),p[1]-64*Math.sin(q),TL,2,10)}</g>`}return}g+=ar(p,a,v.chk?(ok[i]?TL:RD):B);const r=a*RAD;g+=T(p[0]+78*Math.cos(r),p[1]-78*Math.sin(r)+5,String(i+1),{a:'middle',k:1,s:14,c:v.chk?(ok[i]?TL:RD):B});if(v.chk&&!ok[i]){const q=cs.a[i]*RAD;g+=`<g opacity="0.55">${A(p[0],p[1],p[0]+64*Math.cos(q),p[1]-64*Math.sin(q),TL,2,10)}</g>`}});
+  let msg='';if(v.chk)msg=ok.every(Boolean)?'<b>All three right.</b> '+cs.why.join(' '):'<b>Not yet.</b> '+[0,1,2].filter(i=>!ok[i]).map(i=>`Force ${i+1}: ${cs.why[i]}`).join(' ')+' The faint teal arrows show the right directions.';
+  return {svg:g,ro:[['Scene',((v.k||0)%PTC.length+1)+' of '+PTC.length]],msg}}},
 {after:2,id:'build',title:'Your turn: build the free-body diagram',cap:'Toggle the forces you think act on the ladder, then check. Some of the buttons are traps.',h:[330,460],
  c:[],
  act:{W:{l:'Ladder weight'},P:{l:'Person\'s weight'},NB:{l:'Wall push, out'},FB:{l:'Wall friction'},NA:{l:'Floor push, up'},FA1:{l:'Floor friction → wall'},FA2:{l:'Floor friction → away'},LW:{l:'Ladder pushes on wall'},
