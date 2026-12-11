@@ -188,4 +188,16 @@ wrap('unsym',270,v=>{const i=FB.v3('x3-unsym');if(!i)return;const T3=i.T3;i.clea
   const ph=v.phi*D2R,d=new T3.Vector3(0,-Math.cos(ph),Math.sin(ph));if(v.M>0){i.arrow(new T3.Vector3(0,0,0).addScaledVector(d,-1.5),d,0.9,i.col('red'));
    const tip=new T3.Vector3(0,u[1]*amp,u[0]*amp);i.arrow(new T3.Vector3(0,0,0),new T3.Vector3(0,u[1],u[0]),Math.max(0.3,tip.length()+0.35),i.col('amber'))}
   if(!i.user){i.yaw=-0.75;i.pitch=0.25}i.fit(6.4)});
+
+/* ---------- Curved beams: a C-frame pulled open, coloured by stress ---------- */
+wrap('curved',290,v=>{const i=FB.v3('x3-curved');if(!i)return;const T3=i.T3;i.clear();
+  const r=FB.CRV(v),k=1.25/r.Rc,ri=r.ri*k,ro=r.ro*k,h=r.h*k,prof=[];
+  if(v.sec==='rect'){const b=h/2;prof.push(new T3.Vector2(ri,-b/2),new T3.Vector2(ro,-b/2),new T3.Vector2(ro,b/2),new T3.Vector2(ri,b/2),new T3.Vector2(ri,-b/2))}
+  else if(v.sec==='circ'){for(let q=0;q<=32;q++){const a=2*PI*q/32;prof.push(new T3.Vector2(r.Rc*k+h/2*Math.cos(a),h/2*Math.sin(a)))}}
+  else{const bi=0.75*h,bo=0.25*h;prof.push(new T3.Vector2(ri,-bi/2),new T3.Vector2(ro,-bo/2),new T3.Vector2(ro,bo/2),new T3.Vector2(ri,bi/2),new T3.Vector2(ri,-bi/2))}
+  const g=new T3.LatheGeometry(prof,96,0.75*PI,1.5*PI),big=Math.max(Math.abs(r.si),Math.abs(r.so),1e-9);
+  paint(g,(x,y,z)=>{const rr=Math.hypot(x,z)/k,th=Math.atan2(-z,x);return sign(i,-(-Math.cos(th))*r.sig(rr)/big)});
+  const grp=new T3.Group();grp.add(new T3.Mesh(g,i.mat(0xffffff,{vertexColors:true})));grp.rotation.x=PI/2;i.dyn.add(grp);
+  const ey=r.Rc*k*Math.SQRT1_2;[1,-1].forEach(sg=>{const lug=box(i,ey+0.05,Math.max(0.06,h*0.4),Math.max(0.06,h*0.4),i.col('mut'));lug.position.set(ey/2,sg*ey,0);i.dyn.add(lug);if(v.P>0)i.arrow(new T3.Vector3(0,sg*(ey+0.05),0),new T3.Vector3(0,sg,0),0.7,i.col('red'))});
+  i.fit(6.2)});
 }

@@ -30,6 +30,7 @@ G.FB_REL={
  torsion:{pre:['tensile'],next:['mohr','thin'],read:[r(GG,'torsion'),r(HM,'torsion')]},
  mohr:{pre:['bending','torsion'],next:['combined','thin'],read:[r(GG,'analysis of stress and strain'),r(HM,'stress transformation')]},
  combined:{pre:['mohr','bending','torsion'],next:['fatigue'],read:[r(GG,'combined loadings; stress concentrations'),r(HM,'combined loadings and stress concentrations')]},
+ curved:{pre:['bending','combined'],next:['fatigue','energym'],read:[r(BM,'members with a curved axis'),r(['R. G. Budynas & J. K. Nisbett','Shigley’s Mechanical Engineering Design'],'curved beams in bending')]},
  deflection:{pre:['bending'],next:['energym','indet','buckling','rayleigh'],read:[r(GG,'deflections of beams'),r(HM,'deflection of beams and shafts')]},
  energym:{pre:['deflection','bending'],next:['indet','thin'],read:[r(GG,'strain energy, Castigliano’s theorem and the unit-load method'),r(HM,'energy methods')]},
  indet:{pre:['deflection','energym','beam'],next:['buckling'],read:[r(GG,'statically indeterminate beams; energy methods'),r(HM,'statically indeterminate beams and shafts; energy methods (Castigliano)')]},

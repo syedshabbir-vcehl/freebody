@@ -103,4 +103,18 @@ push('unsym',FB.SKETCH({after:4,id:'skTilt',title:'Your turn: sketch the peak st
  cases:[{n:'Rectangle 100 × 200 (deep)',f:t=>15*Math.cos(t*RAD)+30*Math.sin(t*RAD),ok:'15 cos φ + 30 sin φ: it rises fast, to 28 MPa at 30° and a peak of 33.5 MPa near 63°. The weak axis takes over quickly.',hint:'Add the two components at the worst corner: My/Ix with M cos φ, and Mx/Iy with M sin φ, where the weak-axis term is twice as large per unit moment.'},
   {n:'Square 141 × 141 (same area)',f:t=>21.2*(Math.cos(t*RAD)+Math.sin(t*RAD)),ok:'21.2(cos φ + sin φ): worst at 45°, where the load points at a corner (30 MPa). Equal I in both directions, but corners still matter.',hint:'Here Ix = Iy, so both terms have the same coefficient, 21.2 MPa.'}]}));
 
+
+/* ---------- Curved beams ---------- */
+push('curved',{after:-1,id:'fibres',gate:true,title:'Test your guess',cap:'Two fibres in the back of a curved bar, one on the inside and one on the outside, each stretched by the same amount (the section rotates as a plane). Make the bar more sharply curved and compare their strains, which is extension divided by original length.',h:[280,380],
+ c:[{k:'k',l:'Curvature: centroid radius ÷ depth',min:0.6,max:8,st:0.05,v:1.5}],
+ draw:({v,W,H,nar})=>{const h=1,Rc=v.k*h,ri=Rc-h/2,ro=Rc+h/2,ei=1/ri,eo=1/ro,b0={x:nar?50:80,y:24,w:W-(nar?70:130),h:H-80},pi=[],po=[];for(let q=0.6;q<=8.0001;q+=0.05){pi.push([q,1/(q-0.5)]);po.push([q,1/(q+0.5)])}
+  const pl=plot(b0,[0.6,8],[0,2.2],[{pts:pi,c:RD,w:2.6},{pts:po,c:B,w:2.6}],{xt:[1,2,4,6,8],yt:[0,1,2],xl:'Rc / h',yl:'strain (relative)'});
+  const g=pl.s+dot(pl.X(v.k),pl.Y(Math.min(2.2,ei)),RD,7)+dot(pl.X(v.k),pl.Y(eo),B,7)+T(pl.X(1.1),pl.Y(2)+4,'inside fibre',{s:12,c:RD})+T(pl.X(5),pl.Y(1/5.5)-10,'outside fibre',{s:12,c:B});
+  return {svg:g,ro:[['Inside ÷ outside strain',f(ro/ri,2)+'×']],msg:v.k<=1.05?'<b>The inside wins, by a lot:</b> its fibres are so much shorter that the same stretch is several times the strain.':v.k>=6?'Gently curved: the two fibres are almost the same length, so the beam behaves almost like a straight one.':''}}});
+
+push('curved',FB.SKETCH({after:3,id:'skKi',title:'Your turn: sketch the curvature factor',cap:'For a rectangular section, how much bigger is the bending stress on the inner face than the straight-beam formula says? Drag the handles to the factor you expect at Rc/h = 0.75, 1, 1.5, 3 and 6.',
+ xs:[0.75,1,1.5,3,6],xr:[0.5,6.3],yr:[0.8,2.2],st:0.01,unit:'',xt:[1,2,3,4,5,6],yt:[1,1.5,2],xl:'Rc / h',yl:'inner curvature factor',lab:x=>'Rc/h = '+x,fmt:x=>(+x).toFixed(2),
+ cases:[{n:'Rectangle',f:k=>{const r=FB.CRV({sec:'rect',h:60,k,P:1});return (r.si-r.P/r.A)/(r.sti-r.P/r.A)},ok:'About 1.92, 1.52, 1.29, 1.14 and 1.07: steep below 1.5, and a few per cent once Rc is several depths.',hint:'At Rc/h = 1 the inner radius is only half the depth, so the inner fibres are very short. At Rc/h = 6 they are nearly as long as the outer ones.'},
+  {n:'Circle',f:k=>{const r=FB.CRV({sec:'circ',h:60,k,P:1});return (r.si-r.P/r.A)/(r.sti-r.P/r.A)},ok:'Slightly higher than the rectangle at the same Rc/h (about 1.33 at 1.5): the circle has less material at the inner face to share the load.',hint:'Same trend as the rectangle, a little above it.'}]}));
+
 }
