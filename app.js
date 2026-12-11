@@ -134,7 +134,14 @@ function wireMini(fig){{const id=fig.dataset.m,cid=fig.dataset.c||cur.id,m=FB.MI
     const end=()=>{if(on){on=false;m.drag(MV[key],{},'end');drawMini(fig)}};svg.addEventListener('pointerup',end);svg.addEventListener('pointercancel',end)}
   drawMini(fig)}}
 let miniNar=innerWidth<700;window.addEventListener('resize',()=>{const n=innerWidth<700;if(n!==miniNar){miniNar=n;view.querySelectorAll('figure.mini').forEach(drawMini)}});
+/* Shareable setups: ?set=key:value,key:value restores the main figure's sliders */
+const shareRead=t=>{try{const q=new URLSearchParams(location.search).get('set');if(!q)return null;const o={};q.split(',').forEach(kv=>{const [k,val]=kv.split(':');const c=t.c.find(x=>x.id===k);if(!c||val===undefined)return;
+  if(c.opts){const op=c.opts.find(x=>String(x[0])===val);if(op)o[k]=op[0]}else{const n=parseFloat(val);if(isFinite(n))o[k]=Math.max(c.min,Math.min(c.max,n))}});return Object.keys(o).length?o:null}catch(e){return null}};
+const shareURL=t=>{const v=vals(t),q=t.c.map(c=>c.id+':'+(c.opts?v[c.id]:+(+v[c.id]).toPrecision(6))).join(',');
+  return PM?location.origin+location.pathname+'?set='+encodeURIComponent(q).replace(/%3A/g,':').replace(/%2C/g,','):location.origin+location.pathname+'?set='+encodeURIComponent(q).replace(/%3A/g,':').replace(/%2C/g,',')+'#'+t.id};
+let shared=null;
 function showTopic(t){
+  shared=shareRead(t);if(shared){Object.assign(vals(t),shared);save()}
   cur=t;tw=null;active=-1;liveK=null;snaps={};const p=P(t.id),C=FB.CH[t.id]||{ch:[],ex:[],hook:''},D=(FB.DEEP&&FB.DEEP[t.id])||null;S.last=t.id;save();
   // sections: chapter text, with deep additions merged and extra sections inserted
   let secs=C.ch.map((s,j)=>Object.assign({},s,D&&D.sec&&D.sec[j]||{},{mini:((FB.MINI||{})[t.id]||[]).filter(m=>m.after===j)}));
@@ -158,7 +165,7 @@ function showTopic(t){
   <section class="s" id="s${sMis}"><h2><span class="n">${sMis}</span>Watch out for</h2>${t.mis.map(m=>coHTML({k:'warn',b:'Common mistake',p:m})).join('')}</section>
   ${sLim?`<section class="s" id="s${sLim}"><h2><span class="n">${sLim}</span>Where it breaks down</h2><p>Every result in this chapter rests on assumptions. Knowing when they fail is what separates using a formula from understanding it.</p>${D.lim.map(c=>coHTML({k:'stop',b:c.b,p:c.p})).join('')}</section>`:''}
   <section class="s" id="s${sEx}"><h2><span class="n">${sEx}</span>Worked examples</h2>${D&&D.ex?`<p class="novice">The first example is fully worked: answer the "why" at each step. The second leaves one step for you; the third leaves most of it, and how much help it gives depends on how the second went.</p>${exs.map((e,j)=>`<div data-k="${k}">${deepExHTML(e,j,e.set?k:-1)}</div>${(k++,'')}`).join('')}`:`<p class="novice">The first example is worked one step at a time. For the others, try the whole problem before looking.</p>${exs.map((e,j)=>`<div data-k="${k}">${exCard2(e,j,k++,exs.length)}</div>`).join('')}`}</section>
-  <section class="s" id="s${sTry}" data-x="1"><h2><span class="n">${sTry}</span>Try it yourself</h2><p>The figure is yours now. Change anything and watch what responds.</p><div class="slot wide" data-s="try"></div><div class="ctls" id="ctls"></div><div class="row"><button class="btn reset" type="button">Reset values</button></div>${t.try?t.try.map(x=>`<p class="task">${x}</p>`).join(''):''}</section>
+  <section class="s" id="s${sTry}" data-x="1"><h2><span class="n">${sTry}</span>Try it yourself</h2><p>The figure is yours now. Change anything and watch what responds.</p><div class="slot wide" data-s="try"></div><div class="ctls" id="ctls"></div>${shared?`<p class="shared small">You opened a shared setup. Change anything you like; “Reset values” goes back to the defaults.</p>`:''}<div class="row"><button class="btn reset" type="button">Reset values</button><button class="btn share" type="button">Copy a link to this setup</button><span class="small shmsg" aria-live="polite"></span></div>${t.try?t.try.map(x=>`<p class="task">${x}</p>`).join(''):''}</section>
   <section class="s" id="s${sPr}"><h2><span class="n">${sPr}</span>Problems</h2><p>${D&&D.exam?`Ten problems with fresh numbers every time: three core, five at exam level, and two from earlier chapters, all mixed together.`:'Five questions with fresh numbers: three from this chapter and two from earlier chapters, mixed in.'} Mixing kinds is harder than doing ten of the same, and that's why it works: you practise recognising which idea a problem needs. Rate how sure you are before you check.</p><div class="box" id="practice"><div class="quiz"><div class="row"><button class="btn pri startq" type="button">Start the problems</button></div></div></div></section>
   <section class="s" id="s${sSum}"><h2><span class="n">${sSum}</span>Summary &amp; review</h2>
    <div class="keyb" style="font-weight:400"><b style="display:block;margin-bottom:4px">Cheat sheet</b>${D&&D.sum?`<ul style="margin:0 0 6px;padding-left:20px">${D.sum.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${t.eq}</div>
@@ -190,6 +197,7 @@ function showTopic(t){
   setMode(S.mode||'new');updLV();
   const hm=(location.hash||'').match(/^#(s\d+|ex\d+)$/);
   if(hm){const el=document.getElementById(hm[1]);if(el)setTimeout(()=>{el.scrollIntoView();const kk=el.closest('[data-k]')||el.querySelector('[data-k]');if(el.dataset.x)goTry();else if(kk&&view.querySelector(`.slot[data-s="${kk.dataset.k}"]`))goK(+kk.dataset.k)},60)}
+  if(shared){const el=view.querySelector('[data-x]'),sh=shared,apply=()=>{if(cur!==t)return;tw=null;Object.assign(vals(t),sh);active=-1;goTry();syncAll()};setTimeout(()=>{el.scrollIntoView({block:'start'});apply()},80);setTimeout(apply,450)}
   if(p.want==='practice'){delete p.want;save();setTimeout(()=>$('#practice')?.scrollIntoView({behavior:reduce?'auto':'smooth'}),50)}
 }
 function goK(k){if(!cur||k===active&&liveK===k)return;active=k;placeLive(k);tweenTo(stepTarget(k));
@@ -211,6 +219,8 @@ function wire(t,p){
   tr.addEventListener('input',e=>{const el=e.target,id=el.id.replace(/^n-/,''),c=t.c.find(x=>x.id===id);if(!c)return;tw=null;if(liveK!=='try')goTry();let val=el.value;if(!c.opts){val=parseFloat(val);if(!isFinite(val))return;val=Math.max(c.min,Math.min(c.max,val))}vals(t)[id]=val;if(!c.opts){const o=el.id.startsWith('n-')?document.getElementById(id):document.getElementById('n-'+id);if(o&&o!==el)o.value=val}if(!p.exp){p.exp=1}save();refresh()});
   tr.addEventListener('change',e=>{const el=e.target;if(el.id&&el.id.startsWith('n-'))syncAll()});
   tr.querySelector('.reset').addEventListener('click',()=>{tw=null;S.v[t.id]={};save();syncAll();refresh()});
+  tr.querySelector('.share').addEventListener('click',()=>{const u=shareURL(t),m=tr.querySelector('.shmsg'),done=ok=>{m.innerHTML=ok?'Link copied. Paste it anywhere: it opens this chapter with these exact settings.':`Copy this link: <input class="shurl" readonly value="${esc(u)}" style="width:100%;margin-top:4px">`;if(!ok){const i=m.querySelector('input');i.focus();i.select()}};
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(()=>done(true),()=>done(false));else done(false)});
   const box=$('#practice .quiz');
   const D=FB.DEEP&&FB.DEEP[t.id];
   const start=()=>{const own=[...shuffle(t.quiz).slice(0,3).map(g=>prepQ(g(),t.id)),...(D&&D.exam?shuffle(D.exam).slice(0,5).map(g=>{const q=prepQ(g(),t.id);q.lvl='exam';return q}):[])];
