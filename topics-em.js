@@ -163,7 +163,7 @@ lesson:[
  {set:{h:2,nd:'1'},say:'Move the load to bottom joint B. Watch which members change sign as the load finds a new path to the supports.'},
  {set:{nd:'top'},say:'Load all three top joints. The top chord is in compression and the bottom chord in tension, exactly like the top and bottom fibres of a bent beam.'}],
 eq:'\\[\\textstyle\\sum F_x = 0,\\quad \\sum F_y = 0\\ \\text{at every joint}\\]\\[m + r = 2j\\ \\Rightarrow\\ 11 + 3 = 2\\times7\\ \\text{(statically determinate)}\\]',
-mis:['Guessing each member’s sense. Assume tension; a negative answer means compression.','Starting at a joint with more than two unknowns.'],
+mis:['Guessing each member’s sense. Assume tension; a negative answer means compression.','Starting at a joint with more than two unknowns.','Taking moments about a point that one of the unknown cut members passes through, so the wanted force drops out instead of the others.','Forgetting the support reactions at a joint where you start.','Treating zero-force members as removable. They brace the truss and carry load when the loading changes.','Using m + r = 2j alone to declare a truss safe. It must also be stable.'],
 try:['Click joint B: some members turn grey (zero force).','Increase h and watch the chord forces fall.','Load all top joints and compare top and bottom chords.'],
 reflect:['Why can a truss member carry only tension or compression, never bending?','How is a truss like an I-beam with holes in its web?'],
 quiz:[
