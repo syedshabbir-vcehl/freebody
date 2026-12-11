@@ -177,4 +177,15 @@ wrap('energym',260,v=>{const i=FB.v3('x3-energym');if(!i)return;const T3=i.T3;i.
    const ag=mem(a*k,0.2,0.45);paint(ag,x=>{const s0=x/k+a/2;return heat(i,((a-s0)/a)**2*1.05)});deform(ag,(x,y,z)=>{const s0=x/k+a/2;return [x+a*k/2+bx+uT*ex*k,y+Hh*k/2-(th*s0+P*s0*s0*(3*a-s0)/(6*EI))*ex*k,z]});i.dyn.add(new T3.Mesh(ag,i.mat(0xffffff,{vertexColors:true})));
    const base=box(i,1.2,0.1,1.0,i.col('mut'));base.position.set(bx,-Hh*k/2-0.05,0);i.dyn.add(base);
    if(P>0){const tipY=Hh*k/2-(th*a+P*a**3/(3*EI))*ex*k;i.arrow(new T3.Vector3(bx+a*k+uT*ex*k,tipY+1.1,0),new T3.Vector3(0,-1,0),0.9,i.col('red'))}i.root.position.y=-0.35;i.fit(9.5)}});
+
+/* ---------- Unsymmetric bending: a beam of the chosen section bending off the load line ---------- */
+wrap('unsym',270,v=>{const i=FB.v3('x3-unsym');if(!i)return;const T3=i.T3;i.clear();
+  const q=FB.UNS(v),Lb=4.4,ks=0.75/200,big=Math.max(q.peak,1e-9),dd=Math.hypot(q.a,q.b)||1,u=[q.a/dd,q.b/dd],amp=v.M>0?0.45:0,fS=x=>Math.cos(PI*x/Lb),mS=x=>1-2*Math.abs(x)/Lb;
+  q.P.forEach(([x0,x1,y0,y1])=>{const w=(x1-x0)*ks,h=(y1-y0)*ks,xc=((x0+x1)/2-q.cx),yc=((y0+y1)/2-q.cy),g=new T3.BoxGeometry(Lb,h,w,80,Math.max(1,Math.round(h*40)),Math.max(1,Math.round(w*40)));
+   paint(g,(x,y,z)=>{const sx=xc+z/ks,sy=yc+y/ks;return sign(i,-(q.a*sx+q.b*sy)/big*mS(x))});
+   deform(g,(x,y,z)=>[x,y+yc*ks+u[1]*amp*fS(x),z+xc*ks+u[0]*amp*fS(x)]);i.dyn.add(new T3.Mesh(g,i.mat(0xffffff,{vertexColors:true})))});
+  [-1,1].forEach(sd=>{const c=new T3.Mesh(new T3.ConeGeometry(0.14,0.24,4),i.mat(i.col('mut')));c.position.set(sd*Lb/2,-0.5,0);i.dyn.add(c)});
+  const ph=v.phi*D2R,d=new T3.Vector3(0,-Math.cos(ph),Math.sin(ph));if(v.M>0){i.arrow(new T3.Vector3(0,0,0).addScaledVector(d,-1.5),d,0.9,i.col('red'));
+   const tip=new T3.Vector3(0,u[1]*amp,u[0]*amp);i.arrow(new T3.Vector3(0,0,0),new T3.Vector3(0,u[1],u[0]),Math.max(0.3,tip.length()+0.35),i.col('amber'))}
+  if(!i.user){i.yaw=-0.75;i.pitch=0.25}i.fit(6.4)});
 }

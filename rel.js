@@ -25,6 +25,7 @@ G.FB_REL={
  thermal:{pre:['tensile'],next:['thin'],read:[r(GG,'statically indeterminate axial members and thermal effects'),r(HM,'axial load: thermal stress')]},
  beam:{pre:['moments','fbd'],next:['bending','shear','deflection'],read:[r(GG,'shear forces and bending moments'),r(HM,'bending: shear and moment diagrams')]},
  bending:{pre:['beam','section'],next:['shear','deflection','mohr'],read:[r(GG,'stresses in beams'),r(BM,'pure bending')]},
+ unsym:{pre:['bending','section','mohr'],next:['shear','combined','buckling'],read:[r(GG,'unsymmetric bending and the shear centre'),r(BM,'unsymmetric bending; shearing stresses in thin-walled members')]},
  shear:{pre:['bending'],next:['mohr'],read:[r(GG,'shear stresses in beams'),r(HM,'transverse shear')]},
  torsion:{pre:['tensile'],next:['mohr','thin'],read:[r(GG,'torsion'),r(HM,'torsion')]},
  mohr:{pre:['bending','torsion'],next:['combined','thin'],read:[r(GG,'analysis of stress and strain'),r(HM,'stress transformation')]},

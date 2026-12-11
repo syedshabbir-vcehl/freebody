@@ -75,4 +75,32 @@ push('energym',FB.SKETCH({after:4,id:'skFrame',title:'Your turn: sketch how the 
  cases:[{n:'Vertical deflection',f:H=>(10*8/30000+10*4*H/10000)*1000,ok:'A straight line: 2.67 mm from the arm plus 4 mm for every metre of post (Pa²H/EI).',hint:'The arm’s share Pa³/3EI doesn’t depend on H; the post adds Pa²/EI per metre, because its moment Pa is the same all the way down.'},
   {n:'Horizontal deflection',f:H=>10*2*H*H/(2*10000)*1000,ok:'A parabola: PaH²/2EI = H² mm. Doubling the post quadruples the sway.',hint:'Only the post bends sideways: m from a horizontal unit load grows down the post, so δh = ∫Pa·y/EI dy.'}]}));
 
+
+/* ---------- Unsymmetric bending & shear centre ---------- */
+const secOutline=(q,X,Y)=>q.P.map(([x0,x1,y0,y1])=>R(X(x0-q.cx),Y(y1-q.cy),(x1-x0)*X.k,(y1-y0)*X.k,B,0.2,INK,1.3)).join('');
+push('unsym',{after:-1,id:'tilt',gate:true,title:'Test your guess',cap:'The 150 × 100 × 12 angle, loaded in the direction of the red arrow. The amber arrow shows the direction it actually deflects. Turn the load.',h:[320,420],
+ c:[{k:'phi',l:'Load direction from vertical',min:-90,max:90,st:1,v:0,u:'°'}],
+ draw:({v,W,H,nar})=>{const q=FB.UNS({sec:'angle',M:10,phi:v.phi}),k=Math.min((H-60)/190,(W*(nar?0.8:0.45))/150),cx0=nar?W/2:W*0.3,cy0=H/2,X=x=>cx0+x*k,Y=y=>cy0-y*k;X.k=k;
+  let g=secOutline(q,X,Y)+dot(X(0),Y(0),INK,4);const ph=v.phi*RAD,d=[Math.sin(ph),-Math.cos(ph)],dd=Math.hypot(q.a,q.b),u=[q.a/dd,q.b/dd],l=Math.min(110,H*0.32);
+  g+=A(X(0)-d[0]*l*1.3,Y(0)+d[1]*l*1.3,X(0)-d[0]*14,Y(0)+d[1]*14,RD,2.6)+A(X(0),Y(0),X(0)+u[0]*l,Y(0)-u[1]*l,AM,3);
+  const off=Math.acos(Math.max(-1,Math.min(1,d[0]*u[0]+d[1]*u[1])))/RAD;
+  if(!nar)g+=T(W*0.62,60,'red: the load',{s:13,c:RD})+T(W*0.62,82,'amber: the way it deflects',{s:13,c:AM});
+  return {svg:g,ro:[['Deflection off the load line',f(off,0)+'°'],['Peak stress (M = 10 kN·m)',f(q.peak,0)+' MPa']],msg:Math.abs(v.phi)<1?'<b>Down and sideways:</b> pushed straight down, the angle deflects about 44° off vertical, towards its weaker direction.':off<2?'<b>Along a principal axis:</b> now it deflects exactly along the load, with no sideways motion.':''}}});
+
+push('unsym',{after:5,id:'shearc',title:'Where to push a channel',cap:'A 200 × 80 × 10 channel carrying 10 kN of shear. The amber arrows are the shear flow in the walls: along the flanges in opposite directions and down the web. Slide the line of the load across the section and read the twisting moment about the shear centre S.',h:[340,460],
+ c:[{k:'x',l:'Load position, from the web centreline (negative = behind the web)',min:-60,max:80,st:1,v:40,u:'mm'}],
+ draw:({v,W,H,nar})=>{const e=3*75*75/(6*75+190),k=Math.min((H-70)/220,(W*(nar?0.75:0.45))/170),ox=(nar?W*0.45:W*0.32),oy=H/2+10,X=x=>ox+x*k,Y=y=>oy-y*k;let g='';
+  g+=R(X(-5),Y(100),10*k,200*k,B,0.2,INK,1.3)+R(X(5),Y(100),70*k,10*k,B,0.2,INK,1.3)+R(X(5),Y(-90),70*k,10*k,B,0.2,INK,1.3);
+  g+=A(X(65),Y(95),X(15),Y(95),AM,2.2,8)+A(X(0),Y(70),X(0),Y(-70),AM,2.6,9)+A(X(15),Y(-95),X(65),Y(-95),AM,2.2,8);
+  g+=dot(X(-e),Y(0),AM,6)+T(X(-e)-8,Y(0)+18,'S',{a:'end',s:12,c:AM});const cxg=(70*10*2*40)/(200*10+2*700);g+=dot(X(cxg),Y(0),INK,4)+T(X(cxg)+6,Y(0)+16,'G',{s:12});
+  g+=A(X(v.x),Y(150),X(v.x),Y(108),RD,2.8)+L(X(v.x),Y(108),X(v.x),Y(-108),RD,1,D);const Tq=10*(v.x+e)/1000;
+  if(Math.abs(Tq)>0.005){const r0=36,sg=Tq>0?1:-1,a0=-0.6,a1=0.9,cx=X(-e),cy=Y(0);g+=`<path d="M${(cx+r0*Math.cos(a0)).toFixed(1)},${(cy-r0*Math.sin(a0)).toFixed(1)} A${r0},${r0} 0 0 0 ${(cx+r0*Math.cos(a1)).toFixed(1)},${(cy-r0*Math.sin(a1)).toFixed(1)}" style="fill:none;stroke:${RD};stroke-width:2"/>`;
+   g+=A(cx+r0*Math.cos(sg>0?a0+0.2:a1-0.2),cy-r0*Math.sin(sg>0?a0+0.2:a1-0.2),cx+r0*Math.cos(sg>0?a0:a1),cy-r0*Math.sin(sg>0?a0:a1),RD,2,8)}
+  return {svg:g,ro:[['Shear centre behind the web',f(e,1)+' mm'],['Twisting moment about S',f(Math.abs(Tq),3)+' kN·m'],['Load offset from S',f(v.x+e,1)+' mm']],msg:Math.abs(v.x+e)<1.5?'<b>Through the shear centre:</b> the channel bends without twisting. S is outside the section, so a bracket is needed to put the load there.':Math.abs(v.x-cxg)<2?'Through the centroid G: it still twists, because G and S are on opposite sides of the web.':''}}});
+
+push('unsym',FB.SKETCH({after:4,id:'skTilt',title:'Your turn: sketch the peak stress as the load tilts',cap:'M = 10 kN·m on a symmetric section. Drag the handles to the peak bending stress you expect with the load at 0°, 15°, 30°, 45° and 60° from vertical.',
+ xs:[0,15,30,45,60],xr:[-3,63],yr:[0,40],st:0.1,unit:'MPa',xt:[0,15,30,45,60],yt:[0,10,20,30,40],xl:'load angle from vertical (°)',yl:'peak stress (MPa)',lab:x=>x+'°',fmt:x=>(+x).toFixed(1),
+ cases:[{n:'Rectangle 100 × 200 (deep)',f:t=>15*Math.cos(t*RAD)+30*Math.sin(t*RAD),ok:'15 cos φ + 30 sin φ: it rises fast, to 28 MPa at 30° and a peak of 33.5 MPa near 63°. The weak axis takes over quickly.',hint:'Add the two components at the worst corner: My/Ix with M cos φ, and Mx/Iy with M sin φ, where the weak-axis term is twice as large per unit moment.'},
+  {n:'Square 141 × 141 (same area)',f:t=>21.2*(Math.cos(t*RAD)+Math.sin(t*RAD)),ok:'21.2(cos φ + sin φ): worst at 45°, where the load points at a corner (30 MPa). Equal I in both directions, but corners still matter.',hint:'Here Ix = Iy, so both terms have the same coefficient, 21.2 MPa.'}]}));
+
 }
