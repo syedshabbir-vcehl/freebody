@@ -43,6 +43,7 @@ G.FB_REL={
  transient:{pre:['sdof','forced'],next:['fft'],read:[r(RA,'vibration under general forcing conditions'),r(['A. K. Chopra','Dynamics of Structures'],'response to impulsive excitation; response spectra')]},
  rayleigh:{pre:['sdof','deflection'],next:['modes'],read:[r(RA,'Rayleigh’s energy method'),r(TH,'Rayleigh’s method')]},
  unbalance:{pre:['forced'],next:['absorber'],read:[r(RA,'response to rotating unbalance'),r(DH,'forced vibration and rotating machinery')]},
+ whirl:{pre:['unbalance','forced','deflection'],next:['twodof','frf'],read:[r(RA,'whirling of rotating shafts'),r(['J. M. Vance, F. J. Zeidan & B. Murphy','Machinery Vibration and Rotordynamics'],'the Jeffcott rotor; critical speeds')]},
  twodof:{pre:['forced'],next:['absorber','mdof','modes'],read:[r(RA,'two-degree-of-freedom systems'),r(IN,'multiple-degree-of-freedom systems')]},
  absorber:{pre:['twodof'],next:[],read:[r(DH,'the dynamic vibration absorber'),r(RA,'vibration control: absorbers')]},
  mdof:{pre:['twodof'],next:['modes','frf'],read:[r(['A. K. Chopra','Dynamics of Structures'],'multi-degree-of-freedom systems; modal analysis'),r(RA,'multidegree-of-freedom systems; determination of natural frequencies and mode shapes')]},

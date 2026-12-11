@@ -167,4 +167,29 @@ push('waves',FB.SKETCH({after:2,id:'skLen',title:'Your turn: sketch the first fr
  cases:[{n:'Fixed at one end, free at the other',f:L=>5048/(4*L),ok:'c/4L: 2524, 1262, 631, 421 and 315 Hz. Halve the length and the frequency doubles.',hint:'A quarter of a wavelength fits a fixed–free bar, so λ = 4L and f = c/λ.'},
   {n:'Fixed at both ends',f:L=>5048/(2*L),ok:'c/2L: twice the fixed–free values at every length.',hint:'Half a wavelength fits between two fixed ends: λ = 2L.'}]}));
 
+
+/* ---------- Rotor whirl ---------- */
+push('whirl',{after:-1,id:'selfc',gate:true,title:'Test your guess',cap:'Looking along a whirling shaft: O is the bearing line, W the shaft centre, G the centre of mass, offset e from W (the offset is enlarged). Slide the speed up through the critical speed (ζ = 0.05).',h:[300,400],
+ c:[{k:'q',l:'Speed ÷ critical speed',min:0,max:4,st:0.01,v:0.5}],
+ draw:({v,W,H,nar})=>{const z=0.05,q=v.q,ra=q*q/Math.hypot(1-q*q,2*z*q),ph=Math.atan2(2*z*q,1-q*q),cx=nar?W/2:W*0.32,cy=H/2,e=Math.min(60,H*0.16),R=Math.min(e*Math.min(ra,3.4),H*0.4);
+  let g=C(cx,cy,R,B,'none',1.4)+dot(cx,cy,INK,4)+T(cx-8,cy+16,'O',{a:'end',s:12});const wx=cx+R,wy=cy,gx=wx+e*Math.cos(ph),gy=wy-e*Math.sin(ph);
+  g+=L(cx,cy,wx,wy,B,2)+L(wx,wy,gx,gy,RD,2)+dot(wx,wy,B,6)+dot(gx,gy,RD,6)+T(wx+4,wy+18,'W',{s:12,c:B})+T(gx+8,gy-8,'G',{s:12,c:RD});
+  if(!nar)g+=T(W*0.62,60,'distance of G from O: '+f(Math.hypot(gx-cx,gy-cy)/e,2)+' e',{s:13,k:1})+T(W*0.62,84,'phase of the bow behind G: '+f(ph/RAD,0)+'°',{s:13});
+  return {svg:g,ro:[['Whirl radius',f(ra,2)+' e'],['Phase lag',f(ph/RAD,0)+'°']],msg:q>=2.5?'<b>Self-centred:</b> the shaft whirls with radius close to e, but on the opposite side, so G sits almost on the bearing line O. The disc spins about its own centre of mass.':Math.abs(q-1)<0.03?'At the critical speed the whirl is limited only by damping (here 10 e, off the circle scale) and the bow lags G by 90°.':''}}});
+
+push('whirl',{after:4,id:'runup',title:'Running up through the critical speed',cap:'A rotor (ζ = 0.02) is accelerated steadily from rest to 2.5 times its critical speed. Choose how long the run-up takes, counted in revolutions at the critical speed. Blue: the whirl during the run-up; dashed: the steady-state curve.',h:[300,420],
+ c:[{k:'N',l:'Run-up length (revolutions at the critical speed)',min:5,max:600,st:5,v:40}],
+ draw:({v,W,H,nar})=>{const z=0.02,qm=2.5,al=qm/(2*PI*v.N),T0=qm/al,dt=0.02,n=Math.ceil(T0/dt);let x=0,y=0,vx=0,vy=0,pk=0,pq=0;const pts=[[0,0]],every=Math.max(1,Math.floor(n/600));
+  const acc=(t,x,y,vx,vy)=>{const Om=al*t,th=0.5*al*t*t,fx=Om*Om*Math.cos(th)+al*Math.sin(th),fy=Om*Om*Math.sin(th)-al*Math.cos(th);return [fx-2*z*vx-x,fy-2*z*vy-y]};
+  for(let i=0;i<n;i++){const t=i*dt,a1=acc(t,x,y,vx,vy),x2=x+vx*dt/2,y2=y+vy*dt/2,u2=vx+a1[0]*dt/2,w2=vy+a1[1]*dt/2,a2=acc(t+dt/2,x2,y2,u2,w2),x3=x+u2*dt/2,y3=y+w2*dt/2,u3=vx+a2[0]*dt/2,w3=vy+a2[1]*dt/2,a3=acc(t+dt/2,x3,y3,u3,w3),x4=x+u3*dt,y4=y+w3*dt,u4=vx+a3[0]*dt,w4=vy+a3[1]*dt,a4=acc(t+dt,x4,y4,u4,w4);
+   x+=dt/6*(vx+2*u2+2*u3+u4);y+=dt/6*(vy+2*w2+2*w3+w4);vx+=dt/6*(a1[0]+2*a2[0]+2*a3[0]+a4[0]);vy+=dt/6*(a1[1]+2*a2[1]+2*a3[1]+a4[1]);const r=Math.hypot(x,y);if(r>pk){pk=r;pq=al*(t+dt)}if(i%every===0)pts.push([al*(t+dt),r])}
+  const ss=[];for(let q=0;q<=qm+1e-9;q+=0.01)ss.push([q,q*q/Math.hypot(1-q*q,2*z*q)]);const b0={x:nar?50:80,y:24,w:W-(nar?70:130),h:H-80};
+  const pl=plot(b0,[0,qm],[0,26],[{pts:ss,c:MU,w:1.4,dash:1},{pts,c:B,w:1.6}],{xt:[0,0.5,1,1.5,2,2.5],yt:[0,5,10,15,20,25],xl:'speed ÷ critical speed',yl:'whirl ÷ e'});
+  return {svg:pl.s+dot(pl.X(pq),pl.Y(Math.min(26,pk)),AM,7),ro:[['Peak whirl during run-up',f(pk,1)+' e'],['Steady-state peak',f(1/(2*z),1)+' e'],['Peak reached at',f(pq,2)+' × critical']],msg:v.N<=20?'<b>A quick run-up:</b> the rotor passes the critical speed before the whirl can build up, reaching only a fraction of the steady-state peak, a little above the critical speed.':v.N>=400?'A slow run-up gives the whirl time to grow almost to the full steady-state peak: the rotor is effectively dwelling at the critical speed.':''}}});
+
+push('whirl',FB.SKETCH({after:3,id:'skWh',title:'Your turn: sketch the whirl against speed',cap:'Drag the handles to the whirl radius (as a multiple of the unbalance e) that you expect at 0.5, 0.8, 1.25, 2 and 3 times the critical speed.',
+ xs:[0.5,0.8,1.25,2,3],xr:[0,3.2],yr:[0,4],st:0.01,unit:'× e',xt:[0,1,2,3],yt:[0,1,2,3,4],xl:'speed ÷ critical speed',yl:'r / e',lab:x=>x+' × critical',fmt:x=>(+x).toFixed(2),
+ cases:[{n:'Light damping (ζ = 0.05)',f:q=>q*q/Math.hypot(1-q*q,0.1*q),ok:'0.33, 1.73, 2.75, 1.33, 1.12: up steeply to the critical speed (off the chart there), then falling back towards 1 as the rotor self-centres.',hint:'r/e = q²/|1 − q²| with little damping: at q = 2 that is 4/3, at q = 3, 9/8.'},
+  {n:'Heavy damping (ζ = 0.3)',f:q=>q*q/Math.hypot(1-q*q,0.6*q),ok:'A much lower peak (about 1.7 e near the critical speed) but the same limit of 1 at high speed.',hint:'Damping caps the peak at about 1/2ζ = 1.7, and hardly matters far from the critical speed.'}]}));
+
 }

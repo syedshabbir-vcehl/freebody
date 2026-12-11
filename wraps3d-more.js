@@ -223,4 +223,17 @@ wrap('waves',220,v=>{const i=FB.v3('x3-waves');if(!i)return;const T3=i.T3;i.clea
   W3={marks,r,Lb,em,tor:v.kind==='tor',per:1.4/Math.sqrt(r.fn/r.f[0]),amp:Lb/N*0.45};i.fit(6.2)},
  t=>{const S=W3;if(!S.marks)return;const sn=Math.sin(2*PI*t/S.per);S.marks.forEach(m=>{const u=S.r.shape(m.userData.x)*sn;if(S.tor)m.rotation.x=u*0.9;else m.position.x=-S.Lb/2+m.userData.x*S.Lb+S.amp*u});
   if(S.em){const u=S.r.shape(1)*sn;if(S.tor)S.em.rotation.x=u*0.9;else S.em.position.x=S.Lb/2+0.175+S.amp*u}});
+
+/* ---------- Rotor whirl: a bowed shaft whirling, the disc spinning with its heavy spot ---------- */
+let R3={};
+wrap('whirl',260,v=>{const i=FB.v3('x3-whirl');if(!i)return;const T3=i.T3;i.clear();
+  const r=FB.WHL(v),Ls=4.2,amp=Math.min(0.55,0.12*Math.min(r.ra,6)),bear=x=>{const b=box(i,0.18,0.5,0.5,i.col('mut'));b.position.x=x;i.dyn.add(b)};bear(-Ls/2);bear(Ls/2);
+  const seg=()=>{const c=new T3.Mesh(new T3.CylinderGeometry(0.045,0.045,1,14),i.mat(i.col('ink')));i.dyn.add(c);return c},s1=seg(),s2=seg();
+  const disc=new T3.Group(),dm=new T3.Mesh(new T3.CylinderGeometry(0.6,0.6,0.14,40),i.mat(i.col('blue'),{transparent:true,opacity:0.85}));dm.rotation.z=PI/2;disc.add(dm);
+  const hs=new T3.Mesh(new T3.SphereGeometry(0.08,14,10),i.mat(i.col('red')));hs.position.set(0.09,0.45,0);disc.add(hs);i.dyn.add(disc);
+  const orb=new T3.Mesh(new T3.TorusGeometry(Math.max(0.01,amp),0.008,6,48),i.mat(i.col('blue'),{transparent:true,opacity:0.5}));orb.rotation.y=PI/2;i.dyn.add(orb);
+  R3={s1,s2,disc,amp,ph:r.ph,Ls,per:Math.max(0.5,1.6/Math.max(0.35,r.q))};if(!i.user){i.yaw=-0.85;i.pitch=0.3}i.fit(6.6)},
+ t=>{const S=R3;if(!S.disc)return;const a=2*PI*t/S.per,c=new THREE.Vector3(0,S.amp*Math.cos(a-S.ph),S.amp*Math.sin(a-S.ph));S.disc.position.copy(c);S.disc.rotation.x=a;
+  const place=(m,p0,p1)=>{const d=p1.clone().sub(p0),L=d.length();m.position.copy(p0).addScaledVector(d,0.5);m.scale.set(1,L,1);m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize())};
+  place(S.s1,new THREE.Vector3(-S.Ls/2,0,0),c);place(S.s2,c,new THREE.Vector3(S.Ls/2,0,0))});
 }
