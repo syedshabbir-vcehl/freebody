@@ -166,7 +166,7 @@ lesson:[
  {set:{ri:0.6},say:'The core barely works, so remove it. A hollow shaft with \\(d_i = 0.6d\\) loses 36% of its material but only 13% of its stiffness J.'},
  {set:{L:4},say:'Double the length: twice the angle of twist, but the same stress. Stress depends on the torque and the section; twist also depends on length.'}],
 eq:'\\[\\frac{\\tau}{r}=\\frac{T}{J}=\\frac{G\\theta}{L}\\]\\[J=\\frac{\\pi}{32}\\left(d^4-d_i^4\\right),\\qquad \\tau_{max}=\\frac{16T}{\\pi d^3}\\ \\text{(solid)}\\]\\[P=\\frac{2\\pi N T}{60}\\]',
-mis:['Using I instead of the polar moment J = 2I.','Forgetting to convert the angle of twist from radians to degrees, or rpm to rad/s.'],
+mis:['Using I instead of the polar moment J = 2I.','Forgetting to convert the angle of twist from radians to degrees, or rpm to rad/s.','Using the shaft’s diameter where the formula needs the radius: τmax = Tr/J with r = d/2.','Applying the torsion formula to a square or open section. It is only valid for circular shafts.','Expecting a longer shaft to have higher stress under the same torque. Length changes the twist, not the stress.','Using the hollow shaft’s inner radius for the maximum stress. The maximum is at the outer surface.'],
 try:['Double d: τmax falls by 8 and twist by 16.','Make the shaft hollow and compare stiffness with the material saved.','Find the torque that gives τmax = 80 MPa.'],
 reflect:['Why are drive shafts in cars hollow tubes?','How is torsion of a shaft like bending of a beam? Compare τ = Tr/J with σ = My/I.'],
 quiz:[
