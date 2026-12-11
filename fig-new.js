@@ -26,4 +26,25 @@ push('combined',FB.SKETCH({after:1,id:'skEcc',title:'Your turn: sketch the stres
  cases:[{n:'Load at the centre (e = 0)',f:()=>5,ok:'Uniform: P/A = 5 MPa everywhere.',hint:'With no offset there is no bending, so every point carries P/A.'},
   {n:'Load 33 mm off-centre (e = h/6)',f:y=>5+100000*33.333*y/(100*200**3/12),ok:'Exactly zero at the far face: e = h/6 is the edge of the middle third.',hint:'P/A = 5 MPa plus Pe·y/I, which reaches ±5 MPa at the faces.'},
   {n:'Load 50 mm off-centre',f:y=>5+100000*50*y/(100*200**3/12),ok:'12.5 MPa on the near face and −2.5 MPa (tension) on the far face: outside the middle third, part of the section pulls.',hint:'Bending adds ±7.5 MPa at the faces: 5 + 7.5 and 5 − 7.5.'}]}));
+/* ---------- Statically indeterminate beams ---------- */
+const sagUDL=(t,x)=>{const L=6,w=10,EI=20000;return (t==='ss'?-w*x*(L**3-2*L*x*x+x**3)/(24*EI):-w*x*x*(L-x)**2/(24*EI))*1000};
+push('indet',{after:-1,id:'clamp',gate:true,title:'Test your guess',cap:'The same 6 m plank under the same spread load (10 kN/m), resting on two supports or clamped at both ends. Switch between them and compare the sag.',h:[260,320],
+ c:[{k:'t',l:'Ends',opts:[['ss','Resting on supports'],['ff','Clamped']],v:'ss'}],
+ draw:({v,W,nar})=>{const x0=nar?40:80,x1=W-(nar?40:80),y0=nar?110:100,X=x=>x0+x/6*(x1-x0),sc=nar?6:7;let g='';
+  ['ss','ff'].forEach(t=>{const pts=[];for(let i=0;i<=60;i++){const x=i/10;pts.push([X(x),y0-sagUDL(t,x)*sc])}g+=PL(pts,t===v.t?B:MU,t===v.t?3:1.4,t===v.t?'':D)});
+  if(v.t==='ss')g+=S.sup(x0,y0+4,'pin')+S.sup(x1,y0+4,'roller');else g+=S.wall(x0,y0-40,y0+40,-1)+S.wall(x1,y0-40,y0+40,1);
+  for(let i=0;i<=12;i++){const x=x0+(x1-x0)*i/12;g+=A(x,y0-50,x,y0-14,RD,1.4,6)}
+  const d=-sagUDL(v.t,3);g+=T(W/2,y0+90,'mid-span sag: '+f(d,2)+' mm',{a:'middle',k:1,s:14});
+  return {svg:g,ro:[['Resting on supports','8.44 mm'],['Clamped','1.69 mm']],msg:'<b>About a fifth.</b> Clamped ends stop the plank tilting, so it must bend into an S near each end, which it resists strongly: 5wL⁴/384EI drops to wL⁴/384EI.'}}});
+push('indet',{after:6,id:'settle',title:'What a sinking support does',cap:'The 6 m propped cantilever with 10 kN/m. Let the prop sink, as on soft ground. No load has changed, yet the reactions and the wall moment do.',h:[300,420],
+ c:[{k:'dl',l:'Settlement of the prop',min:0,max:30,st:0.5,v:0,u:'mm'}],
+ draw:({v,W,H,nar})=>{const L=6,w=10,EI=20000,RB=3*w*L/8-3*EI*v.dl/1000/L**3,MA=RB*L-w*L*L/2,Mx=x=>MA+(w*L-RB)*x-w*x*x/2;const b={x:nar?60:90,y:30,w:W-(nar?80:140),h:H-80},pts=[],p0=[];for(let i=0;i<=60;i++){const x=i/10;pts.push([x,Mx(x)]);p0.push([x,-45+37.5*x-5*x*x])}
+  const pl=plot(b,[0,6],[-120,40],[{pts:p0,c:MU,w:1.4,dash:1},{pts,c:RD,w:2.6,fill:1,op:0.14}],{xt:[0,1,2,3,4,5,6],yt:[-120,-80,-40,0,40],xl:'x (m)',yl:'M (kN·m)'});
+  return {svg:pl.s+dot(pl.X(0),pl.Y(MA),RD,6)+T(pl.X(0)+10,pl.Y(MA)+4,f(MA,1)+' kN·m',{k:1,s:12}),ro:[['Prop reaction',f(RB,2)+' kN'],['Wall moment',f(MA,1)+' kN·m'],['Change from no settlement',f(100*(MA/-45-1),0)+'%']],msg:v.dl>=10?'A 10 mm settlement, invisible to the eye, raises the wall moment by over a third. A simply supported beam would simply tilt and feel nothing.':''}}});
+push('indet',FB.SKETCH({after:3,id:'skBM',title:'Your turn: sketch the moment diagram first',cap:'A 6 m beam with 10 kN/m. Drag the handles to the bending moment you expect at 0, 1.5, 3, 4.5 and 6 m (sagging positive, hogging negative) for each set of supports.',
+ xs:[0,1.5,3,4.5,6],xr:[0,6],yr:[-60,60],st:0.5,unit:'kN·m',xt:[0,1.5,3,4.5,6],yt:[-60,-30,0,30,60],xl:'x (m)',yl:'M (kN·m)',lab:x=>'x = '+x+' m',
+ cases:[{n:'Simply supported',f:x=>5*x*(6-x),ok:'A parabola peaking at wL²/8 = 45 kN·m, zero at both supports.',hint:'Pins and rollers carry no moment; the peak is wL²/8.'},
+  {n:'Propped cantilever (fixed at x = 0)',f:x=>-45+37.5*x-5*x*x,ok:'−45 kN·m at the wall, crossing zero at 1.5 m, peaking at about 25 kN·m: the same parabola shifted down.',hint:'The fixed end carries −wL²/8 = −45 kN·m; the prop end carries nothing.'},
+  {n:'Fixed at both ends',f:x=>-30+30*x-5*x*x,ok:'−30 kN·m at each end and +15 mid-span: the 45 kN·m “swing” is shared between ends and middle.',hint:'Ends −wL²/12 = −30, middle +wL²/24 = +15.'}]}));
+
 }
