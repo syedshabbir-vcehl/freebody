@@ -1,0 +1,133 @@
+/* 3D views for Mohr's circle, thin cylinders, shear in beams, two-DOF systems, the vibration absorber, friction and deflection.
+   Same pattern as wraps3d.js: a drag-to-rotate three.js view above the 2D figures, rebuilt when sliders move, animated by tick. */
+{
+const T=FB.T,PI=Math.PI,D2R=PI/180;
+const wrap=(id,h,upd,tk)=>{const t=T[id];if(!t)return;const f0=t.fig,d0=t.draw;t.fig=()=>FB.fig3('x3-'+id,h)+f0();t.draw=v=>{const r=d0(v);try{upd(v);tk&&tk(0.3)}catch(e){console.warn(e)}return r};if(tk){const t0=t.tick;t.tick=x=>{t0&&t0(x);try{tk(x)}catch(e){}}}};
+function paint(g,c){const p=g.attributes.position,n=p.count,col=new Float32Array(n*3);for(let i=0;i<n;i++){const k=c(p.getX(i),p.getY(i),p.getZ(i));col[i*3]=k.r;col[i*3+1]=k.g;col[i*3+2]=k.b}g.setAttribute('color',new THREE.BufferAttribute(col,3));return g}
+function deform(g,f){const p=g.attributes.position;for(let i=0;i<p.count;i++){const q=f(p.getX(i),p.getY(i),p.getZ(i));p.setXYZ(i,q[0],q[1],q[2])}p.needsUpdate=true;g.computeVertexNormals();return g}
+const heat=(i,q)=>{const a=i.col('teal'),b=i.col('amber'),c=i.col('red'),pale=new i.T3.Color(0xe6efed);q=Math.max(0,Math.min(1.2,q));return q<0.5?pale.clone().lerp(a,q*2):q<0.8?a.clone().lerp(b,(q-0.5)/0.3):b.clone().lerp(c,Math.min(1,(q-0.8)/0.3))};
+const sign=(i,q)=>{const pale=new i.T3.Color(0xeef2f1);q=Math.max(-1,Math.min(1,q));return q>=0?pale.clone().lerp(i.col('red'),q):pale.clone().lerp(i.col('blue'),-q)};
+/* a coil spring of unit length along +y */
+const helix=(i,r,turns,col)=>{const pts=[];for(let k=0;k<=turns*24;k++){const a=k/24*2*PI;pts.push(new i.T3.Vector3(r*Math.cos(a),k/(turns*24),r*Math.sin(a)))}return new i.T3.Line(new i.T3.BufferGeometry().setFromPoints(pts),new i.T3.LineBasicMaterial({color:col}))};
+/* an arrow that pushes on a face (inward) or pulls away from it (outward) */
+const push=(i,at,dir,len,col,out)=>{const d=dir.clone().normalize();return out?i.arrow(at.clone().addScaledVector(d,0.06),d,len,col):i.arrow(at.clone().addScaledVector(d,0.06+len),d.clone().negate(),len,col)};
+const box=(i,w,h,d,c,o)=>new i.T3.Mesh(new i.T3.BoxGeometry(w,h,d),i.mat(c,o));
+
+/* ---------- Mohr's circle: the stress element, rotated by θ, with the stresses on its faces ---------- */
+wrap('mohr',270,v=>{const i=FB.v3('x3-mohr');if(!i)return;const T3=i.T3;i.clear();
+  const sx=v.sx,sy=v.sy,t=v.tx,C=(sx+sy)/2,A=(sx-sy)/2,R=Math.hypot(A,t),q=v.th*D2R,
+   sxp=C+A*Math.cos(2*q)+t*Math.sin(2*q),syp=C-A*Math.cos(2*q)-t*Math.sin(2*q),txp=-A*Math.sin(2*q)+t*Math.cos(2*q),sm=Math.max(Math.abs(C)+R,1),hs=0.62;
+  const ghost=new T3.LineSegments(new T3.EdgesGeometry(new T3.BoxGeometry(hs*2,hs*2,0.34)),new T3.LineBasicMaterial({color:i.col('mut'),transparent:true,opacity:0.6}));i.dyn.add(ghost);
+  const g=new T3.Group();g.rotation.z=q;i.dyn.add(g);
+  g.add(new T3.Mesh(new T3.BoxGeometry(hs*2,hs*2,0.34),i.mat(i.col('blue'),{transparent:true,opacity:0.3})));
+  g.add(new T3.LineSegments(new T3.EdgesGeometry(new T3.BoxGeometry(hs*2,hs*2,0.34)),new T3.LineBasicMaterial({color:i.col('ink')})));
+  const L=s=>0.2+0.85*Math.abs(s)/sm,add=a=>{i.dyn.remove(a);g.add(a)},V=(x,y)=>new T3.Vector3(x,y,0);
+  const nrm=(s,n)=>{if(Math.abs(s)<0.5)return;add(push(i,n.clone().multiplyScalar(hs),n,L(s),s>0?i.col('blue'):i.col('red'),s>0))};
+  nrm(sxp,V(1,0));nrm(sxp,V(-1,0));nrm(syp,V(0,1));nrm(syp,V(0,-1));
+  if(Math.abs(txp)>0.5){const k=Math.sign(txp),l=L(txp)*0.9,c=i.col('amber'),o=hs+0.13;
+   add(i.arrow(V(o,-k*l/2),V(0,k),l,c));add(i.arrow(V(-o,k*l/2),V(0,-k),l,c));add(i.arrow(V(-k*l/2,o),V(k,0),l,c));add(i.arrow(V(k*l/2,-o),V(-k,0),l,c))}
+  i.fit(6.4)});
+
+/* ---------- Thin cylinders: a cut-away shell, inflated (exaggerated), with an element showing hoop and longitudinal stress ---------- */
+wrap('thin',280,v=>{const i=FB.v3('x3-thin');if(!i)return;const T3=i.T3;i.clear();
+  const sph=v.shape==='sph',E=v.E*1000,sh=sph?v.p*v.d/(4*v.t):v.p*v.d/(2*v.t),sl=v.p*v.d/(4*v.t),eh=(sh-v.nu*sl)/E,el=(sl-v.nu*sh)/E;
+  const R=0.85,tv=Math.max(0.035,Math.min(0.16,R*v.t/v.d*8)),Lv=sph?0:2.6,ah=Math.min(0.18,Math.max(0,eh*350)),al=Math.min(0.18,Math.max(0,el*350)),p0=0.28*PI,pl=1.44*PI;
+  const prof=[],cap=[];
+  if(sph){const n=40;for(let k=0;k<=n;k++){const a=-PI/2+PI*k/n;prof.push(new T3.Vector2(R*Math.cos(a),R*Math.sin(a)))}for(let k=n;k>=0;k--){const a=-PI/2+PI*k/n;prof.push(new T3.Vector2((R-tv)*Math.cos(a),(R-tv)*Math.sin(a)))}}
+  else prof.push(new T3.Vector2(R-tv,-Lv/2),new T3.Vector2(R,-Lv/2),new T3.Vector2(R,Lv/2),new T3.Vector2(R-tv,Lv/2),new T3.Vector2(R-tv,-Lv/2));
+  const shell=new T3.Group(),m=i.mat(i.col('blue'),{transparent:true,opacity:0.55}),mc=i.mat(i.col('ink'));
+  shell.add(new T3.Mesh(new T3.LatheGeometry(prof,64,p0,pl),m));
+  const sh2=new T3.Shape(prof.map(q=>new T3.Vector2(q.x,q.y)));[p0,p0+pl].forEach(ph=>{const c=new T3.Mesh(new T3.ShapeGeometry(sh2),mc);c.rotation.y=ph-PI/2;shell.add(c)});
+  const grp=new T3.Group();grp.add(shell);if(!sph)grp.rotation.z=PI/2;i.dyn.add(grp);
+  shell.scale.set(1+ah,sph?1+ah:1+al,1+ah);
+  /* original size, for comparison */
+  const ring=r=>{const pts=[];for(let k=0;k<=64;k++){const a=2*PI*k/64;pts.push(new T3.Vector3(r*Math.sin(a),0,r*Math.cos(a)))}return new T3.Line(new T3.BufferGeometry().setFromPoints(pts),new T3.LineDashedMaterial({color:i.col('mut'),dashSize:0.06,gapSize:0.05}))};
+  (sph?[0]:[-Lv/2,Lv/2]).forEach(y=>{const r=ring(R);r.position.y=y;r.computeLineDistances();grp.add(r)});
+  /* pressure on the inside */
+  if(v.p>0.05){const pl2=0.18+0.32*Math.min(1,v.p/10);for(const y of (sph?[0]:[-Lv*0.3,0,Lv*0.3]))for(let k=0;k<7;k++){const a=p0+pl*(k+0.5)/7,d=new T3.Vector3(Math.sin(a),0,Math.cos(a)),h=sph?0:y;const ar=i.arrow(d.clone().multiplyScalar(R*(1+ah)-tv-pl2-0.03).setY(h),d,pl2,i.col('amber'));i.dyn.remove(ar);shell.parent.add(ar)}}
+  /* surface element on top, with the stresses on it */
+  const top=R*(1+ah)+0.02,pt=new T3.Mesh(new T3.BoxGeometry(0.5,0.03,0.5),i.mat(i.col('amber')));pt.position.y=top;i.dyn.add(pt);
+  const sc=0.75/Math.max(sh,sl,1),Y=new T3.Vector3(0,top,0),X=new T3.Vector3(1,0,0),Z=new T3.Vector3(0,0,1);
+  if(sh>0.05)[1,-1].forEach(s=>{push(i,Y.clone().addScaledVector(Z,s*0.25),Z.clone().multiplyScalar(s),Math.max(0.08,sh*sc),i.col('blue'),true);push(i,Y.clone().addScaledVector(X,s*0.25),X.clone().multiplyScalar(s),Math.max(0.08,sl*sc),i.col(sph?'blue':'teal'),true)});
+  i.root.position.y=-0.15;i.fit(sph?6.2:7.2)});
+
+/* ---------- Shear in beams: a beam segment coloured by τ = VQ/(Ib), with the cut and the force pair ---------- */
+wrap('shear',270,v=>{const i=FB.v3('x3-shear');if(!i)return;const T3=i.T3;i.clear();
+  const {parts,width}=FB.SHR,P=parts(v.sh,v.b,v.h),c=v.h/2,I=P.reduce((s,p)=>s+p.w*p.h**3/12+p.w*p.h*p.yc**2,0),N=240,dy=v.h/N,Q=new Array(N+1).fill(0);
+  for(let k=N-1;k>=0;k--){const y=-c+dy*(k+0.5);Q[k]=Q[k+1]+y*width(P,y)*dy}
+  const Qat=y=>{const u=(y+c)/dy,k=Math.max(0,Math.min(N-1,Math.floor(u))),f=u-k;return Q[k]*(1-f)+Q[k+1]*f};
+  let tmax=1e-12;P.forEach(p=>{for(let y=p.yc-p.h/2;y<=p.yc+p.h/2+1e-9;y+=p.h/40)tmax=Math.max(tmax,Qat(y)/(I*p.w))});
+  const k=Math.min(1.5/v.h,1.5/v.b),Lb=2.6;
+  P.forEach(p=>{const g=new T3.BoxGeometry(Lb,p.h*k,p.w*k,1,24,1);paint(g,(x,y,z)=>heat(i,(Qat(p.yc+y/k)/(I*p.w))/tmax*1.1));const mm=new T3.Mesh(g,i.mat(0xffffff,{vertexColors:true}));mm.position.y=p.yc*k;i.dyn.add(mm)});
+  const yp=v.yp/100*c,bw=width(P,Math.min(c-1e-6,Math.max(-c+1e-6,yp))),tp=bw>0?Qat(yp)/(I*bw):0;
+  const cut=new T3.Mesh(new T3.BoxGeometry(Lb+0.3,0.008,v.b*k+0.3),i.mat(i.col('ink'),{transparent:true,opacity:0.22}));cut.position.y=yp*k;i.dyn.add(cut);
+  if(tp/tmax>0.02){const l=0.25+0.8*tp/tmax,z=v.b*k/2+0.22;i.arrow(new T3.Vector3(-l/2,yp*k+0.09,z),new T3.Vector3(1,0,0),l,i.col('red'));i.arrow(new T3.Vector3(l/2,yp*k-0.09,z),new T3.Vector3(-1,0,0),l,i.col('red'))}
+  if(v.V>0.5){const l=0.5+0.5*v.V/200;i.arrow(new T3.Vector3(-Lb/2-0.12,-l/2,0),new T3.Vector3(0,1,0),l,i.col('ink'));i.arrow(new T3.Vector3(Lb/2+0.12,l/2,0),new T3.Vector3(0,-1,0),l,i.col('ink'))}
+  i.fit(6.3)});
+
+/* ---------- Two-DOF: two masses on springs between walls, moving in the chosen mode ---------- */
+let D3={};
+const spring=(i,a,b,r,turns)=>{const s=helix(i,r,turns,i.col('ink'));s.rotation.z=-PI/2;s.position.set(a,0,0);s.scale.y=b-a;i.dyn.add(s);return s};
+wrap('twodof',230,v=>{const i=FB.v3('x3-twodof');if(!i)return;const T3=i.T3;i.clear();
+  const e=FB.EIG2(v.m1,v.m2,v.k1,v.k2,v.k3),ph=e.phi.map(p=>{const s=Math.max(Math.abs(p[0]),Math.abs(p[1]));return[p[0]/s,p[1]/s]}),right=v.k3>0,xl=-2.3,xr=2.3;
+  const s1=0.32+0.12*Math.cbrt(v.m1),s2=0.32+0.12*Math.cbrt(v.m2),x1=right?-0.8:-0.55,x2=right?0.8:1.15;
+  const floor=box(i,xr-xl+0.4,0.06,1.1,i.col('mut'),{transparent:true,opacity:0.5});floor.position.y=-Math.max(s1,s2)/2-0.05;i.dyn.add(floor);
+  const wall=x=>{const w=box(i,0.12,1.1,1.1,i.col('mut'));w.position.x=x;i.dyn.add(w)};wall(xl-0.06);if(right)wall(xr+0.06);
+  const b1=box(i,s1,s1,s1,i.col('blue')),b2=box(i,s2,s2,s2,i.col('teal'));i.dyn.add(b1,b2);
+  const k1=spring(i,xl,x1-s1/2,0.11,7),k2=spring(i,x1+s1/2,x2-s2/2,0.11,7),k3=right?spring(i,x2+s2/2,xr,0.11,7):null;
+  [x1,x2].forEach(x=>{const m=box(i,0.015,0.02,1.0,i.col('ink'));m.position.set(x,floor.position.y+0.04,0);i.dyn.add(m)});
+  const T1=1.6,T2=T1*e.w[0]/Math.max(e.w[1],1e-9);
+  D3={b1,b2,k1,k2,k3,x1,x2,s1,s2,xl,xr,ph,mode:v.mode,T1,T2};i.fit(6.6)},
+ t=>{const S=D3;if(!S.b1)return;let a=[0,0];if(S.mode!=='2'){const s=Math.sin(2*PI*t/S.T1);a=[S.ph[0][0]*s,S.ph[0][1]*s]}if(S.mode!=='1'){const s=Math.sin(2*PI*t/S.T2);a=[a[0]+S.ph[1][0]*s,a[1]+S.ph[1][1]*s]}const k=(S.mode==='mix'?0.5:1)*0.32;
+  const p1=S.x1+k*a[0],p2=S.x2+k*a[1];S.b1.position.x=p1;S.b2.position.x=p2;
+  S.k1.scale.y=p1-S.s1/2-S.xl;S.k2.position.x=p1+S.s1/2;S.k2.scale.y=p2-S.s2/2-(p1+S.s1/2);if(S.k3){S.k3.position.x=p2+S.s2/2;S.k3.scale.y=S.xr-(p2+S.s2/2)}});
+
+/* ---------- Vibration absorber: a machine with a spinning unbalance, and a small tuned mass on top ---------- */
+let A3={};
+wrap('absorber',290,v=>{const i=FB.v3('x3-absorber');if(!i)return;const T3=i.T3;i.clear();
+  const r=FB.ABS(v.r,v.mu,v.f,v.za),sc=0.38/Math.max(r.a1,r.a2,1),sa=0.22+0.45*Math.cbrt(v.mu);
+  const ground=box(i,2.2,0.08,1.3,i.col('mut'));ground.position.y=-1.35;i.dyn.add(ground);
+  const M=box(i,1.4,0.6,1.0,i.col('blue'));i.dyn.add(M);
+  const ks=[-0.45,0.45].map(x=>{const s=helix(i,0.12,6,i.col('ink'));s.position.set(x,-1.31,0);i.dyn.add(s);return s});
+  const disc=new T3.Group(),d=new T3.Mesh(new T3.CylinderGeometry(0.22,0.22,0.05,32),i.mat(i.col('panel')));d.rotation.x=PI/2;const dot=new T3.Mesh(new T3.SphereGeometry(0.06,14,10),i.mat(i.col('red')));dot.position.y=0.16;disc.add(d,dot);i.dyn.add(disc);
+  const ab=box(i,sa,sa*0.7,sa,i.col('amber'));i.dyn.add(ab);const ka=helix(i,0.08,5,i.col('ink'));i.dyn.add(ka);
+  A3={M,ks,disc,ab,ka,sa,a1:r.a1*sc,a2:r.a2*sc,p1:r.p1,p2:r.p2,show:v.r>0.01};i.root.position.y=0.05;i.fit(6.4)},
+ t=>{const S=A3;if(!S.M)return;const a=2*PI*t/1.6,x1=S.show?S.a1*Math.sin(a+S.p1):0,x2=S.show?S.a2*Math.sin(a+S.p2):0,y1=-0.4+x1,y2=0.55+x2;
+  S.M.position.y=y1;S.ks.forEach(s=>s.scale.y=Math.max(0.05,y1-0.3+1.31));S.disc.position.set(0,y1,0.53);S.disc.rotation.z=S.show?a:0;
+  S.ab.position.y=y2;S.ka.position.y=y1+0.3;S.ka.scale.y=Math.max(0.05,y2-S.sa*0.35-(y1+0.3))});
+
+/* ---------- Friction: a block on a slope, with its free-body forces; it slides when friction runs out ---------- */
+let F3={};
+wrap('friction',270,v=>{const i=FB.v3('x3-friction');if(!i)return;const T3=i.T3;i.clear();
+  const g0=9.81,Wt=v.m*g0,th=v.t*D2R,N=Wt*Math.cos(th),Dn=Wt*Math.sin(th)-v.P,fs=v.ms*N,fk=v.mk*N;let f,a=0,dir=0;
+  if(Math.abs(Dn)<=fs+1e-9)f=Dn;else{dir=Math.sign(Dn);f=dir*fk;a=Math.max(0,(Math.abs(Dn)-fk)/v.m)}
+  const base=Math.min(3.4,th>0.01?2.3/Math.tan(th):3.4),hgt=base*Math.tan(th),sh=new T3.Shape([new T3.Vector2(-base/2,0),new T3.Vector2(base/2,0),new T3.Vector2(base/2,hgt)]);
+  const wedge=new T3.Mesh(new T3.ExtrudeGeometry(sh,{depth:1.1,bevelEnabled:false}),i.mat(i.col('mut'),{transparent:true,opacity:0.55}));wedge.position.z=-0.55;i.dyn.add(wedge);
+  const slope=new T3.Vector3(Math.cos(th),Math.sin(th),0),nrm=new T3.Vector3(-Math.sin(th),Math.cos(th),0),Ls=Math.hypot(base,hgt),bs=0.5;
+  const blk=new T3.Group(),bm=box(i,bs,bs*0.75,bs,i.col('blue'));blk.add(bm);blk.rotation.z=th;i.dyn.add(blk);
+  const fm=Math.max(Wt,N,Math.abs(f),Math.abs(v.P),1),L=x=>0.2+0.95*Math.abs(x)/fm,arrs=new T3.Group();blk.add(arrs);
+  const loc=(o,d,l,c)=>{const ar=new T3.ArrowHelper(d.clone().normalize(),o,l,c,Math.min(0.24,l*0.35),Math.min(0.14,l*0.22));arrs.add(ar)},lv=(x,y)=>new T3.Vector3(x,y,0);
+  /* in the block's own frame: x along the slope (up), y normal to it */
+  const wl=new T3.Vector3(-Math.sin(th),-Math.cos(th),0);loc(lv(0,0),wl,L(Wt),i.col('ink'));
+  loc(lv(0,-bs*0.375-L(N)),lv(0,1),L(N),i.col('teal'));
+  if(Math.abs(f)>0.05){const s=f>0?1:-1;loc(lv(-s*(bs/2+L(f))*0,-bs*0.375),lv(s,0),L(f),i.col('amber'))}
+  if(Math.abs(v.P)>0.5){const s=Math.sign(v.P);loc(s>0?lv(-bs/2-0.05-L(v.P),0):lv(bs/2+0.05+L(v.P),0),lv(s,0),L(v.P),i.col('red'))}
+  const origin=new T3.Vector3(-base/2,0,0),s0=Ls*0.55;
+  F3={blk,origin,slope,nrm,s0,dir,a,Ls,bs,place(s){this.blk.position.copy(this.origin).addScaledVector(this.slope,s).addScaledVector(this.nrm,this.bs*0.375)}};F3.place(s0);
+  i.root.position.y=-hgt/2+0.1;i.fit(5.2+0.4*Math.max(base,hgt))},
+ t=>{const S=F3;if(!S.blk)return;if(!S.dir){S.place(S.s0);return}const tt=t%2.4,d=Math.min(0.9,0.5*S.a*tt*tt*0.12);S.place(Math.max(S.bs,Math.min(S.Ls-S.bs,S.s0-S.dir*d)))});
+
+/* ---------- Deflection: the elastic curve in 3D, coloured by curvature M/EI ---------- */
+wrap('deflection',240,v=>{const i=FB.v3('x3-deflection');if(!i)return;const T3=i.T3;i.clear();
+  const ss=v.sp==='ss',a=v.ap/100*v.L,D=FB.DEFL(v.L,v.P,a,v.w,v.EI,ss),Lu=4.6,n=D.x.length-1,ym=Math.max(1e-9,...D.y.map(Math.abs)),Mm=Math.max(1e-9,...D.M.map(Math.abs)),amp=0.5,
+   at=(arr,x)=>{const q=(x/Lu+0.5)*n,k=Math.max(0,Math.min(n-1,Math.floor(q))),f=q-k;return arr[k]*(1-f)+arr[k+1]*f},yv=x=>amp*at(D.y,x)/ym;
+  const g=new T3.BoxGeometry(Lu,0.2,0.5,150,2,2);paint(g,(x)=>sign(i,at(D.M,x)/Mm));deform(g,(x,y,z)=>[x,y+yv(x),z]);i.dyn.add(new T3.Mesh(g,i.mat(0xffffff,{vertexColors:true})));
+  const ghost=new T3.Mesh(new T3.BoxGeometry(Lu,0.02,0.51),i.mat(i.col('mut'),{transparent:true,opacity:0.3}));ghost.position.y=-0.1;i.dyn.add(ghost);
+  if(ss){const c=new T3.Mesh(new T3.ConeGeometry(0.15,0.28,4),i.mat(i.col('mut')));c.position.set(-Lu/2,-0.25,0);i.dyn.add(c);const r=new T3.Mesh(new T3.CylinderGeometry(0.1,0.1,0.56,20),i.mat(i.col('mut')));r.rotation.x=PI/2;r.position.set(Lu/2,-0.2,0);i.dyn.add(r)}
+  else{const w=box(i,0.16,1.3,0.9,i.col('mut'));w.position.x=-Lu/2-0.08;i.dyn.add(w)}
+  if(v.w>0)for(let k=0;k<=10;k++){const x=-Lu/2+Lu*k/10;i.arrow(new T3.Vector3(x,0.7+yv(x),0),new T3.Vector3(0,-1,0),0.5,i.col('blue'))}
+  if(v.P>0){const x=-Lu/2+Lu*v.ap/100;i.arrow(new T3.Vector3(x,1.1+yv(x),0),new T3.Vector3(0,-1,0),0.9,i.col('red'))}
+  let id=0;D.y.forEach((q,k)=>{if(Math.abs(q)>Math.abs(D.y[id]))id=k});const xm=-Lu/2+Lu*id/n;
+  const dot=new T3.Mesh(new T3.SphereGeometry(0.07,16,12),i.mat(i.col('amber')));dot.position.set(xm,yv(xm)-0.16,0.27);i.dyn.add(dot);
+  i.fit(5.8)});
+}

@@ -123,7 +123,7 @@ quiz:[
  ()=>{const m=ri(2,20,1),t=pick([20,25,30,35]);return{q:`A block of mass ${m} kg rests on a ${t}° slope. What is the normal force? (g = 9.81 m/s²)`,type:'num',ans:m*9.81*Math.cos(t*D2R),unit:'N',why:`N = mg cos θ = ${m} × 9.81 × cos ${t}° = ${fmt(m*9.81*Math.cos(t*D2R))} N.`}},
  ()=>{const t=pick([30,35,40]),mk=pick([0.2,0.25,0.3]);return{q:`A block slides down a ${t}° slope with μk = ${mk}. What is its acceleration? (g = 9.81 m/s²)`,type:'num',ans:9.81*(Math.sin(t*D2R)-mk*Math.cos(t*D2R)),unit:'m/s²',why:`a = g(sin θ − μk cos θ) = ${fmt(9.81*(Math.sin(t*D2R)-mk*Math.cos(t*D2R)))} m/s². The mass cancels.`}},
  ()=>({q:'A block sits at rest on a slope below its angle of repose. The friction force on it equals…',type:'mc',o:['W sin θ','μs N','μk N','zero'],a:0,why:'Below the limit, friction is whatever keeps the block in equilibrium along the slope: f = W sin θ. μsN is only the maximum available.'})],
-fig:()=>fig('fi',330)+`<p class="ft">Friction as the slope gets steeper</p>`+fig('fi2',230)+`<p class="cap">Amber: the friction actually acting. Dashed: the limits μsN (static) and μkN (kinetic). The dot is your slope.</p>`,
+fig:()=>fig('fi',330)+`<p class="ft">Friction as the slope gets steeper</p>`+fig('fi2',230)+`<p class="cap">3D view: the block and its forces: black weight, teal normal force, amber friction, red push. When friction runs out the block slides. Amber: the friction actually acting. Dashed: the limits μsN (static) and μkN (kinetic). The dot is your slope.</p>`,
 draw(v){
   const g0=9.81,Wt=v.m*g0,t=v.t*D2R,N=Wt*Math.cos(t),Dn=Wt*Math.sin(t)-v.P,fs=v.ms*N,fk=v.mk*N;let st,f,a=0,dir=0;
   if(Math.abs(Dn)<=fs+1e-9){f=Dn;st=Math.abs(Dn)<1e-6?'At rest, no friction needed':'Holding: static friction'}

@@ -52,7 +52,7 @@ ex:[
 
 /* ---------- Shear stress in beams ---------- */
 const parts=(sh,b,h)=>sh==='rect'?[{w:b,h,yc:0}]:(()=>{const tf=0.12*h,tw=Math.max(0.1*b,6);return[{w:b,h:tf,yc:h/2-tf/2},{w:tw,h:h-2*tf,yc:0},{w:b,h:tf,yc:-h/2+tf/2}]})();
-const width=(P,y)=>P.reduce((s,p)=>s+(Math.abs(y-p.yc)<=p.h/2+1e-9?p.w:0),0);
+const width=(P,y)=>P.reduce((s,p)=>s+(Math.abs(y-p.yc)<=p.h/2+1e-9?p.w:0),0);FB.SHR={parts,width};
 add({id:'shear',s:'som',t:'Shear stress in beams',short:'Why layers slide: τ = VQ/(Ib), parabolas and webs.',
 lede:'Beams don’t only bend. Their layers also try to slide over each other. See where that shear stress peaks, and why the web of an I-beam carries almost all of it.',
 c:[{id:'V',l:'Shear force V',min:0,max:200,st:1,v:60,u:'kN'},{id:'sh',l:'Cross-section',v:'rect',opts:[['rect','Rectangle'],['I','I-section']]},{id:'b',l:'Width b',min:50,max:400,st:5,v:150,u:'mm'},{id:'h',l:'Depth h',min:100,max:600,st:5,v:300,u:'mm'},{id:'yp',l:'Cut height y',min:-100,max:100,st:1,v:50,u:'% of h/2'}],
@@ -66,7 +66,7 @@ quiz:[
  ()=>{const V=ri(10,120,10),b=ri(100,250,25),h=ri(200,500,25);return{q:`What is the average shear stress V/A in a ${b} × ${h} mm section carrying ${V} kN?`,type:'num',ans:V*1000/(b*h),unit:'MPa',why:`V/A = ${V*1000}/${b*h} = ${fmt(V*1000/(b*h))} MPa. The peak is 1.5 times this.`}},
  ()=>{const b=ri(100,300,25),h=ri(200,500,25);return{q:`What is Q at the neutral axis of a ${b} × ${h} mm rectangle? (×10³ mm³)`,type:'num',ans:b*h*h/8/1e3,unit:'×10³ mm³',why:`Q = (b h/2)(h/4) = b h²/8 = ${fmt(b*h*h/8/1e3)} × 10³ mm³.`}},
  ()=>({q:'In an I-beam, most of the vertical shear force is carried by…',type:'mc',o:['the web','the flanges','the welds','the neutral axis alone'],a:0,why:'Shear stress is high and nearly uniform across the narrow web. That is why τ ≈ V/(web area) is a good quick check.'})],
-fig:()=>fig('shr',360)+`<p class="cap">Left: the section. The amber shading is the area above the cut, which sets Q. Right: shear stress across the depth.</p>`,
+fig:()=>fig('shr',360)+`<p class="cap">3D view: a short length of the beam coloured by the shear stress τ (pale where it is zero, red at the maximum). The grey plane is the cut; the red pair shows the layers above and below it trying to slide. Black arrows are the shear force V. Left: the section. The amber shading is the area above the cut, which sets Q. Right: shear stress across the depth.</p>`,
 draw(v){
   const P=parts(v.sh,v.b,v.h),c=v.h/2,A=P.reduce((s,p)=>s+p.w*p.h,0),I=P.reduce((s,p)=>s+p.w*p.h**3/12+p.w*p.h*p.yc**2,0),Vn=v.V*1000;
   const N=240,ys=[],tau=[];let Qacc=0;const dy=v.h/N;const Qs=new Array(N+1).fill(0);
@@ -102,6 +102,7 @@ ex:[
 function defl(L,P,a,w,EI,ss){const N=300,x=[],M=[];let RA=ss?P*(L-a)/L+w*L/2:P+w*L;for(let i=0;i<=N;i++){const s=L*i/N;x.push(s);M.push(ss?RA*s-w*s*s/2-(s>a?P*(s-a):0):-(w*(L-s)**2/2+(s<a?P*(a-s):0)))}
   const th=[0],y=[0];for(let i=1;i<=N;i++){const dx=x[i]-x[i-1];th.push(th[i-1]+(M[i]+M[i-1])/2*dx/EI);y.push(y[i-1]+(th[i]+th[i-1])/2*dx)}
   const c1=ss?-y[N]/L:0;return{x,M,th:th.map(q=>(q+c1)*1000),y:y.map((q,i)=>(q+c1*x[i])*1000)}}
+FB.DEFL=defl;
 add({id:'deflection',s:'som',t:'Deflection methods',short:'Elastic curve, Macaulay, standard cases and superposition.',
 lede:'Strength stops a beam breaking. Stiffness stops floors bouncing and doors jamming. See how loads add up, curve by curve, into the final deflected shape.',
 c:[{id:'sp',l:'Supports',v:'ss',opts:[['ss','Simply supported'],['cant','Cantilever (fixed at left)']]},{id:'L',l:'Span L',min:2,max:12,st:0.5,v:6,u:'m'},{id:'P',l:'Point load P',min:0,max:100,st:1,v:20,u:'kN'},{id:'ap',l:'Load position',min:0,max:100,st:1,v:50,u:'% of L'},{id:'w',l:'UDL w',min:0,max:30,st:0.5,v:5,u:'kN/m'},{id:'EI',l:'Flexural rigidity EI',min:5000,max:100000,st:1000,v:20000,u:'kN·m²'}],
@@ -115,7 +116,7 @@ quiz:[
  ()=>{const P=ri(2,20,1),L=ri(1,4,0.5),EI=ri(5000,30000,5000);return{q:`A cantilever (L = ${L} m, EI = ${n0(EI)} kN·m²) carries ${P} kN at its tip. What is the tip deflection in mm?`,type:'num',ans:P*L**3/(3*EI)*1000,unit:'mm',why:`δ = PL³/(3EI) = ${fmt(P*L**3/(3*EI)*1000)} mm.`}},
  ()=>{const w=ri(2,20,1),L=ri(3,8,1),EI=ri(10000,50000,5000);return{q:`A simply supported beam (L = ${L} m, EI = ${n0(EI)} kN·m²) carries w = ${w} kN/m. What is its maximum deflection in mm?`,type:'num',ans:5*w*L**4/(384*EI)*1000,unit:'mm',why:`δ = 5wL⁴/(384EI) = ${fmt(5*w*L**4/(384*EI)*1000)} mm.`}},
  ()=>({q:'For a cantilever fixed at x = 0, the boundary conditions for the elastic curve are…',type:'mc',o:['y = 0 and dy/dx = 0 at x = 0','y = 0 at both ends','M = 0 at both ends','dy/dx = 0 at the free end'],a:0,why:'The wall stops both deflection and rotation.'})],
-fig:()=>`<p class="ft" style="margin-top:0">Deflected shape (mm): solid total, dashed each load alone</p>`+fig('df1',220)+`<p class="ft">Slope (milliradians)</p>`+fig('df2',170)+`<p class="ft">M/EI diagram (moment-area)</p>`+fig('df3',170),
+fig:()=>`<p class="ft" style="margin-top:0">Deflected shape (mm): solid total, dashed each load alone</p>`+fig('df1',220)+`<p class="ft">Slope (milliradians)</p>`+fig('df2',170)+`<p class="ft">M/EI diagram (moment-area)</p>`+fig('df3',170)+`<p class="cap">3D view: the bent beam (exaggerated) coloured by curvature M/EI, red where it sags and blue where it hogs; the amber dot marks the largest deflection.</p>`,
 draw(v){
   const ss=v.sp==='ss',a=v.ap/100*v.L,A=defl(v.L,v.P,a,0,v.EI,ss),B=defl(v.L,0,a,v.w,v.EI,ss),T=defl(v.L,v.P,a,v.w,v.EI,ss);
   let id=0;T.y.forEach((q,i)=>{if(Math.abs(q)>Math.abs(T.y[id]))id=i});const mx=i=>T.y.reduce((m,q,j)=>Math.abs(q)>Math.abs(m)?q:m,0);
@@ -155,7 +156,7 @@ quiz:[
  ()=>{const p=ri(0.5,5,0.5),d=ri(200,2000,100),t=ri(4,20,1);return{q:`For the same kind of vessel (p = ${p} MPa, d = ${d} mm, t = ${t} mm), what is the longitudinal stress?`,type:'num',ans:p*d/(4*t),unit:'MPa',why:`σl = pd/(4t) = ${fmt(p*d/(4*t))} MPa, half the hoop stress.`}},
  ()=>{const p=ri(1,5,0.5),d=ri(500,3000,100),s=ri(80,160,10);return{q:`A spherical tank of diameter ${d} mm must hold ${p} MPa with an allowable stress of ${s} MPa. What is the minimum wall thickness?`,type:'num',ans:p*d/(4*s),unit:'mm',why:`t = pd/(4σ) = ${fmt(p*d/(4*s))} mm. A cylinder would need twice that.`}},
  ()=>({q:'A load is applied suddenly to a bar rather than gradually. The peak stress is…',type:'mc',o:['twice the static value','the same as the static value','half the static value','four times the static value'],a:0,why:'Equating the work done by a suddenly applied load (P·δ) with the stored strain energy (½Pδ for the static case) gives double the stress.'})],
-fig:()=>FB.fig3('x3-thin',280)+fig('tc',260)+`<p class="cap">Cut the vessel and balance forces. Left: a lengthwise cut gives the hoop stress. Right: a cut across gives the longitudinal stress. (With 3D on, a view of the whole vessel with a stressed wall element appears above.)</p>`,
+fig:()=>fig('tc',260)+`<p class="cap">3D view: a cut-away of the shell, swollen by the pressure (exaggerated; dashed rings mark its original size). Amber arrows inside are the pressure; the small amber square on top is a wall element, with the hoop stress (blue, round the vessel) and the longitudinal stress (teal, along it). Cut the vessel and balance forces. Left: a lengthwise cut gives the hoop stress. Right: a cut across gives the longitudinal stress.</p>`,
 draw(v){
   const sph=v.shape==='sph',E=v.E*1000,sh=sph?v.p*v.d/(4*v.t):v.p*v.d/(2*v.t),sl=v.p*v.d/(4*v.t),eh=(sh-v.nu*sl)/E,el=(sl-v.nu*sh)/E,ev=sph?3*eh:2*eh+el;
   const Vin=sph?Math.PI*v.d**3/6:Math.PI*v.d*v.d/4*v.L*1000,dV=ev*Vin/1e6,dd=eh*v.d,wallV=sph?Math.PI*v.d*v.d*v.t:Math.PI*v.d*v.t*v.L*1000,U=wallV*(sh*sh+sl*sl-2*v.nu*sh*sl)/(2*E)/1000,ok=v.d/v.t>=20;
@@ -169,7 +170,7 @@ draw(v){
     for(let k=1;k<6;k++){const y=by+bh*k/6;g+=arrow(bx+bw*0.45,y,bx+6,y,'var(--amber)',1.6,7)}
     g+=arrow(bx+bw+6,by+8,bx+bw+48,by+8,'var(--blue)',3.5,11)+arrow(bx+bw+6,by+bh-8,bx+bw+48,by+bh-8,'var(--blue)',3.5,11)+`<text class="k" x="${bx+bw/2}" y="${by+bh+24}" text-anchor="middle">p·πd²/4 = σl·πd·t</text>`}
   sv.innerHTML=g;
-  const i=FB.v3('x3-thin');if(i){const T3=i.T3;i.clear();const r0=0.85,ex=1+Math.min(0.12,eh*60),r=r0*ex,len=sph?0:Math.min(3.2,0.8+v.L*0.4);
+  const i=null;if(i){const T3=i.T3;i.clear();const r0=0.85,ex=1+Math.min(0.12,eh*60),r=r0*ex,len=sph?0:Math.min(3.2,0.8+v.L*0.4);
     const geo=sph?new T3.SphereGeometry(r,48,32):new T3.CylinderGeometry(r,r,len,64,1,true);const shell=new T3.Mesh(geo,i.mat(i.col('teal'),{transparent:true,opacity:0.35,depthWrite:false}));if(!sph){shell.rotation.z=Math.PI/2}i.dyn.add(shell);
     if(!sph){[-1,1].forEach(sg=>{const cap=new T3.Mesh(new T3.SphereGeometry(r,48,24,0,Math.PI*2,0,Math.PI/2),i.mat(i.col('teal'),{transparent:true,opacity:0.35,depthWrite:false}));cap.rotation.z=-sg*Math.PI/2;cap.position.x=sg*len/2;i.dyn.add(cap)})}
     const el=new T3.Mesh(new T3.PlaneGeometry(0.34,0.34),i.mat(i.col('amber'),{transparent:true,opacity:0.85}));el.position.set(0,0,r+0.005);i.dyn.add(el);

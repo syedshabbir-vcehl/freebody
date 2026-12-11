@@ -218,7 +218,7 @@ quiz:[
  ()=>{const a=ri(40,150,10),b=ri(-80,20,10),t=ri(10,80,10);return{q:`σx = ${a}, σy = ${b} and τxy = ${t} MPa. What is the maximum in-plane shear stress?`,type:'num',ans:Math.hypot((a-b)/2,t),unit:'MPa',why:`τmax = R = √(((σx − σy)/2)² + τ²) = ${fmt(Math.hypot((a-b)/2,t))} MPa.`}},
  ()=>{const a=ri(40,150,10),b=ri(-80,20,10),t=ri(10,80,10);return{q:`σx = ${a}, σy = ${b} and τxy = ${t} MPa. What is the major principal stress σ₁?`,type:'num',ans:(a+b)/2+Math.hypot((a-b)/2,t),unit:'MPa',why:`σ₁ = C + R = ${fmt((a+b)/2)} + ${fmt(Math.hypot((a-b)/2,t))} = ${fmt((a+b)/2+Math.hypot((a-b)/2,t))} MPa.`}},
  ()=>({q:'Rotating a stress element by θ moves its point on Mohr’s circle by…',type:'mc',o:['2θ','θ','θ/2','90° − θ'],a:0,why:'The transformation equations depend on 2θ, so the point travels through twice the element’s rotation.'})],
-fig:()=>fig('mo',400)+`<p class="cap">Arrows on the element: blue tension, red compression, amber shear. On the circle, X and Y are the original faces; the amber points x′ and y′ are the rotated faces.</p>`,
+fig:()=>fig('mo',400)+`<p class="cap">3D view: the element turned by θ, with the dashed outline showing where it started. Arrows on the element: blue tension, red compression, amber shear. On the circle, X and Y are the original faces; the amber points x′ and y′ are the rotated faces.</p>`,
 draw(v){
   const sx=v.sx,sy=v.sy,t=v.tx,C=(sx+sy)/2,A=(sx-sy)/2,R=Math.hypot(A,t),q=v.th*D2R;
   const sxp=C+A*Math.cos(2*q)+t*Math.sin(2*q),syp=C-A*Math.cos(2*q)-t*Math.sin(2*q),txp=-A*Math.sin(2*q)+t*Math.cos(2*q),tp=0.5*Math.atan2(2*t,sx-sy)/D2R;

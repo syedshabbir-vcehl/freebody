@@ -100,6 +100,7 @@ ex:[
 /* ---------- Two-DOF systems & modes ---------- */
 let TD={};
 function eig2(m1,m2,k1,k2,k3){const a=m1*m2,b=-(m1*(k2+k3)+m2*(k1+k2)),c=(k1+k2)*(k2+k3)-k2*k2,dsc=Math.sqrt(Math.max(b*b-4*a*c,0)),l1=(-b-dsc)/(2*a),l2=(-b+dsc)/(2*a),r=l=>k2>1e-9?(k1+k2-l*m1)/k2:0;return{w:[Math.sqrt(Math.max(l1,0)),Math.sqrt(Math.max(l2,0))],phi:[[1,r(l1)],[1,r(l2)]]}}
+FB.EIG2=eig2;
 add({id:'twodof',s:'vib',t:'Two-DOF systems & modes',short:'Two masses, two natural frequencies, two mode shapes.',
 lede:'Two masses joined by springs. Each natural frequency comes with its own pattern of motion, and any vibration is a mix of the two.',
 c:[{id:'m1',l:'Mass m₁',min:0.5,max:10,st:0.1,v:2,u:'kg'},{id:'m2',l:'Mass m₂',min:0.5,max:10,st:0.1,v:1,u:'kg'},{id:'k1',l:'Spring k₁ (wall–m₁)',min:100,max:5000,st:50,v:1000,u:'N/m'},{id:'k2',l:'Spring k₂ (m₁–m₂)',min:50,max:5000,st:50,v:500,u:'N/m'},{id:'k3',l:'Spring k₃ (m₂–wall)',min:0,max:5000,st:50,v:0,u:'N/m'},{id:'mode',l:'Show',v:'1',opts:[['1','Mode 1'],['2','Mode 2'],['mix','Both modes together']]}],
@@ -113,7 +114,7 @@ quiz:[
  ()=>{const m=ri(1,5,1),k=ri(500,3000,500);return{q:`For the same symmetric system (m = ${m} kg, wall springs ${k} N/m), what is the lower natural frequency?`,type:'num',ans:Math.sqrt(k/m),unit:'rad/s',why:`In the in-phase mode the coupling spring doesn’t stretch, so ω₁ = √(k/m) = ${fmt(Math.sqrt(k/m))} rad/s.`}},
  ()=>({q:'In the second mode of a two-mass chain, the masses move…',type:'mc',o:['in opposite directions','in the same direction','one moves and one stays still','at different frequencies'],a:0,why:'The higher mode has one node between the masses: they move out of phase.'}),
  ()=>({q:'Why is mode orthogonality useful?',type:'mc',o:['It lets coupled equations be split into independent single-DOF equations','It makes damping zero','It doubles the frequencies','It removes the need for a mass matrix'],a:0,why:'In modal coordinates the mass and stiffness matrices become diagonal, so each mode behaves like its own mass–spring system.'})],
-fig:()=>fig('td1',180)+`<p class="ft">Displacements over time</p>`+fig('td2',220)+`<p class="cap">Blue m₁, teal m₂. Motion is slowed down but keeps the true frequency ratio.</p>`,
+fig:()=>fig('td1',180)+`<p class="ft">Displacements over time</p>`+fig('td2',220)+`<p class="cap">3D view and top: blue m₁, teal m₂. Motion is slowed down but keeps the true frequency ratio.</p>`,
 draw(v){
   const e=eig2(v.m1,v.m2,v.k1,v.k2,v.k3),ph=e.phi.map(p=>{const s=Math.max(Math.abs(p[0]),Math.abs(p[1]));return[p[0]/s,p[1]/s]});
   const C=chain($('#td1'),{n:2,right:v.k3>0});const base=1.6,T1=base,T2=base*e.w[0]/Math.max(e.w[1],1e-9);
@@ -142,6 +143,7 @@ ex:[
 let AB={};
 const cx=(a,b)=>[a[0]+b[0],a[1]+b[1]],cm=(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]],cd=(a,b)=>{const d=b[0]*b[0]+b[1]*b[1];return[(a[0]*b[0]+a[1]*b[1])/d,(a[1]*b[0]-a[0]*b[1])/d]},cabs=a=>Math.hypot(a[0],a[1]);
 function absorb(g,mu,f,za){const ka=mu*f*f,ca=2*za*mu,kc=[ka,g*ca],a11=cx([1-g*g,0],kc),a22=[ka-mu*g*g,g*ca],det=cx(cm(a11,a22),cm(kc,kc).map(q=>-q));const X1=cd(a22,det),X2=cd(kc,det);return{X1,X2}}
+FB.ABS=(g,mu,f,za)=>{const R=absorb(g,mu,f,za);return{a1:cabs(R.X1),a2:cabs(R.X2),p1:Math.atan2(R.X1[1],R.X1[0]),p2:Math.atan2(R.X2[1],R.X2[0])}};
 add({id:'absorber',s:'vib',t:'Vibration absorber',short:'Tuned mass dampers: cancel resonance with a small mass.',
 lede:'A machine shaking at resonance. Hang a small, tuned mass-spring on it and the machine goes still, as long as you mind the two new peaks this creates.',
 c:[{id:'mu',l:'Mass ratio μ = mₐ/M',min:0.01,max:0.5,st:0.01,v:0.1,u:''},{id:'f',l:'Tuning ωₐ/ωₙ',min:0.5,max:1.5,st:0.005,v:1,u:''},{id:'za',l:'Absorber damping ζₐ',min:0,max:0.3,st:0.005,v:0.02,u:''},{id:'r',l:'Forcing ratio ω/ωₙ',min:0,max:2,st:0.01,v:1,u:''}],
@@ -155,7 +157,7 @@ quiz:[
  ()=>{const F=ri(50,500,50),k=ri(50,500,50);return{q:`A tuned absorber with k = ${k} kN/m cancels a ${F} N harmonic force. What is its own amplitude, in mm?`,type:'num',ans:F/(k*1000)*1000,unit:'mm',why:`X₂ = F₀/kₐ = ${F}/${k*1000} = ${fmt(F/k)} mm.`}},
  ()=>{const mu=pick([0.05,0.1,0.2,0.25]);return{q:`What is Den Hartog’s optimum tuning ratio ωₐ/ωₙ for a mass ratio μ = ${mu}?`,type:'num',ans:1/(1+mu),unit:'',why:`f_opt = 1/(1 + μ) = ${fmt(1/(1+mu))}.`}},
  ()=>({q:'Why does an undamped absorber produce two resonance peaks?',type:'mc',o:['The combined system has two degrees of freedom, so two natural frequencies','The absorber doubles the forcing frequency','Damping splits the peak','The spring becomes nonlinear'],a:0,why:'Adding a mass–spring makes a two-DOF system, which has two natural frequencies either side of the original one.'})],
-fig:()=>fig('ab1',170)+`<p class="ft">Main mass amplitude X₁/(F₀/k)</p>`+fig('ab2',250)+`<p class="cap">Dashed: the machine without an absorber. Coral: with the absorber. The amber dot is your operating speed. In the animation the main mass is blue and the absorber teal.</p>`,
+fig:()=>fig('ab1',170)+`<p class="ft">Main mass amplitude X₁/(F₀/k)</p>`+fig('ab2',250)+`<p class="cap">3D view: the machine (blue) on its mounts, shaken by the spinning unbalance on its face, with the tuned absorber (amber) on top. At the tuned frequency the machine stops and only the absorber moves. Graph: dashed, the machine without an absorber. Coral: with the absorber. The amber dot is your operating speed. In the animation the main mass is blue and the absorber teal.</p>`,
 draw(v){
   const R=absorb(v.r,v.mu,v.f,v.za),a1=cabs(R.X1),a2=cabs(R.X2),p1=Math.atan2(R.X1[1],R.X1[0]),p2=Math.atan2(R.X2[1],R.X2[0]);
   const C=chain($('#ab1'),{n:2,right:false,labels:['M','mₐ']}),sc=C.amp/Math.max(a1,a2,1);AB={C,a1:a1*sc,a2:a2*sc,p1,p2};C.set([0,0],0);
