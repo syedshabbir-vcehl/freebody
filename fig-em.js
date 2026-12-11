@@ -26,7 +26,7 @@ M.forces=[
   const pts=[];for(let a=0;a<=180;a+=2)pts.push([a,20*Math.cos(a/2*RAD)]);
   const pl=plot(b,[0,180],[0,22],[{pts,c:AM,w:2.5}],{xt:[0,45,90,135,180],yt:[0,5,10,15,20],xl:'angle between (°)',yl:'R (N)'});
   g+=pl.s+L(pl.X(0),pl.Y(20),pl.X(180),pl.Y(20),MU,1,D)+T(pl.X(178),pl.Y(20)-6,'adding sizes as numbers: 20 N',{a:'end',s:12})+dot(pl.X(v.al),pl.Y(R),AM,6);
-  const msg=v.al===90?'<b>At 90°, R = √(10² + 10²) ≈ 14.1 N</b>, not 20 N. The two forces are partly pulling in different directions, so some of each is "spent" sideways.':v.al===0?'Pointing the same way, and only then, the sizes simply add: 20 N. Now open the angle.':v.al===180?'Equal and opposite: they cancel completely. R = 0.':'';
+  const msg=v.al===90?'<b>At 90°, R = √(10² + 10²) ≈ 14.1 N</b>, not 20 N. The two forces are partly pulling in different directions, so some of each is "spent" sideways.':v.al===0?'<b>Strongest when side by side.</b> Pointing the same way, and only then, the pulls simply add: 20 N. Open the angle and watch the total shrink.':v.al===180?'Equal and opposite: they cancel completely. R = 0.':'';
   return {svg:g,ro:[['Resultant R',f(R,1)+' N'],['Plain sum of sizes','20 N'],['R as a share of 20 N',Math.round(R/20*100)+'%']],msg}}},
 {after:1,id:'resolve',title:'From one force to two components',cap:'Click through the four steps. Then switch the angle to be measured from the y-axis: sine and cosine swap places, which is the single most common slip in exams.',h:[340,470],
  c:[{k:'st',l:'Step',opts:[[1,'1 · The force'],[2,'2 · Project'],[3,'3 · Replace'],[4,'4 · Formulas']],v:1},{k:'F',l:'F',min:10,max:100,st:5,v:60,u:'N'},{k:'th',l:'θ',min:5,max:85,st:1,v:35,u:'°'},{k:'ref',l:'θ measured from',opts:[['x','x-axis'],['y','y-axis']],v:'x'}],
@@ -162,7 +162,7 @@ M.moments=[
   b+=hang(-2,20,'20 N',RD)+hang(v.x,40,'40 N',B);
   g+=`<g transform="rotate(${-tilt} ${o.cx} ${o.cy})">${b}</g>`+C(o.cx,o.cy,4,INK,INK);
   const st=Math.abs(SM)<0.01?'Level: balanced':SM>0?'Left end drops':'Right end drops';g+=T(nar?16:40,40,st,{k:1,s:16,c:Math.abs(SM)<0.01?TL:INK});
-  return {svg:g,ro:[['Moment of 20 N','20 × 2 = 40 N·m ↺'],['Moment of 40 N','40 × '+f(v.x,2)+' = '+f(40*v.x,0)+' N·m ↻'],['Net moment',f(SM,0)+' N·m']],msg:Math.abs(SM)<0.01?'<b>Balanced at 1 m.</b> 20 × 2 = 40 × 1: twice the force needs half the distance. What balances is the product, force × distance.':''}}},
+  return {svg:g,ro:[['Moment of 20 N','20 × 2 = 40 N·m ↺'],['Moment of 40 N','40 × '+f(v.x,2)+' = '+f(40*v.x,0)+' N·m ↻'],['Net moment',f(SM,0)+' N·m']],msg:Math.abs(SM)<0.01?'<b>Balanced at 1 m, halfway out.</b> 20 × 2 = 40 × 1: twice the weight needs half the distance. What balances is the product, force × distance.':''}}},
 {after:2,id:'hyper',title:'Same moment, different mixes',cap:'Every point on the curve gives 40 N·m. The shaded rectangle has width d and height F, so its area is the moment: it changes shape but never size.',h:[330,560],
  c:[{k:'d',l:'Distance d',min:0.25,max:4,st:0.05,v:1,u:'m'}],
  draw:({v,W,nar})=>{const F=40/v.d;let g='';

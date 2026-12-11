@@ -7,7 +7,7 @@ const sub=['₀','₁','₂','₃'];
 add({id:'forces',s:'em',t:'Resultant of forces',short:'Add forces by components and by the force polygon.',
 lede:'Three forces pull on one point. Watch how they combine into a single resultant, and when they cancel out completely.',
 c:[{id:'F1',l:'F₁ magnitude',min:0,max:100,st:1,v:60,u:'N'},{id:'a1',l:'F₁ angle',min:0,max:360,st:1,v:20,u:'°'},{id:'F2',l:'F₂ magnitude',min:0,max:100,st:1,v:45,u:'N'},{id:'a2',l:'F₂ angle',min:0,max:360,st:1,v:115,u:'°'},{id:'F3',l:'F₃ magnitude',min:0,max:100,st:1,v:50,u:'N'},{id:'a3',l:'F₃ angle',min:0,max:360,st:1,v:235,u:'°'}],
-predict:{q:'Two 10 N forces pull on a point at 90° to each other. How big is their resultant?',o:['20 N','About 14.1 N','10 N','0 N'],a:1,why:'They add like the two sides of a square: √(10² + 10²) ≈ 14.1 N. Forces add as arrows (vectors), not as plain numbers.'},
+predict:{q:"Two friends drag a heavy box with ropes, each pulling equally hard. When does the box get the strongest total pull?",o:["When both ropes point the same way","When the ropes are at right angles","When the ropes spread wide apart","The angle makes no difference"],a:0,why:"Pulls add like arrows, not like plain numbers. Side by side, they add fully. As the ropes spread apart, part of each pull works against the other, so the total shrinks, and pulling in opposite directions they cancel."},
 lesson:[
  {set:{F1:60,a1:0,F2:0,a2:90,F3:0,a3:180},say:'Start with one force, <b class="cb">F₁ = 60 N</b>, pointing along +x. On its own, it already <i>is</i> the resultant.'},
  {set:{F2:45,a2:90},say:'Add <b class="cr">F₂ = 45 N</b> at 90°. On the right, place it at the tip of F₁. The <b class="ca">resultant R</b> runs from the start of the chain to its end: \\(R=\\sqrt{60^2+45^2}=75\\) N.'},
@@ -76,7 +76,7 @@ function paintMoments(){
 add({id:'moments',s:'em',t:'Moments & equilibrium',short:'Turning effect, moment arm and the two equilibrium conditions.',
 lede:'A bar on a pivot with two loads. See why distance matters as much as force, and what the moment arm really is.',
 c:[{id:'p',l:'Pivot position',min:0,max:4,st:0.05,v:2,u:'m'},{id:'F1',l:'F₁ (vertical)',min:0,max:100,st:1,v:40,u:'N'},{id:'x1',l:'F₁ position',min:0,max:4,st:0.05,v:1,u:'m'},{id:'F2',l:'F₂',min:0,max:100,st:1,v:40,u:'N'},{id:'x2',l:'F₂ position',min:0,max:4,st:0.05,v:3,u:'m'},{id:'th2',l:'F₂ angle to the bar',min:10,max:170,st:1,v:90,u:'°'}],
-predict:{q:'A 20 N weight sits 2 m to the left of a pivot. Where must a 40 N weight go on the right to balance it?',o:['0.5 m from the pivot','1 m from the pivot','2 m from the pivot','4 m from the pivot'],a:1,why:'Balance needs equal moments: 20 × 2 = 40 × d, so d = 1 m. Double the force needs only half the distance.'},
+predict:{q:"On a seesaw, a parent is twice as heavy as their child. The child sits at the very end. Where should the parent sit to balance?",o:["At the very end, just like the child","Halfway between the middle and the end","Right over the middle","They can never balance"],a:1,why:"A seesaw balances when the turning effects match: weight × distance from the middle. Twice the weight needs only half the distance."},
 lesson:[
  {set:{p:2,F1:40,x1:1,F2:0,x2:3,th2:90},say:'A bar on a pivot. A <b class="cr">40 N</b> load 1 m left of the pivot makes the bar turn anticlockwise. Its turning effect, the <b>moment</b>, is \\(M = F\\,d = 40\\times1 = 40\\) N·m.'},
  {set:{F2:40,x2:3},say:'Put <b class="cb">40 N</b> the same distance to the right. The two moments are equal and opposite, so \\(\\sum M = 0\\) and the bar balances.'},
@@ -107,7 +107,7 @@ let FR={};
 add({id:'friction',s:'em',t:'Friction on an incline',short:'Static vs kinetic friction and the angle of repose.',
 lede:'Tilt the slope and watch static friction rise to meet the pull, until it can’t. Then the block slides.',
 c:[{id:'m',l:'Mass m',min:1,max:50,st:0.5,v:10,u:'kg'},{id:'t',l:'Slope angle θ',min:0,max:60,st:0.5,v:25,u:'°'},{id:'ms',l:'Static coefficient μs',min:0,max:1,st:0.01,v:0.5,u:''},{id:'mk',l:'Kinetic coefficient μk',min:0,max:1,st:0.01,v:0.4,u:''},{id:'P',l:'Push up the slope P',min:-200,max:200,st:1,v:0,u:'N'}],
-predict:{q:'A box on a ramp is just about to slip. If you double the box’s mass, what happens?',o:['It still slips at the same angle','It needs a steeper ramp to slip','It slips at a gentler angle','It never slips'],a:0,why:'Weight increases the pull down the slope and the normal force by the same factor, so the slip angle depends only on μs: tan θ = μs.'},
+predict:{q:"A suitcase on a ramp is just about to slide. You repack it so it is twice as heavy. What happens?",o:["It is still just about to slide","It now needs a steeper ramp to slide","It slides down straight away","Heavy things never slide"],a:0,why:"The extra weight pulls it down the slope harder, but it also presses it onto the ramp harder, which increases the grip by exactly the same amount. The two cancel, so the slipping angle depends only on the two surfaces."},
 lesson:[
  {set:{m:10,t:10,ms:0.5,mk:0.4,P:0},say:'On a gentle slope, gravity’s pull along the slope, \\(W\\sin\\theta\\), is small. <b class="ca">Static friction</b> matches it exactly, no more.'},
  {set:{t:22},say:'Steeper: the pull grows, and friction grows with it. Static friction is a <i>reaction</i>: it supplies only what is needed. Follow the yellow line in the lower graph.'},
@@ -155,7 +155,7 @@ tick(ts){if(!FR.el||!FR.el.isConnected)return;if(!FR.dir||FR.a<=0){FR.el.removeA
 add({id:'truss',s:'em',t:'Trusses: method of joints',short:'Member forces in a Warren truss, solved joint by joint.',
 lede:'A Warren truss with a pin at A and a roller at D. Change its shape and load, or click a joint to move the load. Every member force is solved instantly.',
 c:[{id:'L',l:'Span L',min:3,max:15,st:0.5,v:9,u:'m'},{id:'h',l:'Height h',min:0.5,max:5,st:0.1,v:2,u:'m'},{id:'P',l:'Load P',min:0,max:100,st:1,v:40,u:'kN'},{id:'nd',l:'Load at',v:'5',opts:[['4','Joint E (top)'],['5','Joint F (top)'],['6','Joint G (top)'],['1','Joint B (bottom)'],['2','Joint C (bottom)'],['top','All top joints E, F, G']]}],
-predict:{q:'A simply supported truss carries loads on its top joints. Which chord is in tension?',o:['The bottom chord','The top chord','Both chords','Neither chord'],a:0,why:'A truss acts like a deep beam. Sagging squeezes the top and stretches the bottom, so the bottom chord is in tension.'},
+predict:{q:"A heavy train crosses a steel truss bridge. The long bottom edge of the truss is being…",o:["stretched","squashed","twisted","left with no force at all"],a:0,why:"A truss works like a very deep beam. Under load it sags slightly, which squashes the top edge and stretches the bottom edge."},
 lesson:[
  {set:{L:9,h:2,P:40,nd:'5'},say:'Load the top middle joint F with 40 kN. By symmetry the supports share it: <b class="ca">20 kN</b> each.'},
  {set:{},say:'Look at joint A. Only two members meet there, AB and AE, plus the 20 kN reaction. Vertical balance gives \\(F_{AE}\\sin 53.1^\\circ = 20\\), so AE = 25 kN (<b class="cr">compression</b>). Horizontal balance then gives AB = 25 cos 53.1° = 15 kN (<b class="cb">tension</b>).'},
@@ -202,7 +202,7 @@ draw(v){
 add({id:'section',s:'em',t:'Centroid & moment of inertia',short:'Composite sections, the parallel-axis theorem and section modulus.',
 lede:'Build an I, T, channel or angle section. The centroid, neutral axis and second moment of area update as you go, with the parallel-axis working shown in the table.',
 c:[{id:'sh',l:'Section shape',v:'I',opts:[['I','I-section'],['T','T-section'],['C','Channel (C)'],['L','Angle (L)']]},{id:'B',l:'Flange width B',min:40,max:300,st:1,v:150,u:'mm'},{id:'H',l:'Total depth H',min:40,max:400,st:1,v:250,u:'mm'},{id:'tf',l:'Flange thickness tf',min:5,max:60,st:1,v:18,u:'mm'},{id:'tw',l:'Web thickness tw',min:4,max:60,st:1,v:10,u:'mm'}],
-predict:{q:'Two beams use the same amount of steel: a solid square bar and a deep I-section. Which is stiffer in bending?',o:['The I-section','The square bar','They are the same','It depends on the length'],a:0,why:'Bending stiffness depends on I, and every bit of area counts with its distance squared. The I-section puts its steel far from the axis.'},
+predict:{q:"You have a fixed amount of steel to make a beam. Which shape bends the least under the same load?",o:["A tall I-shape","A solid square bar","A flat plate lying down","All the same: same steel, same stiffness"],a:0,why:"Steel far from the middle of a beam does most of the work of resisting bending. An I-shape puts its steel at the top and bottom, which is why the steel beams in buildings are I-shaped."},
 lesson:[
  {set:{sh:'I',B:150,H:250,tf:18,tw:10},say:'An I-section is just three rectangles. Its <b class="ca">centroid G</b> sits at mid-depth because the shape is symmetric.'},
  {set:{sh:'T'},say:'Remove the bottom flange to get a T. The balance point moves up toward the flange: \\(\\bar y = \\sum A_i\\bar y_i/\\sum A_i\\).'},

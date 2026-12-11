@@ -7,7 +7,7 @@ function sdofX(wn,z,x0,v0){if(z<0.999){const wd=wn*Math.sqrt(1-z*z),B=(v0+z*wn*x
 add({id:'sdof',s:'vib',t:'Free vibration & damping',short:'Mass-spring-damper: natural frequency, damping ratio, decay.',
 lede:'Pull the mass aside and let go. Change the mass, stiffness and damping, and watch the motion and its time history together.',
 c:[{id:'m',l:'Mass m',min:0.5,max:20,st:0.5,v:2,u:'kg'},{id:'k',l:'Stiffness k',min:100,max:5000,st:50,v:800,u:'N/m'},{id:'z',l:'Damping ratio ζ',min:0,max:2,st:0.01,v:0.08,u:''},{id:'x0',l:'Initial displacement x₀',min:-50,max:50,st:1,v:30,u:'mm'},{id:'v0',l:'Initial velocity v₀',min:-1000,max:1000,st:10,v:0,u:'mm/s'}],
-predict:{q:'You add extra mass to a spring–mass system. Its natural frequency…',o:['decreases','increases','stays the same','depends only on the damping'],a:0,why:'ωn = √(k/m). More mass means more inertia for the same spring, so it oscillates more slowly.'},
+predict:{q:"You load a car’s boot with heavy luggage and push down on it. Compared with the empty car, it bounces…",o:["more slowly","faster","at the same rate","not at all"],a:0,why:"Same springs, more mass to move: the extra mass makes each bounce take longer, so the natural frequency drops."},
 lesson:[
  {set:{m:2,k:800,z:0,x0:30,v0:0},say:'A 2 kg mass on an 800 N/m spring, pulled 30 mm and released. With no damping it oscillates forever at \\(\\omega_n = \\sqrt{k/m} = 20\\) rad/s.'},
  {set:{k:3200},say:'Make the spring four times stiffer and it oscillates twice as fast: \\(\\omega_n\\) goes with \\(\\sqrt{k}\\).'},
@@ -47,7 +47,7 @@ let FD={};
 add({id:'forced',s:'vib',t:'Forced vibration & resonance',short:'Frequency response, phase and vibration isolation.',
 lede:'Shake the system at different frequencies. Find resonance, watch the phase lag change, then shake the base instead to see how isolation works.',
 c:[{id:'md',l:'Excitation',v:'f',opts:[['f','Harmonic force on the mass'],['b','Moving base (isolation)']]},{id:'z',l:'Damping ratio ζ',min:0.01,max:1,st:0.01,v:0.1,u:''},{id:'r',l:'Frequency ratio r = ω/ωₙ',min:0,max:3,st:0.01,v:0.85,u:''},{id:'X',l:'Input amplitude (F₀/k or Y)',min:1,max:20,st:0.5,v:5,u:'mm'}],
-predict:{q:'You shake a lightly damped system exactly at its natural frequency. What mainly limits how large the response gets?',o:['Damping','Mass','Stiffness','Nothing: it grows forever'],a:0,why:'At resonance the spring and inertia forces cancel, so only damping is left to resist. That is why the peak is about 1/(2ζ) times the static deflection.'},
+predict:{q:"You push a child on a swing exactly in time with its natural rhythm, every single time. What stops the swing going higher and higher forever?",o:["Air resistance and friction (damping)","The child’s weight","The stiffness of the chains","Nothing: it keeps growing forever"],a:0,why:"Pushing in rhythm adds a little energy every swing. Damping removes more energy as the swings get bigger, and the swing levels off where the two balance. Without damping it really would keep growing."},
 lesson:[
  {set:{md:'f',z:0.1,r:0.2,X:5},say:'Drive the mass slowly (r = 0.2). The spring dominates: the mass follows the force, and the amplitude is about the static deflection.'},
  {set:{r:0.9},say:'Approach the natural frequency. The response grows quickly.'},
