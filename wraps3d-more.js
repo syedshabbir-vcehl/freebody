@@ -130,4 +130,22 @@ wrap('deflection',240,v=>{const i=FB.v3('x3-deflection');if(!i)return;const T3=i
   let id=0;D.y.forEach((q,k)=>{if(Math.abs(q)>Math.abs(D.y[id]))id=k});const xm=-Lu/2+Lu*id/n;
   const dot=new T3.Mesh(new T3.SphereGeometry(0.07,16,12),i.mat(i.col('amber')));dot.position.set(xm,yv(xm)-0.16,0.27);i.dyn.add(dot);
   i.fit(5.8)});
+
+/* ---------- Rigid-body kinetics: four shapes racing down the same slope ---------- */
+let K3={};
+wrap('kinetics',280,v=>{const i=FB.v3('x3-kinetics');if(!i)return;const T3=i.T3;i.clear();
+  const th=v.t*D2R,Lv=4.2,rv=0.22,ord=['sph','disc','shell','hoop'],lanes=[0.9,0.3,-0.3,-0.9],ramp=new T3.Group();ramp.rotation.z=-th;i.dyn.add(ramp);
+  const deck=box(i,Lv+0.6,0.08,2.3,i.col('mut'),{transparent:true,opacity:0.55});deck.position.y=-0.04;ramp.add(deck);
+  const fin=box(i,0.04,0.012,2.2,i.col('ink'));fin.position.set(Lv/2,0.006,0);ramp.add(fin);
+  const objs=ord.map((id,j)=>{const c=i.col(FB.SHP[id].c),g=new T3.Group();let body;
+   if(id==='disc'){body=new T3.Mesh(new T3.CylinderGeometry(rv,rv,0.16,32),i.mat(c));body.rotation.x=PI/2}
+   else if(id==='hoop'){body=new T3.Mesh(new T3.TorusGeometry(rv-0.03,0.03,10,40),i.mat(c))}
+   else body=new T3.Mesh(new T3.SphereGeometry(rv,28,20),i.mat(c,id==='shell'?{transparent:true,opacity:0.75}:{}));
+   g.add(body);const sp=new T3.Group();g.add(sp);
+   if(id==='disc'||id==='hoop'){const b=box(i,rv*1.9,0.03,0.03,i.col('ink'));b.position.z=id==='disc'?0.09:0;sp.add(b)}
+   else{const d=new T3.Mesh(new T3.SphereGeometry(0.045,12,8),i.mat(i.col('ink')));d.position.set(rv*0.72,0,rv*0.72);sp.add(d)}
+   g.position.set(-Lv/2,rv,lanes[j]);ramp.add(g);const r=FB.ROLL(FB.SHP[id].k,th,v.mu);return {g,sp,a:r.a,ratio:r.a>1e-9?r.ar/r.a:1,t:r.a>1e-9?Math.sqrt(6/r.a):Infinity}});
+  const fin_t=Math.max(...objs.map(o=>isFinite(o.t)?o.t:0));K3={objs,Lv,rv,cyc:fin_t>0?fin_t+0.9:3};
+  if(!i.user){i.yaw=-1.0;i.pitch=0.5}i.root.position.set(-0.2,0.45,0);i.fit(7.2)},
+ t=>{const S=K3;if(!S.objs)return;const tt=(t/1.6)%S.cyc;S.objs.forEach(o=>{const s=Math.min(3,0.5*o.a*tt*tt)/3*S.Lv;o.g.position.x=-S.Lv/2+s;o.sp.rotation.z=-s/S.rv*o.ratio;o.g.children[0].rotation.y=0})});
 }

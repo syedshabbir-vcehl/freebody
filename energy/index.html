@@ -305,7 +305,7 @@ footer.site p{margin:2px 0}footer.site a{color:var(--teal)}
 </style>
 <div class="shell">
 <main id="view"><article class="pre"><h1>Work, energy & impulse</h1><p class="lede">A spring launches a block up a rough ramp. Follow every joule from the spring into motion, height and heat. Then see how a short, sharp force changes momentum.</p>
-<p class="meta">Engineering Mechanics · Builds on: <a href="kinematics/">Kinematics of particles</a></p>
+<p class="meta">Engineering Mechanics · Builds on: <a href="kinematics/">Kinematics of particles</a>, <a href="kinetics/">Rigid-body kinetics</a></p>
 <h2>Why it matters</h2><p>Some problems are a slog with F = ma and almost trivial another way. How fast is a roller coaster at the bottom of the drop? How far does a car skid after the brakes lock? How far up a ramp does a spring launch a toy? Energy answers all of these from just the start and the finish, without tracking every moment in between. And for impacts, kicks and crashes, where huge forces act for a split second, there is a second shortcut: impulse and momentum.</p>
 <section><h2>Predict first</h2><p>A spring flicks a toy car up a rough ramp, and the car stops partway up. Where did the spring’s energy go?</p><ul><li>Some into height, some into heat</li><li>All of it into height</li><li>All of it into heat</li><li>It simply disappeared</li></ul><details><summary>Answer</summary><p>Some into height, some into heat. Energy is never lost, only changed from one form to another. Some of it lifted the car, and friction turned the rest into heat. Only a perfectly smooth ramp would turn all of it into height.</p></details><figure><figcaption><b>Interactive figure: Test your guess.</b> A spring gives a 1 kg block 20 J and it slides up a 30° ramp. Change the friction. Where it stops, the 20 J has split between height and heat; only a frictionless ramp turns all of it into height.</figcaption></figure></section>
 <section><h2>1. Work</h2><div><p>A force does <b>work</b> when the point it acts on moves along it: the force times the distance moved in the force’s direction. Only the component along the motion counts. Push a box across the floor and your push does positive work; the floor’s upward push does none, because the box doesn’t move up or down.</p><p>Friction is special: it always acts against the sliding, so it always does <b>negative</b> work, taking energy out of the motion and turning it into heat. Rub your hands together and you feel exactly that. For a varying force, like a spring that pushes harder the more it is compressed, the work is the area under the force–distance graph.</p></div><div class="eq">\[W=\int\mathbf F\cdot d\mathbf r=F\,s\cos\alpha\ \ (\text{constant }F)\]</div><figure><figcaption><b>Interactive figure: Work is the area under force against distance.</b> Push a block 0.3 m with a steady 60 N, or compress a spring (k = 1000 N/m) the same distance. Work is the shaded area: a rectangle for the steady force, a triangle (½kx²) for the spring.</figcaption></figure></section>
@@ -322,7 +322,7 @@ footer.site p{margin:2px 0}footer.site a{color:var(--teal)}
 <h2>Summary</h2><ul><li>Work–energy: \(\sum W = \Delta KE\).</li><li>Spring: \(\tfrac12kx^2\); gravity: \(mgh\).</li><li>Friction work: \(-\mu N d\), always lost.</li><li>Power: \(P = Fv = dW/dt\).</li><li>Impulse: \(\int F\,dt = m\Delta v\); \(\bar F = m\Delta v/\Delta t\).</li></ul><div class="eq">\[\textstyle\sum W=\Delta T,\qquad T=\tfrac12mv^2\]\[V_g=mgh,\qquad V_e=\tfrac12kx^2\]\[\int F\,dt=m\,\Delta v\]</div>
 <h2>Explain it in your own words</h2><ul><li>Why can energy methods ignore the details of the path, while F = ma cannot?</li><li>Explain how an airbag reduces injury, using impulse.</li></ul>
 <h2>Where this leads</h2><p><a href="sdof/">Free vibration & damping</a> · <a href="rayleigh/">Energy (Rayleigh) method</a></p><h2>Further reading</h2><ul><li>R. C. Hibbeler, <i>Engineering Mechanics: Dynamics</i>: work and energy; impulse and momentum.</li><li>F. P. Beer & E. R. Johnston, <i>Vector Mechanics for Engineers</i>: kinetics of particles: energy and momentum methods.</li></ul>
-<nav class="next"><a class="btn" href="kinematics/">← Kinematics of particles</a><a class="btn" href="tensile/">Stress–strain & Hooke’s law →</a></nav></article><noscript><p>FreeBody’s figures and practice need JavaScript turned on.</p></noscript></main>
+<nav class="next"><a class="btn" href="kinetics/">← Rigid-body kinetics</a><a class="btn" href="tensile/">Stress–strain & Hooke’s law →</a></nav></article><noscript><p>FreeBody’s figures and practice need JavaScript turned on.</p></noscript></main>
 <footer class="site" id="foot"></footer>
 </div>
 
@@ -492,7 +492,7 @@ textarea{width:100%;font:16px/1.5 var(--f);padding:10px 12px;border:1px solid va
 <script src="topics2-em.js"></script>
 <script src="topics2-som.js"></script>
 <script src="topics2-vib.js"></script>
-<script src="topics3.js"></script>
+<script src="topics3.js"></script><script src="topics4.js"></script>
 <script src="wraps3d.js"></script>
 <script src="wraps3d-new.js"></script><script src="wraps3d-more.js"></script>
 <script src="chapters-a.js"></script>
@@ -502,7 +502,7 @@ textarea{width:100%;font:16px/1.5 var(--f);padding:10px 12px;border:1px solid va
 <script src="fig-som.js"></script>
 <script src="fig-vib.js"></script>
 <script src="fig-sketch.js"></script>
-<script src="fig-new.js"></script>
+<script src="fig-new.js"></script><script src="fig-new2.js"></script>
 <script src="deep-em.js"></script>
 <script src="deep-som.js"></script>
 <script src="deep-vib.js"></script>
