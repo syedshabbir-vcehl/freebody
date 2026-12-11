@@ -31,4 +31,27 @@ push('kinetics',FB.SKETCH({after:4,id:'skRoll',title:'Your turn: sketch the acce
  xs:[10,20,30,40,50],xr:[0,55],yr:[0,7],st:0.05,unit:'m/s²',xt:[0,10,20,30,40,50],yt:[0,2,4,6],xl:'slope angle θ (°)',yl:'acceleration (m/s²)',lab:x=>x+'°',fmt:x=>(+x).toFixed(2),
  cases:[{n:'Solid disc',f:th=>accR(0.5,0.2,th),ok:'⅔ g sin θ while it rolls, up to tan θ = 3μ = 0.6 (31°); after that it slips and a = g(sin θ − 0.2 cos θ), which rises faster.',hint:'Rolling: a = g sin θ/(1 + ½). It slips once tan θ exceeds μ(1 + r²/k²) = 0.6.'},
   {n:'Hoop',f:th=>accR(1,0.2,th),ok:'½ g sin θ while it rolls, up to tan θ = 2μ = 0.4 (21.8°); then it slips and catches up with the disc’s slipping curve.',hint:'Rolling: a = g sin θ/2. The hoop needs more friction, so it starts slipping at a gentler slope than the disc: tan θ = 2μ.'}]}));
+
+/* ---------- Impulse, momentum & impact ---------- */
+push('impact',{after:-1,id:'swap',gate:true,title:'Test your guess',cap:'A 1 kg ball at 4 m/s hits an identical ball at rest, head-on. Slide the coefficient of restitution from perfectly plastic (0, they stick) to perfectly elastic (1).',h:[290,400],
+ c:[{k:'e',l:'Coefficient of restitution e',min:0,max:1,st:0.01,v:1}],
+ draw:({v,W,H,nar})=>{const a=2*(1-v.e),b=2*(1+v.e),b0={x:nar?50:80,y:24,w:W-(nar?70:130),h:H-80};
+  const pl=plot(b0,[0,1],[0,4.4],[{pts:[[0,2],[1,0]],c:B,w:2.6},{pts:[[0,2],[1,4]],c:TL,w:2.6}],{xt:[0,0.25,0.5,0.75,1],yt:[0,2,4],xl:'e',yl:'speed after (m/s)'});
+  let g=pl.s+dot(pl.X(v.e),pl.Y(a),B,7)+dot(pl.X(v.e),pl.Y(b),TL,7)+T(pl.X(0.62),pl.Y(0.25),'ball A',{s:12,c:B})+T(pl.X(0.55),pl.Y(3.55),'ball B',{s:12,c:TL});
+  return {svg:g,ro:[['Ball A after',f(a,2)+' m/s'],['Ball B after',f(b,2)+' m/s'],['Kinetic energy kept',f(100*(1+v.e*v.e)/2,0)+'%']],msg:v.e>=0.99?'<b>A stops dead; B leaves at 4 m/s.</b> Equal masses in an elastic collision swap velocities, as in Newton’s cradle.':v.e<=0.01?'Perfectly plastic: they move off together at 2 m/s and half the kinetic energy is gone.':''}}});
+
+push('impact',{after:0,id:'airbag',title:'Stretch the stop',cap:'A 70 kg person moving at 15 m/s is brought to rest. The impulse is fixed at 1050 N·s; the shaded areas are equal. Make the stop take longer and see what happens to the peak force (a smooth, half-sine pulse is assumed).',h:[300,420],
+ c:[{k:'t',l:'Stopping time',min:0.005,max:0.3,st:0.005,v:0.01,u:'s'}],
+ draw:({v,W,H,nar})=>{const J=70*15,pk=t=>PI*J/(2*t),b0={x:nar?60:90,y:24,w:W-(nar?80:140),h:H-80},tm=0.32,ym=36000,pts=[];for(let q=0;q<=1.0001;q+=0.01)pts.push([q*v.t,pk(v.t)*Math.sin(PI*q)]);pts.push([tm,0]);
+  const ref=[];for(let q=0;q<=1.0001;q+=0.02)ref.push([q*0.15,pk(0.15)*Math.sin(PI*q)]);
+  const pl=plot(b0,[0,tm],[0,ym],[{pts:ref,c:MU,w:1.4,dash:1},{pts,c:RD,w:2.4,fill:1,op:0.2}],{xt:[0,0.1,0.2,0.3],yt:[0,10000,20000,30000],yf:t=>f(t/1000,0)+'k',xl:'time (s)',yl:'force (N)'});
+  const g=pl.s+(pk(v.t)>ym?T(pl.X(v.t)+8,b0.y+12,'peak '+f(pk(v.t)/1000,0)+' kN, off the chart',{s:12,c:RD}):'')+T(pl.X(0.15)+6,pl.Y(pk(0.15))-6,'airbag, 0.15 s',{s:12,c:MU});
+  const gs=pk(v.t)/(70*G);
+  return {svg:g,ro:[['Peak force',f(pk(v.t)/1000,1)+' kN'],['Peak deceleration',f(gs,0)+' g'],['Average force',f(J/v.t/1000,1)+' kN']],msg:v.t<=0.015?'<b>Hitting something hard:</b> the stop takes about a hundredth of a second and the peak deceleration is well over 100 g.':v.t>=0.12?'With the stop stretched to around a tenth of a second or more, the peak stays near 15 g or below: survivable. Same impulse, a fraction of the force.':''}}});
+
+push('impact',FB.SKETCH({after:3,id:'skCol',title:'Your turn: sketch the speeds after an elastic collision',cap:'Ball A at 1 m/s hits ball B at rest; e = 1. Drag the handles to the velocity you expect afterwards, for mass ratios mA/mB of 0.25, 0.5, 1, 2 and 4.',
+ xs:[0.25,0.5,1,2,4],xr:[0,4.3],yr:[-1,2],st:0.01,unit:'m/s',xt:[0,1,2,3,4],yt:[-1,0,1,2],xl:'mass ratio mA/mB',yl:'velocity after (m/s)',lab:x=>'mA/mB = '+x,fmt:x=>(+x).toFixed(2),
+ cases:[{n:'Ball B, the one that was hit',f:q=>2*q/(1+q),ok:'2q/(1+q): 0.4, 0.67, 1, 1.33, 1.6. A heavy ball can send a light one off at up to twice its own speed.',hint:'From momentum and e = 1: vB′ = 2mA/(mA + mB) × vA.'},
+  {n:'Ball A, the one that hit',f:q=>(q-1)/(q+1),ok:'(q − 1)/(q + 1): a light ball bounces back (negative), equal masses stop dead, a heavy ball carries on more slowly.',hint:'vA′ = (mA − mB)/(mA + mB) × vA. It changes sign at equal masses.'}]}));
+
 }

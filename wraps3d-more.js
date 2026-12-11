@@ -148,4 +148,19 @@ wrap('kinetics',280,v=>{const i=FB.v3('x3-kinetics');if(!i)return;const T3=i.T3;
   const fin_t=Math.max(...objs.map(o=>isFinite(o.t)?o.t:0));K3={objs,Lv,rv,cyc:fin_t>0?fin_t+0.9:3};
   if(!i.user){i.yaw=-1.0;i.pitch=0.5}i.root.position.set(-0.2,0.45,0);i.fit(7.2)},
  t=>{const S=K3;if(!S.objs)return;const tt=(t/1.6)%S.cyc;S.objs.forEach(o=>{const s=Math.min(3,0.5*o.a*tt*tt)/3*S.Lv;o.g.position.x=-S.Lv/2+s;o.sp.rotation.z=-s/S.rv*o.ratio;o.g.children[0].rotation.y=0})});
+
+/* ---------- Impact: two trolleys approach, collide and separate ---------- */
+let I3={};
+wrap('impact',230,v=>{const i=FB.v3('x3-impact');if(!i)return;const T3=i.T3;i.clear();
+  const r=FB.IMP(v),wa=0.35+0.25*Math.cbrt(v.mA),wb=0.35+0.25*Math.cbrt(v.mB),vm=Math.max(0.5,...[v.vA,v.vB,r.a,r.b].map(Math.abs)),sc=1.7/(1.4*vm);
+  const track=box(i,6.4,0.05,0.9,i.col('mut'),{transparent:true,opacity:0.5});track.position.y=-0.03;i.dyn.add(track);
+  const cart=(w,c)=>{const g=new T3.Group(),b=box(i,w,w*0.6,0.6,c);b.position.y=w*0.3+0.1;g.add(b);[-1,1].forEach(sx=>[-1,1].forEach(sz=>{const wh=new T3.Mesh(new T3.CylinderGeometry(0.07,0.07,0.05,16),i.mat(i.col('ink')));wh.rotation.x=PI/2;wh.position.set(sx*w*0.32,0.07,sz*0.32);g.add(wh)}));i.dyn.add(g);return g};
+  const A=cart(wa,i.col('blue')),B=cart(wb,i.col('teal'));
+  const mk=c=>{const a=new T3.ArrowHelper(new T3.Vector3(1,0,0),new T3.Vector3(),1,c,0.18,0.12);i.dyn.add(a);return a};
+  const flash=new T3.Mesh(new T3.SphereGeometry(0.16,16,12),i.mat(i.col('amber'),{transparent:true,opacity:0.8}));i.dyn.add(flash);
+  I3={A,B,aA:mk(i.col('blue')),aB:mk(i.col('teal')),flash,wa,wb,sc,v,r};i.root.position.y=-0.3;i.fit(6.8)},
+ t=>{const S=I3;if(!S.A)return;const cyc=3.2,tc=1.5,tt=(t/1.1)%cyc,d=tt-tc,hit=S.r.hit,va=d<0||!hit?S.v.vA:S.r.a,vb=d<0||!hit?S.v.vB:S.r.b;
+  const xa=-S.wa/2-0.02+va*d*S.sc,xb=S.wb/2+0.02+vb*d*S.sc,cl=x=>Math.max(-3.2,Math.min(3.2,x));S.A.position.x=cl(xa);S.B.position.x=cl(xb);
+  [[S.aA,S.A,va,S.wa],[S.aB,S.B,vb,S.wb]].forEach(([ar,c,vv,w])=>{ar.visible=Math.abs(vv)>0.05;ar.setDirection(new THREE.Vector3(Math.sign(vv)||1,0,0));const l=0.12+0.9*Math.abs(vv)/Math.max(0.5,Math.abs(S.v.vA),Math.abs(S.v.vB),Math.abs(S.r.a),Math.abs(S.r.b));ar.setLength(l,Math.min(0.18,l*0.4),0.12);ar.position.set(c.position.x-(Math.sign(vv)||1)*l/2,w*0.6+0.35,0)});
+  S.flash.visible=hit&&Math.abs(d)<0.12;S.flash.position.set(0,0.35,0)});
 }
