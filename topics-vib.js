@@ -16,7 +16,7 @@ lesson:[
  {set:{z:2},say:'<b>Over-damped</b>: with too much damping, the mass creeps back slowly.'},
  {set:{z:0.05},say:'Real structures have \\(\\zeta \\approx 0.01\\)–0.05. Take two successive peaks: \\(\\delta = \\ln(x_n/x_{n+1})\\) and \\(\\zeta \\approx \\delta/2\\pi\\). That is how engineers measure the damping of real bridges.'}],
 eq:'\\[m\\ddot x+c\\dot x+kx=0\\]\\[\\omega_n=\\sqrt{k/m},\\quad \\zeta=\\frac{c}{2\\sqrt{km}},\\quad \\omega_d=\\omega_n\\sqrt{1-\\zeta^2}\\]\\[\\delta=\\ln\\frac{x_n}{x_{n+1}}=\\frac{2\\pi\\zeta}{\\sqrt{1-\\zeta^2}}\\]',
-mis:['Mixing up ω (rad/s) and f (Hz): f = ω/2π.','Expecting damping to change the frequency much. At ζ = 0.1, ωd is still 99.5% of ωn.'],
+mis:['Mixing up ω (rad/s) and f (Hz): f = ω/2π.','Expecting damping to change the frequency much. At ζ = 0.1, ωd is still 99.5% of ωn.','Thinking the peaks shrink by the same amount each cycle. They shrink by the same ratio: the decay is exponential.','Adding gravity to the equation of motion. Measured from the static equilibrium position, gravity and the spring’s initial stretch cancel.','Combining springs the wrong way round: parallel springs add, series springs combine like resistors in parallel.','Assuming more damping always settles faster. Beyond critical (ζ > 1) the return gets slower again.'],
 try:['Set ζ = 0: no energy loss.','Compare ζ = 1 with ζ = 1.5.','Quadruple k and check that the period halves.'],
 reflect:['Why does a stiffer, lighter structure vibrate at a higher pitch?','Where would you want high damping, and where low?'],
 quiz:[

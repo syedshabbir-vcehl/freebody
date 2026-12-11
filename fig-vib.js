@@ -14,6 +14,10 @@ const ceil=(x1,x2,y)=>{let g=L(x1,y,x2,y,INK,3);for(let x=x1;x<x2;x+=9)g+=L(x,y,
 const dfree=(z,t)=>(free(z,t+1e-5)-free(z,t-1e-5))/2e-5;
 const SAG=[[400,4],[1200,1],[80,10],[2500,2.5],[30,0.5]],MEAS=[[25,12,4],[40,10,6],[18,15,2],[30,6,8]];
 let TS=null;const tsOf=(z,band)=>{let last=0;for(let t=0;t<=60;t+=0.01)if(Math.abs(free(z,t))>band)last=t;return last};
+const DKC=[{z:0.05,n:'ζ = 0.05, a lightly damped steel frame'},{z:0,n:'ζ = 0, no damping at all'},{z:0.15,n:'ζ = 0.15, a car seat on its foam'},{z:1,n:'ζ = 1, a door closer (critical)'}];
+const dkX=(z,t)=>{const w=TAU;if(z<1){const s=Math.sqrt(1-z*z);return 30*Math.exp(-z*w*t)*(Math.cos(w*s*t)+z/s*Math.sin(w*s*t))}return 30*(1+w*t)*Math.exp(-w*t)};
+const dkT=(z,n)=>z<1?n/Math.sqrt(1-z*z):n,dkK=['p1','p2','p3','p4'];
+const dkLay=(nar,W)=>({b:{x:nar?60:110,y:nar?70:60,w:W-(nar?80:160),h:nar?300:250}});
 M.sdof=[
 {after:-1,id:'pitch',gate:true,title:'Test your guess',cap:'Two identical 800 N/m springs. The left one carries 2 kg; add mass to the right one and compare how fast each bounces.',h:[330,560],
  c:[{k:'dm',l:'Extra mass on the right',min:0,max:14,st:0.5,v:6,u:'kg'}],
@@ -74,6 +78,21 @@ M.sdof=[
   const yb=b.y+b.h-8;g+=A(pl.X(n*Td/2),yb,pl.X(0),yb,MU,1.4,7)+A(pl.X(n*Td/2),yb,pl.X(n*Td),yb,MU,1.4,7)+T(pl.X(n*Td/2),yb-6,'n = '+n+' cycles',{a:'middle',s:12,c:MU,k:1});
   let msg='';if(v.chk){const ok=Math.abs(v.ans-z)<=Math.max(0.002,0.05*z);msg=(ok?'<b>Right.</b> ':'<b>Not quite.</b> ')+`δ = (1/${n}) ln(${a0}/${an}) = ${f(dl,4)}, so ζ = ${f(dl,4)}/√(4π² + δ²) = ${f(z,4)}.`+(!ok&&Math.abs(v.ans-dl)<0.1*dl?' You gave δ itself; divide by 2π.':'')+(!ok&&Math.abs(v.ans-Math.log(a0/an)/TAU)<0.1*Math.log(a0/an)/TAU&&n>1?' Divide the log by the number of cycles, n.':'')}
   return {svg:g,ro:[['Your ζ',f(v.ans,3)]],msg}}},
+{after:4,id:'decay',drag:true,title:'Your turn: sketch the decay first',cap:'A mass is pulled 30 mm and released. Before the real motion appears, drag the four handles to how high you think the peak is after 1, 2, 3 and 4 cycles (or use the sliders). The rule to use: each cycle multiplies the amplitude by the same factor, e^(−2πζ), which is roughly 1 − 2πζ when ζ is small.',h:[380,460],
+ c:dkK.map((k,i)=>({k,l:'After '+(i+1)+(i?' cycles':' cycle'),min:0,max:35,st:0.5,v:30,u:'mm'})),
+ act:{chk:{l:'Check my sketch',pri:1,f:v=>{v.chk=1}},nx:{l:'Next system',br:1,f:v=>{v.k=(v.k||0)+1;v.chk=0;dkK.forEach(k=>v[k]=30)}}},
+ drag:(v,p,ph)=>{if(ph==='end')return true;const cs=DKC[(v.k||0)%DKC.length],o=dkLay(p.nar,p.nar?460:900),b=o.b,X=t=>b.x+t/4.6*b.w,Y=x=>b.y+b.h-(x+35)/70*b.h;
+  if(ph==='start'){let best=-1,bd=40;dkK.forEach((k,i)=>{const d=Math.hypot(p.x-X(dkT(cs.z,i+1)),p.y-Y(v[k]));if(d<bd){bd=d;best=i}});if(best<0)return false;v._h=best}
+  if(v._h==null)return false;v[dkK[v._h]]=Math.max(0,Math.min(35,Math.round(((b.y+b.h-p.y)/b.h*70-35)*2)/2));v.chk=0;return true},
+ draw:({v,W,nar})=>{const cs=DKC[(v.k||0)%DKC.length],o=dkLay(nar,W);let g=T(W/2,nar?30:32,cs.n,{a:'middle',k:1,s:14})+T(W/2,nar?50:50,'pulled to 30 mm and let go; time in natural periods',{a:'middle',s:12,c:MU});
+  const tr=[];for(let i=0;i<=460;i++){const t=i/100;tr.push([t,dkX(cs.z,t)])}
+  const pts=[[0,30],...dkK.map((k,i)=>[dkT(cs.z,i+1),v[k]])],ser=[{pts,c:AM,w:2.4,dash:1}];if(v.chk)ser.unshift({pts:tr,c:B,w:2.2});
+  const pl=plot(o.b,[0,4.6],[-35,35],ser,{xt:[0,1,2,3,4],yt:[-30,0,30],xl:'t / Tₙ',yl:'x (mm)'});g+=pl.s+L(pl.X(0),pl.Y(0),pl.X(4.6),pl.Y(0),MU,1)+dot(pl.X(0),pl.Y(30),INK,5);
+  const tru=dkK.map((k,i)=>Math.max(0,dkX(cs.z,dkT(cs.z,i+1)))),ok=dkK.map((k,i)=>Math.abs(v[k]-tru[i])<=Math.max(2,0.15*tru[i]));
+  dkK.forEach((k,i)=>{g+=dot(pl.X(dkT(cs.z,i+1)),pl.Y(v[k]),v.chk?(ok[i]?TL:RD):AM,7)});
+  let msg='';if(v.chk){const r=Math.exp(2*Math.PI*cs.z/Math.sqrt(Math.max(1e-9,1-cs.z*cs.z)));
+   msg=ok.every(Boolean)?'<b>Spot on.</b> '+(cs.z===0?'With no damping nothing takes energy away, so every peak is 30 mm, forever.':cs.z>=1?'At critical damping there is no second peak at all: the mass is back to rest before one natural period is over.':`Each peak is the previous one divided by ${f(r,2)} (that is, e^(2πζ/√(1−ζ²))), so the peaks are ${tru.map(x=>f(x,1)).join(', ')} mm.`):`<b>Not quite.</b> The real peaks are ${tru.map(x=>f(x,1)).join(', ')} mm. `+(cs.z>=1?'At ζ = 1 there is no oscillation to have peaks: the motion just dies away.':cs.z===0?'With ζ = 0, no energy is lost, so the peaks never shrink.':`The decay is geometric: the same factor (${f(1/r,2)}) every cycle, not the same number of millimetres.`)}
+  return {svg:g,ro:[['System',((v.k||0)%DKC.length+1)+' of '+DKC.length],['Your peaks',dkK.map(k=>v[k]).join(', ')+' mm']],msg}}},
 {after:4,id:'phase',title:'The phase portrait',cap:'Position against velocity, released from rest at x = 1. Undamped motion goes round a closed circle forever; damping turns it into a spiral that winds into the origin. Critically damped and over-damped motion never circles at all.',h:[340,520],
  c:[{k:'z',l:'Damping ratio ζ',min:0,max:2,st:0.01,v:0.1}],
  draw:({v,W,H,nar})=>{const pts=[],tr=[];let x0=1;for(let i=0;i<=1600;i++){const t=i*0.02,x=free(v.z,t),dx=(free(v.z,t+1e-4)-x)/1e-4;pts.push([x,dx]);tr.push([t,x])}
