@@ -15,7 +15,7 @@ lesson:[
  {set:{F3:50,a3:250},say:'A third force just adds one more side to the chain. In numbers: split every force into \\(F\\cos\\theta\\) and \\(F\\sin\\theta\\), add the x-parts, add the y-parts.'},
  {set:{F1:50,a1:0,F2:50,a2:120,F3:50,a3:240},say:'Three equal forces 120° apart. The chain closes into a triangle and ends where it started, so \\(R = 0\\). The point is in <b>equilibrium</b>.'}],
 eq:'\\[F_x = F\\cos\\theta,\\qquad F_y = F\\sin\\theta\\]\\[R_x=\\textstyle\\sum F_x,\\quad R_y=\\sum F_y,\\quad R=\\sqrt{R_x^2+R_y^2}\\]\\[\\theta_R=\\tan^{-1}\\frac{R_y}{R_x}\\ \\text{(check the quadrant)}\\]',
-mis:['Taking tan⁻¹(R<sub>y</sub>/R<sub>x</sub>) straight from a calculator without checking which quadrant R lies in.','Adding magnitudes (10 + 10 = 20 N) instead of adding components.'],
+mis:['Taking tan⁻¹(R<sub>y</sub>/R<sub>x</sub>) straight from a calculator without checking which quadrant R lies in.','Adding magnitudes (10 + 10 = 20 N) instead of adding components.','Pairing the wrong angle with each force in Lami’s theorem. Each force goes with the angle between the other two.','Giving a component the wrong sign. Measure θ from +x and let cos θ and sin θ supply the signs.','Using Lami’s theorem with four or more forces. It only works for exactly three in equilibrium.','Forgetting the weight of the body itself when listing the forces at a point.'],
 try:['Set all three forces to 50 N at 0°, 120° and 240°: the polygon closes.','Set F₂ to zero: R is the diagonal of the parallelogram of F₁ and F₃.','Read the equilibrant, then set F₃ to it.'],
 reflect:['In your own words, why does the force polygon close when a point is in equilibrium?','Where in a real structure do several forces meet at a single point?'],
 quiz:[
