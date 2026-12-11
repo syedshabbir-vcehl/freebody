@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://free-body.app/</loc></url>
+  <url><loc>https://free-body.app/mechanics/</loc></url>
+  <url><loc>https://free-body.app/strength/</loc></url>
+  <url><loc>https://free-body.app/vibrations/</loc></url>
   <url><loc>https://free-body.app/forces/</loc></url>
   <url><loc>https://free-body.app/moments/</loc></url>
   <url><loc>https://free-body.app/fbd/</loc></url>
