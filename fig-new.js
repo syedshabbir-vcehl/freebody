@@ -64,4 +64,25 @@ push('fatigue',FB.SKETCH({after:4,id:'skG',title:'Your turn: sketch the safe amp
  cases:[{n:'Polished specimen',f:m=>300*(1-m/600),ok:'A straight line from Se at zero mean to zero at Su: Goodman.',hint:'At σm = 0 the limit is Se = 300 MPa; at σm = Su = 600 there is nothing left for the amplitude.'},
   {n:'The same steel with a notch, Kf = 2',f:m=>150*(1-m/600),ok:'The notch halves every allowed amplitude.',hint:'Kf σa must satisfy Goodman, so each allowed σa is divided by 2.'}]}));
 
+/* ---------- Transient response ---------- */
+push('transient',{after:-1,id:'ramp',gate:true,title:'Test your guess',cap:'The box’s weight comes on over a rise time, from instantly (left) to slowly (right), compared with the scale’s natural period. Read the needle’s first peak as a multiple of the box’s weight.',h:[300,420],
+ c:[{k:'b',l:'Time to apply the load ÷ natural period',min:0,max:3,st:0.01,v:0}],
+ draw:({v,W,H,nar})=>{const daf=b=>b<1e-6?2:1+Math.abs(Math.sin(PI*b))/(PI*b),b0={x:nar?60:90,y:24,w:W-(nar?80:140),h:H-80},pts=[];for(let q=0;q<=3.0001;q+=0.01)pts.push([q,daf(q)]);
+  const pl=plot(b0,[0,3],[0,2.2],[{pts,c:RD,w:2.6},{pts:[[0,1],[3,1]],c:MU,w:1.2,dash:1}],{xt:[0,1,2,3],yt:[0,1,2],xl:'rise time / natural period',yl:'peak ÷ weight'});
+  return {svg:pl.s+dot(pl.X(v.b),pl.Y(daf(v.b)),AM,7),ro:[['First peak',f(daf(v.b),2)+' × the weight']],msg:v.b<0.05?'<b>About twice the weight.</b> Let go suddenly and the box overshoots the balance point before bouncing back.':v.b>=1?'Applied over a period or more, the needle hardly overshoots: the load is effectively static.':''}}});
+push('transient',{after:5,id:'duhamel',title:'Building the response from impulses',cap:'A half-sine pulse (0.8 Tₙ long, ζ = 0.05) sliced into impulses. Each slice starts its own small free vibration (faint); adding them all gives the response (blue). With enough slices it matches the exact answer (dashed). That sum is Duhamel’s integral.',h:[320,440],
+ c:[{k:'n',l:'Number of impulses',min:1,max:40,st:1,v:4}],
+ draw:({v,W,H,nar})=>{const z=0.05,b=0.8,w=2*PI,wd=w*Math.sqrt(1-z*z),h=t=>t<0?0:Math.exp(-z*w*t)*Math.sin(wd*t)/wd,dt=b/v.n,ts=[];for(let i=0;i<=300;i++)ts.push(i/300*3);
+  const imp=[...Array(v.n)].map((_,i)=>{const tau=(i+0.5)*dt;return [tau,Math.sin(PI*tau/b)*dt]}),sum=ts.map(t=>imp.reduce((s,[tau,I])=>s+I*w*w*h(t-tau),0)),ex=FB.TRN.sim('hsine',b,z,3);
+  const b0={x:nar?60:90,y:24,w:W-(nar?80:140),h:H-80},ser=[{pts:ex.T.filter((_,i)=>i%4===0).map((t,i)=>[t,ex.X[i*4]]),c:MU,w:1.6,dash:1}];
+  if(v.n<=12)imp.forEach(([tau,I])=>ser.push({pts:ts.map(t=>[t,I*w*w*h(t-tau)]),c:TL,w:1}));ser.push({pts:ts.map((t,i)=>[t,sum[i]]),c:B,w:2.6});
+  const pl=plot(b0,[0,3],[-1.6,1.6],ser,{xt:[0,1,2,3],yt:[-1.5,0,1.5],xl:'t / Tₙ',yl:'x / (F₀/k)'});let g=pl.s;imp.forEach(([tau,I])=>{g+=L(pl.X(tau),pl.Y(0),pl.X(tau),pl.Y(0)-I/dt*28,RD,2)});
+  const err=Math.max(...ts.map((t,i)=>Math.abs(sum[i]-(ex.X[Math.round(t*400)]||0))));
+  return {svg:g,ro:[['Impulses',String(v.n)],['Largest error vs exact',f(err,3)]],msg:v.n>=20?'With 20 or more slices the sum is indistinguishable from the exact response. Shrink the slices to zero and the sum becomes the integral.':''}}});
+const srs=(sh,b)=>sh==='rect'?(b>=0.5?2:2*Math.sin(PI*b)):FB.TRN.peak(sh,b,0).m;
+push('transient',FB.SKETCH({after:6,id:'skSRS',title:'Your turn: sketch the shock response spectrum',cap:'An undamped system is hit by a pulse. Drag the handles to the peak response (× static) you expect for pulse durations of 0.1, 0.25, 0.5, 1 and 2 natural periods.',
+ xs:[0.1,0.25,0.5,1,2],xr:[0,2.1],yr:[0,2.4],st:0.02,unit:'',xt:[0,0.5,1,1.5,2],yt:[0,0.5,1,1.5,2],xl:'pulse duration / natural period',yl:'peak ÷ static',lab:x=>'td = '+x+' Tₙ',fmt:x=>String(+(+x).toFixed(2)),
+ cases:[{n:'Rectangular pulse',f:b=>srs('rect',b),ok:'Rises as 2 sin(π td/Tn), then levels off at 2 once the pulse lasts half a period.',hint:'Short pulses act as impulses; from td = Tn/2 the full step overshoot of 2 is reached.'},
+  {n:'Half-sine pulse',f:b=>srs('hsine',b),ok:'A gentler rise, peaking near 1.77 around td ≈ 0.8 Tn, then falling back towards 1 for long, slow pulses.',hint:'A smooth pulse applied slowly is nearly static (≈ 1); the worst case is when its length is close to the natural period.'}]}));
+
 }
