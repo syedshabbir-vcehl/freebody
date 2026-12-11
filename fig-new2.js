@@ -117,4 +117,29 @@ push('curved',FB.SKETCH({after:3,id:'skKi',title:'Your turn: sketch the curvatur
  cases:[{n:'Rectangle',f:k=>{const r=FB.CRV({sec:'rect',h:60,k,P:1});return (r.si-r.P/r.A)/(r.sti-r.P/r.A)},ok:'About 1.92, 1.52, 1.29, 1.14 and 1.07: steep below 1.5, and a few per cent once Rc is several depths.',hint:'At Rc/h = 1 the inner radius is only half the depth, so the inner fibres are very short. At Rc/h = 6 they are nearly as long as the outer ones.'},
   {n:'Circle',f:k=>{const r=FB.CRV({sec:'circ',h:60,k,P:1});return (r.si-r.P/r.A)/(r.sti-r.P/r.A)},ok:'Slightly higher than the rectangle at the same Rc/h (about 1.33 at 1.5): the circle has less material at the inner face to share the load.',hint:'Same trend as the rectangle, a little above it.'}]}));
 
+
+/* ---------- Helical springs ---------- */
+const zz=(x,y0,y1,w,turns)=>{const p=[[x,y0]];for(let i=1;i<turns*2;i++)p.push([x+(i%2?w:-w),y0+(y1-y0)*i/(turns*2)]);p.push([x,y1]);return p};
+push('springs',{after:-1,id:'combo',gate:true,title:'Test your guess',cap:'Identical springs of 10 N/mm each, carrying a 20 N weight. Add springs and choose how they are joined.',h:[300,380],
+ c:[{k:'N',l:'Number of springs',min:1,max:4,st:1,v:2},{k:'how',l:'Joined',opts:[['s','End to end (series)'],['p','Side by side (parallel)']],v:'s'}],
+ draw:({v,W,H,nar})=>{const N=v.N,ser=v.how==='s',k=ser?10/N:10*N,dl=20/k,top=24,len=ser?Math.min(70,(H-110)/N-12):Math.min(120,H-150),sc=6;let g=L(W*0.15,top,W*(nar?0.6:0.45),top,INK,2.5);
+  const xs=ser?[W*0.3]:[...Array(N)].map((_,i)=>W*0.3+(i-(N-1)/2)*Math.min(48,W*0.08));let y=top;
+  if(ser){for(let i=0;i<N;i++){const L1=len+(20/10)*sc;g+=PL(zz(xs[0],y,y+L1,10,4),B,2);y+=L1;g+=dot(xs[0],y,INK,3)}}
+  else{const L1=len+dl*sc;xs.forEach(x=>{g+=PL(zz(x,top,top+L1,8,5),B,2)});y=top+L1;g+=L(xs[0]-14,y,xs[xs.length-1]+14,y,INK,3)}
+  g+=R(W*0.3-22,y,44,30,'var(--mut)',0.4,INK,1.2)+T(W*0.3,y+20,'20 N',{a:'middle',s:12});
+  if(!nar)g+=T(W*0.6,60,'stretch: '+f(dl,1)+' mm',{s:16,k:1})+T(W*0.6,86,'combined stiffness: '+f(k,2)+' N/mm',{s:14});
+  return {svg:g,ro:[['Combined stiffness',f(k,2)+' N/mm'],['Stretch under 20 N',f(dl,1)+' mm']],msg:ser&&N===2?'<b>Twice as far:</b> each spring carries the full 20 N and stretches 2 mm, so the pair stretches 4 mm. In series the combination is softer.':!ser&&N===2?'Side by side they share the load, 10 N each: half the stretch of one spring. In parallel, stiffnesses add.':''}}});
+
+push('springs',{after:1,id:'wahl',title:'The price of a tight coil',cap:'Stress factors against the spring index C = D/d: Ks (direct shear only, dashed) and Wahl’s Kw (direct shear plus curvature, solid). Slide C.',h:[280,380],
+ c:[{k:'C',l:'Spring index C = D/d',min:2.5,max:16,st:0.1,v:8}],
+ draw:({v,W,H,nar})=>{const Kw=C=>(4*C-1)/(4*C-4)+0.615/C,Ks=C=>1+0.5/C,b0={x:nar?50:80,y:24,w:W-(nar?70:130),h:H-80},pw=[],ps=[];for(let C=2.5;C<=16.001;C+=0.1){pw.push([C,Kw(C)]);ps.push([C,Ks(C)])}
+  const pl=plot(b0,[2.5,16],[1,1.75],[{pts:ps,c:MU,w:1.6,dash:1},{pts:pw,c:RD,w:2.6}],{xt:[4,8,12,16],yt:[1,1.25,1.5,1.75],xl:'C = D/d',yl:'stress factor'});
+  let g=pl.s+P([[pl.X(4),b0.y],[pl.X(12),b0.y],[pl.X(12),b0.y+b0.h],[pl.X(4),b0.y+b0.h]],TL,0.07,'none',0)+T(pl.X(8),b0.y+14,'usual range',{a:'middle',s:12,c:TL})+dot(pl.X(v.C),pl.Y(Kw(v.C)),AM,7);
+  return {svg:g,ro:[['Wahl factor Kw',f(Kw(v.C),3)],['Direct-shear factor Ks',f(Ks(v.C),3)],['Curvature’s share',f(100*(Kw(v.C)-Ks(v.C))/(Kw(v.C)-1),0)+'% of the increase']],msg:v.C<4?'A very tight coil: the inside of the wire carries 40% or more above the simple torsion stress, and it is hard to wind.':v.C>12?'A loose coil: the corrections are small, but the spring is floppy and prone to buckling and tangling.':''}}});
+
+push('springs',FB.SKETCH({after:2,id:'skWire',title:'Your turn: sketch the deflection against wire diameter',cap:'A steel spring with 10 active coils carries 300 N. Drag the handles to the deflection you expect for wire diameters of 4 to 8 mm.',
+ xs:[4,5,6,7,8],xr:[3.6,8.3],yr:[0,80],st:0.1,unit:'mm',xt:[4,5,6,7,8],yt:[0,20,40,60,80],xl:'wire diameter d (mm)',yl:'deflection (mm)',lab:x=>'d = '+x+' mm',fmt:x=>(+x).toFixed(1),
+ cases:[{n:'Coil diameter 40 mm',f:d=>8*300*40**3*10/(79300*d**4),ok:'75.7, 31.0, 14.9, 8.1 and 4.7 mm: deflection falls with d⁴, so doubling the wire cuts it 16-fold.',hint:'δ = 8FD³n/(Gd⁴). Going from 4 to 8 mm divides it by 2⁴ = 16.'},
+  {n:'Coil diameter 30 mm',f:d=>8*300*30**3*10/(79300*d**4),ok:'The same shape, scaled by (30/40)³ = 0.42: 31.9 mm at d = 4 down to 2.0 mm at d = 8.',hint:'A smaller coil is stiffer by the cube of the diameter ratio.'}]}));
+
 }

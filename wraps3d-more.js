@@ -200,4 +200,16 @@ wrap('curved',290,v=>{const i=FB.v3('x3-curved');if(!i)return;const T3=i.T3;i.cl
   const grp=new T3.Group();grp.add(new T3.Mesh(g,i.mat(0xffffff,{vertexColors:true})));grp.rotation.x=PI/2;i.dyn.add(grp);
   const ey=r.Rc*k*Math.SQRT1_2;[1,-1].forEach(sg=>{const lug=box(i,ey+0.05,Math.max(0.06,h*0.4),Math.max(0.06,h*0.4),i.col('mut'));lug.position.set(ey/2,sg*ey,0);i.dyn.add(lug);if(v.P>0)i.arrow(new T3.Vector3(0,sg*(ey+0.05),0),new T3.Vector3(0,sg,0),0.7,i.col('red'))});
   i.fit(6.2)});
+
+/* ---------- Helical springs: the loaded spring, wire coloured by surface shear stress ---------- */
+wrap('springs',300,v=>{const i=FB.v3('x3-springs');if(!i)return;const T3=i.T3;i.clear();
+  const r=FB.SPR(v),full=Math.max(r.Fmax/r.k,r.dl)*1.15,p0=v.d+full/v.n,L0=v.n*p0+2*v.d,L1=L0-r.dl,ks=Math.min(1.3/v.D,2.6/L0),R=v.D/2*ks,a=Math.max(0.012,v.d/2*ks),turns=v.n+1,h1=(L1-v.d)*ks;
+  class Hx extends T3.Curve{getPoint(t){const ang=2*PI*turns*t;return new T3.Vector3(R*Math.cos(ang),-h1/2+h1*t,R*Math.sin(ang))}}
+  const g=new T3.TubeGeometry(new Hx(),Math.round(turns*60),a,12,false);
+  paint(g,(x,y,z)=>{const rr=Math.hypot(x,z),c=Math.max(-1,Math.min(1,(R-rr)/a));return heat(i,r.t0*(1+(r.Kw-1)*c)/r.ta)});
+  i.dyn.add(new T3.Mesh(g,i.mat(0xffffff,{vertexColors:true})));
+  const plate=y=>{const p=new T3.Mesh(new T3.CylinderGeometry(R*1.35,R*1.35,0.06,40),i.mat(i.col('mut'),{transparent:true,opacity:0.7}));p.position.y=y;i.dyn.add(p)};plate(-h1/2-a-0.03);plate(h1/2+a+0.03);
+  if(v.F>0)i.arrow(new T3.Vector3(0,h1/2+a+0.9,0),new T3.Vector3(0,-1,0),0.8,i.col('red'));
+  const ghost=new T3.Mesh(new T3.CylinderGeometry(R*1.38,R*1.38,0.01,40),i.mat(i.col('ink'),{transparent:true,opacity:0.25}));ghost.position.y=-h1/2+(L0-v.d)*ks;i.dyn.add(ghost);
+  i.root.position.y=-0.15;i.fit(5.6)});
 }
