@@ -47,4 +47,21 @@ push('indet',FB.SKETCH({after:3,id:'skBM',title:'Your turn: sketch the moment di
   {n:'Propped cantilever (fixed at x = 0)',f:x=>-45+37.5*x-5*x*x,ok:'−45 kN·m at the wall, crossing zero at 1.5 m, peaking at about 25 kN·m: the same parabola shifted down.',hint:'The fixed end carries −wL²/8 = −45 kN·m; the prop end carries nothing.'},
   {n:'Fixed at both ends',f:x=>-30+30*x-5*x*x,ok:'−30 kN·m at each end and +15 mid-span: the 45 kN·m “swing” is shared between ends and middle.',hint:'Ends −wL²/12 = −30, middle +wL²/24 = +15.'}]}));
 
+/* ---------- Fatigue ---------- */
+push('fatigue',{after:-1,id:'wohler',gate:true,title:'Test your guess',cap:'A steel bar (Su = 600 MPa) loaded back and forth at a fraction of its strength. Slide the load up and read off how many cycles it lasts.',h:[300,440],
+ c:[{k:'q',l:'Peak stress, as a fraction of the strength',min:0.3,max:0.9,st:0.01,v:0.6}],
+ draw:({v,W,H,nar})=>{const r=FB.FAT({Su:600,sa:600*v.q,sm:0,Kf:1}),b={x:nar?64:90,y:24,w:W-(nar?84:140),h:H-80},sn=[];for(let e=3;e<=8.001;e+=0.02)sn.push([e,e<=6?540*Math.pow(300/540,(e-3)/3):300]);
+  const pl=plot(b,[3,8],[0,600],[{pts:sn,c:RD,w:2.6},{pts:[[3,600*v.q],[8,600*v.q]],c:AM,w:1.4,dash:1}],{xt:[3,4,5,6,7,8],xf:t=>'10'+['³','⁴','⁵','⁶','⁷','⁸'][t-3],yt:[0,300,600],xl:'cycles to failure',yl:'stress amplitude (MPa)'});
+  const xN=isFinite(r.N)?Math.log10(r.N):8,hrs=isFinite(r.N)?r.N/10/3600:Infinity;
+  return {svg:pl.s+dot(pl.X(xN),pl.Y(600*v.q),AM,7),ro:[['Cycles to failure',isFinite(r.N)?f(r.N,0):'no failure'],['Time for a train axle at 10 turns per second',isFinite(hrs)?f(hrs,1)+' hours':'never']],msg:isFinite(r.N)?'<b>It cracks and breaks</b>, at a stress well below its strength. Every cycle grows a tiny crack a little further.':'Below the endurance limit (about half the strength for steel) the bar survives indefinitely.'}}});
+push('fatigue',{after:4,id:'goodman',title:'The Goodman diagram',cap:'Mean stress across, amplitude up. Every combination inside the triangle has infinite life (Su = 600 MPa, Se = 300 MPa); the factor of safety is how far your point sits from the line.',h:[320,420],
+ c:[{k:'sm',l:'Mean stress σm',min:-200,max:600,st:5,v:150,u:'MPa'},{k:'sa',l:'Amplitude σa',min:0,max:400,st:5,v:200,u:'MPa'}],
+ draw:({v,W,H,nar})=>{const b={x:nar?64:90,y:20,w:W-(nar?84:140),h:H-70},n=1/(v.sa/300+Math.max(0,v.sm)/600);
+  const pl=plot(b,[-200,600],[0,400],[{pts:[[0,300],[600,0]],c:RD,w:2.6},{pts:[[-200,300],[0,300]],c:RD,w:1.6,dash:1},{pts:[[0,0],[v.sm,v.sa]],c:MU,w:1,dash:1}],{xt:[-200,0,200,400,600],yt:[0,100,200,300,400],xl:'mean stress σm (MPa)',yl:'amplitude σa (MPa)'});
+  return {svg:P([[pl.X(0),pl.Y(0)],[pl.X(0),pl.Y(300)],[pl.X(600),pl.Y(0)]],TL,0.1,'none',0)+pl.s+dot(pl.X(v.sm),pl.Y(v.sa),n>=1?TL:RD,7),ro:[['Goodman factor of safety',f(n,2)],['Verdict',n>=1?'infinite life':'finite life']],msg:v.sm<0?'A compressive mean stress doesn’t hurt; designers usually take no credit for it beyond σm = 0 (dashed).':''}}});
+push('fatigue',FB.SKETCH({after:4,id:'skG',title:'Your turn: sketch the safe amplitude against mean stress',cap:'For infinite life, how big can the amplitude be when the mean stress is 0, 150, 300, 450 and 600 MPa? Drag the handles (Su = 600 MPa, polished Se = 300 MPa).',
+ xs:[0,150,300,450,600],xr:[0,620],yr:[0,350],st:1,unit:'MPa',xt:[0,150,300,450,600],yt:[0,100,200,300],xl:'mean stress σm (MPa)',yl:'allowed σa (MPa)',lab:x=>'σm = '+x,
+ cases:[{n:'Polished specimen',f:m=>300*(1-m/600),ok:'A straight line from Se at zero mean to zero at Su: Goodman.',hint:'At σm = 0 the limit is Se = 300 MPa; at σm = Su = 600 there is nothing left for the amplitude.'},
+  {n:'The same steel with a notch, Kf = 2',f:m=>150*(1-m/600),ok:'The notch halves every allowed amplitude.',hint:'Kf σa must satisfy Goodman, so each allowed σa is divided by 2.'}]}));
+
 }

@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<base href="../">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fatigue: Strength of Materials | FreeBody</title>
+<meta name="description" content="Load a steel bar far below its yield stress, again and again. Eventually a crack starts and the bar snaps. Set the stress cycle and read the predicted life…">
+<meta property="og:title" content="Fatigue: Strength of Materials | FreeBody">
+<meta property="og:description" content="Load a steel bar far below its yield stress, again and again. Eventually a crack starts and the bar snaps. Set the stress cycle and read the predicted life…">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FreeBody">
+<link rel="canonical" href="https://free-body.app/fatigue/">
+<meta property="og:url" content="https://free-body.app/fatigue/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Fatigue: Strength of Materials | FreeBody","description":"Load a steel bar far below its yield stress, again and again. Eventually a crack starts and the bar snaps. Set the stress cycle and read the predicted life…","inLanguage":"en","learningResourceType":"Interactive textbook chapter","educationalLevel":"Undergraduate engineering","about":"Strength of Materials","isPartOf":{"@type":"WebSite","name":"FreeBody"},"url":"https://free-body.app/fatigue/"}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+/* VOICE everyday learning: calm, encouraging, confident; short cards, never a wall of text
+   IDEA a modern visual textbook: a scroll of cards beside a pinned figure that moves with what you read
+   PICTURE each chapter's live diagram, pinned, animating to every card as it scrolls into focus
+   COLOUR white page; deep teal for growth and calm, confident blue for tension, warm coral for loads, sunflower for key ideas
+   TYPE Plus Jakarta Sans 800 for titles + Inter for reading
+   LAYOUT laptop: cards left, sticky figure right; phone: figure pinned on top, cards scroll beneath like a feed */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d181a);--ink:light-dark(#11262c,#e6efed);--mut:light-dark(#587076,#94aaad);--line:light-dark(#dde7e6,#223639);--panel:light-dark(#f2f7f6,#132326);--teal:light-dark(#0b7a6e,#40c2ad);--onteal:light-dark(#ffffff,#062420);--blue:light-dark(#2558c4,#7fa8ff);--red:light-dark(#c9492a,#ff8b6b);--amber:light-dark(#9a6500,#f2c14e);--tint:light-dark(#e9f5f1,#112c29);--sun:light-dark(#fff4d6,#2b2511);--f:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--d:"Plus Jakarta Sans","Inter",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:calc(var(--top,69px) + 12px)}
+html{overflow-x:clip;overflow-anchor:none}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--f);overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:var(--d);letter-spacing:-.02em;line-height:1.1;margin:0;text-wrap:balance}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.relx{display:grid;gap:4px 28px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin:22px 0 6px;padding:14px 18px;border:1px solid var(--line);border-radius:12px}.relx h3{font-size:16px;margin:0 0 4px}.relx p,.relx ul{margin:0;font-size:15px}.relx ul{padding-left:18px}.relx li{margin:2px 0}body.refresher .rd>section.novice{display:none}.fig{position:relative}.fsbtn:not(.btn){position:absolute;top:6px;right:6px;z-index:3;width:34px;height:34px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);font-size:17px;line-height:1;cursor:pointer;opacity:.75}.fsbtn:not(.btn):hover{opacity:1;border-color:var(--teal)}
+figure.mini:fullscreen,figure.mini.presenting,section.s:fullscreen,section.s.presenting{background:var(--bg);overflow:auto;padding:22px clamp(14px,4vw,48px);margin:0;max-width:none}
+figure.mini.presenting,section.s.presenting{position:fixed;inset:0;z-index:1000}
+figure.mini:fullscreen .msv svg,figure.mini.presenting .msv svg{max-height:calc(100vh - 260px);width:100%}
+figure.mini:fullscreen figcaption,figure.mini.presenting figcaption{font-size:17px;max-width:900px}
+
+section.s:fullscreen .task,section.s.presenting .task,section.s:fullscreen>p,section.s.presenting>p:not(.shared){display:none}
+body.noscroll{overflow:hidden}@media (min-width:900px){.rd>section.s:fullscreen,.rd>section.s.presenting{display:grid;width:100vw;max-width:none;margin:0;grid-template-columns:minmax(0,1fr) 330px;grid-template-rows:auto minmax(0,1fr) auto;gap:10px 28px;overflow:hidden;height:100vh;box-sizing:border-box}
+.rd>section.s:fullscreen>h2,.rd>section.s.presenting>h2{grid-column:1/-1;margin:0}
+.rd>section.s:fullscreen>.slot,.rd>section.s.presenting>.slot{grid-column:1;grid-row:2/4;overflow:auto;min-height:0;margin:0!important}
+.rd>section.s:fullscreen>.ctls,.rd>section.s.presenting>.ctls{grid-column:2;grid-row:2;overflow:auto;display:block;width:auto;max-width:none;margin:0!important}
+.rd>section.s:fullscreen>.ctls>*,.rd>section.s.presenting>.ctls>*{margin-bottom:14px}
+.rd>section.s:fullscreen>.row,.rd>section.s.presenting>.row{grid-column:2;grid-row:3;flex-wrap:wrap;width:auto;max-width:none;margin:0!important}}figure.mini .fig>.ftool{padding-right:42px}</style>
+</head>
+<body data-paths="1">
+<style>
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(3vw,16px);border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:6}
+.prog{position:absolute;left:0;bottom:-1px;height:3px;width:0;background:var(--teal);border-radius:0 3px 3px 0}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 23px/1 var(--d);letter-spacing:-.02em}
+.brand small{font:500 14px var(--f);color:var(--mut);letter-spacing:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:12px;text-decoration:none;font:500 15px var(--f);background:var(--bg);color:var(--ink);cursor:pointer}
+.btn:hover{border-color:var(--teal)}
+.btn:disabled{opacity:.45;cursor:default;border-color:var(--line)}
+.btn.pri{background:var(--teal);color:var(--onteal);border-color:var(--teal);font-weight:600}
+.btn.pri:hover{filter:brightness(1.08)}
+@media(max-width:600px){.brand small{display:none}}
+</style>
+<header class="top">
+  <a class="brand" href="./"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="5" fill="currentColor"/><path d="M15 9V1M11 4l4-4 4 4" stroke="#0e9384" stroke-width="2.4" fill="none"/><path d="M20 15h9M26 11l4 4-4 4" stroke="#e0583a" stroke-width="2.4" fill="none"/><path d="M15 21v8M11 26l4 4 4-4" stroke="#2563c9" stroke-width="2.4" fill="none"/></svg>FreeBody <small>Mechanics you can see, and remember</small></a>
+  <nav class="crumb" id="crumb" aria-label="Breadcrumb"></nav>
+  <span class="sp"></span>
+  <input class="srch" id="srch" list="chlist" placeholder="Search chapters…" aria-label="Search chapters"><datalist id="chlist"></datalist>
+  <div class="mode" id="mode" role="group" aria-label="Reading mode" hidden><button data-m="new" aria-pressed="true">First time</button><button data-m="ref" aria-pressed="false">Refresher</button></div>
+  <a class="btn" href="review/">Review</a>
+  <div class="prog" id="prog"></div>
+</header>
+
+<style>
+.shell{display:grid;grid-template-columns:252px minmax(0,1fr)}
+.rail{border-right:1px solid var(--line);padding:12px 12px 40px;position:sticky;top:69px;height:calc(100vh - 69px);overflow:auto}
+.rail h3{font:600 13px var(--f);color:var(--mut);margin:18px 10px 6px;letter-spacing:0}
+.rail ul{list-style:none;margin:0;padding:0}
+.rail a,.rail .soon{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 10px;border-radius:10px;text-decoration:none;font-size:15px}
+.rail a:hover{background:var(--panel)}
+.rail a[aria-current]{background:var(--teal);color:var(--onteal)}
+.rail .soon{color:var(--mut);font-size:14px}
+.soon i,.pill{font-style:normal;font-size:12px;border:1px solid var(--line);border-radius:99px;padding:1px 8px;flex:none;white-space:nowrap;color:var(--mut)}
+.pill.due{border-color:var(--amber);color:var(--amber)}
+.pill.learning{border-color:var(--blue);color:var(--blue)}
+.pill.strong{background:var(--teal);color:var(--onteal);border-color:var(--teal)}
+.dot{width:9px;height:9px;border-radius:50%;flex:none;border:1.5px solid var(--mut)}
+.dot.learning{background:var(--blue);border-color:var(--blue)}.dot.due{background:var(--amber);border-color:var(--amber)}.dot.strong{background:var(--teal);border-color:var(--teal)}
+a[aria-current] .dot{border-color:currentColor}
+main{padding:26px max(3vw,16px) 64px;max-width:1300px;width:100%}
+@media(max-width:900px){.shell{grid-template-columns:minmax(0,1fr)}.rail{position:sticky;top:69px;z-index:5;height:auto;display:flex;gap:8px;overflow-x:auto;padding:10px 16px;border-right:0;border-bottom:1px solid var(--line);background:var(--bg)}.rail h3,.rail .soon{display:none}.rail ul{display:contents}.rail li{flex:none}.rail a{white-space:nowrap;border:1px solid var(--line);border-radius:99px;padding:8px 14px}}
+
+/* ---------- reading layout (chapter pages) ---------- */
+.shell{display:block}
+.top .sp{flex:1}
+.crumb{font-size:14px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crumb a{color:var(--mut);text-decoration:none}.crumb a:hover{color:var(--teal)}
+.srch{width:190px;min-height:40px;border:1px solid var(--line);border-radius:10px;padding:0 10px;font:15px var(--f);background:var(--bg);color:var(--ink)}
+.mode{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;flex:none}
+.mode[hidden]{display:none}
+.mode button{border:0;background:none;color:var(--mut);font:500 13px var(--f);padding:0 11px;cursor:pointer;min-height:40px}
+.mode button[aria-pressed=true]{background:var(--teal);color:var(--onteal)}
+@media(max-width:900px){.crumb,.srch,.brand small{display:none}}
+@media(max-width:520px){.top>.btn{display:none}}
+main{margin:0 auto}
+.rd{max-width:720px;margin:0 auto;font-size:17px;line-height:1.7}
+.rd .wide{position:relative;left:50%;width:min(920px,calc(100vw - 32px));transform:translateX(-50%)}
+.rd header.ch{padding:16px 0 4px}
+.rd h1{margin:0 0 10px}
+.rd .sub{font-size:20px;color:var(--mut);margin:0 0 12px;line-height:1.5}
+.rd .meta{font-size:14px;color:var(--mut)}
+.rd .pn{display:flex;justify-content:space-between;gap:12px;margin:20px 0;font-size:15px}
+.rd .pn a{text-decoration:none;border:1px solid var(--line);border-radius:12px;padding:10px 14px;color:var(--ink);max-width:48%}
+.rd .pn a:hover{border-color:var(--teal)}
+.rd .pn small{display:block;color:var(--mut);font-size:12px}
+.rd .toc{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;margin:6px 0 8px;font-size:15px}
+.rd .toc ol{margin:6px 0 0;padding-left:22px;columns:2;column-gap:28px}
+.rd .toc li{break-inside:avoid}.rd .toc a{color:var(--ink);text-decoration:none}.rd .toc a:hover{color:var(--teal)}
+@media(max-width:560px){.rd .toc ol{columns:1}}
+.rd section.s{padding-top:30px}
+.rd h2{font-size:28px;margin:0 0 14px}
+.rd h2 .n{color:var(--teal);margin-right:8px}
+.rd p{margin:0 0 14px}
+.rd .sbody p{margin:0 0 14px}
+.rd .eqb{margin:14px 0;overflow-x:auto}
+.rd .keyb{background:var(--tint);border-radius:12px;padding:12px 16px;margin:16px 0;font-weight:600;font-size:16px}
+.rd .keyb::before{content:"Key idea";display:block;font:700 11px var(--f);letter-spacing:.06em;text-transform:uppercase;color:var(--teal);margin-bottom:2px}
+.slot{margin:18px 0 6px;position:relative;overflow-anchor:none}
+.slot .snap{pointer-events:none}
+.slot .snapc{cursor:pointer;border-radius:16px;position:relative}
+.slot .snapc::after{content:"Tap to make this figure live";position:absolute;right:12px;top:12px;font-size:12px;color:var(--mut);background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:2px 10px}
+.slot .figs{display:grid;gap:10px}
+.slot .ro{margin-top:10px}
+@media(max-width:600px){.slot .ro{grid-template-columns:minmax(0,1fr)}}
+.n3d{position:absolute;inset:0;display:grid;place-items:center;color:var(--mut);font-size:14px;margin:0}
+.rd.hide3d .f3d{display:none}.rd.hide3d .slot[data-s="try"] .f3d{display:block}.rd .slot[data-s="try"] .fbar{display:none}
+.fbar{display:flex;justify-content:flex-end;margin:0 0 8px}.pill3{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:0 14px;min-height:36px;font:500 14px var(--f);cursor:pointer}.pill3:hover{border-color:var(--teal)}
+@media(max-width:600px){.slot .fig{height:calc(var(--h) * .72)!important}}
+.co{display:grid;grid-template-columns:22px 1fr;gap:10px;font-size:15.5px;line-height:1.6;padding:10px 14px;border-left:3px solid;border-radius:0 10px 10px 0;margin:14px 0}
+.co svg{width:20px;height:20px;margin-top:2px}.co b{display:block;font-weight:600}.co p{margin:0}
+.co.warn{border-color:var(--red);background:color-mix(in srgb,var(--red) 8%,var(--bg))}.co.warn svg{color:var(--red)}
+.co.tip{border-color:var(--amber);background:var(--sun)}.co.tip svg{color:var(--amber)}
+.rd .task{display:flex;gap:10px;align-items:flex-start;background:var(--sun);border-radius:12px;padding:10px 14px;font-size:15.5px;margin:10px 0 0}
+.rd .task::before{content:"Your turn";font:700 11px var(--f);letter-spacing:.06em;text-transform:uppercase;color:var(--amber);padding-top:4px;white-space:nowrap}
+.rd .box{border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:18px 0}
+.rd .box h3{margin:0 0 8px;font-size:19px}
+.exx{border:1px solid var(--line);border-radius:16px;margin:20px 0}
+.exx .exh{border-radius:16px 16px 0 0;background:var(--panel);padding:12px 18px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.exx .exh b{font-family:var(--d);font-size:17px}
+.exx .tag{font-size:12.5px;color:var(--mut);border:1px solid var(--line);border-radius:99px;padding:1px 9px;background:var(--bg)}
+.exx .exb{padding:14px 18px}
+.exx .steps li{animation:none}
+.expert{display:none}
+body.refresher .novice{display:none}
+body.refresher .expert{display:block}
+.rd .katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.rd table.kt{display:block;overflow-x:auto}
+.rd p:has(.katex),.rd ul>li:has(.katex),.rd .keyb:has(.katex){overflow-x:auto;overflow-y:hidden}
+.ladder>li{overflow:visible!important}
+
+.ladder{list-style:none;padding:0;margin:14px 0;counter-reset:st}
+.ladder>li{counter-increment:st;position:relative;padding:4px 0 14px 42px;border-left:2px solid var(--line);margin-left:14px}
+.ladder>li::before{content:counter(st);position:absolute;left:-14px;top:4px;width:26px;height:26px;border-radius:50%;background:var(--teal);color:var(--onteal);font:700 13px/26px var(--f);text-align:center}
+.ladder>li.hid{display:none}.ladder>li.more{border:0;padding-left:0;margin-left:0}.ladder>li.more::before{display:none}
+.why{font-size:15px;margin-top:6px}.why .q{color:var(--mut);font-size:14px}
+.why .chips .chip{font-size:14px;min-height:36px;padding:0 12px}
+.why .chip.good{border-color:var(--teal);background:var(--tint);color:var(--ink)}.why .chip.bad{border-color:var(--red);background:color-mix(in srgb,var(--red) 10%,var(--bg));color:var(--ink)}
+.why .exw{display:none;background:var(--panel);border-radius:10px;padding:8px 12px;margin-top:8px}.why.done .exw{display:block}
+body.refresher .ladder>li{display:list-item}body.refresher .ladder>li.hid{display:block}body.refresher .ladder .more,body.refresher .why .chips,body.refresher .why .q{display:none}body.refresher .why .exw{display:block}
+.dsteps{padding-left:20px;margin:8px 0 0}.dsteps>li{margin-bottom:12px}
+.blank{background:var(--sun);border-radius:10px;padding:10px 12px}.blank .ans{width:9em}
+.adapt{font-size:14px;color:var(--teal);margin:0 0 6px}
+.lnk{background:none;border:0;color:var(--mut);font:14px var(--f);text-decoration:underline;cursor:pointer;padding:6px}
+.fbk{margin-top:8px;font-size:15.5px}
+.lv{color:var(--teal);font-weight:600;border-bottom:2px dotted var(--teal);cursor:ew-resize;padding:0 2px;border-radius:3px;user-select:none;touch-action:none;white-space:nowrap}
+.lv:hover,.lv.drag{background:var(--tint)}
+.out{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.xtra{margin-top:4px}
+.co.stop{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 7%,var(--bg))}.co.stop svg{color:var(--blue)}
+
+.deeper{margin:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:0}.deeper[open]{padding-bottom:6px}.deeper>summary{cursor:pointer;list-style:none;padding:12px 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}.deeper>summary::-webkit-details-marker{display:none}.deeper>summary::before{content:'▸';color:var(--teal);font-weight:700;transition:transform .15s}.deeper[open]>summary::before{transform:rotate(90deg)}.deeper .dl{font-weight:600;color:var(--teal)}.deeper .dn{font-size:14px;color:var(--mut)}.deeper .dt{flex-basis:100%;font-size:13.5px;color:var(--mut);line-height:1.4}.deeper[open]>summary .dt{display:none}.deeper>summary:focus-visible{outline:2px solid var(--teal);outline-offset:2px;border-radius:6px}
+.mini{margin:20px 0}
+/* ---- subject pages + counter ---- */
+.subhero .sans{font:700 21px/1.4 var(--d);color:var(--teal);margin:6px 0 12px}
+.able{margin-bottom:52px}
+.ticks{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 28px}
+.ticks li{position:relative;padding:12px 14px 12px 46px;background:var(--panel);border-radius:12px;font-size:16px;line-height:1.45}
+.ticks li::before{content:'';position:absolute;left:14px;top:13px;width:20px;height:20px;border-radius:50%;background:var(--teal)}
+.ticks li::after{content:'';position:absolute;left:20.5px;top:17px;width:6px;height:10px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.journey{margin-bottom:52px;scroll-margin-top:84px}
+.journey ol{list-style:none;padding:0;margin:16px 0 0;position:relative;max-width:820px}
+.journey ol::before{content:'';position:absolute;left:19px;top:20px;bottom:20px;width:2px;background:var(--line)}
+.journey li a{display:flex;gap:16px;align-items:flex-start;padding:10px 12px 10px 0;text-decoration:none;color:var(--ink);border-radius:12px;position:relative}
+.journey li a:hover{background:var(--panel)}
+.journey em{flex:0 0 40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:2px solid var(--teal);color:var(--teal);font:700 15px var(--f);font-style:normal;position:relative;z-index:1}
+.journey li.strong em,.journey li.done em{background:var(--teal);color:#fff}
+.journey span{flex:1;padding-top:2px}.journey b{display:block;font:700 17px var(--d)}.journey small{display:block;color:var(--mut);font-size:14.5px;margin-top:2px}
+.journey .pill{margin-top:8px}
+.leads{margin-bottom:24px}.leads>p{max-width:760px;color:var(--mut);font-size:16.5px;line-height:1.6}
+.others{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}.others.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.other{display:flex;flex-direction:column;gap:4px;border:1px solid var(--line);border-radius:16px;padding:14px 16px 16px;text-decoration:none;color:var(--ink);background:var(--bg);transition:border-color .15s,transform .15s}
+.other:hover{border-color:var(--teal);transform:translateY(-2px)}
+.other small{font:600 12px var(--f);letter-spacing:.06em;text-transform:uppercase;color:var(--teal)}
+.other b{font:700 19px/1.3 var(--d)}.other span{font-size:14.5px;color:var(--mut);line-height:1.45}
+.other .ath{margin-bottom:8px}
+.subjs{margin-bottom:52px}
+.map h3 a{color:inherit;text-decoration:none}.map h3 a span{color:var(--teal)}.map h3 a:hover{color:var(--teal)}
+.facts li.gc{display:inline-flex;align-items:center;gap:8px;border-color:var(--teal);color:var(--ink)}
+.odo{display:inline-flex;font:700 16px/1 var(--f);color:var(--teal);font-variant-numeric:tabular-nums}
+.odo .dg{display:inline-block;height:1em;overflow:hidden}.odo .st{display:flex;flex-direction:column;transition:transform 1.4s cubic-bezier(.2,.9,.2,1)}.odo i{font-style:normal;height:1em;line-height:1}
+.odo .sep{line-height:1}
+@media (prefers-reduced-motion: reduce){.odo .st{transition:none}}
+@media (max-width:900px){.others.three{grid-template-columns:minmax(0,1fr)}.ticks{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){.others{grid-template-columns:minmax(0,1fr)}.subhero .sans{font-size:18px}}
+
+/* ---- feedback + about + footer ---- */
+.chfb{border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:20px 0;background:var(--panel)}
+.chfb b{display:block;font:700 17px var(--d)}.chfb p{margin:4px 0 10px;font-size:15px;color:var(--mut)}
+.about{margin:56px 0 8px;max-width:760px}.about p{color:var(--mut);font-size:16px;line-height:1.6}
+footer.site{border-top:1px solid var(--line);margin-top:24px}
+footer.site .fin{max-width:1300px;margin:0 auto;padding:18px max(3vw,16px) 28px;font-size:13.5px;color:var(--mut)}
+footer.site p{margin:2px 0}footer.site a{color:var(--teal)}
+
+/* ---- home ---- */
+.hero2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:44px;align-items:center;margin:8px 0 56px}
+.eyebrow{font:600 13px var(--f);letter-spacing:.06em;text-transform:uppercase;color:var(--teal);margin:0 0 10px}
+.hero2 .lede{font-size:18px}
+.facts{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:24px 0 0}
+.facts li{border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-size:14px;color:var(--mut);background:var(--bg)}
+.facts b{color:var(--teal);font-weight:700}
+.mine{margin-top:14px}
+.demo{border:1px solid var(--line);border-radius:20px;background:var(--panel);padding:14px 16px 16px;box-shadow:0 10px 30px -18px rgba(0,0,0,.25)}
+.dtabs{display:flex;gap:6px;flex-wrap:wrap}
+.dtabs button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:0 14px;min-height:36px;font:500 14px var(--f);cursor:pointer}
+.dtabs button[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.dtabs button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.dsay{margin:12px 2px 0;font-size:15px;color:var(--ink)}
+.dfig .mini{margin:6px 0 0}.dfig .mini .fig{border:0;background:transparent;box-shadow:none}
+.dfig .mini .msv svg{max-height:420px}
+.dgo{display:inline-block;margin:8px 2px 0;font-weight:600;color:var(--teal);text-decoration:none}.dgo:hover{text-decoration:underline}
+.around{margin-bottom:52px}
+.acards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:14px}
+.acard{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:16px;padding:12px 14px 14px;text-decoration:none;color:var(--ink);background:var(--bg);transition:border-color .15s,transform .15s}
+.acard:hover{border-color:var(--teal);transform:translateY(-2px)}
+.ath{aspect-ratio:460/240;overflow:hidden;border-radius:10px;background:var(--panel);margin-bottom:4px}.ath svg{width:100%;height:100%;display:block}
+.acard b{font:650 16px/1.35 var(--f)}
+.acard span{font-size:13.5px;color:var(--teal);margin-top:auto}
+.how{margin-bottom:52px}
+.how .steps{padding:0}.steps{list-style:none;padding:0;margin:14px 0 12px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;counter-reset:st}
+.steps li{counter-increment:st;background:var(--panel);border-radius:14px;padding:14px 14px 16px}
+.steps li::before{content:counter(st);display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--teal);color:#fff;font:700 13px var(--f);margin-bottom:8px}
+.steps b{display:block;font:700 16px var(--d);margin-bottom:2px}
+.steps span{font-size:14px;color:var(--mut);line-height:1.45}
+#chapters{scroll-margin-top:84px}
+@media (max-width:1100px){.acards{grid-template-columns:repeat(3,minmax(0,1fr))}.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:900px){.hero2{grid-template-columns:minmax(0,1fr);gap:28px}.acards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.acards{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.acard{padding:8px 9px 10px}.acard b{font-size:14px}.acard span{font-size:12.5px}.steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.map small{display:none}.demo{padding:12px 10px 14px;border-radius:16px}}
+
+/* ---- wide-screen layout: margin notes, wider figures, side outline ---- */
+.snotes,.sidetoc{display:none}
+@media (min-width:1100px){
+ main:has(> article.rd){max-width:1520px}
+ .rd{max-width:none;display:grid;grid-template-columns:minmax(0,720px) 250px;column-gap:32px;justify-content:center;align-items:start;--nw:282px}
+ .rd>*{grid-column:1;min-width:0}
+ .rd>section.s{grid-column:1 / span 2;display:flow-root}
+ .rd>section.s>*:not(.wide):not(.snotes):not(.deeper){margin-right:var(--nw)}
+ .rd .wide{left:0;transform:none;width:auto;display:flow-root}
+ .rd .deeper{display:flow-root}
+ .rd .deeper>summary{margin-right:var(--nw)}
+ .rd .snotes{display:block;float:right;clear:right;width:250px;margin:2px 0 12px 32px}
+ .rd .snotes .co{font-size:14px;line-height:1.55;margin:0 0 12px;padding:9px 12px}
+ .rd .inotes{display:none}
+ .rd .wide figcaption,.rd .wide p.cap,.rd .wide .mmsg{max-width:720px}
+}
+@media (min-width:1320px){
+ .rd{grid-template-columns:190px minmax(0,720px) 250px;column-gap:36px;--nw:286px}
+ .rd>*{grid-column:2}
+ .rd>section.s{grid-column:2 / span 2}
+ .rd .snotes{margin-left:36px}
+ .rd>.sidetoc{display:block;grid-column:1;grid-row:1 / span 99;position:sticky;top:92px;max-height:calc(100vh - 110px);overflow:auto;font-size:13.5px;line-height:1.35;padding:4px 4px 12px 0}
+ .rd>.sidetoc>b{display:block;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);margin:0 0 8px}
+ .rd>.sidetoc ol{list-style:none;margin:0;padding:0;columns:1}
+ .rd>.sidetoc li{margin:0}
+ .rd>.sidetoc a{display:block;padding:5px 8px 5px 10px;border-left:2px solid var(--line);color:var(--mut);text-decoration:none}
+ .rd>.sidetoc a:hover{color:var(--ink)}
+ .rd>.sidetoc a.on{border-left-color:var(--teal);color:var(--teal);font-weight:600}
+ .rd>header .toc{display:none}
+}
+.mini .fig{height:auto}
+.msv svg{display:block;width:100%;height:auto}
+.mini .ftool{gap:6px 14px}
+.mc{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;color:var(--mut)}
+.mc input[type=range]{width:140px}
+.mc b{color:var(--ink);font-weight:600;min-width:4.2em;font-variant-numeric:tabular-nums}
+.mpills{display:inline-flex;flex-wrap:wrap;gap:6px;align-items:center}
+.mini .pill{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:0 12px;min-height:34px;font:500 13.5px var(--f);cursor:pointer}
+.mini .pill[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.mro{border:0;border-top:1px solid var(--line);border-radius:0;margin:0;background:transparent}
+.mmsg{padding:0 16px 12px;font-size:15px;line-height:1.55}.mmsg:empty{display:none}
+.mactw{display:flex;gap:8px;flex-wrap:wrap;padding:0 16px 14px}.btn.sm{min-height:38px;padding:0 14px;font-size:14px;border-radius:10px}
+.mgate{margin:12px 16px 0;padding:8px 12px;border-radius:10px;background:var(--soft,#eef6f4);font-size:14px;color:var(--mut)}.mini:not(.locked) .mgate{display:none}
+.mini.locked .msv{opacity:.35;filter:grayscale(.6)}.mini.locked .ftool,.mini.locked .mro{opacity:.45}
+.mdrag .msv svg{touch-action:none;cursor:grab}.mact{display:flex;flex-wrap:wrap;gap:8px;width:100%}.mact .btn.on{background:var(--teal);border-color:var(--teal);color:#fff}.mact .mbr{flex-basis:100%;height:0}.mdrag .msv svg:active{cursor:grabbing}
+@media(max-width:600px){.mc input[type=range]{width:110px}.mini .mro{grid-template-columns:minmax(0,1fr)}}
+.itag{font-size:12px;color:var(--blue);border:1px solid var(--line);border-radius:99px;padding:1px 8px;margin-left:6px}
+</style>
+<div class="shell">
+<main id="view"><article class="pre"><h1>Fatigue</h1><p class="lede">Load a steel bar far below its yield stress, again and again. Eventually a crack starts and the bar snaps. Set the stress cycle and read the predicted life off the S–N curve.</p>
+<p class="meta">Strength of Materials · Builds on: <a href="tensile/">Stress–strain & Hooke’s law</a>, <a href="combined/">Combined loading & stress concentrations</a></p>
+<h2>Why it matters</h2><p>Bend a paper clip back and forth and it snaps after a dozen bends, though no single bend would break it. Metal parts in machines suffer the same fate, more slowly: a train axle, a crankshaft, a bicycle frame, an aircraft wing skin can carry their loads comfortably, yet crack and break after millions of repetitions. This is fatigue, the cause of most mechanical failures in service, and it happens at stresses well below the yield stress. Designing against it starts from one curve and one principle: repeated stress, not peak stress, is the enemy.</p>
+<section><h2>Predict first</h2><p>A steel bar can carry a certain load once without any damage at all. You apply 60% of that load, then remove it, over and over again. What happens?</p><ul><li>It can eventually crack and break</li><li>Nothing: it is well below its strength</li><li>It gets stronger each time</li><li>It slowly stretches but never breaks</li></ul><details><summary>Answer</summary><p>It can eventually crack and break. Repeated loading can start a tiny crack, usually at a scratch or a corner, which grows a little with every cycle until the bar breaks, at a stress well below its strength. A train axle turning ten times a second clocks up a hundred thousand cycles in about three hours.</p></details><figure><figcaption><b>Interactive figure: Test your guess.</b> A steel bar (Su = 600 MPa) loaded back and forth at a fraction of its strength. Slide the load up and read off how many cycles it lasts.</figcaption></figure></section>
+<section><h2>1. Failure below the yield stress</h2><div><p>Every chapter so far asked one question: will the stress exceed what the material can take? For loads applied once, or held steady, that is the right question. But most machine parts are loaded <b>over and over</b>: a rotating shaft sees its bending stress swing from tension to compression once per revolution, a car’s suspension arm is loaded at every bump, a wing flexes with every gust and every flight.</p><p>Under repeated loading, metals can fail at stresses far below their yield stress. In the 1840s railway axles that had been designed with good margins broke after a few years in service; August Wöhler’s systematic tests on them in the 1850s and 60s founded the subject. In the 1950s the first jet airliner, the de Havilland Comet, suffered fatal in-flight break-ups traced to fatigue cracks at the corners of fuselage openings. The stress cycle here, ±150 MPa on a 600 MPa steel, is only a quarter of the strength, and the part is fine. Push it a little further and it won’t be.</p></div></section>
+<section><h2>2. How a fatigue crack grows</h2><div><p>A fatigue failure has three stages, and you can often read all three on the broken surface.</p><ol><li><b>Initiation.</b> At a point of high local stress, usually on the surface at a scratch, a corner, a weld toe or a corrosion pit, tiny slips in the metal’s crystals accumulate cycle by cycle until a microscopic crack forms.</li><li><b>Growth.</b> Each cycle opens the crack tip slightly and pushes it forward a tiny amount. The broken surface shows smooth, curved <b>beach marks</b>, like ripples, spreading out from the origin.</li><li><b>Final fracture.</b> When the remaining section is too small to carry the load, it breaks suddenly. That last part looks rough and grainy.</li></ol><p>There is often no visible warning: no stretching, no bending, just a crack hidden until the moment it lets go. That is what makes fatigue dangerous, and why it is designed against so carefully.</p></div><aside class="co"><b>Reading a broken part</b> Beach marks curve around the origin. Follow them back to find where the crack started; the smaller the rough final-fracture zone, the lower the stress was when it finally broke.</aside></section>
+<section><h2>3. The S–N curve</h2><div><p>Wöhler’s method is still the basis of fatigue design. Load identical specimens with a fully reversed stress of a given amplitude σ<sub>a</sub> and count the cycles N until they break. Repeat at different amplitudes, and plot amplitude against cycles to failure on a logarithmic scale: the <b>S–N curve</b>. The higher the stress, the shorter the life.</p><p>For steels the curve does something remarkable: below a certain amplitude it flattens out, and specimens survive indefinitely (tests are usually stopped at about 10 million cycles). That level is the <b>endurance limit</b> S<sub>e</sub>, roughly half the ultimate strength for a polished specimen, 300 MPa here. Aluminium and copper alloys have no such limit: their curves keep falling, so they must be designed for a finite number of cycles.</p></div><div class="eq">\[S_e\approx0.5\,S_u\]</div></section>
+<section><h2>4. Life at a given stress</h2><div><p>Raise the amplitude to 350 MPa, above the endurance limit. The S–N curve now predicts a finite life: here about 160 thousand cycles. That sounds like a lot, but a shaft turning at 1500 rpm completes it in under two hours.</p><p>Between about a thousand and a million cycles the curve is close to a straight line on log–log axes, so each step up in stress costs a large factor in life. That sensitivity is the reason fatigue design focuses so much on reducing local stress: cutting the stress amplitude by 10% can double the life or more.</p></div></section>
+<section><h2>5. Mean stress matters</h2><div><p>Real cycles don’t always swing evenly about zero. A bolt is pre-tightened and then loaded on top; a spring is compressed and then vibrates. The stress swings about a <b>mean stress</b> σ<sub>m</sub>, with an amplitude σ<sub>a</sub> either side.</p><p>A tensile mean stress holds the crack open and makes every cycle more damaging. Goodman’s rule captures it with a straight line: a part has infinite life if σ<sub>a</sub>/S<sub>e</sub> + σ<sub>m</sub>/S<sub>u</sub> is less than 1. Here ±200 MPa about a 150 MPa mean gives a factor of safety of only about 1.1, against 1.5 for the same amplitude about zero. A compressive mean stress does the opposite and helps, which is why surfaces are deliberately put into compression by <b>shot peening</b>.</p></div><div class="eq">\[\frac{\sigma_a}{S_e}+\frac{\sigma_m}{S_u}=\frac1n\]</div><p><b>Derivation, step by step</b></p><ol class="steps"><li>From the peak and trough of the cycle:<div class="eq">\[\sigma_a=\frac{\sigma_{max}-\sigma_{min}}{2},\qquad \sigma_m=\frac{\sigma_{max}+\sigma_{min}}{2}\]</div><p class="why">Why: Amplitude is half the range; mean is the average.</p></li><li>Join the two known failure points on a σm–σa diagram: (0, Se) for fully reversed loading, (Su, 0) for a steady load. Goodman’s line:<div class="eq">\[\frac{\sigma_a}{S_e}+\frac{\sigma_m}{S_u}=1\]</div><p class="why">Why: A straight line is a slightly conservative fit to test data for most steels.</p></li><li>Scale both stresses by a factor of safety n:<div class="eq">\[\frac{\sigma_a}{S_e}+\frac{\sigma_m}{S_u}=\frac1n\]</div><p class="why">Why: n tells you how far the operating point sits inside the line.</p></li></ol><figure><figcaption><b>Interactive figure: The Goodman diagram.</b> Mean stress across, amplitude up. Every combination inside the triangle has infinite life (Su = 600 MPa, Se = 300 MPa); the factor of safety is how far your point sits from the line.</figcaption></figure><figure><figcaption><b>Interactive figure: Your turn: sketch the safe amplitude against mean stress.</b> For infinite life, how big can the amplitude be when the mean stress is 0, 150, 300, 450 and 600 MPa? Drag the handles (Su = 600 MPa, polished Se = 300 MPa).</figcaption></figure></section>
+<section><h2>6. Notches and surfaces</h2><div><p>Fatigue cracks almost always start where the local stress is highest, so everything from the last chapter about stress concentrations matters doubly here. Under repeated loading the local peak doesn’t get the chance to yield and redistribute, as it would under a single static load. A notch multiplies the stress amplitude by the <b>fatigue notch factor</b> K<sub>f</sub>, which is close to K<sub>t</sub> for sharp notches in strong steels and somewhat less for softer, more forgiving materials.</p><p>Here a shoulder with K<sub>f</sub> = 2.2 turns a harmless ±150 MPa into ±330 MPa locally, and the predicted life drops from infinite to about 300 thousand cycles. Surface finish works the same way: a rough machined or forged surface is full of tiny notches and can cut the endurance limit substantially compared with a polished test specimen. Large parts and corrosive environments lower it further.</p></div></section>
+<section><h2>7. Designing against fatigue</h2><div><p>The practical rules all follow from keeping the local stress amplitude low and the surface in good shape:</p><ul><li><b>Generous fillets</b> and smooth transitions at every change of section; no sharp corners in highly stressed regions.</li><li><b>Good surface finish</b> on critical parts, and compressive surface stresses from shot peening or rolling.</li><li><b>Keep welds and holes away</b> from the regions of highest stress range: a weld toe is a built-in notch.</li><li>Avoid a tensile <b>mean stress</b> where possible, or allow for it with Goodman.</li><li>Where finite life is unavoidable (aluminium aircraft structures), design for a known number of cycles, <b>inspect</b> for cracks at intervals, and add up the damage from different stress levels with <b>Miner’s rule</b>: each block of n cycles at a level whose life is N uses up a fraction n/N of the life.</li></ul></div></section>
+<h2>Watch out for</h2><ul><li>Checking a repeatedly loaded part only against the yield stress. Fatigue failures happen far below yield.</li><li>Mixing up the stress range (σmax − σmin) with the amplitude, which is half of it.</li><li>Ignoring the mean stress. A tensile mean stress shortens life; a compressive one helps.</li><li>Assuming aluminium has an endurance limit. It doesn’t: it eventually fails at any amplitude, so it is designed for a finite life.</li><li>Using the static Kt where the fatigue factor Kf is needed (Kf ≤ Kt, depending on notch sensitivity).</li><li>Treating a polished test specimen’s endurance limit as the value for a rough, large, real part. Surface, size and loading factors all reduce it.</li></ul>
+<h2>Where it breaks down</h2><ul><li><b>Simplified endurance limit.</b> Se ≈ 0.5Su is for polished laboratory specimens in rotating bending. Real parts need surface, size, load-type, temperature and reliability factors, which usually reduce it considerably.</li><li><b>Constant amplitude, high cycle.</b> The S–N approach suits many cycles at moderate stress. For a few hundred large cycles (low-cycle fatigue) strain-based methods are used, and variable loading needs cycle counting plus Miner’s rule.</li><li><b>No cracks assumed.</b> S–N methods predict when a crack starts. If a crack is already present, fracture mechanics (crack growth per cycle) gives the remaining life.</li></ul>
+<h2>Worked examples</h2><section><h3>Example 1: A rotating shaft with a shoulder</h3><p>A rotating steel shaft (Su = 600 MPa) carries a fully reversed bending stress of ±120 MPa at a shoulder with Kf = 1.8. Will it last indefinitely?</p><ol><li>\(S_e \approx 0.5\times600 = 300\) MPa.</li><li>Local amplitude: \(K_f\sigma_a = 1.8\times120 = 216\) MPa.</li><li>216 < 300, so infinite life, with \(n = 300/216 = 1.39\).</li></ol></section><section><h3>Example 2: A bolt with a mean stress</h3><p>A bolt (Su = 800 MPa, Se = 400 MPa for this check) is tightened to a mean stress of 300 MPa and then sees ±100 MPa from the load. Find the Goodman factor of safety.</p><ol><li>\(1/n = \sigma_a/S_e + \sigma_m/S_u = 100/400 + 300/800 = 0.25 + 0.375 = 0.625\).</li><li>\(n = 1.6\).</li><li>Without the mean stress it would be 4: the pre-tension has used up most of the margin. Real threads also have a large Kf, which reduces it further.</li></ol></section>
+<h2>Practice problems</h2><p>A sample. In the interactive chapter the numbers change every time, problems from earlier chapters are mixed in, and you rate your confidence before checking.</p><ol><li><p>A steel has an ultimate strength of 1150 MPa. Estimate its endurance limit for a polished specimen.</p><details><summary>Answer</summary><p>575 MPa. For steels \(S_e \approx 0.5S_u\) (up to about 700 MPa): \(575\) MPa.</p></details></li><li><p>A stress cycles between 0 and 250 MPa. What is the stress amplitude?</p><details><summary>Answer</summary><p>125 MPa. \(\sigma_a = (\sigma_{max}-\sigma_{min})/2 = (250 - (0))/2 = 125\) MPa.</p></details></li><li><p>Su = 600 MPa, Se = 300 MPa. A part sees σa = 170 MPa and σm = 150 MPa. What is the Goodman factor of safety?</p><details><summary>Answer</summary><p>1.22. \(1/n = 170/300 + 150/600\), so \(n = 1.22\).</p></details></li><li><p>Where do fatigue cracks usually start?</p><ul><li>At the surface, at a notch, scratch or other stress concentration</li><li>At the centre of the section, where it is coolest</li><li>Anywhere at random</li><li>At the neutral axis of a bent part</li></ul><details><summary>Answer</summary><p>At the surface, at a notch, scratch or other stress concentration. Bending and torsion stresses are largest at the surface, and notches and surface roughness multiply them there.</p></details></li></ol>
+<h2>Summary</h2><ul><li>Fatigue: failure under repeated stress, well below yield, usually starting at the surface.</li><li>\(\sigma_a = (\sigma_{max}-\sigma_{min})/2\), \(\sigma_m = (\sigma_{max}+\sigma_{min})/2\).</li><li>Steels: endurance limit \(S_e \approx 0.5S_u\); aluminium has none.</li><li>Goodman: \(\sigma_a/S_e + \sigma_m/S_u = 1/n\); notches multiply σa by Kf.</li><li>Miner: \(\sum n_i/N_i = 1\) at failure.</li></ul><div class="eq">\[\sigma_a=\frac{\sigma_{max}-\sigma_{min}}{2},\qquad \sigma_m=\frac{\sigma_{max}+\sigma_{min}}{2}\]\[S_e\approx0.5\,S_u\ \text{(steels)},\qquad \frac{K_f\sigma_a}{S_e}+\frac{\sigma_m}{S_u}=\frac1n\ \text{(Goodman)}\]\[\textstyle\sum\frac{n_i}{N_i}=1\ \text{(Miner)}\]</div>
+<h2>Explain it in your own words</h2><ul><li>Why do fatigue cracks almost always start at the surface, and usually at a notch or a scratch?</li><li>The de Havilland Comet airliners of the early 1950s broke up in flight; investigators traced the failures to fatigue cracks at corners of window and hatch openings. What design changes would you make, and why?</li></ul>
+<h2>Further reading</h2><ul><li>R. G. Budynas & J. K. Nisbett, <i>Shigley’s Mechanical Engineering Design</i>: fatigue failure resulting from variable loading.</li><li>N. E. Dowling, <i>Mechanical Behavior of Materials</i>: fatigue of materials: stress-based approach.</li></ul>
+<nav class="next"><a class="btn" href="thin/">← Thin cylinders & strain energy</a><a class="btn" href="sdof/">Free vibration & damping →</a></nav></article><noscript><p>FreeBody’s figures and practice need JavaScript turned on.</p></noscript></main>
+<footer class="site" id="foot"></footer>
+</div>
+
+<style>
+h1{font-size:clamp(32px,4vw,46px)}
+h1.big{font-size:clamp(36px,4.6vw,54px)}
+.lede{color:var(--mut);max-width:64ch;margin:10px 0 18px;font-size:17px}
+.small{font-size:14px;color:var(--mut);margin:0}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.jump{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:22px}
+.jump .small{margin-right:6px}
+.chipb{min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:99px;background:var(--panel);color:var(--ink);font:500 14px var(--f);cursor:pointer}
+.chipb:hover{border-color:var(--teal);color:var(--teal)}
+.read{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:28px;align-items:start}
+.col{display:grid;gap:16px;padding-bottom:30vh}
+.card{border:1px solid var(--line);border-radius:18px;padding:22px 24px;background:var(--bg)}
+.card h2{font-size:24px;margin:0 0 10px}
+.card h3{font-size:21px;margin:0 0 8px}
+.card .body{font-size:17px;line-height:1.65}
+.card .body p{margin:0 0 10px}
+.col [data-k]{transition:opacity .35s,border-color .35s,box-shadow .35s;cursor:pointer}
+.col [data-k].on{cursor:default}
+.f3d{background-image:radial-gradient(circle at 50% 40%,var(--panel),var(--bg))}
+.c3{position:absolute;inset:0}
+.c3 canvas{display:block}
+.hint3{position:absolute;right:12px;bottom:10px;font-size:12px;color:var(--mut);background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:2px 10px;pointer-events:none}
+.no3d{position:absolute;inset:0;display:grid;place-items:center;margin:0;padding:20px;text-align:center;color:var(--mut);font-size:14px}
+.col [data-k]:not(.on){opacity:.5}
+.col [data-k].on,.col [data-x].on{border-color:var(--teal);box-shadow:0 0 0 1px var(--teal),0 14px 34px -22px var(--teal)}
+.hook{background:var(--tint);border-color:transparent}
+.hook .big{font-size:20px;line-height:1.55;margin:0}
+.keyl{margin:14px 0 0;padding:12px 16px;border-radius:12px;background:var(--sun);font-weight:600;font-size:16px}
+.eq{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:2px 16px;overflow-x:auto;margin-top:12px}
+.tight{padding-left:1.2em;margin:6px 0}.tight li{margin:6px 0}
+.kt{border-collapse:collapse;margin:2px 0 12px}.kt td{padding:6px 18px 6px 0;border-bottom:1px solid var(--line);font-size:16px}
+.part{font-size:30px;margin:28px 0 2px}
+.ex .prob{font-size:17px;font-weight:500;margin:0 0 6px}
+.steps{padding-left:1.4em;margin:10px 0 12px}
+.steps li{margin:8px 0;padding:8px 12px;border-radius:10px;background:var(--panel);animation:rise .35s ease}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}}
+.stagecol{position:sticky;top:calc(var(--top,69px) + 14px)}
+.stick{display:grid;gap:10px;max-height:calc(100vh - var(--top,69px) - 28px);overflow:auto;padding:2px;scrollbar-width:thin}
+.figs{display:grid;gap:10px}
+.fig{--bg:light-dark(#f5faf8,#0f1e20);--ink:light-dark(#17323a,#e3eeec);--mut:light-dark(#5f7b80,#8aa4a7);--line:light-dark(#d3e2df,#25403f);--grid:light-dark(#e4eeec,#15292a);--panel:light-dark(#ffffff,#18302f);--blue:light-dark(#2563c9,#77a6ff);--red:light-dark(#e0583a,#ff8a6b);--amber:light-dark(#e39b12,#f5c451);--teal:light-dark(#0e9384,#45c7b1);position:relative;border-radius:16px;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;overflow:hidden;color:var(--ink);border:1px solid var(--line)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+.ft{font:600 15px var(--f);margin:6px 2px 0}
+.cap{font-size:14px;color:var(--mut);margin:0 2px}
+.two{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.4fr);gap:10px}
+.two.eq2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.two.wl{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+svg text{font:13px var(--f);fill:var(--mut);paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+svg text.k{fill:var(--ink);font-weight:600}
+.gl{stroke:var(--line)}.gl.z{stroke:var(--mut)}.ax{stroke:var(--mut)}
+.nd{cursor:pointer}
+.ro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:24px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 16px}
+.ro:empty{display:none}
+.ro div{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:14px;padding:4px 0;border-bottom:1px solid var(--line)}
+.ro span{color:var(--mut)}
+.ro b{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.ro .key{grid-column:1/-1;border-bottom:0;padding:2px 0 6px}
+.ro .key b{font:800 24px/1.15 var(--d);color:var(--teal);white-space:normal;letter-spacing:-.01em}
+.ro .note{grid-column:1/-1}
+.note{font-size:14px;margin:6px 0 0;color:var(--mut)}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:600;color:var(--mut)}
+tfoot td{font-weight:600;border-bottom:0}
+.ctls{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px 22px;margin:12px 0}
+.c{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;font-size:15px}
+.c input[type=range],.c select{grid-column:1/-1}
+.nv{display:flex;align-items:center;gap:5px;white-space:nowrap}
+.num{width:5.6em;font:16px var(--f);padding:4px 6px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
+.u{font-size:13px;color:var(--mut)}
+select{font:16px var(--f);padding:0 10px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:30px;background:transparent;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:5px;background:var(--line);border-radius:4px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--teal);margin-top:-8.5px;border:4px solid var(--bg);box-shadow:0 0 0 1px var(--teal)}
+input[type=range]::-moz-range-track{height:5px;background:var(--line);border-radius:4px}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--teal);border:3px solid var(--bg)}
+.tries{margin:4px 0 0;padding-left:1.2em;font-size:15px}.tries li{margin:4px 0}
+.qq{font-size:17px;margin:4px 0 10px;line-height:1.5}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;min-height:44px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:15px/1.4 var(--f);cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--teal)}
+.opt[aria-pressed=true]{border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal)}
+.opt.good{border-color:var(--teal);background:var(--tint)}
+.opt.bad{border-color:var(--red);background:color-mix(in srgb,var(--red) 10%,var(--bg))}
+.opt:disabled{cursor:default}
+.conf{margin-top:12px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.chip{min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:99px;background:var(--bg);color:var(--ink);font:14px var(--f);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--teal);color:var(--onteal);border-color:var(--teal)}
+.quiz .row{margin-top:12px}
+.fb{border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.55;margin-top:12px}
+.fb.good{background:var(--tint)}.fb.bad{background:color-mix(in srgb,var(--red) 10%,transparent)}
+.cal{margin-top:6px}
+.numrow{display:flex;gap:8px;align-items:center}
+.ans{font:16px var(--f);min-height:44px;padding:0 12px;width:11em;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.qhead{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--mut)}
+.score b{display:block;font:800 44px/1 var(--d);color:var(--teal)}.score span{color:var(--mut)}
+.rf{display:grid;gap:6px;font-size:15px;margin-top:12px}
+textarea{width:100%;font:16px/1.5 var(--f);padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);resize:vertical}
+.sheetc ul{padding-left:1.2em;margin:0}.sheetc li{margin:6px 0}
+.sh3{font-size:19px;margin:18px 0 6px}
+.next{display:flex;justify-content:space-between;gap:12px;margin-top:20px;flex-wrap:wrap}
+@media(max-width:900px){
+ .read{grid-template-columns:minmax(0,1fr);gap:14px}
+ .stagecol{order:-1;position:sticky;top:var(--top,126px);z-index:4;background:var(--bg);margin:0 -16px;padding:8px 16px 10px;border-bottom:1px solid var(--line)}
+ .stick{max-height:46vh}
+ .stagecol .fig{height:calc(var(--h) * .6)!important}
+ .stagecol .cap,.stagecol .tbl,.stagecol .ft{display:none}
+ .stick .ro div:not(.key),.stick .ro .note{display:none}
+ .stick .ro{padding:6px 12px}
+ .stick .ro .key{flex-direction:row;justify-content:space-between;align-items:baseline;padding:0}
+ .stick .ro .key b{font-size:18px}
+ .col{padding-bottom:20vh}
+ .card{padding:18px}
+ .col [data-k]:not(.on){opacity:.62}
+}
+@media(max-width:600px){.two,.two.eq2,.two.wl{grid-template-columns:minmax(0,1fr)}}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:32px;align-items:center;margin-bottom:40px}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
+.tally{display:flex;gap:28px;flex-wrap:wrap;margin-top:26px}
+.tally b{display:block;font:800 36px/1 var(--d);color:var(--teal)}
+.tally span{color:var(--mut);font-size:14px}
+.sh{font-size:28px;margin:0 0 14px}
+.sh2{font-size:21px;margin:22px 0 8px}
+.sh2:first-child{margin-top:0}
+.band2{margin-bottom:44px}
+.method{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:14px}
+.method>div{padding:18px 20px;border-radius:16px;background:var(--panel)}
+.method b{font:700 18px var(--d);letter-spacing:-.01em}
+.method p{margin:4px 0 0}
+@media(max-width:800px){.method{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:520px){.method{grid-template-columns:minmax(0,1fr)}}
+.map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.map h3{font-size:21px;padding-bottom:10px;border-bottom:2px solid var(--teal);margin-bottom:4px}
+.map ol{list-style:none;padding:0;margin:0}
+.map li{border-bottom:1px solid var(--line)}
+.map li a{display:grid;grid-template-columns:2em minmax(0,1fr) auto;gap:8px;align-items:center;padding:10px 0;text-decoration:none}
+.map li a:hover b{color:var(--teal)}
+.map em{font:800 18px var(--d);font-style:normal;color:var(--mut)}
+.map small{display:block;color:var(--mut);font-size:14px}
+.map li.soon{display:flex;justify-content:space-between;gap:10px;padding:9px 0 9px 2.5em;color:var(--mut);font-size:15px}
+@media(max-width:900px){.map{grid-template-columns:minmax(0,1fr)}}
+.rgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:900px){.rgrid{grid-template-columns:minmax(0,1fr)}}
+.dl{list-style:none;padding:0;margin:0}.dl li{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.okc{color:var(--teal);font-weight:600}.badc{color:var(--red);font-weight:600}
+.bars>div{display:grid;grid-template-columns:7em minmax(0,1fr) 3em 6em;gap:10px;align-items:center;padding:5px 0;font-size:15px}
+.bar{height:10px;background:var(--line);border-radius:5px;overflow:hidden}.bar i{display:block;height:100%;background:var(--teal)}
+.bars small{color:var(--mut)}
+.xfer{margin-top:30px}.xfer textarea{margin:10px 0}
+.pre{max-width:760px}.pre h2{font-size:24px;margin:26px 0 8px}.pre section{margin-bottom:14px}
+</style>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="engine.js"></script>
+<script src="three3d.js"></script>
+<script src="topics-em.js"></script>
+<script src="topics-som.js"></script>
+<script src="topics-vib.js"></script>
+<script src="topics2-em.js"></script>
+<script src="topics2-som.js"></script>
+<script src="topics2-vib.js"></script>
+<script src="topics3.js"></script>
+<script src="wraps3d.js"></script>
+<script src="chapters-a.js"></script>
+<script src="chapters-b.js"></script>
+<script src="fig-core.js"></script>
+<script src="fig-em.js"></script>
+<script src="fig-som.js"></script>
+<script src="fig-vib.js"></script>
+<script src="fig-sketch.js"></script>
+<script src="fig-new.js"></script>
+<script src="deep-em.js"></script>
+<script src="deep-som.js"></script>
+<script src="deep-vib.js"></script>
+<script src="rel.js"></script>
+<script src="config.js"></script>
+<script>window.FB_START="fatigue"</script>
+<script src="app.js"></script>
+</body>
+</html>
