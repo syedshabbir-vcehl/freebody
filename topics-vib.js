@@ -56,7 +56,7 @@ lesson:[
  {set:{md:'b'},say:'Now shake the base instead. Above \\(r = \\sqrt2\\), the mass moves <i>less</i> than the base: <b>isolation</b>. Machine mounts are made soft for exactly this reason.'},
  {set:{z:0.5},say:'Here more damping makes isolation <i>worse</i>. Damping helps at resonance but hurts above √2: a real design trade-off.'}],
 eq:'\\[m\\ddot x+c\\dot x+kx=F_0\\sin\\omega t\\]\\[\\frac{X}{F_0/k}=\\frac{1}{\\sqrt{(1-r^2)^2+(2\\zeta r)^2}},\\quad \\tan\\phi=\\frac{2\\zeta r}{1-r^2}\\]\\[TR=\\frac{\\sqrt{1+(2\\zeta r)^2}}{\\sqrt{(1-r^2)^2+(2\\zeta r)^2}}\\]',
-mis:['Thinking the peak is exactly at r = 1. With damping it sits at r = √(1 − 2ζ²).','Adding damping to improve isolation at high r. It helps at resonance but hurts above √2.'],
+mis:['Thinking the peak is exactly at r = 1. With damping it sits at r = √(1 − 2ζ²).','Adding damping to improve isolation at high r. It helps at resonance but hurts above √2.','Making isolator mounts stiff to “hold the machine steady”. Stiff mounts raise ωₙ towards the running speed; isolation needs soft mounts.','Expecting the steady vibration at the natural frequency. It is at the forcing frequency; the natural frequency only sets how big it is.','Forgetting the phase. At resonance the motion lags the force by 90°, whatever the damping.','Using ω in rpm or Hz when r needs both in the same units. Convert before dividing.'],
 try:['ζ = 0.05: sweep r through 1.','Watch the animation at r = 0.3, 1 and 2.','In base mode, find where every curve crosses 1.'],
 reflect:['Why do soldiers break step when marching across a bridge?','Your PC fan rattles the desk at one speed only. Explain what is happening and two ways to fix it.'],
 quiz:[

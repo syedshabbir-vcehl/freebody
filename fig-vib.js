@@ -111,6 +111,9 @@ M.sdof=[
 const simF=(r,z,tE,dt=0.02)=>{let x=0,u=0;const out=[[0,0]],acc=(t,x,u)=>Math.sin(r*t)-2*z*u-x;for(let t=0;t<tE;t+=dt){const k1x=u,k1u=acc(t,x,u),k2x=u+dt/2*k1u,k2u=acc(t+dt/2,x+dt/2*k1x,u+dt/2*k1u),k3x=u+dt/2*k2u,k3u=acc(t+dt/2,x+dt/2*k2x,u+dt/2*k2u),k4x=u+dt*k3u,k4u=acc(t+dt,x+dt*k3x,u+dt*k3u);x+=dt/6*(k1x+2*k2x+2*k3x+k4x);u+=dt/6*(k1u+2*k2u+2*k3u+k4u);out.push([t+dt,x])}return out};
 const AMPC=[[50,200,0.1,500,1200],[500,2000,0.05,5000,1500],[100,400,0.08,300,600],[20,50,0.1,100,480]],ISO=[[200,1200,90],[500,1500,80],[80,3000,95],[1000,900,85]];
 const rFor=(Tt,z)=>{let a=Math.SQRT2+1e-6,b=40;for(let i=0;i<80;i++){const m=(a+b)/2;if(TR(m,z)>Tt)a=m;else b=m}return (a+b)/2};
+const RSC=[{z:0.1,b:0,n:'A machine on its mounts, ζ = 0.1'},{z:0.05,b:0,n:'A lightly damped steel frame, ζ = 0.05'},{z:0.3,b:0,n:'A well-damped suspension, ζ = 0.3'},{z:0.1,b:1,n:'Now the floor shakes (base excitation), ζ = 0.1'}];
+const rsR=[0.5,1,1.414,2,3],rsK=['q0','q1','q2','q3','q4'],rsF=(c,r)=>c.b?TR(r,c.z):MF(r,c.z);
+const rsLay=(nar,W)=>({b:{x:nar?56:110,y:nar?64:56,w:W-(nar?76:160),h:nar?300:250}});
 M.forced=[
 {after:-1,id:'tune',gate:true,title:'Test your guess',cap:'A system started from rest and pushed exactly at its natural frequency (r = 1). Each push adds a little energy. Without damping (grey) the swings grow without limit; with damping they grow until the energy lost per cycle equals the energy put in.',h:[320,420],
  c:[{k:'z',l:'Damping ratio ζ',min:0.01,max:0.3,st:0.01,v:0.05}],
@@ -148,6 +151,21 @@ M.forced=[
  draw:({v,W,H,nar})=>{const mf=MF(v.r,v.z),ph=Math.atan2(2*v.z*v.r,1-v.r*v.r),p1=[],p2=[],mx=Math.max(1,mf);for(let i=0;i<=300;i++){const t=i/300*3*TAU;p1.push([t/TAU,Math.cos(t)]);p2.push([t/TAU,mf*Math.cos(t-ph)/mx])}
   const pl=plot(box(nar,W,H),[0,3],[-1.1,1.1],[{pts:p1,c:RD,w:2.2},{pts:p2,c:B,w:2.6}],{xt:[0,1,2,3],xl:'cycles',yl:'(scaled)'});
   return {svg:pl.s,ro:[['Magnification',f(mf,3)],['Phase lag',f(ph/RAD,1)+'°']]}}},
+{after:5,id:'rsketch',drag:true,title:'Your turn: sketch the response curve first',cap:'Before the curve appears, drag the five handles to how big you think the steady vibration is (as a multiple of the static deflection, or of the floor’s motion in the last case) at r = 0.5, 1, 1.41, 2 and 3. Use the landmarks: 1 at very low speed, about 1/(2ζ) at resonance, and small far above it.',h:[380,460],
+ c:rsK.map((k,i)=>({k,l:'r = '+(i===2?'1.41':rsR[i]),min:0,max:11,st:0.05,v:1,u:'×'})),
+ act:{chk:{l:'Check my sketch',pri:1,f:v=>{v.chk=1}},nx:{l:'Next system',br:1,f:v=>{v.k=(v.k||0)+1;v.chk=0;rsK.forEach(k=>v[k]=1)}}},
+ drag:(v,p,ph)=>{if(ph==='end')return true;const b=rsLay(p.nar,p.nar?460:900).b,X=r=>b.x+r/3.3*b.w,Y=q=>b.y+b.h-q/11*b.h;
+  if(ph==='start'){let best=-1,bd=40;rsK.forEach((k,i)=>{const d=Math.hypot(p.x-X(rsR[i]),p.y-Y(v[k]));if(d<bd){bd=d;best=i}});if(best<0)return false;v._h=best}
+  if(v._h==null)return false;v[rsK[v._h]]=Math.max(0,Math.min(11,Math.round((b.y+b.h-p.y)/b.h*11*20)/20));v.chk=0;return true},
+ draw:({v,W,nar})=>{const cs=RSC[(v.k||0)%RSC.length],o=rsLay(nar,W);let g=T(W/2,nar?30:30,cs.n,{a:'middle',k:1,s:14})+T(W/2,nar?48:46,cs.b?'mass motion ÷ floor motion, against speed ratio r = ω/ωₙ':'amplitude ÷ static deflection, against speed ratio r = ω/ωₙ',{a:'middle',s:12,c:MU});
+  const tr=[];for(let i=0;i<=330;i++){const r=i/100;tr.push([r,Math.min(11.5,rsF(cs,r))])}
+  const pts=rsK.map((k,i)=>[rsR[i],v[k]]),ser=[{pts,c:AM,w:2.4,dash:1}];if(v.chk)ser.unshift({pts:tr,c:RD,w:2.4});
+  const pl=plot(o.b,[0,3.3],[0,11],ser,{xt:[0,1,1.414,2,3],xf:t=>t===1.414?'√2':String(t),yt:[0,1,5,10],xl:'r',yl:cs.b?'TR':'X / (F₀/k)'});g+=pl.s+L(pl.X(0),pl.Y(1),pl.X(3.3),pl.Y(1),MU,1,D);
+  const tru=rsR.map(r=>rsF(cs,r)),ok=rsK.map((k,i)=>Math.abs(v[k]-tru[i])<=Math.max(0.15,0.2*tru[i]));
+  rsK.forEach((k,i)=>{g+=dot(pl.X(rsR[i]),pl.Y(v[k]),v.chk?(ok[i]?TL:RD):AM,7)});
+  let msg='';if(v.chk){const vals=tru.map(x=>f(x,2)).join(', ');
+   msg=ok.every(Boolean)?'<b>Spot on.</b> '+(cs.b?`Every transmissibility curve passes through 1 at r = √2; above it the mounts isolate. Here: ${vals}.`:`The peak is about 1/(2ζ) = ${f(1/(2*cs.z),1)}, and above r = √2 the motion is already smaller than the static deflection. Here: ${vals}.`):`<b>Not quite.</b> The real values are ${vals}. `+(ok[1]?'':`At resonance only damping limits the motion: about 1/(2ζ) = ${f(1/(2*cs.z),1)}. `)+(ok[3]&&ok[4]?'':'Far above resonance the mass can’t keep up, so the motion falls well below 1.')}
+  return {svg:g,ro:[['System',((v.k||0)%RSC.length+1)+' of '+RSC.length],['Your values',rsK.map(k=>v[k]).join(', ')]],msg}}},
 {after:5,id:'trans',title:'The isolation map',cap:'Transmissibility for several damping ratios. Every curve passes through T = 1 at r = √2; to the right (shaded) is isolation. Notice that above √2, more damping means more transmission.',h:[320,360],
  c:[{k:'r',l:'r',min:0.1,max:4,st:0.05,v:3},{k:'z',l:'ζ',min:0.02,max:0.5,st:0.01,v:0.1}],
  draw:({v,W,H,nar})=>{const b=box(nar,W,H),zs=[0.05,0.1,0.25,0.5],cs=[RD,AM,TL,B];const ser=zs.map((z,i)=>{const p=[];for(let k=0;k<=200;k++){const r=0.02+3.98*k/200;p.push([r,TR(r,z)])}return{pts:p,c:cs[i],w:1.8}});
