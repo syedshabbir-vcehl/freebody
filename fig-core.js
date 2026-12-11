@@ -33,4 +33,23 @@ const S={
  dot:(x,y,c='var(--red)',r=5)=>`<circle cx="${r1(x)}" cy="${r1(y)}" r="${r}" style="fill:${c};stroke:var(--bg);stroke-width:2"/>`
 };
 FB.SV=S;
+/* Sketch-first task factory. o = {after,id,title,cap,xs:[x stations],xr,yr,xl,yl,unit,st,v0,lab(x),sceneH,scene(cs,W,nar),
+   cases:[{n,f(x),ok,hint}],atol,rtol,fmt}. The learner drags one handle per station, checks, then sees the true curve. */
+FB.SKETCH=o=>{const K=o.xs.map((x,i)=>'s'+i),n=o.cases.length,v0=o.v0??0,sh=o.sceneH||0,
+ lay=(nar,W,H)=>{const top=(nar?58:52)+sh;return {top,b:{x:nar?62:110,y:top,w:W-(nar?84:160),h:H-top-58}}},
+ cs=v=>o.cases[(v.k||0)%n],tol=t=>Math.max(o.atol??(o.yr[1]-o.yr[0])*0.04,(o.rtol??0.12)*Math.abs(t)),fm=o.fmt||(x=>Math.abs(x)>=100?String(Math.round(x)):String(+(+x).toPrecision(3)));
+ const act={chk:{l:'Check my sketch',pri:1,f:v=>{v.chk=1}}};if(n>1)act.nx={l:o.next||'Next case',br:1,f:v=>{v.k=(v.k||0)+1;v.chk=0;K.forEach(k=>v[k]=v0)}};
+ return {after:o.after,id:o.id,drag:true,title:o.title,cap:o.cap,h:o.h||[400,480],
+  c:o.xs.map((x,i)=>({k:K[i],l:o.lab?o.lab(x):String(x),min:o.yr[0],max:o.yr[1],st:o.st||+((o.yr[1]-o.yr[0])/100).toPrecision(2),v:v0,u:o.unit||''})),act,
+  drag:(v,p,ph)=>{if(ph==='end')return true;const W=p.nar?460:900,H=(o.h||[400,480])[p.nar?1:0],b=lay(p.nar,W,H).b,X=x=>b.x+(x-o.xr[0])/(o.xr[1]-o.xr[0])*b.w,Y=y=>b.y+b.h-(y-o.yr[0])/(o.yr[1]-o.yr[0])*b.h;
+   if(ph==='start'){let best=-1,bd=40;K.forEach((k,i)=>{const d=Math.hypot(p.x-X(o.xs[i]),p.y-Y(v[k]));if(d<bd){bd=d;best=i}});if(best<0)return false;v._h=best}
+   if(v._h==null)return false;const st=o.st||(o.yr[1]-o.yr[0])/100;let y=o.yr[0]+(b.y+b.h-p.y)/b.h*(o.yr[1]-o.yr[0]);y=Math.round(y/st)*st;v[K[v._h]]=+Math.max(o.yr[0],Math.min(o.yr[1],y)).toPrecision(6);v.chk=0;return true},
+  draw:({v,W,H,nar})=>{const c=cs(v),L=lay(nar,W,H);let g=S.T(W/2,nar?24:26,c.n,{a:'middle',k:1,s:14});if(o.sub)g+=S.T(W/2,nar?42:44,o.sub,{a:'middle',s:12,c:'var(--mut)'});if(o.scene)g+=o.scene(c,W,nar,L.top-sh);
+   const tr=[];for(let i=0;i<=200;i++){const x=o.xr[0]+(o.xr[1]-o.xr[0])*i/200,y=c.f(x);if(isFinite(y))tr.push([x,y])}
+   const mine=o.xs.map((x,i)=>[x,+v[K[i]]]),ser=[{pts:mine,c:'var(--amber)',w:2.4,dash:1}];if(v.chk)ser.unshift({pts:tr,c:'var(--red)',w:2.4});
+   const pl=S.plot(L.b,o.xr,o.yr,ser,{xt:o.xt,yt:o.yt,xl:o.xl,yl:o.yl,xf:o.xf});g+=pl.s;
+   const tru=o.xs.map(x=>c.f(x)),ok=o.xs.map((x,i)=>Math.abs(+v[K[i]]-tru[i])<=tol(tru[i]));
+   o.xs.forEach((x,i)=>{g+=S.dot(pl.X(x),pl.Y(+v[K[i]]),v.chk?(ok[i]?'var(--teal)':'var(--red)'):'var(--amber)',7)});
+   let msg='';if(v.chk){const vals=tru.map(fm).join(' · ')+(o.unit?' '+o.unit:'');msg=ok.every(Boolean)?'<b>Spot on.</b> '+(c.ok||'')+` The real values: ${vals}.`:`<b>Not quite.</b> The real values are ${vals}. `+(c.hint||'')+' The red curve shows the real shape.'}
+   return {svg:g,ro:[[o.caseLabel||'Case',((v.k||0)%n+1)+' of '+n],['Your sketch',o.xs.map((x,i)=>fm(+v[K[i]])).join(' · ')+(o.unit?' '+o.unit:'')]],msg}}}};
 }
