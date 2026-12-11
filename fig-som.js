@@ -336,6 +336,22 @@ M.mohr=[
   let g=pl.s+L(pl.X(v.t),pl.Y(lim),pl.X(v.t),pl.Y(-lim),MU,1,D)+dot(pl.X(v.t),pl.Y(sn(v.t)),B)+dot(pl.X(v.t),pl.Y(ts(v.t)),RD);
   const tp=((Math.atan2(2*v.tx,v.sx-v.sy)/2/RAD)+180)%180;g+=dot(pl.X(tp),pl.Y(sn(tp)),TL,6)+T(pl.X(tp)+6,pl.Y(sn(tp))-10,'σ₁',{c:TL,k:1});
   return {svg:g,ro:[['σ on this plane',f(sn(v.t),1)+' MPa'],['τ on this plane',f(ts(v.t),1)+' MPa'],['σ₁ at θ',f(tp,1)+'°']]}}},
+{after:3,id:'twice',title:'Why the angle doubles',cap:'The same element (σx = 80, σy = −40, τxy = 50 MPa). Turn it and follow the blue face. Its stresses are the blue point on the circle. Stop at 90° and at 180° and ask: which face is the blue face now?',h:[330,520],
+ c:[{k:'th',l:'Turn the element',min:0,max:180,st:5,v:0,u:'°'}],
+ draw:({v,W,nar})=>{const sx=80,sy=-40,tx=50,Cc=20,Rr=Math.hypot(60,50),t=v.th*RAD,s2=Math.sin(2*t),c2=Math.cos(2*t),sp=Cc+60*c2+tx*s2,tp=-60*s2+tx*c2;
+  const ex=nar?W/2:W*0.26,ey=nar?120:165,h=nar?46:56;let g='';
+  const rot=(x,y)=>[ex+x*Math.cos(t)+y*Math.sin(t),ey-x*Math.sin(t)+y*Math.cos(t)];
+  g+=P([rot(-h,-h),rot(h,-h),rot(h,h),rot(-h,h)],MU,0.08,INK,1.6)+L(...rot(h,-h),...rot(h,h),B,5);
+  const k=0.45,nl=Math.max(6,Math.abs(sp)*k),o1=rot(h+4,0),o2=rot(h+4+nl,0);g+=sp>=0?A(...o1,...o2,B,2.4,9):A(...o2,...o1,B,2.4,9);
+  const tl=Math.min(2*h-8,Math.abs(tp)*0.9),yc=h*0.45;if(tl>5){const a1=rot(h+9,tp>=0?yc+tl/2:yc-tl/2),a2=rot(h+9,tp>=0?yc-tl/2:yc+tl/2);g+=A(...a1,...a2,RD,2.4,9)}
+  g+=L(ex-h-30,ey,ex+h+60,ey,MU,1,D)+arc(ex,ey,h+24,0,v.th,AM,2)+T(ex+(h+34)*Math.cos(t/2),ey-(h+34)*Math.sin(t/2),'θ = '+v.th+'°',{c:AM,k:1,s:13});
+  const mx=nar?W/2:W*0.68,my=nar?370:165,sc=(nar?1.55:1.6),X=sv=>mx+(sv-Cc)*sc,Y=tv=>my+tv*sc;
+  g+=L(X(-70),my,X(110),my,MU,1)+T(X(110),my-6,'σ',{a:'end',i:1})+L(X(0),my-Rr*sc-14,X(0),my+Rr*sc+14,MU,1)+T(X(0)+6,my+Rr*sc+12,'τ (down +)',{s:11,c:MU})+C(X(Cc),my,Rr*sc,INK,'none',1.6);
+  g+=dot(X(sx),Y(tx),INK,4)+T(X(sx)+8,Y(tx)+14,'X: the x face',{s:12})+dot(X(sy),Y(-tx),INK,4)+T(X(sy)-8,Y(-tx)-8,'Y: the y face',{s:12,a:'end'});
+  const a0=Math.atan2(-tx,sx-Cc)/RAD;g+=arc(X(Cc),my,34,a0,a0+2*v.th,AM,2.2)+T(X(Cc),my-42,'2θ = '+2*v.th+'°',{a:'middle',c:AM,k:1,s:13});
+  g+=L(X(Cc),my,X(sp),Y(tp),B,1.4)+dot(X(sp),Y(tp),B,7);
+  const msg=v.th===0?'The blue face is the <b>x face</b>, so its point is X.':v.th===90?'<b>A quarter turn: the blue face is now where the y face was.</b> So its stresses must be σy and −τxy: the point has reached Y, directly opposite X. A quarter turn of the element is a half turn of the circle. That is the doubling.':v.th===180?'<b>Half a turn: the blue face is the same plane as at 0°, just facing the other way.</b> Same stresses, so the point is back at X after one full lap. 180° of element = 360° of circle.':'';
+  return {svg:g,ro:[['On the blue face: σ',f(sp,1)+' MPa'],['τ',f(tp,1)+' MPa'],['Element turned',v.th+'°'],['Around the circle',2*v.th+'°']],msg}}},
 {after:5,id:'mtask',title:'Your turn: draw the circle',cap:'The two points X (σx, τxy) and Y (σy, −τxy) are plotted for you. Set the centre and radius of the circle that passes through both, then check. Its ends on the σ axis are the principal stresses.',h:[340,500],
  c:[{k:'c',l:'Centre C',min:-100,max:100,st:1,v:0,u:'MPa'},{k:'r',l:'Radius R',min:0,max:120,st:1,v:40,u:'MPa'}],act:{chk:{l:'Check',f:v=>{v.chk=1}},nw:{l:'New stresses',f:v=>{v.k=(v.k||0)+1;v.chk=0}}},
  draw:({v,W,nar})=>{const [sx,sy,t]=MOH[(v.k||0)%MOH.length],Cc=(sx+sy)/2,Rr=Math.hypot((sx-sy)/2,t);const s=nar?1.4:1.2,o=mohrAx(nar?W/2-20:300,nar?180:170,s);let g=o.g;
