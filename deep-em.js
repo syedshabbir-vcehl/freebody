@@ -227,7 +227,7 @@ G.truss={
   {b:'Loads between joints',p:'A purlin resting mid-member, or a member\'s own weight, bends it. Then the member is a beam-column, not a pure axial member.'},
   {b:'Compression members buckle',p:'A truss member in compression fails by buckling long before it crushes. Long top chords need bracing (see Column buckling).'},
   {b:'Indeterminate trusses',p:'Extra diagonals or supports give more unknowns than equations, and member forces then depend on their stiffness.'}],
- sum:['Ideal truss: pinned joints, joint loads, two-force members.','Determinate (and stable) if \\(m + r = 2j\\).','Joints: start with two unknowns; assume tension, negative = compression.','Sections: cut ≤ 3 members, take moments where two meet.','Shallow trusses carry larger chord forces: \\(F \\propto \\cot\\alpha\\).']};
+ sum:['Ideal truss: pinned joints, joint loads, two-force members.','\\(m + r = 2j\\) is necessary for a determinate truss, but not sufficient: the members must also be arranged to make it stable.','Joints: start with two unknowns; assume tension, negative = compression.','Sections: cut ≤ 3 members, take moments where two meet.','Shallow trusses carry larger chord forces: \\(F \\propto \\cot\\alpha\\).']};
 
 /* ================= Frames & machines ================= */
 G.frames={

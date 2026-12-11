@@ -111,9 +111,9 @@ predict:{q:"A suitcase on a ramp is just about to slide. You repack it so it is 
 lesson:[
  {set:{m:10,t:10,ms:0.5,mk:0.4,P:0},say:'On a gentle slope, gravity’s pull along the slope, \\(W\\sin\\theta\\), is small. <b class="ca">Static friction</b> matches it exactly, no more.'},
  {set:{t:22},say:'Steeper: the pull grows, and friction grows with it. Static friction is a <i>reaction</i>: it supplies only what is needed. Follow the yellow line in the lower graph.'},
- {set:{t:26.6},say:'At \\(\\tan\\theta = \\mu_s\\) (26.6° here), the friction needed reaches its limit \\(\\mu_s N\\). This is the <b>angle of repose</b>.'},
+ {set:{t:26.5},say:'At \\(\\tan\\theta = \\mu_s\\) (about 26.6° here; the slider sits just below it), the friction needed reaches its limit \\(\\mu_s N\\). This is the <b>angle of repose</b>.'},
  {set:{t:30},say:'Past it, the block slides. Friction drops to \\(\\mu_k N\\), the forces no longer balance, and the block accelerates: \\(a = (W\\sin\\theta - \\mu_k N)/m\\).'},
- {set:{P:7},say:'A small push up the slope cuts the net pull. The push needed to hold it is \\(P = W\\sin\\theta - \\mu_s N \\approx 6.6\\) N.'}],
+ {set:{P:7},say:'A small push up the slope cuts the net pull. The smallest push that holds it is \\(P = W\\sin\\theta - \\mu_s N \\approx 6.6\\) N. (On a gentler slope this comes out negative: the block holds by itself and needs no push.)'}],
 eq:'\\[N = W\\cos\\theta\\]\\[f \\le \\mu_s N\\ \\text{(no slip)},\\qquad f = \\mu_k N\\ \\text{(sliding)}\\]\\[\\tan\\theta_r=\\mu_s,\\qquad a=\\frac{W\\sin\\theta-P-\\mu_kN}{m}\\]',
 mis:['Writing f = μsN when the block is not about to slip. Below the limit, friction comes from equilibrium.','Taking N = W on a slope. It is W cos θ.'],
 try:['With P = 0, raise the angle slowly until the block slips.','Change the mass: the slip angle stays put.','At 40°, find the smallest push that holds the block.'],
@@ -146,7 +146,7 @@ draw(v){
   const th=[],fa=[],lim=[],kin=[];let slip=null;
   for(let d=0;d<=80;d+=0.5){const r=d*D2R,Nn=Wt*Math.cos(r),Dd=Wt*Math.sin(r)-v.P;th.push(d);lim.push(v.ms*Nn);kin.push(v.mk*Nn);if(Math.abs(Dd)<=v.ms*Nn)fa.push(Math.abs(Dd));else{fa.push(v.mk*Nn);if(slip===null)slip=d}}
   chart($('#fi2'),{x:th,series:[{y:lim,c:'var(--mut)',dash:'6 4',w:1.5},{y:kin,c:'var(--mut)',dash:'2 4',w:1.5},{y:fa,c:'var(--amber)',w:2.8}],xl:'slope angle θ (°)',yl:'friction force (N)',mk:[{x:v.t,y:Math.abs(f),c:'var(--amber)',t:`${fmt(Math.abs(f))} N`}],vl:slip!=null&&slip>0?[{x:slip,t:'slips'}]:[]});
-  return{ro:[['State',st,'',1],['Weight W',fmt(Wt),'N'],['Normal force N',fmt(N),'N'],['Pull down slope W sinθ − P',fmt(Dn),'N'],['Friction acting',`${fmt(Math.abs(f))} N ${Math.abs(f)<1e-3?'':f>0?'up slope':'down slope'}`,''],['Static limit μsN',fmt(fs),'N'],['Acceleration',fmt(a),'m/s²'],['Angle of repose',fmt(Math.atan(v.ms)/D2R),'°']],note:v.mk>v.ms?'μk is larger than μs here. For real surfaces, kinetic friction is usually the smaller.':''}
+  return{ro:[['State',st,'',1],['Weight W',fmt(Wt),'N'],['Normal force N',fmt(N),'N'],['Pull down slope W sinθ − P',fmt(Dn),'N'],['Friction acting',`${fmt(Math.abs(f))} N ${Math.abs(f)<1e-3?'':f>0?'up slope':'down slope'}`,''],['Static limit μsN',fmt(fs),'N'],['Smallest push to hold',fmt(Math.max(0,Wt*Math.sin(t)-fs)),'N'],['Acceleration',fmt(a),'m/s²'],['Angle of repose',fmt(Math.atan(v.ms)/D2R),'°']],note:v.mk>v.ms?'μk is larger than μs here. For real surfaces, kinetic friction is usually the smaller.':''}
 },
 tick(ts){if(!FR.el||!FR.el.isConnected)return;if(!FR.dir||FR.a<=0){FR.el.removeAttribute('transform');return}const tau=ts%2.6,d=Math.min(0.5*FR.a*tau*tau*40,Math.max(0,FR.lim));FR.el.setAttribute('transform',`translate(${(-FR.dir*FR.u[0]*d).toFixed(1)},${(-FR.dir*FR.u[1]*d).toFixed(1)})`)}
 });

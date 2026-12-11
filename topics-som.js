@@ -206,11 +206,11 @@ predict:{q:"A small cube deep underwater is squeezed equally from every side. If
 lesson:[
  {set:{sx:80,sy:-40,tx:0,th:0},say:'An element with \\(\\sigma_x = 80\\) and \\(\\sigma_y = -40\\) MPa, no shear. Its faces plot as points X and Y on the σ axis.'},
  {set:{th:30},say:'Rotate the element 30°. The stresses on its faces change. Their point moves <b>60°</b> around a circle: always twice the element’s turn.'},
- {set:{th:45},say:'At 45° the point reaches the top of the circle: maximum shear, \\(\\tau_{max} = R = 60\\) MPa.'},
+ {set:{th:45},say:'At 45° the point reaches the top of the circle: maximum in-plane shear, \\(\\tau_{max} = R = 60\\) MPa.'},
  {set:{tx:50,th:0},say:'Add shear \\(\\tau_{xy} = 50\\) MPa. The circle grows, but its centre stays at \\(C = (\\sigma_x+\\sigma_y)/2 = 20\\) MPa.'},
  {set:{th:19.9},say:'Rotate to \\(\\theta_p = 19.9^\\circ\\). The shear arrows vanish: these are the <b class="cb">principal stresses</b>, \\(\\sigma_{1,2} = C \\pm R\\).'}],
 eq:'\\[C=\\frac{\\sigma_x+\\sigma_y}{2},\\qquad R=\\sqrt{\\left(\\frac{\\sigma_x-\\sigma_y}{2}\\right)^2+\\tau_{xy}^2}\\]\\[\\sigma_{1,2}=C\\pm R,\\quad \\tau_{max}=R,\\quad \\tan 2\\theta_p=\\frac{2\\tau_{xy}}{\\sigma_x-\\sigma_y}\\]',
-mis:['Turning the element by θ but moving only θ (not 2θ) on the circle.','Mixing shear sign conventions between the element and the circle. Here τ is plotted positive downward.'],
+mis:['Turning the element by θ but moving only θ (not 2θ) on the circle.','Calling R the absolute maximum shear. It is the largest shear in the plane; if σ₁ and σ₂ have the same sign, the largest shear acts out of the plane and equals half the bigger one.','Assuming tan 2θp always gives the σ₁ direction. It gives one of the two principal planes; check by plugging the angle back in.','Mixing shear sign conventions between the element and the circle. Here τ is plotted positive downward.'],
 try:['Rotate to θp and check that the shear arrows vanish.','Add 45° to θp: maximum shear.','Pure shear (σx = σy = 0): principal planes at 45°.'],
 reflect:['Why does twisting chalk make it break along a 45° spiral?','In your own words, why is the angle on the circle doubled?'],
 quiz:[
@@ -248,7 +248,7 @@ draw(v){
   if(R>1e-6){g+=dot([S(C+R),cym],'var(--blue)','σ₁',5,1)+dot([S(C-R),cym],'var(--blue)','σ₂',5,1)+dot([S(C),T(-R)],'var(--mut)','',4)+`<text x="${S(C)-10}" y="${T(-R)+4}" text-anchor="end" style="fill:var(--mut);font-size:12px">τmax</text>`+dot([S(C),T(R)],'var(--mut)','',4)}
   g+=dot([S(C),cym],'var(--ink)','',3.5)+dot(Xp,'var(--ink)','X')+dot(Yp,'var(--ink)','Y')+dot(X2,'var(--amber)','x′',6)+dot(Y2,'var(--amber)','y′',6);
   s.innerHTML=g;
-  return{ro:[['Principal σ₁',fmt(C+R),'MPa',1],['Principal σ₂',fmt(C-R),'MPa'],['Max shear τmax',fmt(R),'MPa'],['Principal angle θp',fmt(tp),'°'],['Centre C',fmt(C),'MPa'],['On rotated face: σx′',fmt(sxp),'MPa'],['σy′',fmt(syp),'MPa'],['τx′y′',fmt(txp),'MPa']]}
+  return{ro:[['Principal σ₁',fmt(C+R),'MPa',1],['Principal σ₂',fmt(C-R),'MPa'],['In-plane max shear τmax',fmt(R),'MPa'],['Principal angle θp',fmt(tp),'°'],['Centre C',fmt(C),'MPa'],['On rotated face: σx′',fmt(sxp),'MPa'],['σy′',fmt(syp),'MPa'],['τx′y′',fmt(txp),'MPa']]}
 }});
 
 /* ---------- Column buckling ---------- */

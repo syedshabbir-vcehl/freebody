@@ -152,7 +152,7 @@ const rq=p=>p*(p-1)*Math.sqrt((2*p+1)/(2*p-3));
 const betaOf=rho=>{if(rho<=0)return 0;let a=0,b=Math.PI/2-1e-9;for(let i=0;i<80;i++){const m=(a+b)/2;if(m*Math.tan(m)<rho)a=m;else b=m}return (a+b)/2};
 const TIPC=[[200,1,1,2],[500,0.8,0.5,3],[80,0.6,2,1],[1000,1.5,0.3,4]];
 M.rayleigh=[
-{after:-1,id:'bound',gate:true,title:'Test your guess',cap:'A uniform cantilever. Guess its vibration shape as y = (x/L)ᵖ and let Rayleigh\'s quotient turn the guess into a frequency (as a multiple of √(EI/mL⁴)). Try any exponent: the estimate never drops below the exact 3.516.',h:[320,560],
+{after:-1,id:'bound',gate:true,title:'Test your guess',cap:'A uniform cantilever. Guess its vibration shape as y = (x/L)ᵖ and let Rayleigh\'s quotient turn the guess into a frequency (as a multiple of √(EI/mL⁴)). Every exponent here gives a shape that fits the clamp (no deflection, no slope), and the estimate never drops below the exact 3.516.',h:[320,560],
  c:[{k:'p',l:'Exponent p in the assumed shape',min:1.6,max:4,st:0.05,v:2}],
  draw:({v,W,H,nar})=>{const b1=nar?{x:50,y:20,w:W-70,h:(H-120)/2}:{x:80,y:20,w:W/2-120,h:H-70},b2=nar?{x:50,y:(H-120)/2+80,w:W-70,h:(H-120)/2}:{x:W/2+60,y:20,w:W/2-100,h:H-70};
   const p1=[],p2=[],c=[];for(let i=0;i<=60;i++){const x=i/60;p1.push([x,x**v.p]);p2.push([x,emode(x)/EM1])}for(let p=1.6;p<=4.0001;p+=0.02)c.push([p,rq(p)]);
