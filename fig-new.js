@@ -103,4 +103,25 @@ push('mdof',FB.SKETCH({after:2,id:'skPhi',title:'Your turn: sketch a mode shape'
  cases:[{n:'Mode 1',f:j=>Math.sin(PI*j/11)/Math.sin(5*PI/11),ok:'All floors the same way, growing smoothly from the ground to the roof.',hint:'In the first mode nothing changes direction; the lowest floor moves least.'},
   {n:'Mode 2',f:j=>Math.sin(3*PI*j/11)/Math.sin(15*PI/11),ok:'The lower floors swing the opposite way to the roof, with one node between floors 3 and 4.',hint:'Mode 2 has one node: below it the floors move against the roof, and the largest of them can even exceed the roof’s movement.'}]}));
 
+/* ---------- FRF & modal testing ---------- */
+push('frf',{after:-1,id:'tap',gate:true,title:'Test your guess',cap:'A glass with a natural frequency of 440 Hz, tapped once. Left: the sound it makes after the tap. Right: its spectrum. Change the damping and watch both.',h:[300,520],
+ c:[{k:'z',l:'Damping ratio ζ',min:0.001,max:0.05,st:0.001,v:0.003}],
+ draw:({v,W,H,nar})=>{const fn=440,w=2*PI*fn,ts=[],xs=[];for(let i=0;i<=800;i++){const t=i/800*0.1;ts.push(t);xs.push(Math.exp(-v.z*w*t)*Math.sin(w*Math.sqrt(1-v.z*v.z)*t))}
+  const b1=nar?{x:50,y:20,w:W-70,h:190}:{x:60,y:20,w:W/2-90,h:H-70},b2=nar?{x:50,y:270,w:W-70,h:190}:{x:W/2+50,y:20,w:W/2-80,h:H-70};
+  const p1=plot(b1,[0,0.1],[-1.1,1.1],[{pts:ts.map((t,i)=>[t,xs[i]]),c:B,w:1.2}],{xt:[0,0.05,0.1],yt:[-1,0,1],xl:'time (s)',yl:'sound'});
+  const sp=[];for(let fq=300;fq<=580;fq+=1){const r=fq/fn;sp.push([fq,1/Math.sqrt((1-r*r)**2+(2*v.z*r)**2)/(1/(2*v.z))])}
+  const p2=plot(b2,[300,580],[0,1.1],[{pts:sp,c:RD,w:2.4}],{xt:[300,440,580],yt:[0,0.5,1],xl:'frequency (Hz)',yl:'spectrum'});
+  return {svg:p1.s+p2.s,ro:[['Ring time to fade to 1/10',f(Math.log(10)/(v.z*w)*1000,0)+' ms'],['Peak width (half-power)',f(2*v.z*fn,1)+' Hz']],msg:'<b>Both.</b> The pitch is the natural frequency (the spectrum peak). Light damping means a long ring and a narrow peak; more damping, a short thud and a wide peak.'}}});
+push('frf',{after:2,id:'halfpower',title:'Reading damping from the peak’s width',cap:'A single-mode FRF near its 10 Hz peak. The dashed line is 0.707 of the peak (−3 dB); where it cuts the curve are the half-power points. Their spacing divided by twice the peak frequency estimates ζ.',h:[300,400],
+ c:[{k:'z',l:'True damping ratio ζ',min:0.005,max:0.15,st:0.005,v:0.03}],
+ draw:({v,W,H,nar})=>{const fn=10,mag=fq=>{const r=fq/fn;return 1/Math.sqrt((1-r*r)**2+(2*v.z*r)**2)},pk=1/(2*v.z*Math.sqrt(1-v.z*v.z)),hp=pk/Math.SQRT2,pts=[];for(let fq=5;fq<=15;fq+=0.01)pts.push([fq,mag(fq)/pk]);
+  let fa=NaN,fb=NaN;for(let i=1;i<pts.length;i++){const [x0,y0]=pts[i-1],[x1,y1]=pts[i];if((y0-0.7071)*(y1-0.7071)<0){const xc=x0+(0.7071-y0)/(y1-y0)*(x1-x0);if(isNaN(fa))fa=xc;else fb=xc}}
+  const b={x:nar?60:90,y:20,w:W-(nar?80:140),h:H-70},pl=plot(b,[5,15],[0,1.1],[{pts,c:B,w:2.6},{pts:[[5,0.7071],[15,0.7071]],c:MU,w:1.2,dash:1}],{xt:[5,7.5,10,12.5,15],yt:[0,0.707,1],yf:t=>t===0.707?'0.707':String(t),xl:'frequency (Hz)',yl:'|H| ÷ peak'});
+  let g=pl.s;if(isFinite(fa)&&isFinite(fb))g+=L(pl.X(fa),pl.Y(0),pl.X(fa),pl.Y(0.7071),RD,1.6)+L(pl.X(fb),pl.Y(0),pl.X(fb),pl.Y(0.7071),RD,1.6)+dot(pl.X(fa),pl.Y(0.7071),RD,5)+dot(pl.X(fb),pl.Y(0.7071),RD,5);
+  const ze=(fb-fa)/(2*fn);return {svg:g,ro:[['Half-power points',f(fa,2)+' and '+f(fb,2)+' Hz'],['Estimated ζ',f(ze,4)],['True ζ',String(v.z)]],msg:v.z>0.1?'At high damping the simple formula starts to drift: fit the whole curve instead.':''}}});
+push('frf',FB.SKETCH({after:1,id:'skPh',title:'Your turn: sketch the phase through resonance',cap:'A single mode at 10 Hz. Drag the handles to the phase lag of the response behind the force (0° to 180°) at 5, 9, 10, 11 and 15 Hz.',
+ xs:[5,9,10,11,15],xr:[4,16],yr:[0,180],st:1,unit:'°',xt:[5,9,10,11,15],yt:[0,45,90,135,180],xl:'frequency (Hz)',yl:'phase lag (°)',lab:x=>x+' Hz',
+ cases:[{n:'Light damping, ζ = 0.02',f:fq=>{const r=fq/10;return Math.atan2(2*0.02*r,1-r*r)*180/PI},ok:'Almost 0° below, almost 180° above, with a sudden swing through 90° at resonance.',hint:'Light damping makes the phase change abruptly, right at 10 Hz.'},
+  {n:'Heavy damping, ζ = 0.2',f:fq=>{const r=fq/10;return Math.atan2(2*0.2*r,1-r*r)*180/PI},ok:'Still 90° exactly at resonance, but the change is gradual on both sides.',hint:'The phase is 90° at fₙ for any damping; more damping spreads the transition out.'}]}));
+
 }
