@@ -212,4 +212,15 @@ wrap('springs',300,v=>{const i=FB.v3('x3-springs');if(!i)return;const T3=i.T3;i.
   if(v.F>0)i.arrow(new T3.Vector3(0,h1/2+a+0.9,0),new T3.Vector3(0,-1,0),0.8,i.col('red'));
   const ghost=new T3.Mesh(new T3.CylinderGeometry(R*1.38,R*1.38,0.01,40),i.mat(i.col('ink'),{transparent:true,opacity:0.25}));ghost.position.y=-h1/2+(L0-v.d)*ks;i.dyn.add(ghost);
   i.root.position.y=-0.15;i.fit(5.6)});
+
+/* ---------- Bars: rings sliding (axial) or spokes twisting (torsion) in the chosen mode ---------- */
+let W3={};
+wrap('waves',220,v=>{const i=FB.v3('x3-waves');if(!i)return;const T3=i.T3;i.clear();
+  const r=FB.WAV(v),Lb=4.6,rad=0.22,bar=new T3.Mesh(new T3.CylinderGeometry(rad,rad,Lb,32,1,true),i.mat(i.col('blue'),{transparent:true,opacity:0.25}));bar.rotation.z=PI/2;i.dyn.add(bar);
+  const N=24,marks=[];for(let q=0;q<=N;q++){const x=q/N;let m;if(v.kind==='tor'){m=new T3.Group();const sp=box(i,0.03,rad*2.2,0.03,i.col('teal'));m.add(sp)}else m=new T3.Mesh(new T3.TorusGeometry(rad,0.018,8,28),i.mat(i.col('blue')));m.rotation.y=v.kind==='tor'?0:PI/2;m.position.x=-Lb/2+x*Lb;m.userData.x=x;i.dyn.add(m);marks.push(m)}
+  const wall=x=>{const w=box(i,0.1,0.9,0.9,i.col('mut'));w.position.x=x;i.dyn.add(w)};if(v.bc!=='free')wall(-Lb/2-0.05);if(v.bc==='ff')wall(Lb/2+0.05);
+  let em=null;if(v.bc==='fm'){em=box(i,0.35,0.7,0.7,i.col('amber'));em.position.x=Lb/2+0.175;i.dyn.add(em)}
+  W3={marks,r,Lb,em,tor:v.kind==='tor',per:1.4/Math.sqrt(r.fn/r.f[0]),amp:Lb/N*0.45};i.fit(6.2)},
+ t=>{const S=W3;if(!S.marks)return;const sn=Math.sin(2*PI*t/S.per);S.marks.forEach(m=>{const u=S.r.shape(m.userData.x)*sn;if(S.tor)m.rotation.x=u*0.9;else m.position.x=-S.Lb/2+m.userData.x*S.Lb+S.amp*u});
+  if(S.em){const u=S.r.shape(1)*sn;if(S.tor)S.em.rotation.x=u*0.9;else S.em.position.x=S.Lb/2+0.175+S.amp*u}});
 }

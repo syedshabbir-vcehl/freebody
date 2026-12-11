@@ -47,6 +47,7 @@ G.FB_REL={
  absorber:{pre:['twodof'],next:[],read:[r(DH,'the dynamic vibration absorber'),r(RA,'vibration control: absorbers')]},
  mdof:{pre:['twodof'],next:['modes','frf'],read:[r(['A. K. Chopra','Dynamics of Structures'],'multi-degree-of-freedom systems; modal analysis'),r(RA,'multidegree-of-freedom systems; determination of natural frequencies and mode shapes')]},
  modes:{pre:['twodof','rayleigh'],next:['fft'],read:[r(RA,'continuous systems'),r(IN,'distributed-parameter systems')]},
+ waves:{pre:['modes','sdof'],next:['fft','frf'],read:[r(RA,'vibration of continuous systems: longitudinal and torsional vibration'),r(IN,'distributed-parameter systems')]},
  fft:{pre:['sdof','forced'],next:['frf'],read:[r(BR,'frequency analysis and the DFT'),r(EW,'signal processing for modal testing')]}
  ,frf:{pre:['fft','mdof'],next:[],read:[r(EW,'FRFs, modal analysis and modal parameter extraction'),r(['R. Brincker & C. Ventura','Introduction to Operational Modal Analysis'],'operational modal analysis')]}
 };

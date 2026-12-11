@@ -142,4 +142,29 @@ push('springs',FB.SKETCH({after:2,id:'skWire',title:'Your turn: sketch the defle
  cases:[{n:'Coil diameter 40 mm',f:d=>8*300*40**3*10/(79300*d**4),ok:'75.7, 31.0, 14.9, 8.1 and 4.7 mm: deflection falls with d⁴, so doubling the wire cuts it 16-fold.',hint:'δ = 8FD³n/(Gd⁴). Going from 4 to 8 mm divides it by 2⁴ = 16.'},
   {n:'Coil diameter 30 mm',f:d=>8*300*30**3*10/(79300*d**4),ok:'The same shape, scaled by (30/40)³ = 0.42: 31.9 mm at d = 4 down to 2.0 mm at d = 8.',hint:'A smaller coil is stiffer by the cube of the diameter ratio.'}]}));
 
+
+/* ---------- Axial & torsional vibration of bars ---------- */
+push('waves',{after:-1,id:'speed',gate:true,title:'Test your guess',cap:'Stiffness against density for some real materials. Every straight line through the origin is a line of constant wave speed c = √(E/ρ). Move your own material around.',h:[320,420],
+ c:[{k:'E',l:'Young’s modulus E',min:1,max:220,st:1,v:69,u:'GPa'},{k:'rho',l:'Density ρ',min:500,max:9000,st:50,v:2700,u:'kg/m³'}],
+ draw:({v,W,H,nar})=>{const b0={x:nar?54:80,y:24,w:W-(nar?70:130),h:H-80},cs=[2000,3000,4000,5000,6000],ser=cs.map(c=>{const x1=Math.min(9000,230e9/(c*c));return {pts:[[0,0],[x1,c*c*x1/1e9]],c:'var(--mut)',w:1,dash:1}});
+  const pl=plot(b0,[0,9000],[0,230],ser,{xt:[0,3000,6000,9000],yt:[0,100,200],xl:'density ρ (kg/m³)',yl:'E (GPa)'});let g=pl.s;
+  cs.forEach(c=>{const rr=Math.min(9000,230e9/(c*c));g+=T(pl.X(rr)+(rr>=9000?-4:-6),pl.Y(c*c*rr/1e9)+(rr>=9000?14:-4),f(c/1000,0)+' km/s',{s:11,c:MU,a:'end'})});
+  [['steel',7850,200],['aluminium',2700,69],['titanium',4500,110],['copper',8900,117],['glass',2500,70],['concrete',2400,30]].forEach(([n,r,E])=>{g+=dot(pl.X(r),pl.Y(E),INK,4)+T(pl.X(r)+6,pl.Y(E)+(n==='glass'?14:-6),n,{s:11})});
+  const c=Math.sqrt(v.E*1e9/v.rho);g+=dot(pl.X(v.rho),pl.Y(v.E),AM,7);
+  return {svg:g,ro:[['Wave speed c = √(E/ρ)',f(c,0)+' m/s']],msg:Math.abs(c-5050)<150?'<b>Almost the same as steel.</b> Aluminium, titanium, glass and steel all sit close to the 5 km/s line: the stiffer metals are also the heavier ones.':''}}});
+
+push('waves',{after:5,id:'pulse',title:'A pulse and its echo',cap:'A short compression pulse runs along a bar from the left at speed c. Slide time through one round trip (time in units of L/c) and choose what is at the far end. The curve is the stress along the bar.',h:[300,400],
+ c:[{k:'t',l:'Time, in units of L/c',min:0,max:2.2,st:0.01,v:0.6},{k:'end',l:'Far end',opts:[['free','Free'],['fixed','Fixed']],v:'free'}],
+ draw:({v,W,H,nar})=>{const w=0.25,g0=u=>u<=0&&u>=-w?Math.sin(PI*(u+w)/w):0,sg=v.end==='free'?1:-1,sig=x=>-g0(x-v.t)+sg*g0((2-x)-v.t),b0={x:nar?40:70,y:30,w:W-(nar?60:120),h:H-90},pts=[];for(let q=0;q<=300;q++){const x=q/300;pts.push([x,sig(x)])}
+  const pl=plot(b0,[0,1],[-2.2,2.2],[{pts,c:B,w:2.6}],{xt:[0,0.5,1],xf:t=>t===0?'0':t===1?'L':'L/2',yt:[-2,-1,0,1,2],yl:'stress (× pulse)',xl:''});let g=pl.s;
+  g+=R(b0.x,b0.y-22,b0.w,12,'var(--mut)',0.25,INK,1);if(v.end==='fixed')g+=S.wall(b0.x+b0.w+3,b0.y-28,b0.y+2,1);
+  g+=T(b0.x+b0.w-4,pl.Y(-1.7),'compression',{a:'end',s:11,c:RD})+T(b0.x+b0.w-4,pl.Y(1.7),'tension',{a:'end',s:11,c:B});
+  const mx=Math.max(...pts.map(p=>p[1])),mn=Math.min(...pts.map(p=>p[1]));
+  return {svg:g,ro:[['Largest tension',f(Math.max(0,mx),2)+' × pulse'],['Largest compression',f(Math.max(0,-mn),2)+' × pulse']],msg:v.end==='free'&&v.t>1.1&&v.t<1.9?'<b>Back as tension.</b> The free end can’t carry stress, so the reflection cancels the pulse there and returns with its sign flipped.':v.end==='fixed'&&Math.abs(v.t-1+w/2)<0.06?'At the fixed end the incoming and reflected pulses add: the stress there briefly doubles.':''}}});
+
+push('waves',FB.SKETCH({after:2,id:'skLen',title:'Your turn: sketch the first frequency against length',cap:'A steel bar (c = 5050 m/s) vibrating axially. Drag the handles to the lowest natural frequency you expect for lengths of 0.5, 1, 2, 3 and 4 m.',
+ xs:[0.5,1,2,3,4],xr:[0,4.2],yr:[0,5500],st:10,unit:'Hz',xt:[0,1,2,3,4],yt:[0,1000,2000,3000,4000,5000],xl:'length L (m)',yl:'f₁ (Hz)',lab:x=>'L = '+x+' m',fmt:x=>String(Math.round(x)),
+ cases:[{n:'Fixed at one end, free at the other',f:L=>5048/(4*L),ok:'c/4L: 2524, 1262, 631, 421 and 315 Hz. Halve the length and the frequency doubles.',hint:'A quarter of a wavelength fits a fixed–free bar, so λ = 4L and f = c/λ.'},
+  {n:'Fixed at both ends',f:L=>5048/(2*L),ok:'c/2L: twice the fixed–free values at every length.',hint:'Half a wavelength fits between two fixed ends: λ = 2L.'}]}));
+
 }
