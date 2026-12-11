@@ -7,4 +7,4 @@
    and paste it between the quotes below. The site swaps CHAPTER for the chapter's
    name, so every response says which chapter it is about. Leave it empty and the
    feedback buttons stay hidden. */
-window.FB_CONFIG = { goatcounter: '', feedback: 'https://docs.google.com/forms/d/e/1FAIpQLScqQcNnkx1ucTFQ_HztHl64ZD0wTNRDlPcCtZ54PgdRVfN6CA/viewform?usp=pp_url&entry.63571616=CHAPTER' };
+window.FB_CONFIG = { goatcounter: 'shabbir', feedback: 'https://docs.google.com/forms/d/e/1FAIpQLScqQcNnkx1ucTFQ_HztHl64ZD0wTNRDlPcCtZ54PgdRVfN6CA/viewform?usp=pp_url&entry.63571616=CHAPTER' };
