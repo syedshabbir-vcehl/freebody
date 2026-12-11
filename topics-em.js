@@ -115,7 +115,7 @@ lesson:[
  {set:{t:30},say:'Past it, the block slides. Friction drops to \\(\\mu_k N\\), the forces no longer balance, and the block accelerates: \\(a = (W\\sin\\theta - \\mu_k N)/m\\).'},
  {set:{P:7},say:'A small push up the slope cuts the net pull. The smallest push that holds it is \\(P = W\\sin\\theta - \\mu_s N \\approx 6.6\\) N. (On a gentler slope this comes out negative: the block holds by itself and needs no push.)'}],
 eq:'\\[N = W\\cos\\theta\\]\\[f \\le \\mu_s N\\ \\text{(no slip)},\\qquad f = \\mu_k N\\ \\text{(sliding)}\\]\\[\\tan\\theta_r=\\mu_s,\\qquad a=\\frac{W\\sin\\theta-P-\\mu_kN}{m}\\]',
-mis:['Writing f = μsN when the block is not about to slip. Below the limit, friction comes from equilibrium.','Taking N = W on a slope. It is W cos θ.'],
+mis:['Writing f = μsN when the block is not about to slip. Below the limit, friction comes from equilibrium.','Taking N = W on a slope. It is W cos θ.','Giving static friction a direction before deciding which way the body would slide without it.','Thinking friction depends on the contact area. It depends on N and the surfaces, not on area.','Assuming friction always opposes your push. It opposes sliding, which may be in the other direction.','Using μs for a body that is already sliding. Once it moves, friction is μkN.'],
 try:['With P = 0, raise the angle slowly until the block slips.','Change the mass: the slip angle stays put.','At 40°, find the smallest push that holds the block.'],
 reflect:['Why does static friction “know” how hard to push back?','Where would you want a high μs, and where a low one?'],
 quiz:[
