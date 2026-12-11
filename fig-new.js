@@ -85,4 +85,22 @@ push('transient',FB.SKETCH({after:6,id:'skSRS',title:'Your turn: sketch the shoc
  cases:[{n:'Rectangular pulse',f:b=>srs('rect',b),ok:'Rises as 2 sin(π td/Tn), then levels off at 2 once the pulse lasts half a period.',hint:'Short pulses act as impulses; from td = Tn/2 the full step overshoot of 2 is reached.'},
   {n:'Half-sine pulse',f:b=>srs('hsine',b),ok:'A gentler rise, peaking near 1.77 around td ≈ 0.8 Tn, then falling back towards 1 for long, slow pulses.',hint:'A smooth pulse applied slowly is nearly static (≈ 1); the worst case is when its length is close to the natural period.'}]}));
 
+/* ---------- MDOF ---------- */
+push('mdof',{after:-1,id:'sway',gate:true,title:'Test your guess',cap:'A five-storey building swaying in its first mode, the way it mostly moves in an earthquake or a gust. Move through one cycle and watch which floors travel furthest.',h:[340,420],
+ c:[{k:'t',l:'Time through one cycle',min:0,max:100,st:1,v:25,u:'%'}],
+ draw:({v,W,H,nar})=>{const r=FB.BLD({N:5,m:10,k:20}),ph=r.modes[0],c=Math.cos(2*PI*v.t/100),cx=W/2,base=H-30,fh=(H-70)/5,amp=nar?50:70;let g=L(cx-130,base,cx+130,base,INK,3),prev=[cx,base];
+  for(let j=0;j<5;j++){const y=base-(j+1)*fh,x=cx+amp*ph[j]*c;g+=L(prev[0]-55,prev[1],x-55,y,INK,2)+L(prev[0]+55,prev[1],x+55,y,INK,2)+R(x-62,y-7,124,13,B,0.85,B,1)+T(x+72,y+4,f(ph[j]*100,0)+'%',{s:12});prev=[x,y]}
+  return {svg:g,ro:[['Roof movement','100%'],['First-floor movement',f(ph[0]*100,0)+'% of the roof']],msg:'<b>The top floors.</b> In its first mode the building sways like a ruler waved at its base: almost nothing at the ground, the most at the roof.'}}});
+push('mdof',{after:4,id:'superpose',title:'Modal superposition, one mode at a time',cap:'The roof of the 5-storey building (10 t floors, 20 MN/m storeys, 2% damping in every mode) is pulled 10 mm and released. The roof’s motion is a sum of five modes; add them one by one and compare with the exact response (dashed).',h:[320,420],
+ c:[{k:'n',l:'Modes included',min:1,max:5,st:1,v:1}],
+ draw:({v,W,H,nar})=>{const r=FB.BLD({N:5,m:10,k:20}),z=0.02,coef=r.modes.map(ph=>ph[4]/ph.reduce((s,x)=>s+x*x,0)),xr=(t,n)=>{let s=0;for(let i=0;i<n;i++){const w=r.w[i],wd=w*Math.sqrt(1-z*z);s+=r.modes[i][4]*coef[i]*10*Math.exp(-z*w*t)*(Math.cos(wd*t)+z/Math.sqrt(1-z*z)*Math.sin(wd*t))}return s};
+  const ts=[];for(let i=0;i<=600;i++)ts.push(i/600*1.2);const b={x:nar?60:90,y:24,w:W-(nar?80:140),h:H-80};
+  const pl=plot(b,[0,1.2],[-11,11],[{pts:ts.map(t=>[t,xr(t,5)]),c:MU,w:1.4,dash:1},{pts:ts.map(t=>[t,xr(t,v.n)]),c:B,w:2.4}],{xt:[0,0.3,0.6,0.9,1.2],yt:[-10,0,10],xl:'time (s)',yl:'roof displacement (mm)'});
+  const share=r.modes.map((ph,i)=>ph[4]*coef[i]*10);
+  return {svg:pl.s,ro:[['Starting roof displacement from these modes',f(share.slice(0,v.n).reduce((a,b)=>a+b,0),2)+' of 10 mm'],['Mode 1 alone',f(share[0],2)+' mm']],msg:v.n===1?'Mode 1 alone gives the slow sway, but starts at only part of the 10 mm: the sudden local pull also excites higher, faster modes.':v.n>=5?'All five modes together reproduce the motion exactly: that is modal superposition.':''}}});
+push('mdof',FB.SKETCH({after:2,id:'skPhi',title:'Your turn: sketch a mode shape',cap:'A uniform 5-storey building. Drag the handles to how far you expect each floor to move in the chosen mode, with the roof’s movement set to 1 (negative means the opposite way).',
+ xs:[1,2,3,4,5],xr:[0.5,5.5],yr:[-1.4,1.4],st:0.02,unit:'',xt:[1,2,3,4,5],yt:[-1,0,1],xl:'floor',yl:'movement (roof = 1)',lab:x=>'floor '+x,v0:0,fmt:x=>String(+(+x).toFixed(2)),
+ cases:[{n:'Mode 1',f:j=>Math.sin(PI*j/11)/Math.sin(5*PI/11),ok:'All floors the same way, growing smoothly from the ground to the roof.',hint:'In the first mode nothing changes direction; the lowest floor moves least.'},
+  {n:'Mode 2',f:j=>Math.sin(3*PI*j/11)/Math.sin(15*PI/11),ok:'The lower floors swing the opposite way to the roof, with one node between floors 3 and 4.',hint:'Mode 2 has one node: below it the floors move against the roof, and the largest of them can even exceed the roof’s movement.'}]}));
+
 }
