@@ -263,7 +263,7 @@ lesson:[
  {set:{K:'1',L:1},say:'Shorten the column. On the right, the slenderness λ falls and the amber dot climbs the Euler curve…'},
  {set:{L:0.6},say:'…until it hits the yield line. Below \\(\\lambda_c\\), the column crushes before it can buckle, and Euler’s formula no longer applies.'}],
 eq:'\\[P_{cr}=\\frac{\\pi^2 EI}{(KL)^2}\\]\\[\\lambda=\\frac{KL}{r},\\quad \\sigma_{cr}=\\frac{\\pi^2E}{\\lambda^2},\\quad r=\\sqrt{I/A}\\]\\[\\lambda_c=\\pi\\sqrt{E/\\sigma_y}\\]',
-mis:['Using Euler’s formula for short columns, where it overestimates the strength.','Using the larger I of a non-circular section. Columns buckle about the weaker axis.'],
+mis:['Using Euler’s formula for short columns, where it overestimates the strength.','Using the larger I of a non-circular section. Columns buckle about the weaker axis.','Expecting a higher-strength steel to raise a slender column’s buckling load. Euler’s load depends on E, not on yield strength.','Using the actual length instead of the effective length KL.','Forgetting that bracing in one direction doesn’t help buckling in the other. Check both axes with their own effective lengths.','Treating a column that has buckled as safe because its stress is below yield.'],
 try:['Fixed–free to fixed–fixed: 16× the load.','Double L: P<sub>cr</sub> falls to a quarter.','Shorten until the dot reaches the yield line.'],
 reflect:['Why does a long, thin ruler bend sideways when you push its ends, while a short block of the same material does not?','How do bracing members in a building change the effective length?'],
 quiz:[
