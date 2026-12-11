@@ -322,8 +322,8 @@ footer.site p{margin:2px 0}footer.site a{color:var(--teal)}
 <h2>Practice problems</h2><p>A sample. In the interactive chapter the numbers change every time, problems from earlier chapters are mixed in, and you rate your confidence before checking.</p><ol><li><p>σx = 120 MPa and σy = 80 MPa. Where is the centre of Mohr’s circle on the σ axis?</p><details><summary>Answer</summary><p>100 MPa. C = (σx + σy)/2 = 100 MPa.</p></details></li><li><p>σx = 40, σy = -60 and τxy = 20 MPa. What is the maximum in-plane shear stress?</p><details><summary>Answer</summary><p>53.9 MPa. τmax = R = √(((σx − σy)/2)² + τ²) = 53.9 MPa.</p></details></li><li><p>σx = 130, σy = -50 and τxy = 40 MPa. What is the major principal stress σ₁?</p><details><summary>Answer</summary><p>138 MPa. σ₁ = C + R = 40 + 98.5 = 138 MPa.</p></details></li><li><p>Rotating a stress element by θ moves its point on Mohr’s circle by…</p><ul><li>2θ</li><li>θ</li><li>θ/2</li><li>90° − θ</li></ul><details><summary>Answer</summary><p>2θ. The transformation equations depend on 2θ, so the point travels through twice the element’s rotation.</p></details></li></ol>
 <h2>Summary</h2><ul><li>\(C = (\sigma_x+\sigma_y)/2\), \(R = \sqrt{((\sigma_x-\sigma_y)/2)^2+\tau_{xy}^2}\).</li><li>\(\sigma_{1,2} = C \pm R\); in-plane \(\tau_{max} = R\).</li><li>\(\tan2\theta_p = 2\tau_{xy}/(\sigma_x-\sigma_y)\); circle angles are doubled.</li><li>Uniaxial: \(\tau_{max} = \sigma/2\) at 45°. Pure shear: \(\sigma = \pm\tau\) at 45°.</li></ul><div class="eq">\[C=\frac{\sigma_x+\sigma_y}{2},\qquad R=\sqrt{\left(\frac{\sigma_x-\sigma_y}{2}\right)^2+\tau_{xy}^2}\]\[\sigma_{1,2}=C\pm R,\quad \tau_{max}=R,\quad \tan 2\theta_p=\frac{2\tau_{xy}}{\sigma_x-\sigma_y}\]</div>
 <h2>Explain it in your own words</h2><ul><li>Why does twisting chalk make it break along a 45° spiral?</li><li>In your own words, why is the angle on the circle doubled?</li></ul>
-<h2>Where this leads</h2><p><a href="thin/">Thin cylinders & strain energy</a></p><h2>Further reading</h2><ul><li>J. M. Gere & B. J. Goodno, <i>Mechanics of Materials</i>: analysis of stress and strain.</li><li>R. C. Hibbeler, <i>Mechanics of Materials</i>: stress transformation.</li></ul>
-<nav class="next"><a class="btn" href="torsion/">← Torsion of shafts</a><a class="btn" href="deflection/">Deflection methods →</a></nav></article><noscript><p>FreeBody’s figures and practice need JavaScript turned on.</p></noscript></main>
+<h2>Where this leads</h2><p><a href="combined/">Combined loading & stress concentrations</a> · <a href="thin/">Thin cylinders & strain energy</a></p><h2>Further reading</h2><ul><li>J. M. Gere & B. J. Goodno, <i>Mechanics of Materials</i>: analysis of stress and strain.</li><li>R. C. Hibbeler, <i>Mechanics of Materials</i>: stress transformation.</li></ul>
+<nav class="next"><a class="btn" href="torsion/">← Torsion of shafts</a><a class="btn" href="combined/">Combined loading & stress concentrations →</a></nav></article><noscript><p>FreeBody’s figures and practice need JavaScript turned on.</p></noscript></main>
 <footer class="site" id="foot"></footer>
 </div>
 
@@ -493,6 +493,7 @@ textarea{width:100%;font:16px/1.5 var(--f);padding:10px 12px;border:1px solid va
 <script src="topics2-em.js"></script>
 <script src="topics2-som.js"></script>
 <script src="topics2-vib.js"></script>
+<script src="topics3.js"></script>
 <script src="wraps3d.js"></script>
 <script src="chapters-a.js"></script>
 <script src="chapters-b.js"></script>
@@ -501,6 +502,7 @@ textarea{width:100%;font:16px/1.5 var(--f);padding:10px 12px;border:1px solid va
 <script src="fig-som.js"></script>
 <script src="fig-vib.js"></script>
 <script src="fig-sketch.js"></script>
+<script src="fig-new.js"></script>
 <script src="deep-em.js"></script>
 <script src="deep-som.js"></script>
 <script src="deep-vib.js"></script>
