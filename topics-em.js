@@ -210,7 +210,7 @@ lesson:[
  {set:{H:350},say:'Make it deeper with the same flanges. d grows, and I grows with \\(d^2\\). Depth is the cheapest way to buy bending stiffness.'},
  {set:{sh:'L',B:100,H:100,tf:10,tw:10},say:'An angle section is not symmetric about either axis, so G sits off both. (Real angles also bend about tilted principal axes, a later topic.)'}],
 eq:'\\[\\bar y=\\frac{\\sum A_i\\,\\bar y_i}{\\sum A_i}\\]\\[I_{xx}=\\sum\\left(\\frac{b_i h_i^3}{12}+A_i d_i^2\\right),\\quad d_i=\\bar y_i-\\bar y\\]\\[Z=\\frac{I}{y_{max}},\\qquad r=\\sqrt{I/A}\\]',
-mis:['Leaving out a part’s own I (bh³/12) and keeping only A·d².','Measuring d from the bottom edge instead of from the centroid of the whole section.'],
+mis:['Leaving out a part’s own I (bh³/12) and keeping only A·d².','Measuring d from the bottom edge instead of from the centroid of the whole section.','Using bh³/12 with b and h swapped. h is always the dimension in the direction of bending, perpendicular to the axis.','Forgetting to treat a hole as negative area in both A and A·ȳ.','Taking y_max to the nearer fibre for a T-section. Check both faces; the far one gives the smaller Z.','Assuming the centroid of an angle lies inside the material.'],
 try:['Switch I to T: Z top and Z bottom split apart.','Compare each flange’s own I with its A·d² in the table.','Make the flanges wider and thinner at about the same area.'],
 reflect:['Why does area far from the axis matter so much more than area near it?','Where have you seen I-sections, and which way round were they used?'],
 quiz:[
