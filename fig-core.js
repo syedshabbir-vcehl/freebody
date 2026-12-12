@@ -24,12 +24,13 @@ const S={
   const y0=yr[0]<=0&&yr[1]>=0?Y(0):b.y+b.h;s+=S.L(b.x,y0,b.x+b.w,y0,'var(--mut)',1.2)+S.L(b.x,b.y,b.x,b.y+b.h,'var(--mut)',1.2);
   (o.xt||[]).forEach(t=>{s+=S.L(X(t),y0,X(t),y0+4,'var(--mut)',1)+S.T(X(t),y0+17,o.xf?o.xf(t):fx(t),{a:'middle'})});
   (o.yt||[]).forEach(t=>{s+=S.L(b.x-4,Y(t),b.x,Y(t),'var(--mut)',1)+S.T(b.x-7,Y(t)+4,o.yf?o.yf(t):fx(t),{a:'end'})});
-  if(o.xl)s+=S.T(b.x+b.w,y0-8,o.xl,{a:'end'});if(o.yl)s+=S.T(b.x+6,b.y+4,o.yl);
+  if(o.yl)s+=S.T(b.x+6,b.y+4,o.yl);
   ser.forEach(q=>{const lo=yr[0]-(yr[1]-yr[0])*0.04,hi=yr[1]+(yr[1]-yr[0])*0.04,raw=q.pts.filter(p=>isFinite(p[1]));if(!raw.length)return;
    if(q.fill){const pts=raw.map(p=>[X(p[0]),Y(Math.max(lo,Math.min(hi,p[1])))]);s+=S.P([[pts[0][0],y0],...pts,[pts[pts.length-1][0],y0]],q.c,q.op??0.15,'none',0)}
    const runs=[];let cur=[];const inr=y=>y>=lo&&y<=hi,cut=(a,b)=>{const t0=b[1]>hi||a[1]>hi?hi:lo,t=(t0-a[1])/(b[1]-a[1]);return [a[0]+t*(b[0]-a[0]),t0]};
    raw.forEach((p,i)=>{const pr=raw[i-1];if(inr(p[1])){if(pr&&!inr(pr[1]))cur.push(cut(pr,p));cur.push(p)}else{if(pr&&inr(pr[1])){cur.push(cut(pr,p));runs.push(cur);cur=[]}}});if(cur.length)runs.push(cur);
    runs.forEach(r=>{if(r.length>1)s+=S.PL(r.map(p=>[X(p[0]),Y(p[1])]),q.c,q.w||2,q.dash?S.D:'')})});
+  if(o.xl)s+=S.T(b.x+b.w,y0-8,o.xl,{a:'end'}).replace('style="','style="paint-order:stroke;stroke:var(--panel);stroke-width:5px;stroke-linejoin:round;');
   return {s,X,Y}},
  dot:(x,y,c='var(--red)',r=5)=>`<circle cx="${r1(x)}" cy="${r1(y)}" r="${r}" style="fill:${c};stroke:var(--bg);stroke-width:2"/>`
 };

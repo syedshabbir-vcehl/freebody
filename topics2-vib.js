@@ -259,8 +259,12 @@ draw(v){
   const al=f=>{const r=f%v.fs;return r>v.fs/2?v.fs-r:r},a1=al(v.f1),a2=al(v.f2);
   const pk=[];for(let k=1;k<amp.length-1;k++)if(amp[k]>amp[k-1]&&amp[k]>=amp[k+1]&&amp[k]>0.15){const la=Math.log(amp[k-1]+1e-12),lb=Math.log(amp[k]),lc=Math.log(amp[k+1]+1e-12),dn=la-2*lb+lc,d=dn<0?Math.max(-0.5,Math.min(0.5,0.5*(la-lc)/dn)):0;pk.push([amp[k],(k+d)*df])}pk.sort((a,b)=>b[0]-a[0]);
   chart($('#ff2'),{x:fr,series:[{y:amp,c:'var(--blue)',fill:1,w:2}],ymin:0,xl:'frequency (Hz)',yl:'amplitude',vl:[{x:v.f1,t:''},{x:v.f2,t:''}].filter(q=>q.x<=v.fs/2),mk:pk.slice(0,2).map(p=>({x:p[1],y:p[0],c:'var(--amber)',t:`${fmt(p[1])} Hz`}))});
-  const warn=[v.f1,v.f2].filter(f=>f>v.fs/2);
-  return{ro:[['Nyquist frequency',fmt(v.fs/2),'Hz',1],['Frequency resolution 1/T',fmt(1/v.T),'Hz'],['Samples recorded',String(N),''],['Largest peaks found',pk.slice(0,2).map(p=>fmt(p[1])).join(' and ')||'none','Hz'],['Where the inputs should appear',`${fmt(a1)} and ${fmt(a2)}`,'Hz']],note:warn.length?`Aliasing: ${warn.map(f=>fmt(f)+' Hz').join(' and ')} is above Nyquist and shows up at a false, lower frequency.`:''}
+  const edge=a=>Math.abs(a-v.fs/2)<1e-9||a<1e-9,z1=edge(a1)&&v.A1>0,warn=[v.f1,v.f2].filter(f=>f>v.fs/2&&!(f===v.f1&&z1));
+  const where=z1?`none for 1 (zero samples); ${fmt(a2)} Hz for 2`:fmt(a1)+' and '+fmt(a2);
+  const nt=[];if(z1)nt.push(`Frequency 1 sits exactly at ${a1<1e-9?'a multiple of fs':'Nyquist ('+fmt(v.fs/2)+' Hz)'}: every one of its samples lands on a zero crossing, so the samples contain no trace of it. Nudge it by half a hertz.`);
+  if(edge(a2)&&v.A2>0)nt.push(`Frequency 2 sits exactly at ${a2<1e-9?'a multiple of fs':'Nyquist'}: its samples only catch sin(0.7) ≈ 0.64 of its amplitude, and amplitude and phase can no longer be told apart.`);
+  if(warn.length)nt.push(`Aliasing: ${warn.map(f=>fmt(f)+' Hz').join(' and ')} is above Nyquist and shows up at a false, lower frequency.`);
+  return{ro:[['Nyquist frequency',fmt(v.fs/2),'Hz',1],['Frequency resolution 1/T',fmt(1/v.T),'Hz'],['Samples recorded',String(N),''],['Largest peaks found',pk.slice(0,2).map(p=>fmt(p[1])).join(' and ')||'none','Hz'],['Where the inputs should appear',where,z1?'':'Hz']],note:nt.join(' ')}
 }});
 CH.fft={hook:'Bridges, engines, wind turbines and aircraft are watched by accelerometers recording thousands of readings a second. The raw signal looks like meaningless scribble. But pass it through a Fourier transform and it turns into a few sharp peaks, each one a frequency at which the structure is vibrating. One peak is a natural frequency, another the rotor’s speed, another a bearing starting to fail. This chapter is about getting that picture right, and the traps that make a measurement lie: aliasing, poor resolution and leakage.',
 ch:[
