@@ -3,193 +3,39 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bending stress in beams: Strength of Materials | FreeBody</title>
+<title>Bending Stress in Beams: Flexure Formula σ = My/I | FreeBody</title>
+<meta name="description" content="The flexure formula σ = My/I: plane sections, the neutral axis, second moment of area and section modulus, with a beam you can bend, load and slice.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <link rel="canonical" href="https://free-body.app/bending/">
-<meta name="description" content="Why a plank on edge carries four times the load, and how to find the bending stress anywhere in a beam. Interactive figures, derivations, worked examples and practice problems.">
+<meta name="author" content="Syed Shabbir Ahamed">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FreeBody">
+<meta property="og:title" content="Bending Stress in Beams: Flexure Formula σ = My/I | FreeBody">
+<meta property="og:description" content="The flexure formula σ = My/I: plane sections, the neutral axis, second moment of area and section modulus, with a beam you can bend, load and slice.">
+<meta property="og:url" content="https://free-body.app/bending/">
+<meta property="og:image" content="https://free-body.app/og/bending.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Bending stress in beams: an interactive FreeBody chapter">
+<meta property="article:modified_time" content="2026-12-12">
+<meta property="article:author" content="https://github.com/syedshabbir-vcehl">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Bending Stress in Beams: Flexure Formula σ = My/I | FreeBody">
+<meta name="twitter:description" content="The flexure formula σ = My/I: plane sections, the neutral axis, second moment of area and section modulus, with a beam you can bend, load and slice.">
+<meta name="twitter:image" content="https://free-body.app/og/bending.png">
+<meta name="twitter:image:alt" content="Bending stress in beams: an interactive FreeBody chapter">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://free-body.app/#website","url":"https://free-body.app/","name":"FreeBody","description":"Free interactive engineering textbook with simulations: 42 chapters of Engineering Mechanics, Strength of Materials and Mechanical Vibrations. No sign-up.","inLanguage":"en","isAccessibleForFree":true,"author":{"@id":"https://free-body.app/#author"},"publisher":{"@id":"https://free-body.app/#author"}},{"@type":"Person","@id":"https://free-body.app/#author","name":"Syed Shabbir Ahamed","jobTitle":"PhD scholar","url":"https://github.com/syedshabbir-vcehl","sameAs":["https://github.com/syedshabbir-vcehl"],"affiliation":{"@type":"Organization","name":"Department of Applied Mechanics and Biomedical Engineering, IIT Madras","parentOrganization":{"@type":"CollegeOrUniversity","name":"Indian Institute of Technology Madras","alternateName":"IIT Madras","url":"https://www.iitm.ac.in/"}}},{"@type":"BreadcrumbList","@id":"https://free-body.app/bending/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"FreeBody","item":"https://free-body.app/"},{"@type":"ListItem","position":2,"name":"Strength of Materials","item":"https://free-body.app/strength/"},{"@type":"ListItem","position":3,"name":"Bending stress in beams","item":"https://free-body.app/bending/"}]},{"@type":"LearningResource","@id":"https://free-body.app/bending/#resource","name":"Bending stress in beams","headline":"Bending Stress in Beams: Flexure Formula σ = My/I","description":"The flexure formula σ = My/I: plane sections, the neutral axis, second moment of area and section modulus, with a beam you can bend, load and slice.","url":"https://free-body.app/bending/","image":"https://free-body.app/og/bending.png","inLanguage":"en","learningResourceType":["Interactive textbook chapter","Simulation","Worked example","Practice problems"],"interactivityType":"mixed","educationalLevel":"Undergraduate","audience":{"@type":"EducationalAudience","educationalRole":"student"},"about":[{"@type":"Thing","name":"bending stress in beams"},{"@type":"Thing","name":"Strength of Materials"}],"teaches":["flexure formula","bending stress","neutral axis","second moment of area","section modulus"],"keywords":"flexure formula, bending stress, neutral axis, second moment of area, section modulus","competencyRequired":["Shear force & bending moment","Centroid & moment of inertia"],"isAccessibleForFree":true,"isPartOf":{"@id":"https://free-body.app/strength/#webpage"},"author":{"@id":"https://free-body.app/#author"},"publisher":{"@id":"https://free-body.app/#author"},"dateModified":"2026-12-12"},{"@type":"WebPage","@id":"https://free-body.app/bending/#webpage","url":"https://free-body.app/bending/","name":"Bending Stress in Beams: Flexure Formula σ = My/I | FreeBody","description":"The flexure formula σ = My/I: plane sections, the neutral axis, second moment of area and section modulus, with a beam you can bend, load and slice.","inLanguage":"en","isPartOf":{"@id":"https://free-body.app/#website"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://free-body.app/og/bending.png","width":1200,"height":630},"dateModified":"2026-12-12","author":{"@id":"https://free-body.app/#author"},"breadcrumb":{"@id":"https://free-body.app/bending/#breadcrumb"},"mainEntity":{"@id":"https://free-body.app/bending/#resource"}}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com">
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&family=Inter:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d181a);--ink:light-dark(#11262c,#e6efed);--mut:light-dark(#587076,#94aaad);--line:light-dark(#dde7e6,#223639);--panel:light-dark(#f2f7f6,#132326);--teal:light-dark(#0b7a6e,#40c2ad);--onteal:light-dark(#ffffff,#062420);--blue:light-dark(#2558c4,#7fa8ff);--red:light-dark(#c9492a,#ff8b6b);--amber:light-dark(#9a6500,#f2c14e);--tint:light-dark(#e9f5f1,#112c29);--sun:light-dark(#fff4d6,#2b2511);--rose:light-dark(#fdeee9,#2e1a15);--f:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--d:"Plus Jakarta Sans","Inter",system-ui,sans-serif}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 var(--f);overflow-x:clip}
-a{color:var(--teal)}
-h1,h2,h3{font-family:var(--d);letter-spacing:-.02em;line-height:1.15;margin:0;text-wrap:balance}
-:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
-
-/* top bar */
-.top{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
-.topin{max-width:1040px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:10px 20px}
-.brand{font:800 20px/1 var(--d);color:var(--ink);text-decoration:none;letter-spacing:-.02em}
-.crumb{font-size:14px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.crumb a{color:var(--mut);text-decoration:none}.crumb a:hover{color:var(--teal)}
-.sp{flex:1}
-.srch{width:190px;min-height:36px;border:1px solid var(--line);border-radius:10px;padding:0 10px;font:14px var(--f);background:var(--bg);color:var(--ink)}
-.mode{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;flex:none}
-.mode button{border:0;background:none;color:var(--mut);font:500 13px var(--f);padding:7px 11px;cursor:pointer;min-height:36px}
-.mode button[aria-checked=true]{background:var(--teal);color:var(--onteal)}
-.rvw{border:1px solid var(--line);border-radius:10px;padding:0 12px;min-height:36px;display:inline-flex;align-items:center;font:500 14px var(--f);color:var(--ink);text-decoration:none;flex:none}.rvw:hover{border-color:var(--teal)}
-@media(max-width:520px){.rvw{display:none}}
-.bar{position:absolute;left:0;bottom:-1px;height:3px;background:var(--teal);width:0}
-@media(max-width:760px){.crumb,.sw{display:none}}
-
-/* reading column */
-main{max-width:720px;margin:0 auto;padding:0 20px 80px}
-.wide{position:relative;left:50%;width:min(960px,calc(100vw - 32px));transform:translateX(-50%)}
-.pilot{display:inline-block;font:600 12px var(--f);letter-spacing:.06em;text-transform:uppercase;color:var(--amber);background:var(--sun);border-radius:6px;padding:2px 8px}
-header.ch{padding:40px 0 8px}
-header.ch h1{font-size:clamp(32px,5vw,46px);margin:12px 0 10px}
-.sub{font-size:20px;color:var(--mut);margin:0 0 14px;line-height:1.5}
-.meta{font-size:14px;color:var(--mut)}
-.pn{display:flex;justify-content:space-between;gap:12px;margin:22px 0;font-size:15px}
-.pn a{text-decoration:none;border:1px solid var(--line);border-radius:12px;padding:10px 14px;color:var(--ink);max-width:48%}
-.pn a:hover{border-color:var(--teal)}
-.pn small{display:block;color:var(--mut);font-size:12px}
-.toc{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;margin:8px 0 10px;font-size:15px}
-.toc ol{margin:6px 0 0;padding-left:22px;columns:2;column-gap:28px}
-.toc li{break-inside:avoid}
-.toc a{color:var(--ink);text-decoration:none}.toc a:hover{color:var(--teal)}
-@media(max-width:560px){.toc ol{columns:1}}
-section{padding-top:30px}
-h2{font-size:28px;margin:0 0 14px}
-h2 .n{color:var(--teal);margin-right:8px}
-h3{font-size:19px;margin:22px 0 8px}
-p{margin:0 0 14px}
-.katex{font-size:1.06em}
-.katex-display{margin:14px 0;overflow-x:auto;overflow-y:hidden;padding:4px 0}
-hr{border:0;border-top:1px solid var(--line);margin:34px 0 0}
-.key{background:var(--tint);border-radius:14px;padding:16px 20px;margin:18px 0}
-.key h3{margin:0 0 6px;font-size:16px;color:var(--teal)}
-.mut{color:var(--mut)}
-
-/* live variables */
-.lv{color:var(--teal);font-weight:600;border-bottom:2px dotted var(--teal);cursor:ew-resize;padding:0 2px;border-radius:3px;user-select:none;touch-action:none;white-space:nowrap}
-.lv:hover,.lv.drag{background:var(--tint)}
-.out{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
-.hintlv{font-size:13px;color:var(--mut)}
-
-/* callouts */
-.co{display:grid;grid-template-columns:22px 1fr;gap:10px;font-size:15.5px;line-height:1.6;padding:10px 14px;border-left:3px solid;border-radius:0 10px 10px 0;margin:16px 0}
-.co svg{width:20px;height:20px;margin-top:2px}
-.co b{display:block;font-weight:600}
-.co.warn{border-color:var(--red);background:var(--rose)}.co.warn svg{color:var(--red)}
-.co.tip{border-color:var(--amber);background:var(--sun)}.co.tip svg{color:var(--amber)}
-.co.stop{border-color:var(--blue);background:light-dark(#eef3fd,#141f33)}.co.stop svg{color:var(--blue)}
-.co p{margin:0}
-
-/* figures */
-figure{margin:22px 0}
-.fig{--bg:light-dark(#f5faf8,#0f1e20);--ink:light-dark(#17323a,#e3eeec);--mut:light-dark(#5f7b80,#8aa4a7);--line:light-dark(#d3e2df,#25403f);--grid:light-dark(#e4eeec,#15292a);--blue:light-dark(#2563c9,#77a6ff);--red:light-dark(#e0583a,#ff8a6b);--amber:light-dark(#e39b12,#f5c451);--teal:light-dark(#0e9384,#45c7b1);border:1px solid var(--line);border-radius:16px;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);overflow:hidden}
-.fig svg{display:block;width:100%;height:auto;touch-action:pan-y}
-#f1g{display:none;height:340px;touch-action:pan-y}@media(max-width:700px){#f1g{height:280px}}
-.sk{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;font-size:14px;padding:10px 16px;border-top:1px solid var(--line)}
-.sk input[type=range]{width:100%}
-.ftool{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 14px 0}
-.ftool .lab{font-size:13px;color:var(--mut);margin-right:2px}
-.pill{border:1px solid var(--line);background:light-dark(#fff,#132326);color:var(--ink);border-radius:999px;padding:5px 12px;font:500 13.5px var(--f);cursor:pointer;min-height:34px}
-.pill:hover{border-color:var(--teal)}
-.pill[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
-.ro{display:flex;flex-wrap:wrap;gap:6px 22px;padding:10px 16px 14px;font-size:14px;border-top:1px solid var(--line);background:light-dark(#ffffffb0,#0d181ab0)}
-.ro div{display:flex;gap:6px;align-items:baseline}
-.ro span{color:var(--mut)}
-.ro b{font-variant-numeric:tabular-nums}
-figcaption{font-size:14.5px;color:var(--mut);margin-top:8px;line-height:1.55}
-figcaption b{color:var(--ink)}
-.stagebox{padding:12px 16px;border-top:1px solid var(--line);font-size:15.5px;min-height:92px;background:light-dark(#fff,#0d181a)}
-.task{display:flex;gap:10px;align-items:flex-start;background:var(--sun);border-radius:12px;padding:10px 14px;font-size:15.5px;margin:14px 0 0}
-.task::before{content:"Your turn";font:700 11px var(--f);letter-spacing:.06em;text-transform:uppercase;color:var(--amber);padding-top:4px;white-space:nowrap}
-.ok{color:var(--teal);font-weight:600}
-.bad{color:var(--red);font-weight:600}
-
-/* interactive blocks */
-.card{border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:20px 0;background:var(--bg)}
-.card h3{margin-top:0}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
-.chip{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:7px 13px;font:500 15px var(--f);cursor:pointer;min-height:40px;text-align:left}
-.chip:hover{border-color:var(--teal)}
-.chip[aria-pressed=true]{border-color:var(--teal);background:var(--tint)}
-.chip.right{border-color:var(--teal);background:var(--tint)}
-.chip.wrong{border-color:var(--red);background:var(--rose)}
-.chip:disabled{cursor:default}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 16px;border:1px solid var(--line);border-radius:10px;font:500 15px var(--f);background:var(--bg);color:var(--ink);cursor:pointer;text-decoration:none}
-.btn:hover{border-color:var(--teal)}
-.btn.pri{background:var(--teal);border-color:var(--teal);color:var(--onteal);font-weight:600}
-.btn:disabled{opacity:.45;cursor:default}
-.lnk{background:none;border:0;color:var(--mut);font:14px var(--f);text-decoration:underline;cursor:pointer;padding:6px}
-textarea,input.num{font:16px var(--f);border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg);color:var(--ink)}
-textarea{width:100%;min-height:70px;resize:vertical}
-input.num{width:130px}
-.fb{margin-top:10px;font-size:15.5px}
-.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}
-input[type=range]{accent-color:var(--teal);width:220px}
-
-/* derivation ladder */
-.ladder{list-style:none;padding:0;margin:16px 0;counter-reset:st}
-.ladder>li{counter-increment:st;position:relative;padding:4px 0 14px 42px;border-left:2px solid var(--line);margin-left:14px}
-.ladder>li::before{content:counter(st);position:absolute;left:-14px;top:4px;width:26px;height:26px;border-radius:50%;background:var(--teal);color:#fff;font:700 13px/26px var(--f);text-align:center}
-.ladder>li.hid{display:none}
-.ladder>li.more{border:0;padding-left:0;margin-left:0}.ladder>li.more::before{display:none}
-#lad2{counter-reset:st 4}#lad3{counter-reset:st 5}
-.why{font-size:15px;margin-top:4px}
-.why .q{color:var(--mut);font-size:14px}
-.why .ex{background:var(--panel);border-radius:10px;padding:8px 12px;margin-top:8px;display:none}
-.why.done .ex{display:block}
-.why .chips .chip{font-size:14px;min-height:34px;padding:4px 10px}
-
-/* examples */
-.ex{border:1px solid var(--line);border-radius:16px;margin:22px 0;overflow:hidden}
-.exh{background:var(--panel);padding:12px 18px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
-.exh b{font-family:var(--d)}
-.exh .tag{font-size:12.5px;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:1px 9px;background:var(--bg)}
-.exb{padding:14px 18px}
-.exb ol{padding-left:20px;margin:8px 0 0}
-.exb ol>li{margin-bottom:12px}
-.blank{background:var(--sun);border-radius:10px;padding:10px 12px}
-.adapt{font-size:14px;color:var(--teal);margin:0 0 8px}
-
-/* problems */
-.pq{font-size:17px}
-.prog{font-size:13px;color:var(--mut);margin-bottom:6px}
-.conf{font-size:13.5px;color:var(--mut);margin-top:10px}
-.conf .chip{font-size:13.5px;min-height:32px;padding:3px 10px}
-.itag{font-size:12px;color:var(--blue);border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px}
-table.sum{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0}
-table.sum td,table.sum th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left}
-
-.expert{display:none}
-body.refresher .novice{display:none}
-body.refresher .expert{display:block}
-footer{border-top:1px solid var(--line);margin-top:50px;padding:20px 0;font-size:14px;color:var(--mut)}
-
-.sw{position:relative}
-.srres{position:absolute;top:calc(100% + 6px);right:0;width:min(380px,92vw);max-height:62vh;overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 32px rgba(0,0,0,.14);z-index:60;padding:6px;list-style:none;margin:0}
-.srres li a{display:block;padding:8px 10px;border-radius:9px;text-decoration:none;color:var(--ink)}.srres li a b{font-weight:600;font-size:15px}.srres li a span{display:block;font-size:12.5px;color:var(--mut);margin-top:1px}
-.srres li.on a,.srres li a:hover{background:var(--tint)}.srres li.none{padding:10px;color:var(--mut);font-size:14px}
-.mnbtn{display:none;align-items:center;gap:2px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:6px 8px;cursor:pointer;flex:none}
-.menu{position:fixed;inset:60px 0 0 0;z-index:70;background:rgba(0,0,0,.18);overflow:auto}
-.menu .mn-in{background:var(--bg);border-bottom:1px solid var(--line);padding:14px 18px 22px;max-width:640px;margin:0 auto}
-.menu #msrch{width:100%;font:16px var(--f);padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);box-sizing:border-box}
-.mn-res{position:static;width:auto;box-shadow:none;margin-top:6px;max-height:none}
-.mn-links{display:flex;flex-direction:column;margin:12px 0 6px}.mn-links a{padding:11px 4px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);font-weight:600}
-.mn-all summary{padding:12px 4px;font-weight:600;cursor:pointer}.mn-all h4{margin:12px 0 4px;font:600 13px var(--f);color:var(--mut)}
-.mn-all ol{list-style:none;margin:0;padding:0}.mn-all li a{display:flex;gap:10px;padding:7px 4px;text-decoration:none;color:var(--ink);font-size:15px}.mn-all li a[aria-current]{color:var(--teal);font-weight:600}
-.mn-all em{font-style:normal;font:600 12px var(--f);color:var(--mut);min-width:52px;padding-top:2px}
-body.mnopen{overflow:hidden}
-@media(max-width:760px){.mnbtn{display:inline-flex}}
-.pnc{font-size:14.5px;margin:10px 0 4px;color:var(--mut)}.pnc a{color:var(--teal);text-decoration:none}.pnc a:hover{text-decoration:underline}
-details.toc>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px}details.toc>summary::-webkit-details-marker{display:none}
-details.toc>summary::after{content:'';width:8px;height:8px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:rotate(45deg);margin-top:-4px}
-details.toc[open]>summary::after{transform:rotate(225deg);margin-top:4px}
-@media(min-width:1320px){details.toc{position:fixed;left:max(20px,calc(50% - 640px));top:84px;width:230px;max-height:calc(100vh - 110px);overflow:auto;border:0;padding:0;margin:0;font-size:13.5px;line-height:1.35}
- details.toc>summary{pointer-events:none;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--mut)}details.toc>summary::after{display:none}
- details.toc ol{columns:1;list-style:none;padding:0;margin:8px 0 0}details.toc a{display:block;padding:5px 8px 5px 10px;border-left:2px solid var(--line);color:var(--mut)}details.toc a:hover{color:var(--ink)}}
-</style>
+<style>:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d181a);--ink:light-dark(#11262c,#e6efed);--mut:light-dark(#587076,#94aaad);--line:light-dark(#dde7e6,#223639);--panel:light-dark(#f2f7f6,#132326);--teal:light-dark(#0b7a6e,#40c2ad);--onteal:light-dark(#ffffff,#062420);--blue:light-dark(#2558c4,#7fa8ff);--red:light-dark(#c9492a,#ff8b6b);--amber:light-dark(#9a6500,#f2c14e);--tint:light-dark(#e9f5f1,#112c29);--sun:light-dark(#fff4d6,#2b2511);--rose:light-dark(#fdeee9,#2e1a15);--f:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--d:"Plus Jakarta Sans","Inter",system-ui,sans-serif}:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}*{box-sizing:border-box;min-width:0}html{scroll-padding-top:72px}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 var(--f);overflow-x:clip}a{color:var(--teal)}h1,h2,h3{font-family:var(--d);letter-spacing:-.02em;line-height:1.15;margin:0;text-wrap:balance}:focus-visible{outline:2px solid var(--teal);outline-offset:2px}@media (prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}.top{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}.topin{max-width:1040px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:10px 20px}.brand{font:800 20px/1 var(--d);color:var(--ink);text-decoration:none;letter-spacing:-.02em}.crumb{font-size:14px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.crumb a{color:var(--mut);text-decoration:none}.crumb a:hover{color:var(--teal)}.sp{flex:1}.srch{width:190px;min-height:36px;border:1px solid var(--line);border-radius:10px;padding:0 10px;font:14px var(--f);background:var(--bg);color:var(--ink)}.mode{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;flex:none}.mode button{border:0;background:none;color:var(--mut);font:500 13px var(--f);padding:7px 11px;cursor:pointer;min-height:36px}.mode button[aria-checked=true]{background:var(--teal);color:var(--onteal)}.rvw{border:1px solid var(--line);border-radius:10px;padding:0 12px;min-height:36px;display:inline-flex;align-items:center;font:500 14px var(--f);color:var(--ink);text-decoration:none;flex:none}.rvw:hover{border-color:var(--teal)}@media (max-width:520px){.rvw{display:none}}.bar{position:absolute;left:0;bottom:-1px;height:3px;background:var(--teal);width:0}@media (max-width:760px){.crumb,.sw{display:none}}main{max-width:720px;margin:0 auto;padding:0 20px 80px}.wide{position:relative;left:50%;width:min(960px,calc(100vw - 32px));transform:translate(-50%)}.pilot{display:inline-block;font:600 12px var(--f);letter-spacing:.06em;text-transform:uppercase;color:var(--amber);background:var(--sun);border-radius:6px;padding:2px 8px}header.ch{padding:40px 0 8px}header.ch h1{font-size:clamp(32px,5vw,46px);margin:12px 0 10px}.sub{font-size:20px;color:var(--mut);margin:0 0 14px;line-height:1.5}.meta{font-size:14px;color:var(--mut)}.pn{display:flex;justify-content:space-between;gap:12px;margin:22px 0;font-size:15px}.pn a{text-decoration:none;border:1px solid var(--line);border-radius:12px;padding:10px 14px;color:var(--ink);max-width:48%}.pn a:hover{border-color:var(--teal)}.pn small{display:block;color:var(--mut);font-size:12px}.toc{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;margin:8px 0 10px;font-size:15px}.toc ol{margin:6px 0 0;padding-left:22px;columns:2;column-gap:28px}.toc li{break-inside:avoid}.toc a{color:var(--ink);text-decoration:none}.toc a:hover{color:var(--teal)}@media (max-width:560px){.toc ol{columns:1}}section{padding-top:30px}h2{font-size:28px;margin:0 0 14px}h2 .n{color:var(--teal);margin-right:8px}h3{font-size:19px;margin:22px 0 8px}p{margin:0 0 14px}.katex{font-size:1.06em}.katex-display{margin:14px 0;overflow-x:auto;overflow-y:hidden;padding:4px 0}hr{border:0;border-top:1px solid var(--line);margin:34px 0 0}.key{background:var(--tint);border-radius:14px;padding:16px 20px;margin:18px 0}.key h3,.key h2.kh{margin:0 0 6px;font-size:16px;color:var(--teal)}.mut{color:var(--mut)}.lv{color:var(--teal);font-weight:600;border-bottom:2px dotted var(--teal);cursor:ew-resize;padding:0 2px;border-radius:3px;user-select:none;touch-action:none;white-space:nowrap}.lv:hover,.lv.drag{background:var(--tint)}.out{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}.hintlv{font-size:13px;color:var(--mut)}.co{display:grid;grid-template-columns:22px 1fr;gap:10px;font-size:15.5px;line-height:1.6;padding:10px 14px;border-left:3px solid;border-radius:0 10px 10px 0;margin:16px 0}.co svg{width:20px;height:20px;margin-top:2px}.co b{display:block;font-weight:600}.co.warn{border-color:var(--red);background:var(--rose)}.co.warn svg{color:var(--red)}.co.tip{border-color:var(--amber);background:var(--sun)}.co.tip svg{color:var(--amber)}.co.stop{border-color:var(--blue);background:light-dark(#eef3fd,#141f33)}.co.stop svg{color:var(--blue)}.co p{margin:0}figure{margin:22px 0}.fig{--bg:light-dark(#f5faf8,#0f1e20);--ink:light-dark(#17323a,#e3eeec);--mut:light-dark(#5f7b80,#8aa4a7);--line:light-dark(#d3e2df,#25403f);--grid:light-dark(#e4eeec,#15292a);--blue:light-dark(#2563c9,#77a6ff);--red:light-dark(#e0583a,#ff8a6b);--amber:light-dark(#e39b12,#f5c451);--teal:light-dark(#0e9384,#45c7b1);border:1px solid var(--line);border-radius:16px;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);overflow:hidden}.fig svg{display:block;width:100%;height:auto;touch-action:pan-y}#f1g{display:none;height:340px;touch-action:pan-y}@media (max-width:700px){#f1g{height:280px}}.sk{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;font-size:14px;padding:10px 16px;border-top:1px solid var(--line)}.sk input[type=range]{width:100%}.ftool{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 14px 0}.ftool .lab{font-size:13px;color:var(--mut);margin-right:2px}.pill{border:1px solid var(--line);background:light-dark(#fff,#132326);color:var(--ink);border-radius:999px;padding:5px 12px;font:500 13.5px var(--f);cursor:pointer;min-height:34px}.pill:hover{border-color:var(--teal)}.pill[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}.ro{display:flex;flex-wrap:wrap;gap:6px 22px;padding:10px 16px 14px;font-size:14px;border-top:1px solid var(--line);background:light-dark(#ffffffb0,#0d181ab0)}.ro div{display:flex;gap:6px;align-items:baseline}.ro span{color:var(--mut)}.ro b{font-variant-numeric:tabular-nums}figcaption{font-size:14.5px;color:var(--mut);margin-top:8px;line-height:1.55}figcaption b{color:var(--ink)}.stagebox{padding:12px 16px;border-top:1px solid var(--line);font-size:15.5px;min-height:92px;background:light-dark(#fff,#0d181a)}.task{display:flex;gap:10px;align-items:flex-start;background:var(--sun);border-radius:12px;padding:10px 14px;font-size:15.5px;margin:14px 0 0}.task:before{content:"Your turn";font:700 11px var(--f);letter-spacing:.06em;text-transform:uppercase;color:var(--amber);padding-top:4px;white-space:nowrap}.ok{color:var(--teal);font-weight:600}.bad{color:var(--red);font-weight:600}.card{border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:20px 0;background:var(--bg)}.card h3{margin-top:0}.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.chip{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:7px 13px;font:500 15px var(--f);cursor:pointer;min-height:40px;text-align:left}.chip:hover{border-color:var(--teal)}.chip[aria-pressed=true],.chip.right{border-color:var(--teal);background:var(--tint)}.chip.wrong{border-color:var(--red);background:var(--rose)}.chip:disabled{cursor:default}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 16px;border:1px solid var(--line);border-radius:10px;font:500 15px var(--f);background:var(--bg);color:var(--ink);cursor:pointer;text-decoration:none}.btn:hover{border-color:var(--teal)}.btn.pri{background:var(--teal);border-color:var(--teal);color:var(--onteal);font-weight:600}.btn:disabled{opacity:.45;cursor:default}.lnk{background:none;border:0;color:var(--mut);font:14px var(--f);text-decoration:underline;cursor:pointer;padding:6px}textarea,input.num{font:16px var(--f);border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg);color:var(--ink)}textarea{width:100%;min-height:70px;resize:vertical}input.num{width:130px}.fb{margin-top:10px;font-size:15.5px}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}input[type=range]{accent-color:var(--teal);width:220px}.ladder{list-style:none;padding:0;margin:16px 0;counter-reset:st}.ladder>li{counter-increment:st;position:relative;padding:4px 0 14px 42px;border-left:2px solid var(--line);margin-left:14px}.ladder>li:before{content:counter(st);position:absolute;left:-14px;top:4px;width:26px;height:26px;border-radius:50%;background:var(--teal);color:#fff;font:700 13px/26px var(--f);text-align:center}.ladder>li.hid{display:none}.ladder>li.more{border:0;padding-left:0;margin-left:0}.ladder>li.more:before{display:none}#lad2{counter-reset:st 4}#lad3{counter-reset:st 5}.why{font-size:15px;margin-top:4px}.why .q{color:var(--mut);font-size:14px}.why .ex{background:var(--panel);border-radius:10px;padding:8px 12px;margin-top:8px;display:none}.why.done .ex{display:block}.why .chips .chip{font-size:14px;min-height:34px;padding:4px 10px}.ex{border:1px solid var(--line);border-radius:16px;margin:22px 0;overflow:hidden}.exh{background:var(--panel);padding:12px 18px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.exh b{font-family:var(--d)}.exh .tag{font-size:12.5px;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:1px 9px;background:var(--bg)}.exb{padding:14px 18px}.exb ol{padding-left:20px;margin:8px 0 0}.exb ol>li{margin-bottom:12px}.blank{background:var(--sun);border-radius:10px;padding:10px 12px}.adapt{font-size:14px;color:var(--teal);margin:0 0 8px}.pq{font-size:17px}.prog{font-size:13px;color:var(--mut);margin-bottom:6px}.conf{font-size:13.5px;color:var(--mut);margin-top:10px}.conf .chip{font-size:13.5px;min-height:32px;padding:3px 10px}.itag{font-size:12px;color:var(--blue);border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px}table.sum{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0}table.sum td,table.sum th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left}.expert,body.refresher .novice{display:none}body.refresher .expert{display:block}footer{border-top:1px solid var(--line);margin-top:50px;padding:20px 0;font-size:14px;color:var(--mut)}.sw{position:relative}.srres{position:absolute;top:calc(100% + 6px);right:0;width:min(380px,92vw);max-height:62vh;overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 32px #00000024;z-index:60;padding:6px;list-style:none;margin:0}.srres li a{display:block;padding:8px 10px;border-radius:9px;text-decoration:none;color:var(--ink)}.srres li a b{font-weight:600;font-size:15px}.srres li a span{display:block;font-size:12.5px;color:var(--mut);margin-top:1px}.srres li.on a,.srres li a:hover{background:var(--tint)}.srres li.none{padding:10px;color:var(--mut);font-size:14px}.mnbtn{display:none;align-items:center;gap:2px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:6px 8px;cursor:pointer;flex:none}.menu{position:fixed;inset:60px 0 0;z-index:70;background:#0000002e;overflow:auto}.menu .mn-in{background:var(--bg);border-bottom:1px solid var(--line);padding:14px 18px 22px;max-width:640px;margin:0 auto}.menu #msrch{width:100%;font:16px var(--f);padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);box-sizing:border-box}.mn-res{position:static;width:auto;box-shadow:none;margin-top:6px;max-height:none}.mn-links{display:flex;flex-direction:column;margin:12px 0 6px}.mn-links a{padding:11px 4px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);font-weight:600}.mn-all summary{padding:12px 4px;font-weight:600;cursor:pointer}.mn-all h4{margin:12px 0 4px;font:600 13px var(--f);color:var(--mut)}.mn-all ol{list-style:none;margin:0;padding:0}.mn-all li a{display:flex;gap:10px;padding:7px 4px;text-decoration:none;color:var(--ink);font-size:15px}.mn-all li a[aria-current]{color:var(--teal);font-weight:600}.mn-all em{font-style:normal;font:600 12px var(--f);color:var(--mut);min-width:52px;padding-top:2px}body.mnopen{overflow:hidden}@media (max-width:760px){.mnbtn{display:inline-flex}}.pnc{font-size:14.5px;margin:10px 0 4px;color:var(--mut)}.pnc a{color:var(--teal);text-decoration:none}.pnc a:hover{text-decoration:underline}details.toc>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px}details.toc>summary::-webkit-details-marker{display:none}details.toc>summary:after{content:"";width:8px;height:8px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:rotate(45deg);margin-top:-4px}details.toc[open]>summary:after{transform:rotate(225deg);margin-top:4px}@media (min-width:1320px){details.toc{position:fixed;left:max(20px,calc(50% - 640px));top:84px;width:230px;max-height:calc(100vh - 110px);overflow:auto;border:0;padding:0;margin:0;font-size:13.5px;line-height:1.35}details.toc>summary{pointer-events:none;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--mut)}details.toc>summary:after{display:none}details.toc ol{columns:1;list-style:none;padding:0;margin:8px 0 0}details.toc a{display:block;padding:5px 8px 5px 10px;border-left:2px solid var(--line);color:var(--mut)}details.toc a:hover{color:var(--ink)}}</style>
 </head>
 <body>
 <div class="top"><div class="topin">
@@ -207,7 +53,10 @@ details.toc[open]>summary::after{transform:rotate(225deg);margin-top:4px}
 <header class="ch">
   <h1>Bending stress in beams</h1>
   <p class="sub">Why a plank on edge carries four times the load, and how to find the stress at any point in a beam.</p>
+  <nav class="crumbs" aria-label="Breadcrumb" style="font-size:14px;margin:0 0 8px"><a href="https://free-body.app/">FreeBody</a> › <a href="https://free-body.app/strength/">Strength of Materials</a> › <span aria-current="page">Bending stress in beams</span></nav>
   <div class="meta">Strength of Materials · SOM 04 · about 60 minutes · Before this: <a href="https://free-body.app/beam/">Shear force &amp; bending moment</a>, <a href="https://free-body.app/section/">Centroid &amp; moment of inertia</a></div>
+  <div class="meta">Key terms: flexure formula · bending stress · neutral axis · second moment of area · section modulus</div>
+  <div class="meta">By <a href="https://github.com/syedshabbir-vcehl" rel="author">Syed Shabbir Ahamed</a>, PhD scholar, IIT Madras · Updated <time datetime="2026-12-12">12 December 2026</time></div>
   <p class="pnc"><a href="https://free-body.app/beam/">← Shear force & bending moment</a> · <a href="https://free-body.app/unsym/">Unsymmetric bending & shear centre →</a></p>
   <details class="toc" id="toc"><summary><b>On this page</b></summary><ol>
     <li class="novice"><a href="#s0">Try this first</a></li>
@@ -225,7 +74,7 @@ details.toc[open]>summary::after{transform:rotate(225deg);margin-top:4px}
 </header>
 
 <div class="expert key">
-  <h3>Refresher: the whole chapter in five lines</h3>
+  <h2 class="kh">Refresher: the whole chapter in five lines</h2>
   <p style="margin:0">Plane sections stay plane, so strain is linear in the distance from the neutral axis: \(\varepsilon=-y/\rho\). Force equilibrium puts the neutral axis through the centroid. Moment equilibrium gives \(M=EI/\rho\). Together: \(\sigma=-My/I\), and the extreme fibre carries \(\sigma_{\max}=M/Z\) with \(Z=I/c\). Strength scales with \(Z\propto bh^2\), stiffness with \(I\propto bh^3\).</p>
   <p style="margin:8px 0 0"><a href="#s8">Go to the worked examples</a> · <a href="#s9">Go to the problems</a></p>
 </div>
@@ -430,7 +279,7 @@ details.toc[open]>summary::after{transform:rotate(225deg);margin-top:4px}
 <textarea id="r1" data-r="1"></textarea>
 <label for="r2" style="display:block;margin-top:12px"><b>2.</b> A friend says, "Doubling a beam's depth doubles its strength." What would you tell them, and what about its stiffness?</label>
 <textarea id="r2" data-r="2"></textarea>
-<div class="card relx" style="margin-top:22px"><h3>Where this leads</h3><p style="margin:0 0 10px"><a href="https://free-body.app/shear/">Shear stress in beams</a> · <a href="https://free-body.app/deflection/">Deflection methods</a> · <a href="https://free-body.app/mohr/">Mohr's circle</a></p><h3>Further reading</h3><ul style="margin:0;padding-left:20px"><li>J. M. Gere & B. J. Goodno, <i>Mechanics of Materials</i>: stresses in beams.</li><li>F. P. Beer, E. R. Johnston & J. T. DeWolf, <i>Mechanics of Materials</i>: pure bending.</li></ul></div>
+<div class="card relx" style="margin-top:22px"><h3>Where this leads</h3><p style="margin:0 0 10px"><a href="https://free-body.app/shear/">Shear stress in beams</a> · <a href="https://free-body.app/deflection/">Deflection methods</a> · <a href="https://free-body.app/mohr/">Mohr's circle</a> · <a href="https://free-body.app/unsym/">Unsymmetric bending & shear centre</a> · <a href="https://free-body.app/combined/">Combined loading & stress concentrations</a> · <a href="https://free-body.app/curved/">Curved beams</a> · <a href="https://free-body.app/energym/">Energy methods & Castigliano</a></p><h3>More in Strength of Materials</h3><p style="margin:0 0 10px"><a href="https://free-body.app/beam/">Shear force & bending moment</a> · <a href="https://free-body.app/section/">Centroid & moment of inertia</a> · <a href="https://free-body.app/shear/">Shear stress in beams</a> · <a href="https://free-body.app/unsym/">Unsymmetric bending & shear centre</a> · <a href="https://free-body.app/curved/">Curved beams</a> · <a href="https://free-body.app/deflection/">Deflection methods</a> · <a href="https://free-body.app/strength/">all 17 chapters</a></p><h3>Further reading</h3><ul style="margin:0;padding-left:20px"><li>J. M. Gere & B. J. Goodno, <i>Mechanics of Materials</i>: stresses in beams.</li><li>F. P. Beer, E. R. Johnston & J. T. DeWolf, <i>Mechanics of Materials</i>: pure bending.</li></ul></div>
 <div class="card" style="margin-top:22px">
   <h3>Come back to this</h3>
   <p style="margin-bottom:8px">Memory fades fastest in the first few days. A short retest tomorrow, then in 3 days, then in a week, beats rereading this chapter tonight.</p>
@@ -439,7 +288,7 @@ details.toc[open]>summary::after{transform:rotate(225deg);margin-top:4px}
 <div class="pn"><a href="https://free-body.app/beam/"><small>← Previous</small>Shear force & bending moment</a><a href="https://free-body.app/unsym/" style="text-align:right"><small>Next →</small>Unsymmetric bending & shear centre</a></div>
 </section>
 
-<footer>FreeBody pilot chapter · the full site is at <a href="https://free-body.app/">free-body.app</a></footer>
+<footer>FreeBody is made by <a href="https://github.com/syedshabbir-vcehl" rel="author">Syed Shabbir Ahamed</a>, PhD scholar in the Department of Applied Mechanics and Biomedical Engineering, IIT Madras. Free to use, no sign-up.</footer>
 </main>
 
 <script>

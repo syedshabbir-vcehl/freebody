@@ -5,7 +5,7 @@ const view=$('#view'),prog=$('#prog');
 const PM=document.body.dataset.paths==='1',L=id=>PM?(id==='home'?'./':id+'/'):'#'+id;
 const CFG=window.FB_CONFIG||{};
 const FBK=t=>{const u=(CFG.feedback||'').trim();if(!/^https:\/\//.test(u))return '';return u.includes('CHAPTER')?u.split('CHAPTER').join(encodeURIComponent(t)):u};
-const ABOUT='FreeBody is made by Syed Shabbir Ahamed, PhD scholar in the Department of Applied Mechanics and Biomedical Engineering, IIT Madras.';
+const ABOUT='FreeBody is made by <a href="https://github.com/syedshabbir-vcehl" rel="author">Syed Shabbir Ahamed</a>, PhD scholar in the Department of Applied Mechanics and Biomedical Engineering, IIT Madras.';
 if(CFG.goatcounter){try{const sc=document.createElement('script');sc.async=true;sc.src='https://gc.zgo.at/count.js';sc.dataset.goatcounter='https://'+CFG.goatcounter+'.goatcounter.com/count';document.head.appendChild(sc)}catch(e){}}
 const KEY='freebody:v1';
 {const ft=document.getElementById('foot');if(ft)ft.innerHTML=`<div class="fin"><p>${ABOUT}</p><p>${FBK('General')?`<a href="${FBK('General').replace(/"/g,'&quot;')}" target="_blank" rel="noopener">Send feedback ↗</a> · `:''}Progress is saved only in this browser.</p></div>`}
@@ -36,7 +36,7 @@ let route='home',cur=null,tw=null,pending=false,steps=[],active=-1,io=null;
 
 /* ---------- figure values and drawing ---------- */
 const vals=t=>{const o=S.v[t.id]||(S.v[t.id]={});t.c.forEach(c=>{if(o[c.id]===undefined)o[c.id]=c.v});return o};
-function draw(){pending=false;if(!cur)return;try{updLV()}catch(e){}let out;try{out=cur.draw(vals(cur))||{}}catch(e){console.error(e);out={ro:[],note:'Something went wrong drawing this view. Try “Reset values” in Try it.'}}
+function draw(){pending=false;if(!cur)return;try{updLV()}catch(e){}try{labelFigs()}catch(e){}let out;try{out=cur.draw(vals(cur))||{}}catch(e){console.error(e);out={ro:[],note:'Something went wrong drawing this view. Try “Reset values” in Try it.'}}
   const ro=$('#ro');if(ro)ro.innerHTML=(out.ro||[]).map(([l,val,u,k])=>`<div${k?' class="key"':''}><span>${l}</span><b>${val}${u?'&nbsp;'+u:''}</b></div>`).join('')+(out.note?`<p class="note">${out.note}</p>`:'')}
 const refresh=()=>{if(!pending){pending=true;requestAnimationFrame(draw)}};
 function ctl(c,val){if(c.opts)return `<label class="c"><span>${c.l}</span><select id="${c.id}">${c.opts.map(([k,t])=>`<option value="${k}"${k==val?' selected':''}>${t}</option>`).join('')}</select></label>`;
@@ -203,7 +203,7 @@ function showTopic(t){
   shared=shareRead(t);if(shared){Object.assign(vals(t),shared);save()}
   cur=t;tw=null;active=-1;liveK=null;snaps={};const p=P(t.id),C=FB.CH[t.id]||{ch:[],ex:[],hook:''},D=(FB.DEEP&&FB.DEEP[t.id])||null;S.last=t.id;save();
   // sections: chapter text, with deep additions merged and extra sections inserted
-  let secs=C.ch.map((s,j)=>Object.assign({},s,D&&D.sec&&D.sec[j]||{},{mini:((FB.MINI||{})[t.id]||[]).filter(m=>m.after===j)}));
+  let secs=C.ch.map((s,j)=>Object.assign({},s,D&&D.sec&&D.sec[j]||{},{mini:((FB.MINI||{})[t.id]||[]).filter(m=>m.after===j)}));if(FB.linkRefs)secs.forEach(s=>{s.b=FB.linkRefs(s.b,t.id,L)});
   if(D&&D.add)[...D.add].sort((a,b)=>b.after-a.after).forEach(a=>secs.splice(a.after+1,0,Object.assign({set:{}},a,{mini:((FB.MINI||{})[t.id]||[]).filter(m=>m.after==='+'+a.after)})));
   const exs=D&&D.ex?D.ex:C.ex;
   steps=[{set:{}},...secs,...exs.map(e=>({set:e.set||{}}))];
@@ -214,8 +214,8 @@ function showTopic(t){
   const pncHTML=`<p class="pnc">${pv?`<a href="${L(pv.id)}">← ${pv.t}</a>`:''}${pv?'<span aria-hidden="true"> · </span>':''}<a href="${nx?L(nx.id):L('review')}">${nx?nx.t:'Review'} →</a></p>`;
   let k=1;const RL=(window.FB_REL||{})[t.id];
   view.innerHTML=`<article class="rd">
-  <header class="ch"><h1>${t.t}</h1><p class="sub">${D&&D.sub||t.lede}</p>
-   <div class="meta">${subj.n} · ${CODE(t.id)} · about ${mins} minutes${RL&&RL.pre.length?` · Builds on: ${RL.pre.filter(x=>T[x]).map(x=>`<a href="${L(x)}">${T[x].t}</a>`).join(', ')}`:pv?` · Before this: <a href="${L(pv.id)}">${pv.t}</a>`:' · No prerequisites: a good place to start'}</div>${pncHTML}
+  <header class="ch"><nav class="crumbs" aria-label="Breadcrumb"><a href="${L('home')}">FreeBody</a> › <a href="${L(SLUG[subj.k])}">${subj.k==='vib'?'Mechanical Vibrations':subj.n}</a> › <span aria-current="page">${t.t}</span></nav><h1>${t.t}</h1><p class="sub">${D&&D.sub||t.lede}</p>
+   <div class="meta">${subj.n} · ${CODE(t.id)} · about ${mins} minutes${RL&&RL.pre.length?` · Builds on: ${RL.pre.filter(x=>T[x]).map(x=>`<a href="${L(x)}">${T[x].t}</a>`).join(', ')}`:pv?` · Before this: <a href="${L(pv.id)}">${pv.t}</a>`:' · No prerequisites: a good place to start'}</div>${KT(t.id)}${pncHTML}
    <details class="toc"${innerWidth>=900?' open':''}><summary><b>On this page</b></summary><ol start="0"><li class="novice"><a href="#s0">Try this first</a></li>${secs.map((s,j)=>`<li><a href="#s${j+1}">${s.h}</a></li>`).join('')}<li><a href="#s${sMis}">Watch out for</a></li>${sLim?`<li><a href="#s${sLim}">Where it breaks down</a></li>`:''}<li><a href="#s${sEx}">Worked examples</a></li><li><a href="#s${sTry}">Try it yourself</a></li><li><a href="#s${sPr}">Problems</a></li><li><a href="#s${sSum}">Summary &amp; review</a></li></ol></details>
   </header>
   <div class="expert keyb" style="font-weight:400"><b style="display:block;margin-bottom:4px">Refresher: the chapter in brief</b>${D&&D.sum?`<ul style="margin:0;padding-left:20px">${D.sum.map(x=>`<li>${x}</li>`).join('')}</ul>`:t.eq}${D&&D.lim?`<p style="margin:8px 0 0"><b>Holds only if you remember:</b> ${D.lim.map(c=>c.b.replace(/\.$/,'')).join(' · ')}.</p>`:''}<p style="margin:8px 0 0"><a href="#s${sEx}">Jump to the examples</a> · <a href="#s${sPr}">Jump to the problems</a></p></div>
@@ -230,7 +230,7 @@ function showTopic(t){
   <section class="s" id="s${sSum}"><h2><span class="n">${sSum}</span>Summary &amp; review</h2>
    <div class="keyb" style="font-weight:400"><b style="display:block;margin-bottom:4px">Cheat sheet</b>${D&&D.sum?`<ul style="margin:0 0 6px;padding-left:20px">${D.sum.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${t.eq}</div>
    <div id="reflect"><h3 style="font-size:19px;margin:18px 0 4px">Explain it in your own words</h3><p class="small">Writing an explanation, rather than rereading one, is one of the strongest ways to make it stick. Notes stay in this browser.</p>${t.reflect.map((r,j)=>`<label class="rf"><span>${r}</span><textarea id="rf${j}" rows="3" placeholder="A few sentences…">${esc(S.refl[t.id+j]||'')}</textarea></label>`).join('')}<p class="small saved" aria-live="polite"></p></div>
-   ${RL?`<div class="relx">${RL.next.length?`<div><h3>Where this leads</h3><p>${RL.next.filter(x=>T[x]).map(x=>`<a href="${L(x)}">${T[x].t}</a>`).join(' · ')}</p></div>`:''}<div><h3>Further reading</h3><ul>${RL.read.map(([a,b,c])=>`<li>${a}, <i>${b}</i>: ${c}.</li>`).join('')}</ul></div></div>`:''}
+   ${RL?`<div class="relx">${LEADS(t.id).length?`<div><h3>Where this leads</h3><p>${LEADS(t.id).map(x=>`<a href="${L(x)}">${T[x].t}</a>`).join(' · ')}</p></div>`:''}<div><h3>Further reading</h3><ul>${RL.read.map(([a,b,c])=>`<li>${a}, <i>${b}</i>: ${c}.</li>`).join('')}</ul></div></div>`:''}
    ${FBK(t.t)?`<div class="chfb"><b>How was this chapter?</b><p>A confusing step, a mistake, or an idea for a better figure? Two minutes of feedback makes it better for the next student.</p><a class="btn" href="${esc(FBK(t.t))}" target="_blank" rel="noopener">Give feedback on this chapter ↗</a></div>`:''}
    ${coHTML({k:'tip',b:'Come back to this',p:`Memory fades fastest in the first few days. Finish the problems and this chapter is scheduled for review: tomorrow if you missed something, then at growing gaps. The <a href="${L('review')}">Review page</a> keeps track.`})}
    ${pnHTML}
@@ -336,33 +336,20 @@ function showDemo(i){const box=view.querySelector('.demo');if(!box)return;const 
   const w=box.querySelector('.dfig');w.innerHTML=miniHTML(m);const fig=w.querySelector('figure');fig.classList.remove('wide');fig.dataset.c=c;fig.dataset.key='home:'+c+':'+id;fig.dataset.free='1';fig.dataset.nar='1';fig.querySelectorAll('figcaption,.mgate').forEach(e=>e.remove());
   box.querySelector('.dsay').textContent=say;box.querySelector('.dgo').setAttribute('href',L(c));box.querySelector('.dgo').textContent='Open “'+T[c].t+'” →';wireMini(fig);box.style.minHeight='';const hh=box.getBoundingClientRect().height;box._mh=Math.max(box._mh||0,hh);box.style.minHeight=box._mh+'px'}
 const SUBP={mechanics:'em',strength:'som',vibrations:'vib'},SLUG={em:'mechanics',som:'strength',vib:'vibrations'};
-const SUBINFO={
- em:{q:'Why learn Engineering Mechanics?',a:'Because everything that stands still is balancing forces, and everything that moves is obeying them.',
-  intro:'Bridges, ladders, cranes, door hinges and car brakes all follow the same few rules: forces add up, turning effects balance, and energy is never lost, only converted. Engineering Mechanics teaches you to see those forces, draw them, and predict what a structure or machine will do before anyone builds it.',
-  hero:['fbd','climb','Move the person up the ladder. Watch the grip the foot needs (amber) grow until it is more than the floor can give.'],
-  around:[['truss','rigid','Why are bridges built from triangles?'],['moments','spanner','Why is a long spanner easier to turn?'],['friction','mass','Does a heavier box slide down a slope sooner?'],['kinematics','top','Where is a thrown ball moving slowest?'],['energy','brake','Where does a car’s speed go when it brakes?'],['frames','pliers','How do pliers multiply your grip?'],['section','plank','Why is a plank stiffer on its edge?'],['forces','cables','Why does a tight washing line pull so hard on its posts?']],
-  able:['Break any push or pull into parts, and add forces together','Draw a free-body diagram, the most useful sketch in engineering','Find the force in every member of a bridge truss','Predict when something will slip, tip or roll','Use energy and momentum to work out speeds and impacts'],
-  leads:'This is the foundation for everything after it. Strength of Materials asks what these forces do inside a material, and Vibrations asks what happens when they keep changing.'},
- som:{q:'Why learn Strength of Materials?',a:'Because knowing the forces is not enough: you need to know whether the part will survive them.',
-  intro:'A shelf sags, a shaft twists, a rail grows in the sun, a column suddenly bows sideways. Strength of Materials looks inside a part to find the stresses and stretches that forces cause, so you can choose a size and a material that is safe, light and affordable.',
-  hero:['beam','peak','Move the load along the beam. The bending moment always peaks right under it, and is biggest when the load is in the middle.'],
-  around:[['thermal','rails','Why do railway tracks need gaps?'],['torsion','profile','Why are drive shafts hollow?'],['thin','water','Why are pressure tests done with water, not air?'],['buckling','ends','Why does a ruler bow sideways when you push its ends?'],['tensile','unload','Why does a bent paper clip stay bent?'],['shear','cards','Why do a stack of cards slide when you bend them?'],['mohr','chalk','Why does chalk snap at an angle when you twist it?'],['deflection','cases','Why does a diving board bend so much at the tip?']],
-  able:['Turn a load into stress and strain, and read a stress–strain curve','Find where a beam bends most, and how far it sags','Size a shaft to carry a given power','Predict when a slender column will buckle','Check the wall of a pipe or pressure vessel'],
-  leads:'It builds directly on Engineering Mechanics and leads into machine design, structural design and the finite element method.'},
- vib:{q:'Why learn Vibrations?',a:'Because almost everything shakes, and shaking at the wrong frequency can break things.',
-  intro:'Engines, washing machines, bridges, buildings, guitar strings and phone motors all vibrate. Vibrations explains why things shake at particular frequencies, why resonance is dangerous, and how engineers calm things down with springs, dampers and clever tuning.',
-  hero:['unbalance','orbit','A machine with an off-centre rotor, running near its natural frequency. Change the speed and watch how much it shakes.',{k:'a',dps:300,init:{r:1.2}}],
-  around:[['forced','tune','Why are soldiers told to break step on bridges?'],['absorber','still','How can a small mass stop a big machine shaking?'],['modes','touch','How does a guitarist play a harmonic?'],['sdof','pitch','Why does a loaded car bounce more slowly?'],['sdof','settle','How much damping should a shock absorber have?'],['twodof','count','Why can one structure shake in more than one way?'],['fft','build','How can a computer tell which notes are in a sound?'],['rayleigh','coils','Does the weight of a spring change how it bounces?']],
-  able:['Find a system’s natural frequency, and see why extra mass slows it','Explain resonance, and why it can be dangerous','Design mounts that stop a machine shaking the floor','Tune an absorber that holds a machine still','Read a vibration signal through its frequency spectrum'],
-  leads:'It brings Engineering Mechanics and Strength of Materials together, and underpins machine health monitoring, earthquake engineering and acoustics.'}};
+const SUBINFO=FB.SUBINFO;
+const KT=id=>{const x=((FB.SEO||{}).ch||{})[id];return x&&x.terms?`<p class="meta kt">Key terms: ${x.terms.map(esc).join(' · ')}</p>`:''};
+const LEADS=id=>{const R=window.FB_REL||{},n=((R[id]||{}).next||[]).filter(x=>T[x]),rv=Object.keys(R).filter(x=>x!==id&&T[x]&&(R[x].pre||[]).includes(id)&&!n.includes(x));return [...n,...rv]};
+function labelFigs(){if(!cur)return;view.querySelectorAll('svg[role=img][aria-label="interactive figure"]').forEach((s,i)=>{const f=s.closest('.fig'),pr=f&&f.previousElementSibling,ft=pr&&pr.classList.contains('ft')?pr.textContent.trim():'',cap=f&&f.parentElement&&f.parentElement.querySelector('p.cap');
+  s.setAttribute('aria-label',cur.t+': '+(ft?ft.toLowerCase()+' (live figure)':'live figure')+'. Values are listed in the readout.');if(cap){if(!cap.id)cap.id='cap-'+cur.id+'-'+i;s.setAttribute('aria-describedby',cap.id)}})}
 function mountDemo(box,c,id,say,anim){const m=(FB.MINI[c]||[]).find(x=>x.id===id);if(!m)return;const w=box.querySelector('.dfig');w.innerHTML=miniHTML(m);const fig=w.querySelector('figure');fig.classList.remove('wide');fig.dataset.c=c;fig.dataset.key='page:'+c+':'+id;fig.dataset.free='1';fig.dataset.nar='1';fig.querySelectorAll('figcaption,.mgate').forEach(e=>e.remove());
   const sy=box.querySelector('.dsay');if(sy)sy.textContent=say;const go=box.querySelector('.dgo');if(go){go.setAttribute('href',L(c));go.textContent='Open “'+T[c].t+'” →'}wireMini(fig);if(anim&&anim.init){Object.assign(MV[fig.dataset.key],anim.init);drawMini(fig)}
   if(anim&&anim.dps&&!matchMedia('(prefers-reduced-motion: reduce)').matches){let last=0;const st=ts=>{if(!fig.isConnected)return;const v=MV[fig.dataset.key];if(v&&last){v[anim.k]=((v[anim.k]||0)+anim.dps*(ts-last)/1000)%360;drawMini(fig)}last=ts;requestAnimationFrame(st)};requestAnimationFrame(st)}}
-function showSubject(slug){cur=null;tw=null;const k=SUBP[slug],S=SUBJ.find(x=>x.k===k),I=SUBINFO[k],ids=S.t.filter(t=>t[0]&&T[t[0]]).map(t=>t[0]),first=ids.find(id=>!P(id).les)||ids[0],started=ids.filter(touched).length,others=SUBJ.filter(x=>x.k!==k);
+function showSubject(slug){cur=null;tw=null;const SO=((FB.SEO||{}).sub||{})[slug]||{},k=SUBP[slug],S=SUBJ.find(x=>x.k===k),I=SUBINFO[k],ids=S.t.filter(t=>t[0]&&T[t[0]]).map(t=>t[0]),first=ids.find(id=>!P(id).les)||ids[0],started=ids.filter(touched).length,others=SUBJ.filter(x=>x.k!==k);
   const off=PATH.indexOf(ids[0]);
-  view.innerHTML=`<section class="hero2 subhero"><div class="htext"><p class="eyebrow">${S.n}</p><h1 class="big">${I.q}</h1><p class="sans">${I.a}</p><p class="lede">${I.intro}</p>
+  view.innerHTML=`<section class="hero2 subhero"><div class="htext"><p class="eyebrow">${S.n} · ${ids.length} free interactive chapters</p><h1 class="big">${SO.h1||I.q}</h1><p class="sans"><b>${I.q}</b> ${I.a}</p><p class="lede">${I.intro}</p>
    <div class="row"><a class="btn pri" href="${L(first)}">${started?'Continue: '+T[first].t:'Start with “'+T[ids[0]].t+'”'} →</a><a class="btn" href="#path">See the ${ids.length} chapters</a></div></div>
    <div class="demo"><p class="dsay"></p><div class="dfig"></div><a class="dgo" href="#"></a></div></section>
+  ${SO.over?`<section class="sover"><h2 class="sh">What the course covers</h2><p>${SO.over}</p></section>`:''}
   <section class="around"><h2 class="sh">Where you’ll see it</h2><p class="small">Every question below is answered in a chapter, with a figure you can play with.</p><div class="acards">${I.around.map(([c,id,q])=>T[c]?`<a class="acard" href="${L(c)}"><div class="ath">${thumb(c,id)}</div><b>${q}</b><span>${T[c].t} →</span></a>`:'').join('')}</div></section>
   <section class="able"><h2 class="sh">By the end, you’ll be able to</h2><ul class="ticks">${I.able.map(a=>`<li>${a}</li>`).join('')}</ul></section>
   <section id="path" class="journey"><h2 class="sh">Your path through ${S.n}</h2><ol>${ids.map((id,i)=>`<li class="${status(id)}"><a href="${L(id)}"><em>${CODEH(id)}</em><span><b>${T[id].t}</b><small>${T[id].short}</small></span>${status(id)==='new'?'':`<i class="pill ${status(id)}">${LBL[status(id)]}</i>`}</a></li>`).join('')}</ol></section>
@@ -377,7 +364,7 @@ function gcCounter(){const el=view.querySelector('.gc');if(!el||!CFG.goatcounter
 function showHome(){cur=null;tw=null;
   const started=PATH.filter(touched),resume=S.last&&T[S.last]?S.last:(PATH.find(id=>!P(id).les)||PATH[0]),due=PATH.filter(id=>status(id)==='due').length,nfig=Object.values(FB.MINI||{}).reduce((a,l)=>a+l.length,0);
   let n=0;
-  view.innerHTML=`<section class="hero2 home"><div class="htext"><p class="eyebrow">Engineering Mechanics · Strength of Materials · Vibrations</p><h1 class="big">Mechanics you can see, and remember.</h1><p class="lede">A free, visual textbook: predict, drag and slide your way from the forces on a ladder to the sway of a tall tower.</p></div>
+  view.innerHTML=`<section class="hero2 home"><div class="htext"><p class="eyebrow">Engineering Mechanics · Strength of Materials · Vibrations</p><h1 class="big"><span class="h1k">Free interactive engineering textbook</span> Mechanics you can see, and remember.</h1><p class="lede">A free, visual textbook: predict, drag and slide your way from the forces on a ladder to the sway of a tall tower.</p></div>
    <div class="demo"><div class="dtabs" role="tablist" aria-label="Try a figure">${DEMOS.map((d,i)=>`<button type="button" role="tab" data-i="${i}"><span class="tl">${d[2]}</span><span class="ts">${d[4]}</span></button>`).join('')}</div><p class="dsay"></p><div class="dfig"></div><a class="dgo" href="#"></a></div>
    <div class="hact"><div class="row"><a class="btn pri" href="${L(resume)}">${started.length?'Continue: '+T[resume].t+(P(resume).at&&P(resume).at!=='s0'&&P(resume).atH?' · '+esc(P(resume).atH):''):'Start with '+CODE(PATH[0])+': '+T[PATH[0]].t} →</a><a class="btn" href="${started.length?L('review'):'#chapters'}">${started.length?(due?`Review (${due} due)`:'Mixed practice'):'See all chapters'}</a></div>
    ${started.length?`<p class="small mine">You have started ${started.length} chapter${started.length>1?'s':''}${due?`, and ${due} ${due>1?'are':'is'} due for review`:''}. Progress is saved in this browser.</p>`:''}</div></section>
