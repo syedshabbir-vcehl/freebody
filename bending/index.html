@@ -33,11 +33,11 @@ h1,h2,h3{font-family:var(--d);letter-spacing:-.02em;line-height:1.15;margin:0;te
 .srch{width:190px;min-height:36px;border:1px solid var(--line);border-radius:10px;padding:0 10px;font:14px var(--f);background:var(--bg);color:var(--ink)}
 .mode{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;flex:none}
 .mode button{border:0;background:none;color:var(--mut);font:500 13px var(--f);padding:7px 11px;cursor:pointer;min-height:36px}
-.mode button[aria-pressed=true]{background:var(--teal);color:var(--onteal)}
+.mode button[aria-checked=true]{background:var(--teal);color:var(--onteal)}
 .rvw{border:1px solid var(--line);border-radius:10px;padding:0 12px;min-height:36px;display:inline-flex;align-items:center;font:500 14px var(--f);color:var(--ink);text-decoration:none;flex:none}.rvw:hover{border-color:var(--teal)}
 @media(max-width:520px){.rvw{display:none}}
 .bar{position:absolute;left:0;bottom:-1px;height:3px;background:var(--teal);width:0}
-@media(max-width:760px){.crumb,.srch{display:none}}
+@media(max-width:760px){.crumb,.sw{display:none}}
 
 /* reading column */
 main{max-width:720px;margin:0 auto;padding:0 20px 80px}
@@ -166,25 +166,50 @@ table.sum td,table.sum th{border-bottom:1px solid var(--line);padding:6px 8px;te
 body.refresher .novice{display:none}
 body.refresher .expert{display:block}
 footer{border-top:1px solid var(--line);margin-top:50px;padding:20px 0;font-size:14px;color:var(--mut)}
+
+.sw{position:relative}
+.srres{position:absolute;top:calc(100% + 6px);right:0;width:min(380px,92vw);max-height:62vh;overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 32px rgba(0,0,0,.14);z-index:60;padding:6px;list-style:none;margin:0}
+.srres li a{display:block;padding:8px 10px;border-radius:9px;text-decoration:none;color:var(--ink)}.srres li a b{font-weight:600;font-size:15px}.srres li a span{display:block;font-size:12.5px;color:var(--mut);margin-top:1px}
+.srres li.on a,.srres li a:hover{background:var(--tint)}.srres li.none{padding:10px;color:var(--mut);font-size:14px}
+.mnbtn{display:none;align-items:center;gap:2px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:6px 8px;cursor:pointer;flex:none}
+.menu{position:fixed;inset:60px 0 0 0;z-index:70;background:rgba(0,0,0,.18);overflow:auto}
+.menu .mn-in{background:var(--bg);border-bottom:1px solid var(--line);padding:14px 18px 22px;max-width:640px;margin:0 auto}
+.menu #msrch{width:100%;font:16px var(--f);padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);box-sizing:border-box}
+.mn-res{position:static;width:auto;box-shadow:none;margin-top:6px;max-height:none}
+.mn-links{display:flex;flex-direction:column;margin:12px 0 6px}.mn-links a{padding:11px 4px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);font-weight:600}
+.mn-all summary{padding:12px 4px;font-weight:600;cursor:pointer}.mn-all h4{margin:12px 0 4px;font:600 13px var(--f);color:var(--mut)}
+.mn-all ol{list-style:none;margin:0;padding:0}.mn-all li a{display:flex;gap:10px;padding:7px 4px;text-decoration:none;color:var(--ink);font-size:15px}.mn-all li a[aria-current]{color:var(--teal);font-weight:600}
+.mn-all em{font-style:normal;font:600 12px var(--f);color:var(--mut);min-width:52px;padding-top:2px}
+body.mnopen{overflow:hidden}
+@media(max-width:760px){.mnbtn{display:inline-flex}}
+.pnc{font-size:14.5px;margin:10px 0 4px;color:var(--mut)}.pnc a{color:var(--teal);text-decoration:none}.pnc a:hover{text-decoration:underline}
+details.toc>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px}details.toc>summary::-webkit-details-marker{display:none}
+details.toc>summary::after{content:'';width:8px;height:8px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:rotate(45deg);margin-top:-4px}
+details.toc[open]>summary::after{transform:rotate(225deg);margin-top:4px}
+@media(min-width:1320px){details.toc{position:fixed;left:max(20px,calc(50% - 640px));top:84px;width:230px;max-height:calc(100vh - 110px);overflow:auto;border:0;padding:0;margin:0;font-size:13.5px;line-height:1.35}
+ details.toc>summary{pointer-events:none;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--mut)}details.toc>summary::after{display:none}
+ details.toc ol{columns:1;list-style:none;padding:0;margin:8px 0 0}details.toc a{display:block;padding:5px 8px 5px 10px;border-left:2px solid var(--line);color:var(--mut)}details.toc a:hover{color:var(--ink)}}
 </style>
 </head>
 <body>
 <div class="top"><div class="topin">
   <a class="brand" href="https://free-body.app/">FreeBody</a>
-  <nav class="crumb" aria-label="Breadcrumb"><a href="https://free-body.app/">Home</a> › <a href="https://free-body.app/">Strength of Materials</a> › Bending stress</nav>
+  <nav class="crumb" aria-label="Breadcrumb"><a href="https://free-body.app/">Home</a> › <a href="https://free-body.app/strength/">Strength of Materials</a> › Bending stress</nav>
   <span class="sp"></span>
-  <input class="srch" id="srch" list="chlist" placeholder="Search chapters…" aria-label="Search chapters"><datalist id="chlist"></datalist>
+  <div class="sw"><input class="srch" id="srch" type="search" placeholder="Search chapters…" aria-label="Search chapters" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="srres" aria-autocomplete="list"><ul class="srres" id="srres" role="listbox" hidden></ul></div>
   <a class="rvw" href="https://free-body.app/review/">Review</a>
-  <div class="mode" role="group" aria-label="Reading mode"><button id="mNew" aria-pressed="true">First time</button><button id="mRef" aria-pressed="false">Refresher</button></div>
+  <div class="mode" role="radiogroup" aria-label="Reading mode"><button type="button" role="radio" id="mNew" aria-checked="true">First time</button><button type="button" role="radio" id="mRef" aria-checked="false" tabindex="-1">Refresher</button></div>
+  <button class="mnbtn" id="mnbtn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Search and menu"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </div><div class="bar" id="bar"></div></div>
+<div class="menu" id="menu" hidden></div>
 
 <main>
 <header class="ch">
   <h1>Bending stress in beams</h1>
   <p class="sub">Why a plank on edge carries four times the load, and how to find the stress at any point in a beam.</p>
-  <div class="meta">Strength of Materials · Chapter 4 · about 60 minutes · Before this: <a href="https://free-body.app/beam/">Shear force &amp; bending moment</a>, <a href="https://free-body.app/section/">Centroid &amp; moment of inertia</a></div>
-  <div class="pn"><a href="https://free-body.app/beam/"><small>← Previous</small>Shear force &amp; bending moment</a><a href="https://free-body.app/shear/" style="text-align:right"><small>Next →</small>Shear stress in beams</a></div>
-  <nav class="toc" aria-label="On this page"><b>On this page</b><ol>
+  <div class="meta">Strength of Materials · SOM 04 · about 60 minutes · Before this: <a href="https://free-body.app/beam/">Shear force &amp; bending moment</a>, <a href="https://free-body.app/section/">Centroid &amp; moment of inertia</a></div>
+  <p class="pnc"><a href="https://free-body.app/beam/">← Shear force & bending moment</a> · <a href="https://free-body.app/unsym/">Unsymmetric bending & shear centre →</a></p>
+  <details class="toc" id="toc"><summary><b>On this page</b></summary><ol>
     <li class="novice"><a href="#s0">Try this first</a></li>
     <li><a href="#s1">Plane sections stay plane</a></li>
     <li><a href="#s2">From geometry to strain</a></li>
@@ -196,7 +221,7 @@ footer{border-top:1px solid var(--line);margin-top:50px;padding:20px 0;font-size
     <li><a href="#s8">Worked examples</a></li>
     <li><a href="#s9">Problems</a></li>
     <li><a href="#s10">Summary &amp; review</a></li>
-  </ol></nav>
+  </ol></details>
 </header>
 
 <div class="expert key">
@@ -411,7 +436,7 @@ footer{border-top:1px solid var(--line);margin-top:50px;padding:20px 0;font-size
   <p style="margin-bottom:8px">Memory fades fastest in the first few days. A short retest tomorrow, then in 3 days, then in a week, beats rereading this chapter tonight.</p>
   <div class="row"><button class="btn pri" id="sched">Schedule my reviews</button><span id="schedMsg" class="mut" style="font-size:15px"></span></div>
 </div>
-<div class="pn"><a href="https://free-body.app/beam/"><small>← Previous</small>Shear force &amp; bending moment</a><a href="https://free-body.app/shear/" style="text-align:right"><small>Next →</small>Shear stress in beams: the shear force we ignored here</a></div>
+<div class="pn"><a href="https://free-body.app/beam/"><small>← Previous</small>Shear force & bending moment</a><a href="https://free-body.app/unsym/" style="text-align:right"><small>Next →</small>Unsymmetric bending & shear centre</a></div>
 </section>
 
 <footer>FreeBody pilot chapter · the full site is at <a href="https://free-body.app/">free-body.app</a></footer>
@@ -441,11 +466,25 @@ const GC='';
 const track=e=>{try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:'pilot-bending/'+e,title:e,event:true})}catch(x){}};
 if(GC){const sc=document.createElement('script');sc.async=true;sc.src='https://gc.zgo.at/count.js';sc.dataset.goatcounter=`https://${GC}.goatcounter.com/count`;document.head.appendChild(sc)}
 /* ---------- chapters / search / mode / progress ---------- */
-const CH=[['forces','Resultant of forces'],['moments','Moments & equilibrium'],['fbd','Free-body diagrams'],['friction','Friction on an incline'],['truss','Trusses: method of joints'],['frames','Frames & machines'],['section','Centroid & moment of inertia'],['virtual','Virtual work'],['kinematics','Kinematics of particles'],['energy','Work, energy & impulse'],['tensile','Stress–strain & Hooke’s law'],['thermal','Thermal stress'],['beam','Shear force & bending moment'],['bending','Bending stress in beams'],['shear','Shear stress in beams'],['torsion','Torsion of shafts'],['mohr','Mohr’s circle'],['deflection','Deflection methods'],['buckling','Column buckling'],['thin','Thin cylinders & strain energy'],['sdof','Free vibration & damping'],['forced','Forced vibration & resonance'],['rayleigh','Energy (Rayleigh) method'],['unbalance','Rotating unbalance'],['twodof','Two-DOF systems & modes'],['absorber','Vibration absorber'],['modes','Strings & beam modes'],['fft','Measuring vibration: FFT']];
-$('#chlist').innerHTML=CH.map(c=>`<option value="${c[1]}">`).join('');
-$('#srch').addEventListener('change',e=>{const c=CH.find(c=>c[1].toLowerCase()===e.target.value.toLowerCase())||CH.find(c=>c[1].toLowerCase().includes(e.target.value.toLowerCase()));if(c)location.href='https://free-body.app/'+c[0]+'/'});
-function setMode(m){document.body.classList.toggle('refresher',m==='ref');$('#mNew').setAttribute('aria-pressed',m!=='ref');$('#mRef').setAttribute('aria-pressed',m==='ref');ST.mode=m;save();$$('.ladder>li').forEach(li=>{if(m==='ref'){li.classList.remove('hid');li.querySelector('.why')?.classList.add('done')}});$$('.ladder .more').forEach(b=>b.style.display=m==='ref'?'none':'')}
-$('#mNew').onclick=()=>setMode('new');$('#mRef').onclick=()=>setMode('ref');
+const CH=[["forces","Resultant of forces","EM 01","Engineering Mechanics"],["moments","Moments & equilibrium","EM 02","Engineering Mechanics"],["fbd","Free-body diagrams","EM 03","Engineering Mechanics"],["friction","Friction on an incline","EM 04","Engineering Mechanics"],["truss","Trusses: method of joints","EM 05","Engineering Mechanics"],["frames","Frames & machines","EM 06","Engineering Mechanics"],["section","Centroid & moment of inertia","EM 07","Engineering Mechanics"],["virtual","Virtual work","EM 08","Engineering Mechanics"],["kinematics","Kinematics of particles","EM 09","Engineering Mechanics"],["kinetics","Rigid-body kinetics","EM 10","Engineering Mechanics"],["energy","Work, energy & impulse","EM 11","Engineering Mechanics"],["impact","Impulse, momentum & impact","EM 12","Engineering Mechanics"],["tensile","Stress–strain & Hooke’s law","SOM 01","Strength of Materials"],["thermal","Thermal stress","SOM 02","Strength of Materials"],["beam","Shear force & bending moment","SOM 03","Strength of Materials"],["bending","Bending stress in beams","SOM 04","Strength of Materials"],["unsym","Unsymmetric bending & shear centre","SOM 05","Strength of Materials"],["shear","Shear stress in beams","SOM 06","Strength of Materials"],["torsion","Torsion of shafts","SOM 07","Strength of Materials"],["mohr","Mohr's circle","SOM 08","Strength of Materials"],["combined","Combined loading & stress concentrations","SOM 09","Strength of Materials"],["curved","Curved beams","SOM 10","Strength of Materials"],["springs","Helical springs","SOM 11","Strength of Materials"],["deflection","Deflection methods","SOM 12","Strength of Materials"],["energym","Energy methods & Castigliano","SOM 13","Strength of Materials"],["indet","Statically indeterminate beams","SOM 14","Strength of Materials"],["buckling","Column buckling","SOM 15","Strength of Materials"],["thin","Thin cylinders & strain energy","SOM 16","Strength of Materials"],["fatigue","Fatigue","SOM 17","Strength of Materials"],["sdof","Free vibration & damping","VIB 01","Vibrations"],["forced","Forced vibration & resonance","VIB 02","Vibrations"],["transient","Transient response & Duhamel’s integral","VIB 03","Vibrations"],["rayleigh","Energy (Rayleigh) method","VIB 04","Vibrations"],["unbalance","Rotating unbalance","VIB 05","Vibrations"],["whirl","Rotor whirl & critical speeds","VIB 06","Vibrations"],["twodof","Two-DOF systems & modes","VIB 07","Vibrations"],["absorber","Vibration absorber","VIB 08","Vibrations"],["mdof","MDOF systems & modal superposition","VIB 09","Vibrations"],["modes","Strings & beam modes","VIB 10","Vibrations"],["waves","Axial & torsional vibration of bars","VIB 11","Vibrations"],["fft","Measuring vibration: FFT","VIB 12","Vibrations"],["frf","Frequency response & modal testing","VIB 13","Vibrations"]];
+function findCh(q){q=q.trim().toLowerCase();if(!q)return [];const tk=q.split(/\s+/),cq=q.replace(/\s+/g,'');return CH.map((c,ix)=>{const t=c[1].toLowerCase(),cd=c[2].toLowerCase().replace(' ',''),cn=cd.replace(/0(\d)$/,'$1');let sc=0;if(t===q)sc=100;else if(cd===cq||cn===cq)sc=95;else if(t.startsWith(q))sc=60;else if(tk.every(w=>t.includes(w)))sc=40;return {c,sc,ix}}).filter(r=>r.sc>0).sort((a,b)=>b.sc-a.sc||a.ix-b.ix).slice(0,10)}
+const esc=x=>String(x).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+function wireSearch(inp,list){if(!inp||!list)return;let res=[],on=-1;const url=c=>'https://free-body.app/'+c[0]+'/';
+ const show=()=>{list.innerHTML=res.length?res.map((r,i)=>`<li role="option" id="${list.id}-${i}" aria-selected="${i===on}"${i===on?' class="on"':''}><a href="${url(r.c)}"><b>${esc(r.c[1])}</b><span>${r.c[2]} · ${r.c[3]}</span></a></li>`).join(''):(inp.value.trim()?'<li class="none">No chapter matches. Try another word.</li>':'');list.hidden=!list.innerHTML;inp.setAttribute('aria-expanded',String(!list.hidden))};
+ inp.addEventListener('input',()=>{res=findCh(inp.value);on=-1;show()});
+ inp.addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){if(!res.length)return;e.preventDefault();on=(on+(e.key==='ArrowDown'?1:-1)+res.length)%res.length;show()}else if(e.key==='Enter'){e.preventDefault();if(on>=0)location.href=url(res[on].c);else if(res.length===1||(res[0]&&res[0].sc>=95))location.href=url(res[0].c);else if(res.length){on=0;show()}}else if(e.key==='Escape'){res=[];show()}});
+ document.addEventListener('click',e=>{if(!list.hidden&&!list.contains(e.target)&&e.target!==inp){list.hidden=true}})}
+wireSearch($('#srch'),$('#srres'));
+{const btn=$('#mnbtn'),mn=$('#menu'),SUBS=[['','Home'],['mechanics','Engineering Mechanics'],['strength','Strength of Materials'],['vibrations','Vibrations'],['review','Review & mixed practice']];
+ const close=()=>{mn.hidden=true;btn.setAttribute('aria-expanded','false');document.body.classList.remove('mnopen')};
+ btn.onclick=()=>{if(!mn.hidden)return close();const groups=[...new Set(CH.map(c=>c[3]))];
+  mn.innerHTML=`<div class="mn-in"><input id="msrch" type="search" placeholder="Search chapters…" aria-label="Search chapters" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="msres"><ul class="srres mn-res" id="msres" role="listbox" hidden></ul><nav class="mn-links" aria-label="Main">${SUBS.map(([u,n])=>`<a href="https://free-body.app/${u?u+'/':''}">${esc(n)}</a>`).join('')}</nav><details class="mn-all" open><summary>On this page</summary><ol>${[...document.querySelectorAll('#toc ol li')].map(li=>`<li>${li.innerHTML}</li>`).join('')}</ol></details><details class="mn-all"><summary>All chapters</summary>${groups.map(gn=>`<h4>${gn}</h4><ol>${CH.filter(c=>c[3]===gn).map(c=>`<li><a href="https://free-body.app/${c[0]}/"${c[0]==='bending'?' aria-current="page"':''}><em>${c[2]}</em>${esc(c[1])}</a></li>`).join('')}</ol>`).join('')}</details></div>`;
+  wireSearch($('#msrch'),$('#msres'));mn.style.top=document.querySelector('.top').getBoundingClientRect().bottom+'px';mn.hidden=false;btn.setAttribute('aria-expanded','true');document.body.classList.add('mnopen');setTimeout(()=>$('#msrch').focus(),30)};
+ mn.addEventListener('click',e=>{if(e.target.closest('a')||e.target===mn)close()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!mn.hidden){close();btn.focus()}})}
+if(innerWidth>=900)$('#toc').open=true;
+function anchorSec(){const top=document.querySelector('.top').getBoundingClientRect().bottom+8,all=[...document.querySelectorAll('main section :is(p,h2,h3,figure,ul,ol,table,.card,.box,details)')].filter(e=>!e.parentElement.closest('p,figure,ul,ol,table,.card,.box,details'));for(let k=0;k<all.length;k++){const e=all[k];if(!e.offsetParent)continue;const r=e.getBoundingClientRect();if(r.top>=top-4&&r.top<innerHeight)return {e,off:r.top-top,all,k}}return null}
+function setMode(m,keep){const an=keep?anchorSec():null;document.body.classList.toggle('refresher',m==='ref');$('#mNew').setAttribute('aria-checked',m!=='ref');$('#mRef').setAttribute('aria-checked',m==='ref');$('#mNew').tabIndex=m!=='ref'?0:-1;$('#mRef').tabIndex=m==='ref'?0:-1;if(an){let e=an.e;if(!e.offsetParent){e=an.all.slice(an.k+1).find(x=>x.offsetParent)}if(e){const want=e===an.e?an.off:0,t0=performance.now(),fix=()=>{const top=document.querySelector('.top').getBoundingClientRect().bottom+8,d=e.getBoundingClientRect().top-top-want;if(Math.abs(d)>1)window.scrollTo({top:scrollY+d,behavior:'instant'});if(performance.now()-t0<900)requestAnimationFrame(fix)};fix()}}ST.mode=m;save();$$('.ladder>li').forEach(li=>{if(m==='ref'){li.classList.remove('hid');li.querySelector('.why')?.classList.add('done')}});$$('.ladder .more').forEach(b=>b.style.display=m==='ref'?'none':'')}
+$('#mNew').onclick=()=>setMode('new',true);$('#mRef').onclick=()=>setMode('ref',true);[$('#mNew'),$('#mRef')].forEach(b=>b.addEventListener('keydown',e=>{if(!/Arrow/.test(e.key))return;e.preventDefault();const o=b.id==='mNew'?$('#mRef'):$('#mNew');setMode(o.id==='mRef'?'ref':'new',true);o.focus()}));
 addEventListener('scroll',()=>{const h=document.documentElement;$('#bar').style.width=(100*h.scrollTop/(h.scrollHeight-h.clientHeight))+'%'},{passive:true});
 
 /* ---------- live variables ---------- */

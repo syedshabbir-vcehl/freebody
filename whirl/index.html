@@ -82,6 +82,23 @@ body.mnopen{overflow:hidden}
 </style>
 <style>.otag{display:block;margin-top:4px;font:600 12.5px var(--f);letter-spacing:.01em}.opt.good .otag{color:var(--teal-t,var(--teal))}.opt.bad .otag{color:var(--red-t,var(--red))}</style>
 <style>.nw,.rd p .katex{white-space:nowrap}</style>
+<style>
+body.inch .brand small{display:none}
+.rd .pnc{font-size:14.5px;margin:10px 0 4px;color:var(--mut)}.rd .pnc a{color:var(--teal);text-decoration:none}.rd .pnc a:hover{text-decoration:underline}
+.rd details.toc>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px}.rd details.toc>summary::-webkit-details-marker{display:none}
+.rd details.toc>summary::after{content:'';width:8px;height:8px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:rotate(45deg);margin-top:-4px;transition:transform .15s}
+.rd details.toc[open]>summary::after{transform:rotate(225deg);margin-top:4px}
+.mn-toc ol li a{padding:7px 4px}
+</style>
+<style>
+.hero2.home{grid-template-areas:". demo" "text demo" "act demo" ". demo";grid-template-rows:1fr auto auto 1fr;row-gap:0;margin-bottom:28px}
+.facts li.gc[hidden]{display:none}
+.hero2.home .htext{grid-area:text;align-self:end}.hero2.home .demo{grid-area:demo}.hero2.home .hact{grid-area:act;align-self:start;margin-top:22px}
+.hero2.home+.facts{margin:0 0 52px;justify-content:center}
+.dtabs .ts{display:none}
+@media (max-width:900px){.hero2.home{grid-template-areas:"text" "demo" "act";grid-template-rows:auto;row-gap:18px}.hero2.home .hact{margin-top:0}.hero2.home+.facts{justify-content:flex-start;margin-bottom:40px}}
+@media (max-width:600px){.hero2.home .eyebrow{display:none}.hero2.home h1.big{font-size:34px;line-height:1.08;margin:0 0 8px}.hero2.home .lede{font-size:16px;margin:0}.dtabs .tl{display:none}.dtabs .ts{display:inline}.hero2.home .demo{padding:10px 12px 12px}.hero2.home .dsay{margin:8px 0 4px;font-size:14px}}
+</style>
 <header class="top">
   <a class="brand" href="./"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="5" fill="currentColor"/><path d="M15 9V1M11 4l4-4 4 4" stroke="#0e9384" stroke-width="2.4" fill="none"/><path d="M20 15h9M26 11l4 4-4 4" stroke="#e0583a" stroke-width="2.4" fill="none"/><path d="M15 21v8M11 26l4 4 4-4" stroke="#2563c9" stroke-width="2.4" fill="none"/></svg>FreeBody <small>Mechanics you can see, and remember</small></a>
   <nav class="crumb" id="crumb" aria-label="Breadcrumb"></nav>
