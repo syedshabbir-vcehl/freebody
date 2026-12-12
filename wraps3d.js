@@ -42,7 +42,7 @@ wrap('torsion',300,v=>{const i=FB.v3('x3-torsion');if(!i)return;const T3=i.T3;i.
   grp.rotation.z=-Math.PI/2;grp.position.x=-Lu/2;i.dyn.add(grp);
   if(v.T>0.05){const tor=new T3.Mesh(new T3.TorusGeometry(ro*1.45,0.035,8,40,Math.PI*1.4),i.mat(i.col('red')));tor.rotation.y=Math.PI/2;tor.position.x=Lu/2+0.25;i.dyn.add(tor);
     const tipA=Math.PI*1.4,cone=new T3.Mesh(new T3.ConeGeometry(0.09,0.24,14),i.mat(i.col('red')));cone.position.set(Lu/2+0.25,ro*1.45*Math.sin(tipA),-ro*1.45*Math.cos(tipA));cone.rotation.x=tipA;i.dyn.add(cone)}
-  i.fit(4.6+Lu*0.9)});
+  i.fit((4.6+Lu*0.9)*0.85)});
 
 const V=(i,x,y,z)=>new i.T3.Vector3(x,y,z);
 function helix(i,r,turns,col){const pts=[];for(let k=0;k<=turns*24;k++){const a=k/24*2*Math.PI;pts.push(V(i,r*Math.cos(a),k/(turns*24),r*Math.sin(a)))}return new i.T3.Line(new i.T3.BufferGeometry().setFromPoints(pts),new i.T3.LineBasicMaterial({color:col}))}
