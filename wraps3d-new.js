@@ -89,6 +89,7 @@ wrap('frf',280,v=>{const i=FB.v3('x3-frf');if(!i)return;const T3=i.T3;i.clear();
   const ham=new T3.Group(),head=new T3.Mesh(new T3.CylinderGeometry(0.11,0.11,0.32,20),i.mat(i.col('red'))),hand=new T3.Mesh(new T3.CylinderGeometry(0.03,0.03,0.9,10),i.mat(i.col('ink')));head.rotation.z=PI/2;hand.position.y=-0.45;ham.add(head,hand);i.dyn.add(ham);
   H3={b,modes,wr,z:v.z,N,fh,acc,ham};b.place(modes[0].map(()=>0));i.root.position.y=-N*fh/2;i.fit(5.4)},
  t=>{const S=H3;if(!S.b)return;const cyc=4.5,tc=t%cyc,w1=2*PI/0.9;let xs=S.modes[0].map(()=>0);
-  if(tc>0.4){const tt=tc-0.4;xs=xs.map((_,j)=>S.modes.reduce((s,ph,k)=>{const w=w1*S.wr[k],wd=w*Math.sqrt(1-S.z*S.z);return s+ph[j]*ph[S.N-1]*Math.exp(-Math.max(S.z,0.03)*w*tt)*Math.sin(wd*tt)/S.wr[k]},0)*0.5)}
-  S.b.place(xs);const top=xs[S.N-1],y=S.N*S.fh;S.acc.position.set(top,y+0.11,0);const hx=tc<0.4?0.82+0.6*(1-tc/0.4):Math.min(1.42,0.82+(tc-0.4)*1.2);S.ham.position.set(top+hx,y,0)});
+  if(tc>0.4){const tt=tc-0.4;xs=xs.map((_,j)=>S.modes.reduce((s,ph,k)=>{const w=w1*S.wr[k],wd=w*Math.sqrt(1-S.z*S.z);return s-ph[j]*ph[S.N-1]*Math.exp(-Math.max(S.z,0.03)*w*tt)*Math.sin(wd*tt)/S.wr[k]},0)*0.5)}
+  S.b.place(xs);const top=xs[S.N-1],y=S.N*S.fh;S.acc.position.set(top,y+0.11,0);/* the hammer is fixed in space: it swings in, strikes the top floor at rest, and rebounds; the floor is pushed away from it */
+  const hx=tc<0.4?0.82+0.6*(1-(tc/0.4)**2):0.82+0.6*(1-Math.exp(-(tc-0.4)*7));S.ham.position.set(hx,y,0)});
 }
