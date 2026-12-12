@@ -18,7 +18,7 @@ const inDays=n=>{const d=new Date();d.setDate(d.getDate()+n);return ymd(d)};
 const daysTo=s=>{const [y,m,d]=s.split('-').map(Number),a=new Date(y,m-1,d),b=new Date();b.setHours(0,0,0,0);return Math.round((a-b)/864e5)};
 const IV=[1,1,3,7,16,35];
 const P=id=>S.p[id]||(S.p[id]={pred:0,les:0,exp:0,box:0,due:null,att:0,best:0});
-const touched=id=>{const p=S.p[id];return !!(p&&(p.pred||p.les||p.att||p.exp))};
+const touched=id=>{const p=S.p[id];return !!(p&&(p.pred||p.les||p.att||p.exp||(p.at&&p.at!=='s0')))};
 const status=id=>{if(!touched(id))return 'new';const p=S.p[id];if(p.due&&p.due<=today())return 'due';if(p.box>=3)return 'strong';return 'learning'};
 const LBL={new:'New',learning:'Learning',due:'Review due',strong:'Strong'};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -59,16 +59,19 @@ function markRail(){}
 /* Search: shows every matching chapter with its code and subject; Enter opens a chapter only when the match is unambiguous. */
 function findCh(q){q=q.trim().toLowerCase();if(!q)return [];const tk=q.split(/\s+/),cq=q.replace(/\s+/g,'');
   return PATH.map((id,ix)=>{const t=T[id].t.toLowerCase(),sh=(T[id].short||'').toLowerCase(),c=CODE(id).toLowerCase(),cn=c.replace(' ','').replace(/0(\d)$/,'$1');let sc=0;
-   if(t===q)sc=100;else if(c.replace(' ','')===cq||cn===cq)sc=95;else if(t.startsWith(q))sc=60;else if(tk.every(w=>t.includes(w)))sc=40;else if(tk.every(w=>(t+' '+sh).includes(w)))sc=20;return {id,sc,ix}}).filter(r=>r.sc>0).sort((a,b)=>b.sc-a.sc||a.ix-b.ix).slice(0,10)}
-function wireSearch(inp,list,onGo){if(!inp||!list)return;let res=[],on=-1;const sub=id=>{const sb=SUBJ.find(x=>x.t.some(y=>y[0]===id));return sb?sb.n:''};
-  const show=()=>{list.innerHTML=res.length?res.map((r,i)=>`<li role="option" id="${list.id}-${i}" aria-selected="${i===on}"${i===on?' class="on"':''}><a href="${L(r.id)}"><b>${esc(T[r.id].t)}</b><span>${CODE(r.id)} · ${sub(r.id)}</span></a></li>`).join(''):(inp.value.trim()?'<li class="none">No chapter matches. Try another word.</li>':'');
+   const al=' '+((FB.ALIAS||{})[id]||'').toLowerCase(),wp=(txt,w)=>(' '+txt.replace(/[^a-z0-9/=\-]+/g,' ')).includes(' '+w);
+   if(t===q)sc=100;else if(c.replace(' ','')===cq||cn===cq)sc=95;else if(t.startsWith(q))sc=60;else if(tk.every(w=>t.includes(w)))sc=40;else if(al.includes(' '+q+' ')||(al+' ').endsWith(' '+q+' '))sc=35;else if(tk.every(w=>wp(al,w)))sc=30;else if(tk.every(w=>(t+' '+sh+al).includes(w)))sc=20;return {id,sc,ix}}).filter(r=>r.sc>0).sort((a,b)=>b.sc-a.sc||a.ix-b.ix)}
+function wireSearch(inp,list,onGo){if(!inp||!list)return;let all=[],res=[],on=-1,more=false;const LIM=8,sub=id=>{const sb=SUBJ.find(x=>x.t.some(y=>y[0]===id));return sb?sb.n:''};
+  const cut=()=>{res=more?all:all.slice(0,LIM)};
+  const show=()=>{const extra=!more&&all.length>LIM;list.innerHTML=res.length?res.map((r,i)=>`<li role="option" id="${list.id}-${i}" aria-selected="${i===on}"${i===on?' class="on"':''}><a href="${L(r.id)}"><b>${esc(T[r.id].t)}</b><span>${CODE(r.id)} · ${sub(r.id)}</span></a></li>`).join('')+(extra?`<li role="option" id="${list.id}-${res.length}" aria-selected="${on===res.length}" class="more${on===res.length?' on':''}"><button type="button" tabindex="-1">Show all ${all.length} matches</button></li>`:''):(inp.value.trim()?'<li class="none">No chapter matches. Try another word.</li>':'');
    list.hidden=!list.innerHTML;inp.setAttribute('aria-expanded',String(!list.hidden));if(on>=0)inp.setAttribute('aria-activedescendant',list.id+'-'+on);else inp.removeAttribute('aria-activedescendant')};
-  const go=id=>{inp.value='';res=[];on=-1;show();onGo&&onGo();location.href=L(id)};
-  inp.addEventListener('input',()=>{res=findCh(inp.value);on=-1;show()});
-  inp.addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){if(!res.length)return;e.preventDefault();on=(on+(e.key==='ArrowDown'?1:-1)+res.length)%res.length;show();const el=document.getElementById(list.id+'-'+on);el&&el.scrollIntoView({block:'nearest'})}
-   else if(e.key==='Enter'){e.preventDefault();if(on>=0&&res[on])return go(res[on].id);if(res.length===1||(res[0]&&res[0].sc>=95))return go(res[0].id);if(res.length){on=0;show()}}
-   else if(e.key==='Escape'){res=[];on=-1;show()}});
-  list.addEventListener('click',e=>{const a=e.target.closest('a');if(a){inp.value='';res=[];show();onGo&&onGo()}});
+  const go=id=>{inp.value='';all=res=[];on=-1;show();onGo&&onGo();location.href=L(id)};
+  const expand=()=>{more=true;cut();show();inp.focus()};
+  inp.addEventListener('input',()=>{all=findCh(inp.value);more=false;cut();on=-1;show()});
+  inp.addEventListener('keydown',e=>{const n=res.length+(!more&&all.length>LIM?1:0);if(e.key==='ArrowDown'||e.key==='ArrowUp'){if(!n)return;e.preventDefault();on=(on+(e.key==='ArrowDown'?1:-1)+n)%n;show();const el=document.getElementById(list.id+'-'+on);el&&el.scrollIntoView({block:'nearest'})}
+   else if(e.key==='Enter'){e.preventDefault();if(on===res.length&&n>res.length){const k=on;expand();on=k;show();return}if(on>=0&&res[on])return go(res[on].id);if(all.length===1||(all[0]&&all[0].sc>=95))return go(all[0].id);if(res.length){on=0;show()}}
+   else if(e.key==='Escape'){all=res=[];on=-1;show()}});
+  list.addEventListener('click',e=>{if(e.target.closest('li.more')){e.preventDefault();e.stopPropagation();expand();return}const a=e.target.closest('a');if(a){inp.value='';all=res=[];show();onGo&&onGo()}});
   document.addEventListener('click',e=>{if(!list.hidden&&!list.contains(e.target)&&e.target!==inp){list.hidden=true;inp.setAttribute('aria-expanded','false')}})}
 wireSearch($('#srch'),$('#srres'));
 /* Phone menu: search, subjects, review, all chapters (grouped, with codes) */
@@ -185,6 +188,16 @@ const shareRead=t=>{try{const q=new URLSearchParams(location.search).get('set');
 const shareURL=t=>{const v=vals(t),q=t.c.map(c=>c.id+':'+(c.opts?v[c.id]:+(+v[c.id]).toPrecision(6))).join(',');
   return PM?location.origin+location.pathname+'?set='+encodeURIComponent(q).replace(/%3A/g,':').replace(/%2C/g,','):location.origin+location.pathname+'?set='+encodeURIComponent(q).replace(/%3A/g,':').replace(/%2C/g,',')+'#'+t.id};
 let shared=null;
+let rsT=null,rsOn=null;
+function secHead(el){const h=el&&el.querySelector('h2');return h?[...h.childNodes].filter(n=>!(n.classList&&n.classList.contains('n'))).map(n=>n.textContent).join('').trim():''}
+function resumeWire(t){const p=P(t.id);if(rsOn)removeEventListener('scroll',rsOn);
+  const at=p.at&&document.getElementById(p.at);if(at&&p.at!=='s0'&&(!location.hash||location.hash==='#'+t.id)&&!shared){const h=secHead(at);if(h){const d=document.createElement('div');d.className='resume';d.setAttribute('role','region');d.setAttribute('aria-label','Resume reading');
+    d.innerHTML=`<span>You were reading this chapter.</span><button class="btn pri" type="button">Continue at ${esc(h)} →</button><button class="btn rsx" type="button">Start from the top</button>`;
+    const s0=document.getElementById('s0');s0.parentNode.insertBefore(d,s0);
+    d.querySelector('.pri').addEventListener('click',()=>{d.remove();const el=document.getElementById(p.at);if(el){el.scrollIntoView({behavior:'smooth',block:'start'});const h2=el.querySelector('h2');if(h2){h2.tabIndex=-1;setTimeout(()=>h2.focus({preventScroll:true}),400)}}});
+    d.querySelector('.rsx').addEventListener('click',()=>d.remove())}}
+  rsOn=()=>{clearTimeout(rsT);rsT=setTimeout(()=>{if(cur!==t)return;const y=innerHeight*0.35,ss=[...document.querySelectorAll('.rd section.s[id]')].filter(el=>el.offsetParent!==null);let best=null;for(const el of ss){if(el.getBoundingClientRect().top<y)best=el;else break}
+    if(best&&best.id!==p.at){p.at=best.id;p.atH=secHead(best);save()}},350)};addEventListener('scroll',rsOn,{passive:true})}
 function showTopic(t){
   shared=shareRead(t);if(shared){Object.assign(vals(t),shared);save()}
   cur=t;tw=null;active=-1;liveK=null;snaps={};const p=P(t.id),C=FB.CH[t.id]||{ch:[],ex:[],hook:''},D=(FB.DEEP&&FB.DEEP[t.id])||null;S.last=t.id;save();
@@ -240,7 +253,7 @@ function showTopic(t){
   view.querySelectorAll('.slot').forEach(sl=>sl.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest('.snapc')){e.preventDefault();const kk=sl.dataset.s;kk==='try'?goTry():goK(+kk)}}));
   io=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;if(el.dataset.x)goTry();else if(view.querySelector(`.slot[data-s="${el.dataset.k}"]`))goK(+el.dataset.k)})},{rootMargin:'-40% 0px -45% 0px'});
   view.querySelectorAll('[data-k],[data-x]').forEach(el=>io.observe(el));
-  setMode(S.mode||'new');updLV();
+  setMode(S.mode||'new');updLV();resumeWire(t);
   const hm=(location.hash||'').match(/^#(s\d+|ex\d+)$/);
   if(hm){const el=document.getElementById(hm[1]);if(el)setTimeout(()=>{el.scrollIntoView();const kk=el.closest('[data-k]')||el.querySelector('[data-k]');if(el.dataset.x)goTry();else if(kk&&view.querySelector(`.slot[data-s="${kk.dataset.k}"]`))goK(+kk.dataset.k)},60)}
   if(shared){const el=view.querySelector('[data-x]'),sh=shared,apply=()=>{if(cur!==t)return;tw=null;Object.assign(vals(t),sh);active=-1;goTry();syncAll()};setTimeout(()=>{el.scrollIntoView({block:'start'});apply()},80);setTimeout(apply,450)}
@@ -254,7 +267,9 @@ function wire(t,p){
   const pr=$('#pred'),q=t.predict;
   pr.querySelector('.opts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;const i=+b.dataset.i;
     pr.querySelectorAll('.opt').forEach((x,j)=>{x.disabled=true;if(j===q.a){x.classList.add('good');tagOpt(x,j===i?'Your choice · Correct':'Correct')}else if(j===i){x.classList.add('bad');tagOpt(x,'Your choice')}});
-    pr.querySelector('.fbx').innerHTML=`<div class="fb ${i===q.a?'good':'bad'}"><b>${i===q.a?'Good instinct.':'Not quite, and that’s useful.'}</b> ${q.why}</div>`;math(pr);P(t.id).pred=1;save();view.querySelectorAll('figure.mini').forEach(drawMini)});
+    const dq=i!==q.a&&q.diag&&q.diag[i],dg=dq?`<div class="co warn" style="margin:8px 0">${ICO.warn}<div><b>Test that idea</b><p>${dq.t||dq}</p>${dq.set?`<div class="row">${dq.set.map((x,k)=>`<button class="btn dset" type="button" data-k="${k}">${x.l}</button>`).join('')}</div>`:''}</div></div>`:'';
+    pr.querySelector('.fbx').innerHTML=`<div class="fb ${i===q.a?'good':'bad'}"><b>${i===q.a?'Good instinct.':'Not quite, and that’s useful.'}</b>${dg} ${q.why}</div>`;math(pr);P(t.id).pred=1;save();view.querySelectorAll('figure.mini').forEach(drawMini);
+    if(dq&&dq.set)pr.querySelectorAll('.dset').forEach(bt=>bt.addEventListener('click',()=>{const x=dq.set[+bt.dataset.k];Object.entries(x.v).forEach(([k,v])=>FB.setVal(k,v));pr.querySelectorAll('.dset').forEach(y=>y.setAttribute('aria-pressed',String(y===bt)));const ro=$('#ro');if(ro){const r=ro.getBoundingClientRect();if(r.top>innerHeight||r.bottom<0)ro.scrollIntoView({behavior:'smooth',block:'center'})}}))});
   const lbl=(n,m)=>m<n?(m===n-1?'Show the answer':'Show the next step'):'All steps shown';
   view.querySelectorAll('.exx').forEach(ex=>{const ol=ex.querySelector('.steps');if(!ol)return;const li=ol.children,n=li.length;
     const rv=ex.querySelector('.reveal');if(rv)rv.addEventListener('click',()=>{const m=+ol.dataset.n;if(m<n){li[m].hidden=false;ol.dataset.n=m+1}const mm=+ol.dataset.n;rv.textContent=lbl(n,mm);rv.disabled=mm>=n;rv.classList.toggle('pri',mm<n)});
@@ -363,7 +378,7 @@ function showHome(){cur=null;tw=null;
   let n=0;
   view.innerHTML=`<section class="hero2 home"><div class="htext"><p class="eyebrow">Engineering Mechanics · Strength of Materials · Vibrations</p><h1 class="big">Mechanics you can see, and remember.</h1><p class="lede">A free, visual textbook: predict, drag and slide your way from the forces on a ladder to the sway of a tall tower.</p></div>
    <div class="demo"><div class="dtabs" role="tablist" aria-label="Try a figure">${DEMOS.map((d,i)=>`<button type="button" role="tab" data-i="${i}"><span class="tl">${d[2]}</span><span class="ts">${d[4]}</span></button>`).join('')}</div><p class="dsay"></p><div class="dfig"></div><a class="dgo" href="#"></a></div>
-   <div class="hact"><div class="row"><a class="btn pri" href="${L(resume)}">${started.length?'Continue: '+T[resume].t:'Start with '+CODE(PATH[0])+': '+T[PATH[0]].t} →</a><a class="btn" href="${started.length?L('review'):'#chapters'}">${started.length?(due?`Review (${due} due)`:'Mixed practice'):'See all chapters'}</a></div>
+   <div class="hact"><div class="row"><a class="btn pri" href="${L(resume)}">${started.length?'Continue: '+T[resume].t+(P(resume).at&&P(resume).at!=='s0'&&P(resume).atH?' · '+esc(P(resume).atH):''):'Start with '+CODE(PATH[0])+': '+T[PATH[0]].t} →</a><a class="btn" href="${started.length?L('review'):'#chapters'}">${started.length?(due?`Review (${due} due)`:'Mixed practice'):'See all chapters'}</a></div>
    ${started.length?`<p class="small mine">You have started ${started.length} chapter${started.length>1?'s':''}${due?`, and ${due} ${due>1?'are':'is'} due for review`:''}. Progress is saved in this browser.</p>`:''}</div></section>
   <ul class="facts"><li><b>${PATH.length}</b> chapters</li><li><b>${nfig}</b> interactive figures</li><li>Works on your phone</li><li>Free, no sign-up</li><li class="gc" hidden><span class="odo" aria-hidden="true"></span><span class="gcl">visits so far</span></li></ul>
   <section class="subjs"><h2 class="sh">Three subjects, one story</h2><div class="others three">${SUBJ.map(o=>`<a class="other" href="${L(SLUG[o.k])}"><div class="ath">${thumb(...SUBINFO[o.k].hero)}</div><small>${o.n}</small><b>${SUBINFO[o.k].q}</b><span>${SUBINFO[o.k].a}</span></a>`).join('')}</div></section>
