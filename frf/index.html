@@ -23,7 +23,7 @@
    COLOUR white page; deep teal for growth and calm, confident blue for tension, warm coral for loads, sunflower for key ideas
    TYPE Plus Jakarta Sans 800 for titles + Inter for reading
    LAYOUT laptop: cards left, sticky figure right; phone: figure pinned on top, cards scroll beneath like a feed */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d181a);--ink:light-dark(#11262c,#e6efed);--mut:light-dark(#587076,#94aaad);--line:light-dark(#dde7e6,#223639);--panel:light-dark(#f2f7f6,#132326);--teal:light-dark(#0b7a6e,#40c2ad);--onteal:light-dark(#ffffff,#062420);--blue:light-dark(#2558c4,#7fa8ff);--red:light-dark(#c9492a,#ff8b6b);--amber:light-dark(#9a6500,#f2c14e);--tint:light-dark(#e9f5f1,#112c29);--sun:light-dark(#fff4d6,#2b2511);--f:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--d:"Plus Jakarta Sans","Inter",system-ui,sans-serif}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d181a);--ink:light-dark(#11262c,#e6efed);--mut:light-dark(#587076,#94aaad);--line:light-dark(#dde7e6,#223639);--panel:light-dark(#f2f7f6,#132326);--teal:light-dark(#0b7a6e,#40c2ad);--onteal:light-dark(#ffffff,#062420);--blue:light-dark(#2558c4,#7fa8ff);--red:light-dark(#c9492a,#ff8b6b);--amber:light-dark(#9a6500,#f2c14e);--red-t:light-dark(#b5391f,#ff8b6b);--amber-t:light-dark(#8a5a00,#f2c14e);--teal-t:light-dark(#0b7a6e,#40c2ad);--blue-t:light-dark(#2558c4,#7fa8ff);--tint:light-dark(#e9f5f1,#112c29);--sun:light-dark(#fff4d6,#2b2511);--f:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--d:"Plus Jakarta Sans","Inter",system-ui,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:calc(var(--top,69px) + 12px)}
@@ -45,7 +45,7 @@ body.noscroll{overflow:hidden}@media (min-width:900px){.rd>section.s:fullscreen,
 .rd>section.s:fullscreen>.slot,.rd>section.s.presenting>.slot{grid-column:1;grid-row:2/4;overflow:auto;min-height:0;margin:0!important}
 .rd>section.s:fullscreen>.ctls,.rd>section.s.presenting>.ctls{grid-column:2;grid-row:2;overflow:auto;display:block;width:auto;max-width:none;margin:0!important}
 .rd>section.s:fullscreen>.ctls>*,.rd>section.s.presenting>.ctls>*{margin-bottom:14px}
-.rd>section.s:fullscreen>.row,.rd>section.s.presenting>.row{grid-column:2;grid-row:3;flex-wrap:wrap;width:auto;max-width:none;margin:0!important}}figure.mini .fig>.ftool{padding-right:42px}</style>
+.rd>section.s:fullscreen>.row,.rd>section.s.presenting>.row{grid-column:2;grid-row:3;flex-wrap:wrap;width:auto;max-width:none;margin:0!important}}figure.mini .fig>.ftool{padding:10px 46px 0 14px}</style>
 </head>
 <body data-paths="1">
 <style>
@@ -60,15 +60,39 @@ body.noscroll{overflow:hidden}@media (min-width:900px){.rd>section.s:fullscreen,
 .btn.pri:hover{filter:brightness(1.08)}
 @media(max-width:600px){.brand small{display:none}}
 </style>
+<style>
+.sw{position:relative}
+.srres{position:absolute;top:calc(100% + 6px);right:0;width:min(380px,92vw);max-height:62vh;overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 32px rgba(0,0,0,.14);z-index:60;padding:6px;list-style:none;margin:0}
+.srres li a{display:block;padding:8px 10px;border-radius:9px;text-decoration:none;color:var(--ink)}
+.srres li a b{font-weight:600;font-size:15px}.srres li a span{display:block;font-size:12.5px;color:var(--mut);margin-top:1px}
+.srres li.on a,.srres li a:hover{background:var(--tint)}.srres li.none{padding:10px;color:var(--mut);font-size:14px}
+.mnbtn{display:none;align-items:center;gap:2px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:6px 8px;cursor:pointer}
+.mnbtn[aria-expanded=true]{border-color:var(--teal);color:var(--teal)}
+.menu{position:fixed;inset:69px 0 0 0;z-index:70;background:rgba(0,0,0,.18);overflow:auto}
+.menu .mn-in{background:var(--bg);border-bottom:1px solid var(--line);padding:14px 18px 22px;max-width:640px;margin:0 auto;box-shadow:0 14px 30px rgba(0,0,0,.12)}
+.mn-s input{width:100%;font:16px var(--f);padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink)}
+.mn-res{position:static;width:auto;box-shadow:none;margin-top:6px;max-height:none}
+.mn-links{display:flex;flex-direction:column;margin:12px 0 6px}.mn-links a{padding:11px 4px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);font-weight:600}
+.mn-all summary{padding:12px 4px;font-weight:600;cursor:pointer}.mn-all h4{margin:12px 0 4px;font:600 13px var(--f);color:var(--mut)}
+.mn-all ol{list-style:none;margin:0;padding:0}.mn-all li a{display:flex;gap:10px;padding:7px 4px;text-decoration:none;color:var(--ink);font-size:15px}.mn-all li a[aria-current]{color:var(--teal);font-weight:600}
+.mn-all em{font-style:normal;font:600 12px var(--f);color:var(--mut);min-width:52px;padding-top:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+body.mnopen{overflow:hidden}
+@media(max-width:900px){.mnbtn{display:inline-flex}}
+</style>
+<style>.otag{display:block;margin-top:4px;font:600 12.5px var(--f);letter-spacing:.01em}.opt.good .otag{color:var(--teal-t,var(--teal))}.opt.bad .otag{color:var(--red-t,var(--red))}</style>
+<style>.nw,.rd p .katex{white-space:nowrap}</style>
 <header class="top">
   <a class="brand" href="./"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="5" fill="currentColor"/><path d="M15 9V1M11 4l4-4 4 4" stroke="#0e9384" stroke-width="2.4" fill="none"/><path d="M20 15h9M26 11l4 4-4 4" stroke="#e0583a" stroke-width="2.4" fill="none"/><path d="M15 21v8M11 26l4 4 4-4" stroke="#2563c9" stroke-width="2.4" fill="none"/></svg>FreeBody <small>Mechanics you can see, and remember</small></a>
   <nav class="crumb" id="crumb" aria-label="Breadcrumb"></nav>
   <span class="sp"></span>
-  <input class="srch" id="srch" list="chlist" placeholder="Search chapters…" aria-label="Search chapters"><datalist id="chlist"></datalist>
-  <div class="mode" id="mode" role="group" aria-label="Reading mode" hidden><button data-m="new" aria-pressed="true">First time</button><button data-m="ref" aria-pressed="false">Refresher</button></div>
+  <div class="sw"><input class="srch" id="srch" type="search" placeholder="Search chapters…" aria-label="Search chapters" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="srres" aria-autocomplete="list"><ul class="srres" id="srres" role="listbox" hidden></ul></div>
+  <div class="mode" id="mode" role="radiogroup" aria-label="Reading mode" hidden><button type="button" role="radio" data-m="new" aria-checked="true">First time</button><button type="button" role="radio" data-m="ref" aria-checked="false" tabindex="-1">Refresher</button></div>
   <a class="btn" href="review/">Review</a>
+  <button class="mnbtn" id="mnbtn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Search and menu"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   <div class="prog" id="prog"></div>
 </header>
+<div class="menu" id="menu" hidden></div>
 
 <style>
 .shell{display:grid;grid-template-columns:252px minmax(0,1fr)}
@@ -98,8 +122,8 @@ main{padding:26px max(3vw,16px) 64px;max-width:1300px;width:100%}
 .mode{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;flex:none}
 .mode[hidden]{display:none}
 .mode button{border:0;background:none;color:var(--mut);font:500 13px var(--f);padding:0 11px;cursor:pointer;min-height:40px}
-.mode button[aria-pressed=true]{background:var(--teal);color:var(--onteal)}
-@media(max-width:900px){.crumb,.srch,.brand small{display:none}}
+.mode button[aria-checked=true]{background:var(--teal);color:var(--onteal)}
+@media(max-width:900px){.crumb,.sw,.brand small{display:none}}
 @media(max-width:520px){.top>.btn{display:none}}
 main{margin:0 auto}
 .rd{max-width:720px;margin:0 auto;font-size:17px;line-height:1.7}
@@ -191,7 +215,7 @@ body.refresher .ladder>li{display:list-item}body.refresher .ladder>li.hid{displa
 .journey ol::before{content:'';position:absolute;left:19px;top:20px;bottom:20px;width:2px;background:var(--line)}
 .journey li a{display:flex;gap:16px;align-items:flex-start;padding:10px 12px 10px 0;text-decoration:none;color:var(--ink);border-radius:12px;position:relative}
 .journey li a:hover{background:var(--panel)}
-.journey em{flex:0 0 40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:2px solid var(--teal);color:var(--teal);font:700 15px var(--f);font-style:normal;position:relative;z-index:1}
+.journey em{flex:0 0 44px;height:44px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;background:var(--bg);border:2px solid var(--teal);color:var(--teal);font:700 15px var(--f);font-style:normal;position:relative;z-index:1}
 .journey li.strong em,.journey li.done em{background:var(--teal);color:#fff}
 .journey span{flex:1;padding-top:2px}.journey b{display:block;font:700 17px var(--d)}.journey small{display:block;color:var(--mut);font-size:14.5px;margin-top:2px}
 .journey .pill{margin-top:8px}
@@ -310,7 +334,7 @@ footer.site p{margin:2px 0}footer.site a{color:var(--teal)}
 <section><h2>Predict first</h2><p>You tap a wine glass with a spoon and it rings with one clear note that slowly fades. What can an engineer learn from that single tap?</p><ul><li>Its natural frequency from the pitch, and its damping from how fast the ring fades</li><li>Only how loud the tap was</li><li>Only the mass of the glass</li><li>Nothing useful: a tap is too short</li></ul><details><summary>Answer</summary><p>Its natural frequency from the pitch, and its damping from how fast the ring fades. A sharp tap excites every frequency at once; the glass answers mainly at its natural frequencies, and the rate of decay gives the damping. That is exactly how structures are tested with an impact hammer.</p></details><figure><figcaption><b>Interactive figure: Test your guess.</b> A glass with a natural frequency of 440 Hz, tapped once. Left: the sound it makes after the tap. Right: its spectrum. Change the damping and watch both.</figcaption></figure></section>
 <section><h2>1. Measuring how a structure responds</h2><div><p>A modal test needs three things: a way to apply a known force, a sensor to measure the response, and a data recorder. The simplest is the <b>impact hammer</b>: a hammer with a force sensor in its tip. A sharp tap contains a broad range of frequencies at once, so in one blow it excites every mode within that range. An <b>accelerometer</b> glued to the structure records how it rings.</p><p>Take the FFT of both signals, from the FFT chapter, and divide the response spectrum by the force spectrum, frequency by frequency. The ratio is the <b>frequency response function</b>, H(ω): how much the structure moves per newton of force at each frequency. It doesn’t depend on how hard you tapped, only on the structure.</p></div><div class="eq">\[H(\omega)=\frac{X(\omega)}{F(\omega)}\]</div></section>
 <section><h2>2. The FRF of a single mode</h2><div><p>For one mode, the FRF is the forced-vibration magnification curve in another guise: a <b>peak</b> at the natural frequency, here 10 Hz, rising from the static flexibility at low frequency and falling off above. Plotted in <b>decibels</b> (a log scale), the peak and the low-level regions can be seen together.</p><p>The phase tells the same story as in the forced vibration chapter: 0° well below the natural frequency, −180° well above, and exactly −90° at it. The phase jump is sharp for light damping and gradual for heavy damping, which gives a second, independent way to spot a mode.</p></div><figure><figcaption><b>Interactive figure: Your turn: sketch the phase through resonance.</b> A single mode at 10 Hz. Drag the handles to the phase lag of the response behind the force (0° to 180°) at 5, 9, 10, 11 and 15 Hz.</figcaption></figure></section>
-<section><h2>3. Reading damping: half-power points</h2><div><p>The height of the peak depends on damping, but also on stiffness and on the units, so it is a poor way to measure damping. The <b>width</b> of the peak is better. Find the two frequencies either side of the peak where the response has fallen to 1/√2 of its peak value (−3 dB, the <b>half-power points</b>, where the power is half). For light damping their separation is 2ζ times the natural frequency, so ζ ≈ (f<sub>b</sub> − f<sub>a</sub>)/2f<sub>r</sub>.</p><p>Here the figure’s estimate matches the true ζ = 0.05 closely. It works well for well-separated modes with ζ below about 0.1; for close or heavily damped modes, curve-fitting the whole FRF is used instead.</p></div><div class="eq">\[\zeta\approx\frac{f_b-f_a}{2f_r}\]</div><p><b>Derivation, step by step</b></p><ol class="steps"><li>Near resonance, with r = ω/ωₙ close to 1, the SDOF receptance magnitude is<div class="eq">\[|H|=\frac{1/k}{\sqrt{(1-r^2)^2+(2\zeta r)^2}}\]</div><p class="why">Why: From the forced vibration chapter.</p></li><li>At the peak (r ≈ 1) it is 1/(2ζk). The half-power points satisfy |H| = peak/√2:<div class="eq">\[(1-r^2)^2=(2\zeta r)^2\ \Rightarrow\ 1-r^2\approx\pm2\zeta\]</div><p class="why">Why: With r ≈ 1 on the right-hand side.</p></li><li>So r² ≈ 1 ± 2ζ, and r ≈ 1 ± ζ:<div class="eq">\[\frac{f_b-f_a}{f_r}\approx2\zeta\ \Rightarrow\ \zeta\approx\frac{f_b-f_a}{2f_r}\]</div><p class="why">Why: Valid for light damping (ζ below about 0.1).</p></li></ol><figure><figcaption><b>Interactive figure: Reading damping from the peak’s width.</b> A single-mode FRF near its 10 Hz peak. The dashed line is 0.707 of the peak (−3 dB); where it cuts the curve are the half-power points. Their spacing divided by twice the peak frequency estimates ζ.</figcaption></figure></section>
+<section><h2>3. Reading damping: half-power points</h2><div><p>The height of the peak depends on damping, but also on stiffness and on the units, so it is a poor way to measure damping. The <b>width</b> of the peak is better. Find the two frequencies either side of the peak where the response has fallen to <span class="nw">1/√2</span> of its peak value (−3 dB, the <b>half-power points</b>, where the power is half). For light damping their separation is 2ζ times the natural frequency, so <span class="nw">ζ ≈ (f<sub>b</sub> − f<sub>a</sub>)/2f<sub>r</sub></span>.</p><p><b>Worked example:</b> with the main figure set to ζ = 0.05, its estimate from the half-power points (in its readout) matches closely. It works well for well-separated modes with ζ below about 0.1; for close or heavily damped modes, curve-fitting the whole FRF is used instead.</p></div><div class="eq">\[\zeta\approx\frac{f_b-f_a}{2f_r}\]</div><p><b>Derivation, step by step</b></p><ol class="steps"><li>Near resonance, with r = ω/ωₙ close to 1, the SDOF receptance magnitude is<div class="eq">\[|H|=\frac{1/k}{\sqrt{(1-r^2)^2+(2\zeta r)^2}}\]</div><p class="why">Why: From the forced vibration chapter.</p></li><li>At the peak (r ≈ 1) it is 1/(2ζk). The half-power points satisfy |H| = peak/√2:<div class="eq">\[(1-r^2)^2=(2\zeta r)^2\ \Rightarrow\ 1-r^2\approx\pm2\zeta\]</div><p class="why">Why: With r ≈ 1 on the right-hand side.</p></li><li>So r² ≈ 1 ± 2ζ, and r ≈ 1 ± ζ:<div class="eq">\[\frac{f_b-f_a}{f_r}\approx2\zeta\ \Rightarrow\ \zeta\approx\frac{f_b-f_a}{2f_r}\]</div><p class="why">Why: Valid for light damping (ζ below about 0.1).</p></li></ol><figure><figcaption><b>Interactive figure: Explore damping: reading it from the peak’s width.</b> This figure has its own damping slider, separate from the worked example above. A single-mode FRF near its 10 Hz peak. The dashed line is 0.707 of the peak (−3 dB); where it cuts the curve are the half-power points. Their spacing divided by twice the peak frequency estimates ζ.</figcaption></figure></section>
 <section><h2>4. Several modes: peaks add up</h2><div><p>A real structure has many modes, and its FRF is simply the sum of one such curve per mode, each weighted by how much that mode moves at the hammer point and at the sensor. For the two-storey frame there are two peaks, at about 10 Hz and 26 Hz here, with a dip between them, an <b>antiresonance</b>, where the two modes’ contributions cancel.</p><p>This is modal superposition from the MDOF chapter, seen from the measurement side. And it is what makes modal testing powerful: fit the measured curve with a sum of simple single-mode terms, and out come every mode’s frequency, damping and the amplitude it has at that point.</p></div><div class="eq">\[H_{jk}(\omega)=\sum_r\frac{\phi_{jr}\phi_{kr}}{\omega_r^2-\omega^2+2i\zeta_r\omega_r\omega}\]</div></section>
 <section><h2>5. Mode shapes from the FRF</h2><div><p>Each peak’s height at a given sensor is proportional to how far that point moves in the mode. So move the accelerometer (or the hammer) around the structure, measure an FRF at each point, and read off the peak values mode by mode: they trace out the <b>mode shape</b>. The sign comes from the phase: points that move in step have the same phase at the peak, points that move against each other are 180° apart.</p><p>A test on a bridge deck with a grid of measurement points gives an animated picture of each mode, which can be compared directly with the computer model’s predictions. Where they disagree, the model is adjusted until they match: <b>model updating</b>.</p></div></section>
 <section><h2>6. Receptance, mobility, accelerance</h2><div><p>Sensors measure different things. Displacement per force is the <b>receptance</b>; velocity per force is <b>mobility</b>; acceleration per force is <b>accelerance</b> (or inertance), which is what an accelerometer naturally gives. Each is the previous one multiplied by iω: the magnitude is tilted by a factor of ω, and the phase is shifted by 90°.</p><p>Switch the measured quantity and watch: the peaks stay at the same frequencies (the structure hasn’t changed), but the accelerance rises at high frequency instead of falling, and settles at a value set by the mass. Engineers use whichever form makes the features they care about easiest to see.</p></div></section>
@@ -366,7 +390,7 @@ h1.big{font-size:clamp(36px,4.6vw,54px)}
 .stagecol{position:sticky;top:calc(var(--top,69px) + 14px)}
 .stick{display:grid;gap:10px;max-height:calc(100vh - var(--top,69px) - 28px);overflow:auto;padding:2px;scrollbar-width:thin}
 .figs{display:grid;gap:10px}
-.fig{--bg:light-dark(#f5faf8,#0f1e20);--ink:light-dark(#17323a,#e3eeec);--mut:light-dark(#5f7b80,#8aa4a7);--line:light-dark(#d3e2df,#25403f);--grid:light-dark(#e4eeec,#15292a);--panel:light-dark(#ffffff,#18302f);--blue:light-dark(#2563c9,#77a6ff);--red:light-dark(#e0583a,#ff8a6b);--amber:light-dark(#e39b12,#f5c451);--teal:light-dark(#0e9384,#45c7b1);position:relative;border-radius:16px;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;overflow:hidden;color:var(--ink);border:1px solid var(--line)}
+.fig{--bg:light-dark(#f5faf8,#0f1e20);--ink:light-dark(#17323a,#e3eeec);--mut:light-dark(#486368,#8aa4a7);--red-t:light-dark(#b5391f,#ff8a6b);--amber-t:light-dark(#8a5a00,#f5c451);--teal-t:light-dark(#0b7a6e,#45c7b1);--blue-t:light-dark(#2563c9,#77a6ff);--line:light-dark(#d3e2df,#25403f);--grid:light-dark(#e4eeec,#15292a);--panel:light-dark(#ffffff,#18302f);--blue:light-dark(#2563c9,#77a6ff);--red:light-dark(#e0583a,#ff8a6b);--amber:light-dark(#e39b12,#f5c451);--teal:light-dark(#0e9384,#45c7b1);position:relative;border-radius:16px;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;overflow:hidden;color:var(--ink);border:1px solid var(--line)}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
 .ft{font:600 15px var(--f);margin:6px 2px 0}
 .cap{font-size:14px;color:var(--mut);margin:0 2px}
@@ -466,7 +490,8 @@ textarea{width:100%;font:16px/1.5 var(--f);padding:10px 12px;border:1px solid va
 .map li{border-bottom:1px solid var(--line)}
 .map li a{display:grid;grid-template-columns:2em minmax(0,1fr) auto;gap:8px;align-items:center;padding:10px 0;text-decoration:none}
 .map li a:hover b{color:var(--teal)}
-.map em{font:800 18px var(--d);font-style:normal;color:var(--mut)}
+.map em{font:800 18px var(--d);font-style:normal;color:var(--mut);display:flex;flex-direction:column;align-items:center;line-height:1;min-width:34px}
+.map em small,.journey em small{font:700 9.5px var(--f);letter-spacing:.04em;margin-bottom:2px}
 .map small{display:block;color:var(--mut);font-size:14px}
 .map li.soon{display:flex;justify-content:space-between;gap:10px;padding:9px 0 9px 2.5em;color:var(--mut);font-size:15px}
 @media(max-width:900px){.map{grid-template-columns:minmax(0,1fr)}}

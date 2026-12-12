@@ -4,13 +4,14 @@
    draw(g) gets g = {v, W, H, nar} and returns {svg, ro:[[label,value],...], msg}. */
 {
 FB.MINI=FB.MINI||{};
+const TXC=c=>/^var\(--(red|amber|teal|blue)\)$/.test(c)?c.replace(')','-t)'):c;
 const fx=(x,d)=>{if(!isFinite(x))return '∞';const a=Math.abs(x);d=d??(a>=1000?0:a>=100?1:a>=10?1:2);return (+x.toFixed(d)).toLocaleString('en-US',{maximumFractionDigits:d})};
 const r1=x=>+(+x).toFixed(1);
 const S={
  f:fx,
  L:(x1,y1,x2,y2,c='var(--ink)',w=1.6,ex='')=>`<line x1="${r1(x1)}" y1="${r1(y1)}" x2="${r1(x2)}" y2="${r1(y2)}" style="stroke:${c};stroke-width:${w};fill:none" ${ex}/>`,
  A:(x1,y1,x2,y2,c='var(--ink)',w=2.2,h=10)=>{const a=Math.atan2(y2-y1,x2-x1),l=Math.hypot(x2-x1,y2-y1);if(l<1.5)return '';const hh=Math.min(h,l*0.6),bx=x2-Math.cos(a)*hh*0.8,by=y2-Math.sin(a)*hh*0.8;return `<line x1="${r1(x1)}" y1="${r1(y1)}" x2="${r1(bx)}" y2="${r1(by)}" style="stroke:${c};stroke-width:${w}"/><path d="M${r1(x2)},${r1(y2)} L${r1(x2-hh*Math.cos(a-0.42))},${r1(y2-hh*Math.sin(a-0.42))} L${r1(x2-hh*Math.cos(a+0.42))},${r1(y2-hh*Math.sin(a+0.42))}Z" style="fill:${c}"/>`},
- T:(x,y,s,o={})=>`<text x="${r1(x)}" y="${r1(y)}" class="${o.k?'k':''}" text-anchor="${o.a||'start'}" style="${o.c?`fill:${o.c};`:''}${o.s?`font-size:${o.s}px;`:''}${o.i?'font-style:italic;':''}">${s}</text>`,
+ T:(x,y,s,o={})=>`<text x="${r1(x)}" y="${r1(y)}" class="${o.k?'k':''}" text-anchor="${o.a||'start'}" style="${o.c?`fill:${TXC(o.c)};`:''}${o.s?`font-size:${o.s}px;`:''}${o.i?'font-style:italic;':''}">${s}</text>`,
  P:(pts,c='var(--teal)',op=0.15,sc,sw=1.5)=>`<polygon points="${pts.map(p=>r1(p[0])+','+r1(p[1])).join(' ')}" style="fill:${c};fill-opacity:${op};stroke:${sc||c};stroke-width:${sw}"/>`,
  PL:(pts,c='var(--ink)',w=2,ex='')=>`<polyline points="${pts.map(p=>r1(p[0])+','+r1(p[1])).join(' ')}" style="fill:none;stroke:${c};stroke-width:${w};stroke-linejoin:round" ${ex}/>`,
  C:(x,y,r,c='var(--ink)',fill='none',w=1.6)=>`<circle cx="${r1(x)}" cy="${r1(y)}" r="${r1(r)}" style="stroke:${c};stroke-width:${w};fill:${fill}"/>`,

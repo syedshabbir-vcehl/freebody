@@ -29,6 +29,8 @@ const SUBJ=[
  {k:'som',n:'Strength of Materials',t:[['tensile','Stress–strain & Hooke’s law'],['thermal','Thermal stress'],['beam','Shear force & bending moment'],['bending','Bending stress in beams'],['unsym','Unsymmetric bending & shear centre'],['shear','Shear stress in beams'],['torsion','Torsion of shafts'],['mohr',"Mohr's circle"],['combined','Combined loading & stress concentrations'],['curved','Curved beams'],['springs','Helical springs'],['deflection','Deflection methods'],['energym','Energy methods & Castigliano'],['indet','Statically indeterminate beams'],['buckling','Column buckling'],['thin','Thin cylinders & strain energy'],['fatigue','Fatigue']]},
  {k:'vib',n:'Vibrations',t:[['sdof','Free vibration & damping'],['forced','Forced vibration & resonance'],['transient','Transient response & Duhamel’s integral'],['rayleigh','Energy (Rayleigh) method'],['unbalance','Rotating unbalance'],['whirl','Rotor whirl & critical speeds'],['twodof','Two-DOF systems & modes'],['absorber','Vibration absorber'],['mdof','MDOF systems & modal superposition'],['modes','Strings & beam modes'],['waves','Axial & torsional vibration of bars'],['fft','Measuring vibration: FFT'],['frf','Frequency response & modal testing']]}];
 const PATH=SUBJ.flatMap(s=>s.t.filter(t=>t[0]&&T[t[0]]).map(t=>t[0]));
+/* one chapter identifier everywhere: subject code + number within the subject (EM 01, SOM 07, VIB 13) */
+const CODEP={em:'EM',som:'SOM',vib:'VIB'},codeOf=id=>{const sb=SUBJ.find(x=>x.t.some(y=>y[0]===id));if(!sb)return null;return [CODEP[sb.k],String(sb.t.findIndex(y=>y[0]===id)+1).padStart(2,'0')]},CODE=id=>{const c=codeOf(id);return c?c.join(' '):''},CODEH=id=>{const c=codeOf(id);return c?`<small>${c[0]}</small>${c[1]}`:''};FB.CODE=CODE;
 
 let route='home',cur=null,tw=null,pending=false,steps=[],active=-1,io=null;
 
@@ -39,7 +41,7 @@ function draw(){pending=false;if(!cur)return;try{updLV()}catch(e){}let out;try{o
 const refresh=()=>{if(!pending){pending=true;requestAnimationFrame(draw)}};
 function ctl(c,val){if(c.opts)return `<label class="c"><span>${c.l}</span><select id="${c.id}">${c.opts.map(([k,t])=>`<option value="${k}"${k==val?' selected':''}>${t}</option>`).join('')}</select></label>`;
   const shown=+(+val).toFixed(4);
-  return `<label class="c" for="${c.id}"><span>${c.l}</span><span class="nv"><input class="num" type="number" id="n-${c.id}" min="${c.min}" max="${c.max}" step="${c.st}" value="${shown}" aria-label="${c.l} value">${c.u?`<span class="u">${c.u}</span>`:''}</span><input type="range" id="${c.id}" min="${c.min}" max="${c.max}" step="${c.st}" value="${shown}"></label>`}
+  return `<label class="c" for="${c.id}"><span>${c.l}</span><span class="nv"><input class="num" type="number" id="n-${c.id}" min="${c.min}" max="${c.max}" step="${c.st}" value="${shown}" aria-label="${c.l} value">${c.u?`<span class="u">${c.u}</span>`:''}</span><input type="range" id="${c.id}" min="${c.min}" max="${c.max}" step="${c.st}" value="${shown}" aria-label="${c.l}${c.u?' ('+c.u+')':''}"></label>`}
 function syncAll(){if(!cur)return;const v=vals(cur);cur.c.forEach(c=>{const r=document.getElementById(c.id),n=document.getElementById('n-'+c.id),val=c.opts?v[c.id]:+(+v[c.id]).toFixed(4);if(r)r.value=val;if(n&&document.activeElement!==n)n.value=val})}
 FB.setVal=(id,val)=>{if(!cur)return;const c=cur.c.find(q=>q.id===id);if(!c)return;tw=null;vals(cur)[id]=val;syncAll();save();refresh()};
 const stepTarget=i=>{const t={};cur.c.forEach(c=>{t[c.id]=c.v});for(let j=0;j<=i&&j<steps.length;j++)Object.assign(t,steps[j].set||{});return t};
@@ -49,14 +51,42 @@ function tweenTo(tgt){const v=vals(cur),from={};cur.c.forEach(c=>{if(c.opts)v[c.
 
 /* ---------- rail replacement: breadcrumb, search, mode ---------- */
 function renderRail(){
-  const dl=$('#chlist');if(dl&&!dl.children.length)dl.innerHTML=PATH.map(id=>`<option value="${esc(T[id].t)}">`).join('');
   const cr=$('#crumb');if(cr){const s=cur?SUBJ.find(x=>x.t.some(y=>y[0]===cur.id)):null;cr.innerHTML=cur?`<a href="${L('home')}">Home</a> › ${s?`<a href="${L(SLUG[s.k])}">${s.n}</a>`:''} › ${esc(cur.t)}`:route==='review'?`<a href="${L('home')}">Home</a> › Review`:SUBP[route]?`<a href="${L('home')}">Home</a> › ${SUBJ.find(x=>x.k===SUBP[route]).n}`:''}
   const md=$('#mode');if(md)md.hidden=!cur;if(!cur)document.body.classList.remove('refresher');
 }
 function markRail(){}
-{const sr=$('#srch');if(sr)sr.addEventListener('change',()=>{const v=sr.value.trim().toLowerCase();if(!v)return;const id=PATH.find(i=>T[i].t.toLowerCase()===v)||PATH.find(i=>T[i].t.toLowerCase().includes(v));if(id){sr.value='';location.href=L(id)}})}
-function setMode(m){S.mode=m;save();document.body.classList.toggle('refresher',m==='ref');$$('#mode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m))}
-document.querySelectorAll('#mode button').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.m)));
+/* Search: shows every matching chapter with its code and subject; Enter opens a chapter only when the match is unambiguous. */
+function findCh(q){q=q.trim().toLowerCase();if(!q)return [];const tk=q.split(/\s+/),cq=q.replace(/\s+/g,'');
+  return PATH.map((id,ix)=>{const t=T[id].t.toLowerCase(),sh=(T[id].short||'').toLowerCase(),c=CODE(id).toLowerCase(),cn=c.replace(' ','').replace(/0(\d)$/,'$1');let sc=0;
+   if(t===q)sc=100;else if(c.replace(' ','')===cq||cn===cq)sc=95;else if(t.startsWith(q))sc=60;else if(tk.every(w=>t.includes(w)))sc=40;else if(tk.every(w=>(t+' '+sh).includes(w)))sc=20;return {id,sc,ix}}).filter(r=>r.sc>0).sort((a,b)=>b.sc-a.sc||a.ix-b.ix).slice(0,10)}
+function wireSearch(inp,list,onGo){if(!inp||!list)return;let res=[],on=-1;const sub=id=>{const sb=SUBJ.find(x=>x.t.some(y=>y[0]===id));return sb?sb.n:''};
+  const show=()=>{list.innerHTML=res.length?res.map((r,i)=>`<li role="option" id="${list.id}-${i}" aria-selected="${i===on}"${i===on?' class="on"':''}><a href="${L(r.id)}"><b>${esc(T[r.id].t)}</b><span>${CODE(r.id)} · ${sub(r.id)}</span></a></li>`).join(''):(inp.value.trim()?'<li class="none">No chapter matches. Try another word.</li>':'');
+   list.hidden=!list.innerHTML;inp.setAttribute('aria-expanded',String(!list.hidden));if(on>=0)inp.setAttribute('aria-activedescendant',list.id+'-'+on);else inp.removeAttribute('aria-activedescendant')};
+  const go=id=>{inp.value='';res=[];on=-1;show();onGo&&onGo();location.href=L(id)};
+  inp.addEventListener('input',()=>{res=findCh(inp.value);on=-1;show()});
+  inp.addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){if(!res.length)return;e.preventDefault();on=(on+(e.key==='ArrowDown'?1:-1)+res.length)%res.length;show();const el=document.getElementById(list.id+'-'+on);el&&el.scrollIntoView({block:'nearest'})}
+   else if(e.key==='Enter'){e.preventDefault();if(on>=0&&res[on])return go(res[on].id);if(res.length===1||(res[0]&&res[0].sc>=95))return go(res[0].id);if(res.length){on=0;show()}}
+   else if(e.key==='Escape'){res=[];on=-1;show()}});
+  list.addEventListener('click',e=>{const a=e.target.closest('a');if(a){inp.value='';res=[];show();onGo&&onGo()}});
+  document.addEventListener('click',e=>{if(!list.hidden&&!list.contains(e.target)&&e.target!==inp){list.hidden=true;inp.setAttribute('aria-expanded','false')}})}
+wireSearch($('#srch'),$('#srres'));
+/* Phone menu: search, subjects, review, all chapters (grouped, with codes) */
+{const btn=$('#mnbtn'),mn=$('#menu');if(btn&&mn){
+  const build=()=>{mn.innerHTML=`<div class="mn-in"><label class="mn-s"><span class="sr">Search chapters</span><input id="msrch" type="search" placeholder="Search chapters…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="msres" aria-autocomplete="list"></label><ul class="srres mn-res" id="msres" role="listbox" hidden></ul>
+   <nav class="mn-links" aria-label="Main"><a href="${L('home')}">Home</a>${SUBJ.map(x=>`<a href="${L(SLUG[x.k])}">${x.n}</a>`).join('')}<a href="${L('review')}">Review &amp; mixed practice</a></nav>
+   <details class="mn-all"><summary>All chapters</summary>${SUBJ.map(x=>`<h4>${x.n}</h4><ol>${x.t.filter(t=>T[t[0]]).map(([id,tt])=>`<li><a href="${L(id)}"${cur&&cur.id===id?' aria-current="page"':''}><em>${CODE(id)}</em>${esc(tt)}</a></li>`).join('')}</ol>`).join('')}</details></div>`;
+   wireSearch($('#msrch'),$('#msres'),close)};
+  const open=()=>{build();const hd=$('header.top');if(hd)mn.style.top=Math.max(0,hd.getBoundingClientRect().bottom)+'px';mn.hidden=false;btn.setAttribute('aria-expanded','true');document.body.classList.add('mnopen');setTimeout(()=>{const i=$('#msrch');i&&i.focus()},30)};
+  function close(){mn.hidden=true;btn.setAttribute('aria-expanded','false');document.body.classList.remove('mnopen')}
+  btn.addEventListener('click',()=>mn.hidden?open():close());
+  mn.addEventListener('click',e=>{if(e.target.closest('a'))close();else if(e.target===mn)close()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!mn.hidden){close();btn.focus()}});
+  window.addEventListener('hashchange',close)}}
+/* Reading mode: a two-option radio group. Switching keeps the reader on the section they were reading. */
+function anchorSec(){const top=($('header.top')||{getBoundingClientRect:()=>({bottom:0})}).getBoundingClientRect().bottom+8,secs=[...document.querySelectorAll('.rd>section, .rd>header.ch')].filter(e=>e.offsetParent);for(const e of secs){const r=e.getBoundingClientRect();if(r.bottom>top)return {e,off:r.top-top,all:secs}}return null}
+function setMode(m,keep){const a=keep?anchorSec():null;S.mode=m;save();document.body.classList.toggle('refresher',m==='ref');$$('#mode button').forEach(b=>{const on=b.dataset.m===m;b.setAttribute('aria-checked',String(on));b.tabIndex=on?0:-1});
+  if(a){let e=a.e;if(!e.offsetParent){const i=a.all.indexOf(e);e=a.all.slice(i+1).find(x=>x.offsetParent)||a.all.slice(0,i).reverse().find(x=>x.offsetParent)}if(e){const top=$('header.top').getBoundingClientRect().bottom+8,y=window.scrollY+e.getBoundingClientRect().top-top-(e===a.e?a.off:0);window.scrollTo({top:y,behavior:'instant'})}}}
+document.querySelectorAll('#mode button').forEach(b=>{b.addEventListener('click',()=>setMode(b.dataset.m,true));b.addEventListener('keydown',e=>{if(!/Arrow(Left|Right|Up|Down)/.test(e.key))return;e.preventDefault();const bs=$$('#mode button'),n=bs[(bs.indexOf(b)+1)%bs.length];setMode(n.dataset.m,true);n.focus()})});
 function $$(s){return [...document.querySelectorAll(s)]}
 
 /* ---------- chapter page: reading column with inline figures ---------- */
@@ -97,6 +127,7 @@ function fillEx(box,e,j){const ol=box.querySelector('.dsteps');ol.innerHTML='';c
     else{li.innerHTML=`<div>${st.s}</div>${st.w?`<div class="why"><div class="q">${st.w.q}</div><div class="chips">${st.w.o.map((o,jj)=>`<button class="chip" type="button" data-j="${jj}" data-a="${st.w.a}">${o}</button>`).join('')}</div><div class="exw">${st.w.e}</div></div>`:''}`}
     ol.appendChild(li)});
   math(ol)}
+const tagOpt=(x,t)=>{if(!x.querySelector('.otag'))x.insertAdjacentHTML('beforeend',`<span class="otag">${t}</span>`)};
 function wireWhy(root){root.addEventListener('click',e=>{const b=e.target.closest('.why .chip');if(!b)return;const w=b.closest('.why');if(w.classList.contains('done'))return;const a=+b.dataset.a,j=+b.dataset.j;w.querySelectorAll('.chip').forEach(x=>{x.disabled=true;if(+x.dataset.j===a)x.classList.add('good')});if(j!==a)b.classList.add('bad');const ex=w.querySelector('.exw');ex.insertAdjacentHTML('afterbegin',j===a?'<span class="okc">Yes.</span> ':'<span class="badc">Not quite.</span> ');w.classList.add('done')});
   root.addEventListener('click',e=>{const b=e.target.closest('.ladder .more button');if(!b)return;const ol=b.closest('.ladder'),h=ol.querySelector('li.hid');if(h)h.classList.remove('hid');if(!ol.querySelector('li.hid'))b.parentElement.remove()})}
 /* live variables in prose, bound to the chapter figure */
@@ -112,7 +143,7 @@ function wireLV(){view.querySelectorAll('.lv').forEach(e=>{const k=e.dataset.k,c
   e.addEventListener('keydown',ev=>{const s=ev.key==='ArrowRight'||ev.key==='ArrowUp'?1:ev.key==='ArrowLeft'||ev.key==='ArrowDown'?-1:0;if(s){ev.preventDefault();bring();setv(+vals(cur)[k]+s*Math.max(c.st,span*4)*(ev.shiftKey?5:1))}})})}
 const DEEPER={"forces": ["order", "lami", "cables"], "moments": ["hyper", "varignon", "rhr", "udl"], "fbd": ["cg", "shelf", "safe"], "friction": ["asperity", "stick", "window", "jack", "capstan"], "truss": ["axial", "joint", "depth"], "frames": ["bmd", "pliers", "cutter"], "section": ["strips", "zmod", "principal"], "virtual": ["zero", "fd", "toggle"], "kinematics": ["dr", "comp", "nt"], "energy": ["fx", "power", "impulse"], "tensile": ["poisson", "true", "areas"], "thermal": ["mats", "bolt"], "beam": ["canti", "defl"], "shear": ["elem", "web", "nails", "gov"], "torsion": ["pw"], "mohr": ["fail"], "deflection": ["chain", "marea"], "buckling": ["mirror", "curve"], "thin": ["lame", "grow", "impact"], "sdof": ["springs", "phasor", "phase", "meas"], "forced": ["start", "peak", "forces", "iso"], "rayleigh": ["effm", "shapes"], "unbalance": ["runup", "ft"], "twodof": ["fbd2", "det", "ortho", "chain"], "absorber": ["band", "fixed"], "modes": ["pulse", "ladder", "scale"], "fft": ["alias"]};
 function miniBlock(list,cid){list=list||[];const dp=DEEPER[cid]||[],core=list.filter(m=>m.gate||!dp.includes(m.id)),ext=list.filter(m=>!m.gate&&dp.includes(m.id));return core.map(miniHTML).join('')+(ext.length?`<details class="deeper"><summary><span class="dl">Go deeper</span><span class="dn">${ext.length===1?'1 more figure':ext.length+' more figures'}</span><span class="dt">${ext.map(m=>m.title).join(' · ')}</span></summary>${ext.map(miniHTML).join('')}</details>`:'')}
-function miniHTML(m){const ctl=(m.c||[]).map(c=>c.opts?`<span class="mpills"><span class="lab">${c.l}</span>${c.opts.map(([v,l])=>`<button class="pill" type="button" data-k="${c.k}" data-val="${v}" aria-pressed="${v==c.v}">${l}</button>`).join('')}</span>`:`<label class="mc"><span>${c.l}</span><input type="range" data-k="${c.k}" min="${c.min}" max="${c.max}" step="${c.st}" value="${c.v}" aria-label="${c.l}"><b class="mv" data-k="${c.k}"></b></label>`).join('');
+function miniHTML(m){const ctl=(m.c||[]).map(c=>c.opts?`<span class="mpills"><span class="lab">${c.l}</span>${c.opts.map(([v,l])=>`<button class="pill" type="button" data-k="${c.k}" data-val="${v}" aria-pressed="${v==c.v}">${l}</button>`).join('')}</span>`:`<label class="mc"><span>${c.l}</span><input type="range" data-k="${c.k}" min="${c.min}" max="${c.max}" step="${c.st}" value="${c.v}" aria-label="${c.l}${c.u?' ('+c.u+')':''}"><b class="mv" data-k="${c.k}"></b></label>`).join('');
   const act=m.act?`<span class="mact">${Object.entries(m.act).map(([k,a],i)=>`${a.br?'<span class="mbr"></span>':''}<button class="btn sm${(Object.values(m.act).some(x=>x.pri)?a.pri:!i)?' pri':''}" type="button" data-act="${k}">${a.l}</button>`).join('')}</span>`:'';
   return `<figure class="wide mini${m.drag?' mdrag':''}" data-m="${m.id}"><div class="fig"><button class="fsbtn" type="button" aria-label="Show this figure full screen" title="Full screen (for teaching)">⛶</button>${m.gate?'<div class="mgate">Make your guess above, then this figure unlocks.</div>':''}${ctl?`<div class="ftool">${ctl}</div>`:''}<div class="msv"><svg role="img" aria-label="${esc(m.title)}"></svg></div><div class="ro mro"></div><div class="mmsg"></div>${act?`<div class="mactw">${act}</div>`:''}</div><figcaption><b>${m.title}${/[?!.]$/.test(m.title)?'':'.'}</b> ${m.cap||''}</figcaption>${m.task?`<p class="task">${m.task}</p>`:''}</figure>`}
 const MV={};
@@ -166,7 +197,7 @@ function showTopic(t){
   let k=1;const RL=(window.FB_REL||{})[t.id];
   view.innerHTML=`<article class="rd">
   <header class="ch"><h1>${t.t}</h1><p class="sub">${D&&D.sub||t.lede}</p>
-   <div class="meta">${subj.n} · Chapter ${num} · about ${mins} minutes${RL&&RL.pre.length?` · Builds on: ${RL.pre.filter(x=>T[x]).map(x=>`<a href="${L(x)}">${T[x].t}</a>`).join(', ')}`:pv?` · Before this: <a href="${L(pv.id)}">${pv.t}</a>`:' · No prerequisites: a good place to start'}</div>${pnHTML}
+   <div class="meta">${subj.n} · ${CODE(t.id)} · about ${mins} minutes${RL&&RL.pre.length?` · Builds on: ${RL.pre.filter(x=>T[x]).map(x=>`<a href="${L(x)}">${T[x].t}</a>`).join(', ')}`:pv?` · Before this: <a href="${L(pv.id)}">${pv.t}</a>`:' · No prerequisites: a good place to start'}</div>${pnHTML}
    <nav class="toc" aria-label="On this page"><b>On this page</b><ol start="0"><li class="novice"><a href="#s0">Try this first</a></li>${secs.map((s,j)=>`<li><a href="#s${j+1}">${s.h}</a></li>`).join('')}<li><a href="#s${sMis}">Watch out for</a></li>${sLim?`<li><a href="#s${sLim}">Where it breaks down</a></li>`:''}<li><a href="#s${sEx}">Worked examples</a></li><li><a href="#s${sTry}">Try it yourself</a></li><li><a href="#s${sPr}">Problems</a></li><li><a href="#s${sSum}">Summary &amp; review</a></li></ol></nav>
   </header>
   <div class="expert keyb" style="font-weight:400"><b style="display:block;margin-bottom:4px">Refresher: the chapter in brief</b>${D&&D.sum?`<ul style="margin:0;padding-left:20px">${D.sum.map(x=>`<li>${x}</li>`).join('')}</ul>`:t.eq}${D&&D.lim?`<p style="margin:8px 0 0"><b>Holds only if you remember:</b> ${D.lim.map(c=>c.b.replace(/\.$/,'')).join(' · ')}.</p>`:''}<p style="margin:8px 0 0"><a href="#s${sEx}">Jump to the examples</a> · <a href="#s${sPr}">Jump to the problems</a></p></div>
@@ -218,7 +249,7 @@ function activate(k){goK(k)}
 function wire(t,p){
   const pr=$('#pred'),q=t.predict;
   pr.querySelector('.opts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;const i=+b.dataset.i;
-    pr.querySelectorAll('.opt').forEach((x,j)=>{x.disabled=true;if(j===q.a)x.classList.add('good');else if(j===i)x.classList.add('bad')});
+    pr.querySelectorAll('.opt').forEach((x,j)=>{x.disabled=true;if(j===q.a){x.classList.add('good');tagOpt(x,j===i?'Your choice · Correct':'Correct')}else if(j===i){x.classList.add('bad');tagOpt(x,'Your choice')}});
     pr.querySelector('.fbx').innerHTML=`<div class="fb ${i===q.a?'good':'bad'}"><b>${i===q.a?'Good instinct.':'Not quite, and that’s useful.'}</b> ${q.why}</div>`;math(pr);P(t.id).pred=1;save();view.querySelectorAll('figure.mini').forEach(drawMini)});
   const lbl=(n,m)=>m<n?(m===n-1?'Show the answer':'Show the next step'):'All steps shown';
   view.querySelectorAll('.exx').forEach(ex=>{const ol=ex.querySelector('.steps');if(!ol)return;const li=ol.children,n=li.length;
@@ -236,7 +267,7 @@ function wire(t,p){
   const D=FB.DEEP&&FB.DEEP[t.id];
   const start=()=>{const own=[...shuffle(t.quiz).slice(0,3).map(g=>prepQ(g(),t.id)),...(D&&D.exam?shuffle(D.exam).slice(0,5).map(g=>{const q=prepQ(g(),t.id);q.lvl='exam';return q}):[])];
     const idx=PATH.indexOf(t.id),pool=(idx>=2?PATH.slice(0,idx):PATH.filter(x=>x!==t.id));
-    const mix=shuffle(pool).slice(0,2).map(id=>{const q=prepQ(FB.pick(T[id].quiz)(),id);q.from=T[id].t;return q});
+    const mix=shuffle(pool).slice(0,2).map(id=>{const q=prepQ(FB.pick(T[id].quiz)(),id);q.from=CODE(id)+" "+T[id].t;return q});
     const qs=shuffle([...own,...mix]);
     runQuiz(box,qs,{onDone:res=>{const mine=res.filter(r=>!r.q.from),n=mine.filter(r=>r.ok).length,all=n===mine.length,tot=res.filter(r=>r.ok).length;p.att++;p.best=Math.max(p.best,n/mine.length);p.box=all?Math.min(p.box+1,5):1;p.due=inDays(IV[p.box]);
     res.filter(r=>r.q.from&&!r.ok).forEach(r=>{const pp=P(r.q.topic);pp.box=1;pp.due=inDays(1)});save();
@@ -250,14 +281,14 @@ const parseNum=s=>parseFloat(String(s).replace(/[−–]/g,'-').replace(/,/g,'')
 const prepQ=(q,topic)=>{q.topic=topic;if(q.type==='mc')q.oo=shuffle(q.o.map((t,j)=>({t,c:j===q.a,j})));return q};
 function runQuiz(el,qs,opt){let i=0;const res=[];
   const show=()=>{const q=qs[i];let sel=null,conf=null;
-    el.innerHTML=`<div class="qhead"><span>Question ${i+1} of ${qs.length}</span>${opt.mixed?`<span class="pill tag" hidden>${T[q.topic].t}</span>`:q.from?`<span class="itag">from: ${q.from}</span>`:q.lvl==='exam'?'<span class="itag" style="color:var(--red)">exam level</span>':''}</div><p class="qq">${q.q}</p>${q.type==='mc'?`<div class="opts">${q.oo.map((o,j)=>`<button class="opt" data-j="${j}" aria-pressed="false" type="button">${o.t}</button>`).join('')}</div>`:`<div class="numrow"><input class="ans" inputmode="decimal" autocomplete="off" aria-label="Your answer" placeholder="Your answer"><span class="u">${q.unit||''}</span></div>`}<div class="conf"><span class="small">How sure are you?</span><div class="chips">${[['g','Guessing'],['u','Fairly sure'],['s','Certain']].map(([k,t])=>`<button class="chip" data-c="${k}" aria-pressed="false" type="button">${t}</button>`).join('')}</div></div><div class="row"><button class="btn pri chk" disabled type="button">Check</button></div><div class="fbx"></div>`;
+    el.innerHTML=`<div class="qhead"><span>Question ${i+1} of ${qs.length}</span>${opt.mixed?`<span class="pill tag" hidden>${CODE(q.topic)} · ${T[q.topic].t}</span>`:q.from?`<span class="itag">from: ${q.from}</span>`:q.lvl==='exam'?'<span class="itag" style="color:var(--red)">exam level</span>':''}</div><p class="qq">${q.q}</p>${q.type==='mc'?`<div class="opts">${q.oo.map((o,j)=>`<button class="opt" data-j="${j}" aria-pressed="false" type="button">${o.t}</button>`).join('')}</div>`:`<div class="numrow"><input class="ans" inputmode="decimal" autocomplete="off" aria-label="Your answer" placeholder="Your answer"><span class="u">${q.unit||''}</span></div>`}<div class="conf"><span class="small">How sure are you?</span><div class="chips">${[['g','Guessing'],['u','Fairly sure'],['s','Certain']].map(([k,t])=>`<button class="chip" data-c="${k}" aria-pressed="false" type="button">${t}</button>`).join('')}</div></div><div class="row"><button class="btn pri chk" disabled type="button">Check</button></div><div class="fbx"></div>`;
     math(el);
     const chk=el.querySelector('.chk'),upd=()=>{chk.disabled=!(sel!==null&&sel!==''&&conf)};
     if(q.type==='mc')el.querySelector('.opts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;sel=+b.dataset.j;el.querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));upd()});
     else{const a=el.querySelector('.ans');a.addEventListener('input',()=>{sel=a.value.trim();upd()});a.addEventListener('keydown',e=>{if(e.key==='Enter'&&!chk.disabled)chk.click()})}
     el.querySelector('.chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b||b.disabled)return;conf=b.dataset.c;el.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));upd()});
     chk.addEventListener('click',()=>{let ok;
-      if(q.type==='mc'){ok=q.oo[sel].c;el.querySelectorAll('.opt').forEach((x,j)=>{x.disabled=true;if(q.oo[j].c)x.classList.add('good');else if(j===sel)x.classList.add('bad')})}
+      if(q.type==='mc'){ok=q.oo[sel].c;el.querySelectorAll('.opt').forEach((x,j)=>{x.disabled=true;if(q.oo[j].c){x.classList.add('good');tagOpt(x,j===sel?'Your choice · Correct':'Correct')}else if(j===sel){x.classList.add('bad');tagOpt(x,'Your choice')}})}
       else{const n=parseNum(sel),tol=q.tol??0.02;ok=isFinite(n)&&(tol===0?Math.abs(n-q.ans)<1e-6:Math.abs(n-q.ans)<=Math.max(tol*Math.abs(q.ans),1e-6));el.querySelector('.ans').disabled=true}
       el.querySelectorAll('.chip').forEach(x=>{x.disabled=true});chk.parentElement.remove();
       S.cal[conf][0]+=ok?1:0;S.cal[conf][1]++;save();res.push({q,ok,conf});
@@ -314,7 +345,7 @@ function showSubject(slug){cur=null;tw=null;const k=SUBP[slug],S=SUBJ.find(x=>x.
    <div class="demo"><p class="dsay"></p><div class="dfig"></div><a class="dgo" href="#"></a></div></section>
   <section class="around"><h2 class="sh">Where you’ll see it</h2><p class="small">Every question below is answered in a chapter, with a figure you can play with.</p><div class="acards">${I.around.map(([c,id,q])=>T[c]?`<a class="acard" href="${L(c)}"><div class="ath">${thumb(c,id)}</div><b>${q}</b><span>${T[c].t} →</span></a>`:'').join('')}</div></section>
   <section class="able"><h2 class="sh">By the end, you’ll be able to</h2><ul class="ticks">${I.able.map(a=>`<li>${a}</li>`).join('')}</ul></section>
-  <section id="path" class="journey"><h2 class="sh">Your path through ${S.n}</h2><ol>${ids.map((id,i)=>`<li class="${status(id)}"><a href="${L(id)}"><em>${off+i+1}</em><span><b>${T[id].t}</b><small>${T[id].short}</small></span>${status(id)==='new'?'':`<i class="pill ${status(id)}">${LBL[status(id)]}</i>`}</a></li>`).join('')}</ol></section>
+  <section id="path" class="journey"><h2 class="sh">Your path through ${S.n}</h2><ol>${ids.map((id,i)=>`<li class="${status(id)}"><a href="${L(id)}"><em>${CODEH(id)}</em><span><b>${T[id].t}</b><small>${T[id].short}</small></span>${status(id)==='new'?'':`<i class="pill ${status(id)}">${LBL[status(id)]}</i>`}</a></li>`).join('')}</ol></section>
   <section class="leads"><h2 class="sh">Where it leads</h2><p>${I.leads}</p><div class="others">${others.map(o=>`<a class="other" href="${L(SLUG[o.k])}"><small>Also on FreeBody</small><b>${o.n}</b><span>${SUBINFO[o.k].q} →</span></a>`).join('')}</div></section>`;
   view.querySelectorAll('a[href="#path"]').forEach(x=>x.addEventListener('click',e=>{e.preventDefault();view.querySelector('#path').scrollIntoView({behavior:'smooth'})}));
   mountDemo(view.querySelector('.demo'),I.hero[0],I.hero[1],I.hero[2],I.hero[3]);gcCounter()}
@@ -327,14 +358,14 @@ function showHome(){cur=null;tw=null;
   const started=PATH.filter(touched),resume=S.last&&T[S.last]?S.last:(PATH.find(id=>!P(id).les)||PATH[0]),due=PATH.filter(id=>status(id)==='due').length,nfig=Object.values(FB.MINI||{}).reduce((a,l)=>a+l.length,0);
   let n=0;
   view.innerHTML=`<section class="hero2"><div class="htext"><p class="eyebrow">Engineering Mechanics · Strength of Materials · Vibrations</p><h1 class="big">Mechanics you can see, and remember.</h1><p class="lede">A free, visual textbook. Predict, drag and slide your way through ${PATH.length} chapters, from the forces on a ladder to the sway of a tall tower.</p>
-   <div class="row"><a class="btn pri" href="${L(resume)}">${started.length?'Continue: '+T[resume].t:'Start with chapter 1'} →</a><a class="btn" href="${started.length?L('review'):'#chapters'}">${started.length?(due?`Review (${due} due)`:'Mixed practice'):'See all chapters'}</a></div>
+   <div class="row"><a class="btn pri" href="${L(resume)}">${started.length?'Continue: '+T[resume].t:'Start with '+CODE(PATH[0])+': '+T[PATH[0]].t} →</a><a class="btn" href="${started.length?L('review'):'#chapters'}">${started.length?(due?`Review (${due} due)`:'Mixed practice'):'See all chapters'}</a></div>
    <ul class="facts"><li class="gc" hidden><span class="odo" aria-hidden="true"></span><span class="gcl">visits so far</span></li><li><b>${PATH.length}</b> chapters</li><li><b>${nfig}</b> interactive figures</li><li>Works on your phone</li><li>Free, no sign-up</li></ul>
    ${started.length?`<p class="small mine">You have started ${started.length} chapter${started.length>1?'s':''}${due?`, and ${due} ${due>1?'are':'is'} due for review`:''}. Progress is saved in this browser.</p>`:''}</div>
    <div class="demo"><div class="dtabs" role="tablist" aria-label="Try a figure">${DEMOS.map((d,i)=>`<button type="button" role="tab" data-i="${i}">${d[2]}</button>`).join('')}</div><p class="dsay"></p><div class="dfig"></div><a class="dgo" href="#"></a></div></section>
   <section class="subjs"><h2 class="sh">Three subjects, one story</h2><div class="others three">${SUBJ.map(o=>`<a class="other" href="${L(SLUG[o.k])}"><div class="ath">${thumb(...SUBINFO[o.k].hero)}</div><small>${o.n}</small><b>${SUBINFO[o.k].q}</b><span>${SUBINFO[o.k].a}</span></a>`).join('')}</div></section>
   <section class="around"><h2 class="sh">Mechanics around you</h2><p class="small">Every chapter starts from something you have seen. Pick a question.</p><div class="acards">${AROUND.map(([c,id,q])=>T[c]?`<a class="acard" href="${L(c)}"><div class="ath">${thumb(c,id)}</div><b>${q}</b><span>${T[c].t} →</span></a>`:'').join('')}</div></section>
   <section class="how"><h2 class="sh">How every chapter works</h2><ol class="steps">${STEPS.map(([t,a])=>`<li><b>${t}</b><span>${a}</span></li>`).join('')}</ol><p class="small">These steps come from learning-science research summarised in <i>Make It Stick</i> (Brown, Roediger and McDaniel, 2014). Your progress is stored only in this browser.</p></section>
-  <section id="chapters"><h2 class="sh">All chapters</h2><div class="map">${SUBJ.map(s=>`<section><h3><a href="${L(SLUG[s.k])}">${s.n} <span>→</span></a></h3><ol>${s.t.map(([id,t])=>id&&T[id]?`<li><a href="${L(id)}"><em>${++n}</em><span><b>${t}</b><small>${T[id].short}</small></span>${status(id)==='new'?'':`<i class="pill ${status(id)}">${LBL[status(id)]}</i>`}</a></li>`:`<li class="soon"><span>${t}</span><i class="pill">soon</i></li>`).join('')}</ol></section>`).join('')}</div></section>
+  <section id="chapters"><h2 class="sh">All chapters</h2><div class="map">${SUBJ.map(s=>`<section><h3><a href="${L(SLUG[s.k])}">${s.n} <span>→</span></a></h3><ol>${s.t.map(([id,t])=>id&&T[id]?`<li><a href="${L(id)}"><em>${CODEH(id)}</em><span><b>${t}</b><small>${T[id].short}</small></span>${status(id)==='new'?'':`<i class="pill ${status(id)}">${LBL[status(id)]}</i>`}</a></li>`:`<li class="soon"><span>${t}</span><i class="pill">soon</i></li>`).join('')}</ol></section>`).join('')}</div></section>
   <section class="about"><h2 class="sh">About FreeBody</h2><p>${ABOUT} It is free, and it is a work in progress. If something is unclear or wrong, or you are using it in a class, I would love to hear from you.</p>${FBK('General')?`<a class="btn" href="${esc(FBK('General'))}" target="_blank" rel="noopener">Send feedback ↗</a>`:''}</section>`;
   const tabs=[...view.querySelectorAll('.demo [role=tab]')];tabs.forEach((b,i)=>{b.addEventListener('click',()=>showDemo(i));b.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const j=(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length;showDemo(j);tabs[j].focus();e.preventDefault()}})});
   view.querySelectorAll('a[href="#chapters"]').forEach(x=>x.addEventListener('click',e=>{e.preventDefault();view.querySelector('#chapters').scrollIntoView({behavior:'smooth'})}));

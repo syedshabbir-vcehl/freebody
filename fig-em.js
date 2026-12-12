@@ -50,19 +50,20 @@ M.forces=[
   if(v.ref==='y'&&!nar)g+=T(tx,ty+120,'θ is now taken from the y-axis, so the side',{s:14,c:RD})+T(tx,ty+142,'next to θ is Fᵧ: cos goes with y, sin with x.',{s:14,c:RD});
   if(v.ref==='y'&&nar)g+=T(tx,ty+90,'θ from the y-axis: cos now goes with y.',{s:14,c:RD});
   return {svg:g,ro:[['Fₓ',f(Fx,1)+' N'],['Fᵧ',f(Fy,1)+' N']]}}},
-{after:2,id:'para',title:'Parallelogram or triangle: the same arrow',cap:'F₁ = 60 N and F₂ = 40 N. Slide F₂ along F₁ until its tail sits on F₁\'s tip. The resultant never moves: the parallelogram rule and head-to-tail addition are the same thing.',h:[330,400],
+{after:2,id:'para',title:'Parallelogram or triangle: the same arrow',cap:'F₁ = 60 N and F₂ = 40 N, or use the button for the two 10 N forces from the text. Slide F₂ along F₁ until its tail sits on F₁\'s tip. The resultant never moves: the parallelogram rule and head-to-tail addition are the same thing.',h:[330,400],
  c:[{k:'t',l:'Slide F₂',min:0,max:100,st:1,v:0,u:'%'},{k:'al',l:'Angle α between them',min:0,max:180,st:5,v:60,u:'°'}],
- draw:({v,W,nar})=>{const s=nar?2.4:2.9,ox=nar?125:270,oy=nar?280:250,F1=60,F2=40,a=v.al*RAD,tt=v.t/100;let g='';
+ act:{ex1:{l:'Example in the text: two 10 N at 90°',f:v=>{v.ex=1;v.al=90;v.t=0}},ex0:{l:'60 N and 40 N',f:v=>{v.ex=0;v.al=60;v.t=0}}},
+ draw:({v,W,nar})=>{const eq=v.ex===1,F1=eq?10:60,F2=eq?10:40,s=(nar?2.4:2.9)*(eq?4.5:1),ox=nar?125:270,oy=nar?280:250,a=v.al*RAD,tt=v.t/100;let g='';
   const P1=[ox+F1*s,oy],d2=[F2*s*Math.cos(a),-F2*s*Math.sin(a)],Rt=[P1[0]+d2[0],P1[1]+d2[1]],R=Math.sqrt(F1*F1+F2*F2+2*F1*F2*Math.cos(a));
   g+=L(ox-120,oy,ox+330,oy,'var(--line)',1);
   g+=`<g opacity=".35">${A(ox,oy,ox+d2[0],oy+d2[1],RD,2)}</g>`+L(ox+d2[0],oy+d2[1],Rt[0],Rt[1],MU,1,D)+L(P1[0],P1[1],Rt[0],Rt[1],MU,1,D);
-  g+=A(ox,oy,Rt[0],Rt[1],AM,4,13)+T((ox+Rt[0])/2-10,(oy+Rt[1])/2-10,'R',{k:1,a:'end'});
-  g+=A(ox,oy,P1[0],P1[1],B,2.8)+T((ox+P1[0])/2,oy+20,'F₁',{a:'middle',c:B,k:1});
-  const tl=[ox+tt*F1*s,oy];g+=A(tl[0],tl[1],tl[0]+d2[0],tl[1]+d2[1],RD,2.8)+T(tl[0]+d2[0]*0.5+10,tl[1]+d2[1]*0.5+4,'F₂',{c:RD,k:1});
+  g+=A(ox,oy,Rt[0],Rt[1],AM,4,13);{const rl=Math.hypot(Rt[0]-ox,Rt[1]-oy)||1,ux=(Rt[0]-ox)/rl,uy=(Rt[1]-oy)/rl;g+=T(ox+(Rt[0]-ox)*0.62-uy*16,oy+(Rt[1]-oy)*0.62+ux*16+4,'R = '+f(R,eq?2:1)+' N',{k:1})}
+  g+=A(ox,oy,P1[0],P1[1],B,2.8)+T((ox+P1[0])/2,oy+20,'F₁ = '+F1+' N',{a:'middle',c:B,k:1});
+  const tl=[ox+tt*F1*s,oy];g+=A(tl[0],tl[1],tl[0]+d2[0],tl[1]+d2[1],RD,2.8);{const dl=Math.hypot(d2[0],d2[1])||1,vx=d2[0]/dl,vy=d2[1]/dl;g+=T(tl[0]+d2[0]*0.5+vy*14,tl[1]+d2[1]*0.5-vx*14+4,'F₂ = '+F2+' N',{c:RD,k:1,a:vy<-0.3?'end':'middle'})}
   if(v.al>4)g+=arc(ox,oy,30,0,v.al,MU)+T(ox+40*Math.cos(a/2)+2,oy-40*Math.sin(a/2)+4,'α',{s:14});
   if(tt>0.98&&v.al>4&&v.al<176)g+=arc(P1[0],P1[1],26,v.al,180,TL,2)+T(P1[0]+38*Math.cos((v.al+180)/2*RAD)-4,P1[1]-38*Math.sin((v.al+180)/2*RAD)+4,'180° − α',{c:TL,s:13,a:'end'});
   g+=C(ox,oy,4,INK,INK);
-  return {svg:g,ro:[['R from the cosine rule',f(R,1)+' N'],['Interior angle at the join',f(180-v.al,0)+'°']],msg:tt>0.98?'Inside the triangle the angle at the join is <b>180° − α</b>. The school cosine rule with that angle, R² = F₁² + F₂² − 2F₁F₂ cos(180° − α), becomes R² = F₁² + F₂² <b>+</b> 2F₁F₂ cos α, because cos(180° − α) = −cos α.':''}}},
+  return {svg:g,ro:[['R from the cosine rule',f(R,eq?2:1)+' N'],['Interior angle at the join',f(180-v.al,0)+'°']],msg:tt>0.98?'Inside the triangle the angle at the join is <b>180° − α</b>. The school cosine rule with that angle, R² = F₁² + F₂² − 2F₁F₂ cos(180° − α), becomes R² = F₁² + F₂² <b>+</b> 2F₁F₂ cos α, because cos(180° − α) = −cos α.':''}}},
 {after:3,id:'order',title:'The order doesn\'t matter',cap:'The same four forces chained in different orders. The path changes; the end point, and so R, never does.',h:[400,460],
  c:[{k:'o',l:'Order',opts:[[0,'1 → 2 → 3 → 4'],[1,'3 → 1 → 4 → 2'],[2,'4 → 3 → 2 → 1'],[3,'2 → 4 → 1 → 3']],v:0},{k:'all',l:'Other orders',opts:[[0,'Hide'],[1,'Show']],v:0}],
  draw:({v,W,H})=>{const F=[[50,20],[40,110],[35,200],[30,300]],OR=[[0,1,2,3],[2,0,3,1],[3,2,1,0],[1,3,0,2]],cols=[B,RD,INK,TL];

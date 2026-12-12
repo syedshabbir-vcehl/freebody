@@ -112,8 +112,8 @@ push('frf',{after:-1,id:'tap',gate:true,title:'Test your guess',cap:'A glass wit
   const sp=[];for(let fq=300;fq<=580;fq+=1){const r=fq/fn;sp.push([fq,1/Math.sqrt((1-r*r)**2+(2*v.z*r)**2)/(1/(2*v.z))])}
   const p2=plot(b2,[300,580],[0,1.1],[{pts:sp,c:RD,w:2.4}],{xt:[300,440,580],yt:[0,0.5,1],xl:'frequency (Hz)',yl:'spectrum'});
   return {svg:p1.s+p2.s,ro:[['Ring time to fade to 1/10',f(Math.log(10)/(v.z*w)*1000,0)+' ms'],['Peak width (half-power)',f(2*v.z*fn,1)+' Hz']],msg:'<b>Both.</b> The pitch is the natural frequency (the spectrum peak). Light damping means a long ring and a narrow peak; more damping, a short thud and a wide peak.'}}});
-push('frf',{after:2,id:'halfpower',title:'Reading damping from the peak’s width',cap:'A single-mode FRF near its 10 Hz peak. The dashed line is 0.707 of the peak (−3 dB); where it cuts the curve are the half-power points. Their spacing divided by twice the peak frequency estimates ζ.',h:[300,400],
- c:[{k:'z',l:'True damping ratio ζ',min:0.005,max:0.15,st:0.005,v:0.03}],
+push('frf',{after:2,id:'halfpower',title:'Explore damping: reading it from the peak’s width',cap:'This figure has its own damping slider, separate from the worked example above. A single-mode FRF near its 10 Hz peak. The dashed line is 0.707 of the peak (−3 dB); where it cuts the curve are the half-power points. Their spacing divided by twice the peak frequency estimates ζ.',h:[300,400],
+ c:[{k:'z',l:'Explore: true damping ratio ζ',min:0.005,max:0.15,st:0.005,v:0.03}],
  draw:({v,W,H,nar})=>{const fn=10,mag=fq=>{const r=fq/fn;return 1/Math.sqrt((1-r*r)**2+(2*v.z*r)**2)},pk=1/(2*v.z*Math.sqrt(1-v.z*v.z)),hp=pk/Math.SQRT2,pts=[];for(let fq=5;fq<=15;fq+=0.01)pts.push([fq,mag(fq)/pk]);
   let fa=NaN,fb=NaN;for(let i=1;i<pts.length;i++){const [x0,y0]=pts[i-1],[x1,y1]=pts[i];if((y0-0.7071)*(y1-0.7071)<0){const xc=x0+(0.7071-y0)/(y1-y0)*(x1-x0);if(isNaN(fa))fa=xc;else fb=xc}}
   const b={x:nar?60:90,y:20,w:W-(nar?80:140),h:H-70},pl=plot(b,[5,15],[0,1.1],[{pts,c:B,w:2.6},{pts:[[5,0.7071],[15,0.7071]],c:MU,w:1.2,dash:1}],{xt:[5,7.5,10,12.5,15],yt:[0,0.707,1],yf:t=>t===0.707?'0.707':String(t),xl:'frequency (Hz)',yl:'|H| ÷ peak'});
