@@ -64,7 +64,7 @@ quiz:[
  ()=>{const z=pick([0.02,0.05,0.1,0.25]);return{q:`About how many times the static deflection is the resonant amplitude of a system with ζ = ${z}?`,type:'num',ans:1/(2*z),unit:'×',tol:0.03,why:`At resonance MF ≈ 1/(2ζ) = ${fmt(1/(2*z))}.`}},
  ()=>{const N=pick([600,900,1200,1500,1800,2400,3000]),f=N/60;return{q:`A machine runs at ${N} rpm. For its mounts to isolate vibration, their natural frequency must be below what value, in Hz?`,type:'num',ans:f/Math.SQRT2,unit:'Hz',why:`Isolation needs r = f/fn > √2, so fn < ${fmt(f)}/√2 = ${fmt(f/Math.SQRT2)} Hz.`}},
  ()=>({q:'At resonance (r = 1), the steady-state response lags the applied force by…',type:'mc',o:['90°','0°','180°','45°'],a:0,why:'tan φ = 2ζr/(1 − r²) goes to infinity at r = 1, so φ = 90° whatever the damping.'})],
-fig:()=>fig('fd',170)+`<p class="ft" id="fdt">Amplitude ratio</p>`+fig('fd2',270)+`<p class="cap">Grey curves: ζ = 0.05, 0.1, 0.2, 0.5 and 1. Red: your ζ. The amber dot is your operating point.</p><p class="ft">Phase lag φ (degrees)</p>`+fig('fd3',190),
+fig:()=>fig('fd',170)+`<p class="ft" id="fdt">Amplitude ratio</p>`+fig('fd2',270)+`<div class="cmp row"><button class="btn" type="button" id="fdsave">Save this curve to compare</button><button class="btn" type="button" id="fdclr" hidden>Clear saved curve</button><span class="cmpq" id="fdq" hidden></span></div><p class="cap">Grey curves: ζ = 0.05, 0.1, 0.2, 0.5 and 1. Red: your ζ. Blue dashed: a curve you saved. The amber dot is your operating point.</p><p class="ft">Phase lag φ (degrees)</p>`+fig('fd3',190),
 draw(v){
   const z=v.z,r=v.r,base=v.md==='b';
   const Hf=(r,z)=>{const den=Math.sqrt((1-r*r)**2+(2*z*r)**2);return base?Math.sqrt(1+(2*z*r)**2)/den:1/den};
@@ -72,10 +72,15 @@ draw(v){
   const rs=[...Array(301).keys()].map(i=>i/100),fam=[0.05,0.1,0.2,0.5,1],cur=rs.map(q=>Hf(q,z)),Hv=Hf(r,z),ph=Pf(r,z),pk=Math.max(...cur);
   const ser=fam.map(zz=>({y:rs.map(q=>Hf(q,zz)),c:'var(--mut)',w:1.2}));ser.push({y:cur,c:'var(--red)',w:3});if(base)ser.push({y:rs.map(()=>1),c:'var(--ink)',dash:'3 4',w:1});
   $('#fdt').textContent=base?'Transmissibility X/Y':'Magnification factor X/(F₀/k)';
-  chart($('#fd2'),{x:rs,series:ser,ymin:0,ymax:Math.min(Math.max(pk*1.1,2.5),12),xl:'frequency ratio r = ω/ωₙ',yl:base?'X / Y':'X / (F₀/k)',mk:[{x:r,y:Hv,c:'var(--amber)',t:fmt(Hv)}],vl:base?[{x:Math.SQRT2,t:'r = √2'}]:[{x:1,t:'r = 1'}]});
+  const sv=FB.FCMP&&FB.FCMP.md===v.md?FB.FCMP:null,Hs=sv?Hf(r,sv.z):null;let pks=pk;const mks=[{x:r,y:Hv,c:'var(--amber)',t:fmt(Hv)}];
+  if(sv){const sc=rs.map(q=>Hf(q,sv.z)),am=a=>a.indexOf(Math.max(...a)),is=am(sc),ic=am(cur);pks=Math.max(pk,...sc);ser.push({y:sc,c:'var(--blue)',w:2.6,dash:'7 5'});
+   if(Math.abs(sv.z-z)>1e-9){mks.unshift({x:rs[is],y:sc[is],c:'var(--blue)',t:'saved ζ = '+fmt(sv.z)});if(Math.abs(rs[ic]-r)<0.2||rs[ic]<0.02)mks[mks.length-1].t=fmt(Hv)+', now ζ = '+fmt(z);else mks.push({x:rs[ic],y:cur[ic],c:'var(--red)',t:'now ζ = '+fmt(z)})}}
+  chart($('#fd2'),{x:rs,series:ser,ymin:0,ymax:Math.min(Math.max(pks*1.1,2.5),sv?30:12),xl:'frequency ratio r = ω/ωₙ',yl:base?'X / Y':'X / (F₀/k)',mk:mks,vl:base?[{x:Math.SQRT2,t:'r = √2'}]:[{x:1,t:'r = 1'}]});
+  {const bs=$('#fdsave'),bc=$('#fdclr'),q=$('#fdq');if(bs&&!bs.dataset.w){bs.dataset.w=1;bs.addEventListener('click',()=>{const V=FB.vals();FB.FCMP={z:V.z,md:V.md};FB.setVal('z',V.z)});bc.addEventListener('click',()=>{FB.FCMP=null;FB.setVal('z',FB.vals().z)})}
+   if(bc){bc.hidden=!sv;q.hidden=!sv;bs.textContent=sv?'Save this curve instead':'Save this curve to compare';if(sv)q.textContent=Math.abs(sv.z-z)<1e-9?'Now change only ζ and compare the two curves.':`At r = ${fmt(r)}: ${fmt(Hs)} saved vs ${fmt(Hv)} now (${fmt(Hv/Hs)}×). Why did changing only ζ do that?`}}
   chart($('#fd3'),{x:rs,series:[...fam.map(zz=>({y:rs.map(q=>Pf(q,zz)),c:'var(--mut)',w:1.2})),{y:rs.map(q=>Pf(q,z)),c:'var(--red)',w:3}],ymin:0,ymax:180,xl:'frequency ratio r',yl:'φ (°)',mk:[{x:r,y:ph,c:'var(--amber)',t:`${fmt(ph)}°`}]});
   const R=rig($('#fd'),{base}),u=R.amp/Math.max(1,Hv);FD={R,u,Hv,ph:ph*D2R,base};R.set(0,0,base?null:0);
-  const ro=[[base?'Transmissibility':'Magnification factor',fmt(Hv),'',1],['Response amplitude X',fmt(Hv*v.X),'mm'],['Phase lag φ',fmt(ph),'°']];
+  const ro=[[base?'Transmissibility':'Magnification factor',fmt(Hv),'',1],['Response amplitude X',fmt(Hv*v.X),'mm'],['Phase lag φ',fmt(ph),'°']];if(sv)ro.push(['Saved curve (ζ = '+fmt(sv.z)+') at this r',fmt(Hs),'']);
   if(!base){if(z<Math.SQRT1_2)ro.push(['Peak at r',fmt(Math.sqrt(1-2*z*z)),''],['Peak magnification',fmt(1/(2*z*Math.sqrt(1-z*z))),'']);else ro.push(['Resonance peak','none (ζ ≥ 0.707)',''])}
   const note=base?(r>Math.SQRT2?'Isolating: the mass moves less than the base.':'Not isolating: isolation needs r above √2.'):(r<0.8?'Below resonance: the mass moves with the force.':r<=1.2?'Near resonance: large motion, about a quarter cycle behind the force.':'Above resonance: the mass moves against the force.');
   return{ro,note}

@@ -43,6 +43,7 @@ function ctl(c,val){if(c.opts)return `<label class="c"><span>${c.l}</span><selec
   const shown=+(+val).toFixed(4);
   return `<label class="c" for="${c.id}"><span>${c.l}</span><span class="nv"><input class="num" type="number" id="n-${c.id}" min="${c.min}" max="${c.max}" step="${c.st}" value="${shown}" aria-label="${c.l} value">${c.u?`<span class="u">${c.u}</span>`:''}</span><input type="range" id="${c.id}" min="${c.min}" max="${c.max}" step="${c.st}" value="${shown}" aria-label="${c.l}${c.u?' ('+c.u+')':''}"></label>`}
 function syncAll(){if(!cur)return;const v=vals(cur);cur.c.forEach(c=>{const r=document.getElementById(c.id),n=document.getElementById('n-'+c.id),val=c.opts?v[c.id]:+(+v[c.id]).toFixed(4);if(r)r.value=val;if(n&&document.activeElement!==n)n.value=val})}
+FB.vals=()=>cur?vals(cur):{};
 FB.setVal=(id,val)=>{if(!cur)return;const c=cur.c.find(q=>q.id===id);if(!c)return;tw=null;vals(cur)[id]=val;syncAll();save();refresh()};
 const stepTarget=i=>{const t={};cur.c.forEach(c=>{t[c.id]=c.v});for(let j=0;j<=i&&j<steps.length;j++)Object.assign(t,steps[j].set||{});return t};
 function tweenTo(tgt){const v=vals(cur),from={};cur.c.forEach(c=>{if(c.opts)v[c.id]=tgt[c.id];else from[c.id]=+v[c.id]});
