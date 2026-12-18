@@ -34,6 +34,8 @@ friction:{
   'C.-A. Coulomb, “Théorie des machines simples”, <i>Mémoires de mathématique et de physique présentés à l’Académie royale des sciences</i> 10 (1785) 161–332.']},
 truss:{
  t:'Squire Whipple’s 1847 booklet',
+ img:{src:'hist/whipple.jpg',alt:'Engraved portrait of Squire Whipple, an elderly man with a long white beard',
+  cap:'Squire Whipple (1804–1888); engraved portrait, 19th century, from the Historic American Engineering Record survey of his Normans Kill bowstring truss bridge. Public domain, via <a href="https://commons.wikimedia.org/wiki/File:Squire_Whipple.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>.'},
  p:[
   'In the 1830s and 1840s American canals and railways needed bridges quickly. Builders patented truss after truss and sized the members by experience, and some of those bridges failed.',
   'Squire Whipple, a New York engineer who had patented an iron bowstring truss in 1841, self-published <i>A Work on Bridge Building</i> in 1847. In it he showed how to find the force in every member of a truss by taking the equilibrium of each joint in turn, and he gave a graphical construction as well. It was the first correct method of this kind in print.',

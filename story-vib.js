@@ -35,6 +35,8 @@ rayleigh:{
   'W. Ritz, “Über eine neue Methode zur Lösung gewisser Variationsprobleme der mathematischen Physik”, <i>Journal für die reine und angewandte Mathematik</i> 135 (1909) 1–61.']},
 whirl:{
  t:'The speed limit that wasn’t',
+ img:{src:'hist/delaval-turbine-1883.jpg',alt:'Patent drawing of Gustaf de Laval’s steam turbine, with an external view and a cut-away showing the turbine wheel, shaft and gearing',
+  cap:'Gustaf de Laval’s US patent 285,584, <i>Turbine for steam and other motive powers</i> (1883), sheet 1. Public domain, via <a href="https://commons.wikimedia.org/wiki/File:United_States_patent_285584.pdf" target="_blank" rel="noopener">Wikimedia Commons</a>.'},
  p:[
   'In 1869 W. J. M. Rankine published the first analysis of a spinning shaft. His model concluded that above a certain speed the shaft would bend further and further, so no shaft could run faster than that. He called it the whirling speed, and for twenty years engineers took it as a limit.',
   'Practice disagreed. The Swedish engineer Gustaf de Laval built single-stage steam turbines that spun at tens of thousands of revolutions per minute on thin, flexible shafts, and by 1889 he was running them above the critical speed. The shaft shook as it passed through the critical speed and then ran smoothly again.',
@@ -44,6 +46,8 @@ whirl:{
   'F. C. Nelson, “A brief history of early rotor dynamics”, <i>Sound and Vibration</i>, June 2003.']},
 absorber:{
  t:'Frahm’s anti-rolling tanks',
+ img:{src:'hist/frahm-patent-1911.jpg',alt:'Patent drawing from Hermann Frahm’s 1911 US patent, showing a mass mounted on a stack of springs attached to a ship’s structure',
+  cap:'A drawing sheet from Hermann Frahm’s US patent 989,958, <i>Device for damping vibrations of bodies</i> (granted 18 April 1911). Public domain (US patent), via <a href="https://patents.google.com/patent/US989958" target="_blank" rel="noopener">Google Patents</a>.'},
  p:[
   'At the start of the twentieth century the German naval engineer Hermann Frahm was trying to stop ships rolling. His answer was a pair of water tanks on either side of the hull, joined so that the water sloshed from side to side at the same natural frequency as the ship’s roll. When the ship rolled, the water swung against it.',
   'Frahm generalised the idea in a patent granted in 1911: attach a small mass on a spring, tuned to the unwanted frequency, and the main body can be held almost still while the small mass does the moving. In 1928 J. Ormondroyd and J. P. Den Hartog published the theory of this dynamic vibration absorber, including how much damping to add so that it works over a range of frequencies.',
