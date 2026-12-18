@@ -23,6 +23,8 @@ moments:{
   'Plutarch, <i>Life of Marcellus</i>, chapter 14.']},
 friction:{
  t:'Leonardo, Amontons and Coulomb',
+ img:{src:'hist/coulomb.jpg',alt:'Painting of a man in a blue military coat holding papers, beside a tall glass instrument',
+  cap:'Charles-Augustin Coulomb, portrait by an unknown artist, eighteenth century. Public domain, via <a href="https://commons.wikimedia.org/wiki/File:Charles_de_coulomb.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>.'},
  p:[
   'Around 1493 Leonardo da Vinci filled notebook pages with sketches of blocks being dragged across surfaces. He noted that friction does not depend on the area of contact, and that for smooth surfaces it is about a quarter of the weight. His notebooks stayed private, so the laws had to be found again.',
   'In 1699 Guillaume Amontons told the Paris Academy that friction is proportional to the load and independent of the apparent area of contact. Many academicians found the second claim hard to believe. In 1781 Charles-Augustin Coulomb, then an army engineer, won the Academy’s prize with a long series of tests at the Rochefort naval dockyard. He separated static from sliding friction and showed that sliding friction depends very little on speed.',
@@ -41,6 +43,8 @@ truss:{
   'S. P. Timoshenko, <i>History of Strength of Materials</i>, McGraw-Hill, 1953.']},
 section:{
  t:'From Archimedes’ balance points to Euler’s “moment of inertia”',
+ img:{src:'hist/archimedes-fetti.jpg',alt:'Painting of a bearded man in a red cap leaning on a desk covered with books, papers and a globe',
+  cap:'Archimedes, painted by Domenico Fetti in 1620 (Gemäldegalerie Alte Meister, Dresden). Public domain, via <a href="https://commons.wikimedia.org/wiki/File:Domenico-Fetti_Archimedes_1620.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>.'},
  p:[
   'The centre of gravity goes back to Archimedes. In <i>On the Equilibrium of Planes</i> he found the balance points of a parallelogram, a triangle and a segment of a parabola, using the trick this chapter still uses: split a shape into pieces whose centres you know, then combine them like weights on a lever.',
   'Some five centuries later Pappus of Alexandria found how centroids give the surface area and volume of solids of revolution. Paul Guldin rediscovered the rule in the 1600s, and today it is called the Pappus–Guldinus theorem.',
@@ -50,6 +54,8 @@ section:{
   'R. Dugas, <i>A History of Mechanics</i>, Éditions du Griffon, 1955.']},
 virtual:{
  t:'A book with no pictures',
+ img:{src:'hist/lagrange.jpg',alt:'Engraved profile portrait of an elderly man with white hair',
+  cap:'Joseph-Louis Lagrange, an engraved portrait from the nineteenth century. Public domain, via <a href="https://commons.wikimedia.org/wiki/File:Lagrange_portrait.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>.'},
  p:[
   'In a letter of 1717 to Pierre Varignon, Johann Bernoulli stated what he called the principle of virtual velocities: a system is in equilibrium when, for every small motion its constraints allow, the forces do no net work. Varignon printed the letter in his <i>Nouvelle mécanique</i> of 1725.',
   'Joseph-Louis Lagrange made it the foundation of the whole subject. His <i>Mécanique analytique</i> (1788) builds both statics and dynamics from this one principle, and its preface warns readers that they will find no figures in the book, only algebra.',
@@ -59,6 +65,8 @@ virtual:{
   'R. Dugas, <i>A History of Mechanics</i>, Éditions du Griffon, 1955.']},
 kinematics:{
  t:'Galileo slows down a falling ball',
+ img:{src:'hist/galileo-sustermans.jpg',alt:'Painting of an old, bearded man in dark clothes holding a telescope',
+  cap:'Galileo Galilei, portrait by Justus Sustermans, 1636. Public domain, via <a href="https://commons.wikimedia.org/wiki/File:Justus_Sustermans_-_Portrait_of_Galileo_Galilei,_1636.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>.'},
  p:[
   'Falling bodies move too fast to time by eye, so Galileo slowed them down. In <i>Two New Sciences</i> (1638) he describes rolling a hard, polished bronze ball down a straight groove lined with parchment in a long wooden board. He timed each run by collecting the water that flowed from a large vessel while the ball rolled, and weighing it.',
   'He found that the distance covered from rest grows with the square of the time: in twice the time, four times the distance. That is uniformly accelerated motion, which this chapter writes as \\(v=u+at\\) and \\(s=ut+\\tfrac12at^2\\). Galileo had no such algebra; he argued with geometry and ratios.',
@@ -76,6 +84,8 @@ kinetics:{
   'C. Truesdell, <i>Essays in the History of Mechanics</i>, Springer, 1968.']},
 energy:{
  t:'The quarrel over “living force”',
+ img:{src:'hist/du-chatelet.jpg',alt:'Painting of a woman at a desk holding a pair of dividers, with an open book and an armillary sphere',
+  cap:'Émilie du Châtelet at her desk, portrait attributed to Maurice Quentin de La Tour, eighteenth century. Public domain, via <a href="https://commons.wikimedia.org/wiki/File:Emilie_Chatelet_portrait_by_Latour.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>.'},
  p:[
   'In 1686 Gottfried Leibniz attacked the followers of Descartes, who held that the quantity of motion, mass times speed, is what nature conserves. Leibniz argued that the true measure of a moving body’s force is mass times speed squared, which he called <i>vis viva</i>, living force. The dispute divided European science for half a century.',
   'Experiments helped. In 1722 Willem ’s Gravesande dropped brass balls into soft clay from different heights and found that the dents grew with the height of fall, and so with the square of the speed at impact. Émilie du Châtelet used his results in her <i>Institutions de physique</i> (1740) to argue for Leibniz’s measure. She went on to translate Newton’s <i>Principia</i> into French, a translation still in use.',

@@ -14,6 +14,8 @@ sdof:{
   'J. G. Yoder, <i>Unrolling Time: Christiaan Huygens and the Mathematization of Nature</i>, Cambridge University Press, 1988.']},
 forced:{
  t:'Tacoma Narrows was not resonance',
+ img:{src:'hist/tacoma-narrows-1940.jpg',alt:'Black-and-white photograph of a suspension bridge deck breaking apart and falling into the water',
+  cap:'The Tacoma Narrows Bridge collapsing, 7 November 1940. Public domain, via <a href="https://commons.wikimedia.org/wiki/File:Tacoma-narrows-bridge-collapse.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>.'},
  p:[
   'On 7 November 1940 the Tacoma Narrows Bridge in Washington State, opened only four months earlier, twisted itself apart in a steady wind of about 64 km/h. The film of its last hour is often shown in physics classes as an example of resonance.',
   'That explanation is wrong. Resonance needs a force that repeats at the structure’s natural frequency, and a steady wind provides none. The bridge failed by aeroelastic flutter: once the deck started twisting, the twisting changed the airflow so that the wind fed energy back into the motion. That is a self-excited vibration, a different mechanism from the forced vibration in this chapter. K. Y. Billah and R. H. Scanlan set out the difference in a 1991 paper written for physics teachers.',
@@ -51,6 +53,8 @@ absorber:{
   'J. P. Den Hartog, <i>Mechanical Vibrations</i>, McGraw-Hill, 1934.']},
 mdof:{
  t:'Daniel Bernoulli’s superposition',
+ img:{src:'hist/daniel-bernoulli.jpg',alt:'Engraved portrait of a man in a wig inside an ornate frame with a Latin inscription',
+  cap:'Daniel Bernoulli, an eighteenth-century engraved portrait. Public domain, via <a href="https://commons.wikimedia.org/wiki/File:Daniel_Bernoulli_001.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>.'},
  p:[
   'In the 1740s and 1750s the best mathematicians in Europe argued about the vibrating string. Jean d’Alembert and Leonhard Euler wrote down the wave equation and its general solution. In 1753 Daniel Bernoulli made a bolder claim: any motion of the string is a sum of its simple modes, each vibrating at its own frequency.',
   'Euler objected that a sum of sines could not represent every possible starting shape, and the argument went on for decades. It was settled only after Fourier, in the early nineteenth century, showed how far such sums could go. Meanwhile Joseph-Louis Lagrange worked out, for systems of masses, the small vibrations about equilibrium, and found that they too split into independent modes.',

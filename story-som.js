@@ -3,6 +3,8 @@ window.FB=window.FB||{};FB.STORY=FB.STORY||{};
 Object.assign(FB.STORY,{
 tensile:{
  t:'Hooke’s anagram',
+ img:{src:'hist/thomas-young.jpg',alt:'Engraved portrait of a man with curly hair and a high white collar',
+  cap:'Thomas Young (1773–1829), an engraved portrait from the nineteenth century. Public domain, via <a href="https://commons.wikimedia.org/wiki/File:Thomas_Young_(scientist).jpg" target="_blank" rel="noopener">Wikimedia Commons</a>.'},
  p:[
   'In 1676 Robert Hooke ended a short book on scientific instruments with a list of discoveries he had not yet published. One entry was just a jumble of letters: <i>ceiiinosssttuv</i>. Two years later he revealed the answer, <i>Ut tensio, sic vis</i>: “as the extension, so the force”. He had found that springs, wires, wood and even hair stretch in proportion to the load on them.',
   'Anagrams were a common way to claim an idea without giving it away. Hooke had reason to be careful: he was competing with Christiaan Huygens over spring-regulated watches at the same time.',
@@ -32,6 +34,8 @@ unsym:{
   'W. T. Koiter, “The flexural centre or centre of shear”, <i>Journal of the Royal Aeronautical Society</i> 58 (1954).']},
 shear:{
  t:'Jourawski’s split timbers',
+ img:{src:'hist/jourawski.jpg',alt:'Engraved portrait of a bearded man in a uniform with epaulettes',
+  cap:'Dmitrii Jourawski (Zhuravskii, 1821–1891), engraved portrait from the nineteenth century. Public domain, via <a href="https://commons.wikimedia.org/wiki/File:Zhuravsky.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>.'},
  p:[
   'In the 1840s Dmitrii Jourawski (Zhuravskii), a young graduate of the St Petersburg Institute of Railway Engineers, was building bridges for the new Moscow–St Petersburg railway. Some of the large timber beams split lengthwise along the middle of their depth, exactly where bending theory said the stress was zero.',
   'Jourawski realised that the beams were failing in horizontal shear. He imagined cutting a beam lengthwise, drew the free body of the part above the cut, and showed that the change in bending force along the beam must be carried by shear on the cut. That gives the formula \\(\\tau=VQ/(Ib)\\) used in this chapter. He used it to size the keys and bolts that join built-up timber beams, and received the Demidov Prize of the Russian Academy of Sciences in 1855.',
