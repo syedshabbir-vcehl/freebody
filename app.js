@@ -132,7 +132,8 @@ function wireStory(root){root.querySelectorAll('details.story').forEach(d=>{
   d.querySelectorAll('img').forEach(im=>im.addEventListener('error',()=>{if(im.classList.contains('sthumb'))im.remove();else{const f=im.closest('figure');if(f)f.remove()}}));
   d.querySelector('summary').addEventListener('click',e=>{if(!STW.matches||typeof HTMLDialogElement==='undefined')return;e.preventDefault();openStory(d)});
   d.addEventListener('toggle',()=>{if(d.open)storyCount(d)})});placeStory()}
-function everyHTML(id,j){const E=(FB.EVERY||{})[id];if(!E||E.after!==j)return '';return `<aside class="every novice" aria-label="Everyday structures"><span class="ek">Everyday structures</span><h3>${E.q}</h3>${E.p.map(x=>`<p>${x}</p>`).join('')}${E.note?`<p class="en">${E.note}</p>`:''}</aside>`}
+function everyHTML(id,j){const E=(FB.EVERY||{})[id];if(!E||E.after!==j)return '';const sb=SUBJ.find(x=>x.t.some(y=>y[0]===id)),kk=E.k||(sb&&sb.k==='vib'?'Everyday vibrations':sb&&sb.k==='em'?'Everyday mechanics':'Everyday structures');
+  return `<details class="every novice" data-every="${id}"><summary><span class="ek">${kk}</span><span class="eq2">${E.q}</span><span class="eh">Think about it, then open</span></summary><div class="eb">${E.p.map(x=>`<p>${x}</p>`).join('')}${E.note?`<p class="en">${E.note}</p>`:''}</div></details>`}
 function coHTML(c){return `<div class="co ${c.k==='stop'?'stop':c.k==='tip'?'tip':'warn'}">${ICO[c.k==='stop'?'stop':c.k==='tip'?'tip':'warn']}<div><b>${c.b}</b><p>${c.p}</p></div></div>`}
 ICO.stop='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>';
 function deepExHTML(e,j,k){const tag=['Fully worked','One step for you','Mostly yours'][Math.min(j,2)];return `<div class="exx" id="ex${j}"><div class="exh"><b>Example ${j+1} · ${e.h}</b><span class="tag">${tag}</span></div><div class="exb"><p style="margin:0 0 6px">${e.q}</p>${e.set?`<div class="slot wide" data-s="${k}"></div>`:''}<p class="adapt" hidden></p><ol class="dsteps"></ol></div></div>`}
@@ -258,6 +259,7 @@ function showTopic(t){
   if(PM)view.querySelectorAll('a[href^="#"]').forEach(x=>x.setAttribute('href',L(t.id)+x.getAttribute('href')));
   if(D&&D.ex)exs.forEach((e,j)=>fillEx(view.querySelector('#ex'+j),e,j));
   wireStory(view);
+  view.querySelectorAll('details.every').forEach(d=>d.addEventListener('toggle',()=>{if(d.open&&window.goatcounter&&goatcounter.count){try{goatcounter.count({path:'every-'+d.dataset.every,title:'Everyday box opened',event:true})}catch(e){}}}));
   math(view);
   const fh=t.fig(),has3=fh.includes('f3d');live=document.createElement('div');live.className='livefig';live.innerHTML=`${has3?'<div class="fbar"><button class="pill3" type="button"></button></div>':''}<div class="figs">${fh}</div><div class="ro" id="ro" aria-live="polite"></div>`;
   const art=view.querySelector('.rd'),set3=on=>{S.show3d=on;save();art.classList.toggle('hide3d',!on);view.querySelectorAll('.slot').forEach(x=>x.style.minHeight='');const bt=live.querySelector('.pill3');if(bt)bt.textContent=on?'Hide the 3D view':'Show the 3D view';refresh()};if(has3){set3(!!S.show3d);live.querySelector('.pill3').addEventListener('click',()=>set3(!S.show3d))}
