@@ -95,7 +95,7 @@ deflection:{
 energym:{
  t:'Castigliano’s graduation thesis',
  img:{src:'hist/castigliano.jpg',alt:'Painted portrait of Alberto Castigliano, a bearded man in a dark coat holding a bound document',
-  cap:'Alberto Castigliano (1847–1884); oil portrait, 19th century, artist unknown. Public domain.'},
+  cap:'Alberto Castigliano (1847–1884); oil portrait, 19th century, artist unknown. Public domain, via <a href="https://en.wikipedia.org/wiki/File:Castigliano.JPG" target="_blank" rel="noopener">Wikipedia</a>.'},
  p:[
   'Alberto Castigliano grew up poor in Piedmont, taught mechanics at a technical school in Terni for four years, and then came back to study engineering in Turin. His graduation thesis of 1873, <i>Intorno ai sistemi elastici</i> (On elastic systems), contains the theorem in this chapter: the deflection at a load equals the partial derivative of the strain energy with respect to that load.',
   'As a special case it also gives the principle of least work, which General Luigi Menabrea, an engineer who had been Italian prime minister from 1867 to 1869, had been trying to prove since 1858. When Menabrea published a new proof in 1875 that used Castigliano’s results with only a footnote, Castigliano protested. The mathematician Luigi Cremona, asked to judge the dispute, divided the credit between them.',
