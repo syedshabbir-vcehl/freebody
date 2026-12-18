@@ -325,6 +325,15 @@ function wire(t,p){
 /* ---------- quiz engine ---------- */
 const parseNum=s=>parseFloat(String(s).replace(/[−–]/g,'-').replace(/,/g,'').replace(/\s/g,''));
 const prepQ=(q,topic)=>{q.topic=topic;if(q.type==='mc')q.oo=shuffle(q.o.map((t,j)=>({t,c:j===q.a,j})));return q};
+/* Mistake-specific feedback for numeric answers. q.mis lists [value, message] for typical slips, computed from the same numbers as the answer;
+   a slip is recognised within the marking tolerance (at least 3%) and never when it would also match the right answer. Then three general checks. */
+function slipOf(q,n){const A=q.ans,tol=Math.max(q.tol??0.02,0.03),near=(x,y)=>Math.abs(x-y)<=Math.max(tol*Math.abs(y),1e-6);
+  for(const m of (q.mis||[]))if(isFinite(m[0])&&near(n,m[0])&&!near(m[0],A))return m[1];
+  if(Math.abs(A)>1e-9){if(near(n,-A))return 'Right size, wrong sign. Check which direction you took as positive, and whether the quantity is in tension or compression, up or down.';
+   for(const [f,w] of [[1e3,'1,000'],[1e-3,'1,000'],[1e6,'a million'],[1e-6,'a million']])if(near(n,A*f))return `Your answer is ${w} times ${f>1?'too large':'too small'}: almost certainly a units slip. Check mm against m, kN against N, MPa against Pa (N/mm² = MPa), and the unit asked for.`;
+   if(q.unit==='°'&&near(n,A*Math.PI/180))return 'That is the right angle in radians. The question asks for degrees: multiply by 180/π.';
+   if(q.unit==='rad'&&near(n,A*180/Math.PI))return 'That is the right angle in degrees. The question asks for radians: multiply by π/180.'}
+  return ''}
 function runQuiz(el,qs,opt){let i=0;const res=[];
   const show=()=>{const q=qs[i];let sel=null,conf=null;
     el.innerHTML=`<div class="qhead"><span>Question ${i+1} of ${qs.length}</span>${opt.mixed?`<span class="pill tag" hidden>${CODE(q.topic)} · ${T[q.topic].t}</span>`:q.from?`<span class="itag">from: ${q.from}</span>`:q.lvl==='exam'?'<span class="itag" style="color:var(--red)">exam level</span>':''}</div><p class="qq">${q.q}</p>${q.type==='mc'?`<div class="opts">${q.oo.map((o,j)=>`<button class="opt" data-j="${j}" aria-pressed="false" type="button">${o.t}</button>`).join('')}</div>`:`<div class="numrow"><input class="ans" inputmode="decimal" autocomplete="off" aria-label="Your answer" placeholder="Your answer"><span class="u">${q.unit||''}</span></div>`}<div class="conf"><span class="small">How sure are you?</span><div class="chips">${[['g','Guessing'],['u','Fairly sure'],['s','Certain']].map(([k,t])=>`<button class="chip" data-c="${k}" aria-pressed="false" type="button">${t}</button>`).join('')}</div></div><div class="row"><button class="btn pri chk" disabled type="button">Check</button></div><div class="fbx"></div>`;
@@ -335,12 +344,12 @@ function runQuiz(el,qs,opt){let i=0;const res=[];
     el.querySelector('.chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b||b.disabled)return;conf=b.dataset.c;el.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));upd()});
     chk.addEventListener('click',()=>{let ok;
       if(q.type==='mc'){ok=q.oo[sel].c;el.querySelectorAll('.opt').forEach((x,j)=>{x.disabled=true;if(q.oo[j].c){x.classList.add('good');tagOpt(x,j===sel?'Your choice · Correct':'Correct')}else if(j===sel){x.classList.add('bad');tagOpt(x,'Your choice')}})}
-      else{const n=parseNum(sel),tol=q.tol??0.02;ok=isFinite(n)&&(tol===0?Math.abs(n-q.ans)<1e-6:Math.abs(n-q.ans)<=Math.max(tol*Math.abs(q.ans),1e-6));el.querySelector('.ans').disabled=true}
+      else{const n=parseNum(sel),tol=q.tol??0.02;ok=isFinite(n)&&(tol===0?Math.abs(n-q.ans)<1e-6:Math.abs(n-q.ans)<=Math.max(tol*Math.abs(q.ans),1e-6));el.querySelector('.ans').disabled=true;if(!ok&&isFinite(n))q._slip=slipOf(q,n)}
       el.querySelectorAll('.chip').forEach(x=>{x.disabled=true});chk.parentElement.remove();
       S.cal[conf][0]+=ok?1:0;S.cal[conf][1]++;save();res.push({q,ok,conf});
       const cal=!ok&&conf==='s'?'<p class="small cal">You were certain but wrong. These are the most valuable mistakes, so this one will come back sooner.</p>':ok&&conf==='g'?'<p class="small cal">A lucky guess, or a hidden strength? It will come back to check.</p>':'';
       const tag=el.querySelector('.tag');if(tag)tag.hidden=false;
-      const dg=!ok&&q.type==='mc'&&q.diag&&q.diag[q.oo[sel].j]?`<div class="co warn" style="margin:8px 0">${ICO.warn}<div><b>What went wrong</b><p>${q.diag[q.oo[sel].j]}</p></div></div>`:'';
+      const wm=ok?'':q.type==='mc'?(q.diag&&q.diag[q.oo[sel].j]):q._slip,dg=wm?`<div class="co warn" style="margin:8px 0">${ICO.warn}<div><b>What went wrong</b><p>${wm}</p></div></div>`:'';
       el.querySelector('.fbx').innerHTML=`<div class="fb ${ok?'good':'bad'}"><b>${ok?'Correct.':'Not this time.'}</b>${dg}${q.type==='num'?` Answer: ${fmt(q.ans,4)} ${q.unit||''}.`:''} ${q.why}${cal}</div><div class="row"><button class="btn pri nx" type="button">${i<qs.length-1?'Next question →':'See results'}</button></div>`;
       math(el.querySelector('.fbx'));
       el.querySelector('.nx').addEventListener('click',()=>{i++;if(i<qs.length)show();else opt.onDone(res)})});
