@@ -119,15 +119,19 @@ function storyHTML(id){const S=(FB.STORY||{})[id];if(!S)return '';const I=S.img;
 /* Story: inline <details> on narrow screens. From 1100px it sits as a teaser card in the right margin and opens in a reading panel. Same markup either way. */
 const STW=matchMedia('(min-width:1100px)');
 function storyCount(d){if(window.goatcounter&&goatcounter.count){try{goatcounter.count({path:'story-'+d.dataset.story,title:'Story opened',event:true})}catch(e){}}}
-function placeStory(){const d=document.querySelector('.rd>section#s0>details.story');if(!d)return;const s0=d.parentElement,h=s0.querySelector(':scope>h2');
+function placeStory(){const d=document.querySelector('.rd>section#s0>details.story');if(d){const s0=d.parentElement,h=s0.querySelector(':scope>h2');
   if(STW.matches){d.open=false;if(h&&h.nextElementSibling!==d)h.after(d)}else if(s0.lastElementChild!==d)s0.appendChild(d)}
+  /* Everyday boxes: end of their section on narrow screens; top of the right margin (under any margin notes) on wide screens. */
+  document.querySelectorAll('.rd>section.s>details.every').forEach(e=>{const sec=e.parentElement,h=sec.querySelector(':scope>h2'),nt=sec.querySelector(':scope>aside.snotes'),at=nt||h;
+   if(STW.matches){e.open=false;if(at&&at.nextElementSibling!==e)at.after(e)}else if(sec.lastElementChild!==e)sec.appendChild(e)})}
 STW.addEventListener('change',placeStory);
 function openStory(d){let dl=document.querySelector('dialog.storydlg');if(!dl){dl=document.createElement('dialog');dl.className='storydlg';dl.setAttribute('aria-labelledby','storydlg-h');document.body.appendChild(dl);
    dl.addEventListener('click',e=>{if(e.target===dl||e.target.closest('.x'))dl.close()});dl.addEventListener('close',()=>{document.body.classList.remove('dlgopen');dl.innerHTML='';const r=dl._from;if(r){const sm=r.querySelector('summary');sm&&sm.focus()}})}
-  dl._from=d;const t=d.querySelector('.st'),sb=d.querySelector('.sb').cloneNode(true);
-  dl.innerHTML=`<div class="dh"><div><span class="sk">The story behind it</span><h2 id="storydlg-h"></h2></div><button class="x" type="button" aria-label="Close the story">×</button></div>`;dl.querySelector('h2').innerHTML=t?t.innerHTML:'';dl.appendChild(sb);
+  dl._from=d;const ev=d.classList.contains('every'),t=d.querySelector(ev?'.eq2':'.st'),sb=d.querySelector(ev?'.eb':'.sb').cloneNode(true),kk=ev?(d.querySelector('.ek')||{}).textContent:'The story behind it';
+  dl.innerHTML=`<div class="dh"><div><span class="sk"></span><h2 id="storydlg-h"></h2></div><button class="x" type="button" aria-label="Close">×</button></div>`;dl.querySelector('.sk').textContent=kk;dl.querySelector('h2').innerHTML=t?t.innerHTML:'';dl.appendChild(sb);
   const im=sb.querySelector('img');if(im){im.loading='eager';im.addEventListener('error',()=>{const f=im.closest('figure');if(f)f.remove()})}
-  document.body.classList.add('dlgopen');dl.showModal();dl.scrollTop=0;storyCount(d)}
+  document.body.classList.add('dlgopen');dl.showModal();dl.scrollTop=0;(ev?everyCount:storyCount)(d)}
+function everyCount(d){if(window.goatcounter&&goatcounter.count){try{goatcounter.count({path:'every-'+d.dataset.every,title:'Everyday box opened',event:true})}catch(e){}}}
 function wireStory(root){root.querySelectorAll('details.story').forEach(d=>{
   d.querySelectorAll('img').forEach(im=>im.addEventListener('error',()=>{if(im.classList.contains('sthumb'))im.remove();else{const f=im.closest('figure');if(f)f.remove()}}));
   d.querySelector('summary').addEventListener('click',e=>{if(!STW.matches||typeof HTMLDialogElement==='undefined')return;e.preventDefault();openStory(d)});
@@ -259,7 +263,7 @@ function showTopic(t){
   if(PM)view.querySelectorAll('a[href^="#"]').forEach(x=>x.setAttribute('href',L(t.id)+x.getAttribute('href')));
   if(D&&D.ex)exs.forEach((e,j)=>fillEx(view.querySelector('#ex'+j),e,j));
   wireStory(view);
-  view.querySelectorAll('details.every').forEach(d=>d.addEventListener('toggle',()=>{if(d.open&&window.goatcounter&&goatcounter.count){try{goatcounter.count({path:'every-'+d.dataset.every,title:'Everyday box opened',event:true})}catch(e){}}}));
+  view.querySelectorAll('details.every').forEach(d=>{d.querySelector('summary').addEventListener('click',e=>{if(!STW.matches||typeof HTMLDialogElement==='undefined')return;e.preventDefault();openStory(d)});d.addEventListener('toggle',()=>{if(d.open)everyCount(d)})});placeStory();
   math(view);
   const fh=t.fig(),has3=fh.includes('f3d');live=document.createElement('div');live.className='livefig';live.innerHTML=`${has3?'<div class="fbar"><button class="pill3" type="button"></button></div>':''}<div class="figs">${fh}</div><div class="ro" id="ro" aria-live="polite"></div>`;
   const art=view.querySelector('.rd'),set3=on=>{S.show3d=on;save();art.classList.toggle('hide3d',!on);view.querySelectorAll('.slot').forEach(x=>x.style.minHeight='');const bt=live.querySelector('.pill3');if(bt)bt.textContent=on?'Hide the 3D view':'Show the 3D view';refresh()};if(has3){set3(!!S.show3d);live.querySelector('.pill3').addEventListener('click',()=>set3(!S.show3d))}
