@@ -262,7 +262,7 @@ function showTopic(t){
   {const ol=view.querySelector('.toc ol');if(ol){const sd=document.createElement('nav');sd.className='sidetoc';sd.setAttribute('aria-label','Chapter outline');sd.innerHTML='<b>'+t.t+'</b>';sd.appendChild(ol.cloneNode(true));view.querySelector('article.rd').prepend(sd)}}
   if(PM)view.querySelectorAll('a[href^="#"]').forEach(x=>x.setAttribute('href',L(t.id)+x.getAttribute('href')));
   if(D&&D.ex)exs.forEach((e,j)=>fillEx(view.querySelector('#ex'+j),e,j));
-  wireStory(view);
+  wireStory(view);if(FB.DFB_MOUNT)try{FB.DFB_MOUNT(view,t.id)}catch(e){console.error(e)}
   view.querySelectorAll('details.every').forEach(d=>{d.querySelector('summary').addEventListener('click',e=>{if(!STW.matches||typeof HTMLDialogElement==='undefined')return;e.preventDefault();openStory(d)});d.addEventListener('toggle',()=>{if(d.open)everyCount(d)})});placeStory();
   math(view);
   const fh=t.fig(),has3=fh.includes('f3d');live=document.createElement('div');live.className='livefig';live.innerHTML=`${has3?'<div class="fbar"><button class="pill3" type="button"></button></div>':''}<div class="figs">${fh}</div><div class="ro" id="ro" aria-live="polite"></div>`;
