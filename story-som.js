@@ -45,6 +45,8 @@ shear:{
   'J. M. Gere and S. P. Timoshenko, <i>Mechanics of Materials</i>, 4th edition, PWS, 1997.']},
 torsion:{
  t:'Coulomb’s twisted wires',
+ img:{src:'hist/coulomb-torsion-balance.jpg',alt:'Engraved plate of Coulomb’s torsion balance: a tall glass cylinder with a fine wire hanging from a graduated head, and detail drawings of the needle and suspension',
+  cap:'Coulomb’s torsion balance as drawn for his 1785 memoir on electric force (<i>Mémoires de l’Académie royale des sciences</i>, Plate XIII); drawn by Fossier, engraved by Y. le Gouaz. Public domain, via <a href="https://commons.wikimedia.org/wiki/File:Bcoulomb.png" target="_blank" rel="noopener">Wikimedia Commons</a>.'},
  p:[
   'In 1784 Charles-Augustin Coulomb hung weights from thin metal wires, set them turning back and forth, and timed the oscillations. From them he found that the twisting moment is proportional to the angle of twist and to the fourth power of the wire’s diameter. That fourth power is the \\(d^4\\) that appears in this chapter through the polar moment \\(J\\).',
   'He turned the result into an instrument. Because a fine wire twists so easily, a torsion balance can measure tiny forces, and Coulomb used one to establish the inverse-square law of electric force. In 1798 Henry Cavendish used a torsion balance to measure the gravitational pull between lead spheres, and from it the density of the Earth.',
@@ -54,6 +56,8 @@ torsion:{
   'S. P. Timoshenko, <i>History of Strength of Materials</i>, McGraw-Hill, 1953.']},
 mohr:{
  t:'A circle for stress',
+ img:{src:'hist/mohr.jpg',alt:'Photographic portrait of Christian Otto Mohr, an older man with a large moustache',
+  cap:'Christian Otto Mohr (1835–1918); photograph, late 19th century. Public domain, via <a href="https://commons.wikimedia.org/wiki/File:Christian_Otto_Mohr.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>.'},
  p:[
   'Karl Culmann, professor at the Zurich Polytechnic, believed engineers should solve problems by drawing. His <i>Die graphische Statik</i> (1866) included a circle for the stresses at a point in a beam.',
   'Christian Otto Mohr, a railway engineer who became a professor in Stuttgart and then Dresden, developed it into a general method. In 1882 he showed that the normal and shear stresses on every plane through a point lie on a circle, so the principal stresses and the largest shear could be read straight off a drawing. He later built a theory of material failure on the same circles.',

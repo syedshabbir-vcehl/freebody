@@ -75,6 +75,8 @@ modes:{
   'G. Kirchhoff, “Über das Gleichgewicht und die Bewegung einer elastischen Scheibe”, <i>Journal für die reine und angewandte Mathematik</i> 40 (1850) 51–88.']},
 waves:{
  t:'Biot listens down a water pipe',
+ img:{src:'hist/biot.jpg',alt:'Portrait of Jean-Baptiste Biot in later life',
+  cap:'Jean-Baptiste Biot (1774–1862), about 1850–1860. Public domain, via <a href="https://commons.wikimedia.org/wiki/File:Jean_baptiste_biot.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>.'},
  p:[
   'In 1808 Paris was laying new cast-iron water mains, and the physicist Jean-Baptiste Biot borrowed a long, empty run of pipe for an experiment. A hammer blow at one end of 951 m of pipe was heard twice at the other end: first through the iron, then, about two and a half seconds later, through the air inside the pipe.',
   'From the gap between the two arrivals Biot estimated that sound travels about ten times faster in cast iron than in air. He knew it was rough: his timing was good only to about half a second, longer than the sound took to run through the iron. He also found that the pipe carried even a whisper clearly enough to hold a conversation from one end to the other.',

@@ -75,6 +75,8 @@ kinematics:{
   'S. Drake, <i>Galileo at Work: His Scientific Biography</i>, University of Chicago Press, 1978.']},
 kinetics:{
  t:'Newton didn’t write F = ma',
+ img:{src:'hist/principia-title.jpg',alt:'Title page of Philosophiæ Naturalis Principia Mathematica, London, 1687',
+  cap:'Title page of the first edition of Newton’s <i>Principia</i> (London, 1687). Public domain, via <a href="https://commons.wikimedia.org/wiki/File:Prinicipia-title.png" target="_blank" rel="noopener">Wikimedia Commons</a>.'},
  p:[
   'The second law in Newton’s <i>Principia</i> (1687) does not read \\(F=ma\\). It says that the change of motion is proportional to the motive force impressed, and takes place along the line of the force: a statement closer to impulse and momentum. Newton worked mostly with geometry, not differential equations.',
   'The equation in this chapter was first written in general form by Leonhard Euler. In a paper presented to the Berlin Academy in 1750 he stated that, along each coordinate direction, force equals mass times acceleration for every particle of any body. In 1775 he added a second law for rotation: the moment of the forces about a point equals the rate of change of angular momentum.',
