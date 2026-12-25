@@ -4,20 +4,20 @@
   <url><loc>https://free-body.app/mechanics/</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://free-body.app/strength/</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://free-body.app/vibrations/</loc><lastmod>2026-12-12</lastmod></url>
-  <url><loc>https://free-body.app/forces/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://free-body.app/forces/</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://free-body.app/moments/</loc><lastmod>2026-12-12</lastmod></url>
-  <url><loc>https://free-body.app/fbd/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://free-body.app/fbd/</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://free-body.app/friction/</loc><lastmod>2026-12-12</lastmod></url>
-  <url><loc>https://free-body.app/truss/</loc><lastmod>2026-12-18</lastmod></url>
-  <url><loc>https://free-body.app/frames/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://free-body.app/truss/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://free-body.app/frames/</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://free-body.app/section/</loc><lastmod>2026-12-12</lastmod></url>
-  <url><loc>https://free-body.app/virtual/</loc><lastmod>2026-12-12</lastmod></url>
-  <url><loc>https://free-body.app/kinematics/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://free-body.app/virtual/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://free-body.app/kinematics/</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://free-body.app/kinetics/</loc><lastmod>2026-12-12</lastmod></url>
-  <url><loc>https://free-body.app/energy/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://free-body.app/energy/</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://free-body.app/impact/</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://free-body.app/tensile/</loc><lastmod>2026-12-18</lastmod></url>
-  <url><loc>https://free-body.app/thermal/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://free-body.app/thermal/</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://free-body.app/beam/</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://free-body.app/bending/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://free-body.app/unsym/</loc><lastmod>2026-12-12</lastmod></url>
@@ -33,10 +33,10 @@
   <url><loc>https://free-body.app/buckling/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://free-body.app/thin/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://free-body.app/fatigue/</loc><lastmod>2026-12-18</lastmod></url>
-  <url><loc>https://free-body.app/sdof/</loc><lastmod>2026-12-12</lastmod></url>
-  <url><loc>https://free-body.app/forced/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://free-body.app/sdof/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://free-body.app/forced/</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://free-body.app/transient/</loc><lastmod>2026-12-12</lastmod></url>
-  <url><loc>https://free-body.app/rayleigh/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://free-body.app/rayleigh/</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://free-body.app/unbalance/</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://free-body.app/whirl/</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://free-body.app/twodof/</loc><lastmod>2026-12-12</lastmod></url>
@@ -44,6 +44,6 @@
   <url><loc>https://free-body.app/mdof/</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://free-body.app/modes/</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://free-body.app/waves/</loc><lastmod>2026-12-12</lastmod></url>
-  <url><loc>https://free-body.app/fft/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://free-body.app/fft/</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://free-body.app/frf/</loc><lastmod>2026-12-12</lastmod></url>
 </urlset>

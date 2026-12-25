@@ -7,7 +7,7 @@ function deform(g,f,c){const p=g.attributes.position,n=p.count,col=new Float32Ar
 /* stress colour: 0 → pale teal, 0.5 → amber, 1 and above → red */
 const heat=(i,q)=>{const a=i.col('teal'),b=i.col('amber'),c=i.col('red'),pale=new i.T3.Color(0xe6efed);q=Math.max(0,Math.min(1.2,q));return q<0.5?pale.clone().lerp(a,q*2):q<0.8?a.clone().lerp(b,(q-0.5)/0.3):b.clone().lerp(c,Math.min(1,(q-0.8)/0.3))};
 const sign=(i,q)=>{const pale=new i.T3.Color(0xeef2f1);q=Math.max(-1,Math.min(1,q));return q>=0?pale.clone().lerp(i.col('red'),q):pale.clone().lerp(i.col('blue'),-q)};
-const helix=(i,r,turns,col)=>{const pts=[];for(let k=0;k<=turns*24;k++){const a=k/24*2*PI;pts.push(new i.T3.Vector3(r*Math.cos(a),k/(turns*24),r*Math.sin(a)))}return new i.T3.Line(new i.T3.BufferGeometry().setFromPoints(pts),new i.T3.LineBasicMaterial({color:col}))};
+const helix=(i,r,turns)=>FB.coil(i,r,turns);
 const curl=(i,r,ax,pos,col)=>{const T3=i.T3,g=new T3.Group(),tor=new T3.Mesh(new T3.TorusGeometry(r,0.03,8,40,PI*1.4),i.mat(col)),cone=new T3.Mesh(new T3.ConeGeometry(0.08,0.22,14),i.mat(col)),a=PI*1.4;
   cone.position.set(r*Math.cos(a),r*Math.sin(a),0);cone.rotation.z=a;g.add(tor,cone);if(ax==='x')g.rotation.y=PI/2;else if(ax==='z')g.rotation.z=0;g.position.copy(pos);return g};
 
@@ -65,7 +65,7 @@ wrap('transient',250,v=>{const i=FB.v3('x3-transient');if(!i)return;const T3=i.T
   const sp=helix(i,0.18,8,i.col('ink'));sp.position.y=-1.16;i.dyn.add(sp);
   const stat=new T3.Mesh(new T3.BoxGeometry(1.3,0.01,1.0),i.mat(i.col('amber'),{transparent:true,opacity:0.35}));stat.position.y=0.35-0.32;i.dyn.add(stat);
   const arr=new T3.ArrowHelper(new T3.Vector3(0,-1,0),new T3.Vector3(0,1.4,0),0.8,i.col('red'),0.25,0.15);i.dyn.add(arr);
-  R3={blk,sp,arr,sim,tEnd,y0:0.35,s:0.32};i.fit(6)},
+  i.tr=[[blk,'blue',0.6]];R3={blk,sp,arr,sim,tEnd,y0:0.35,s:0.32};i.fit(6)},
  t=>{const S=R3;if(!S.blk)return;const tt=(t/1.3)%S.tEnd,k=Math.min(S.sim.X.length-1,Math.round(tt*100)),x=S.sim.X[k],F=S.sim.F[k],y=S.y0-S.s*x;
   S.blk.position.y=y;S.sp.scale.y=Math.max(0.05,(y-0.25)-(-1.16));S.arr.visible=F>0.02;S.arr.position.set(0,y+0.25+0.85*F+0.05,0);S.arr.setLength(Math.max(0.05,0.8*F),0.25,0.15)});
 

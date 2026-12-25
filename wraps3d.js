@@ -45,7 +45,7 @@ wrap('torsion',300,v=>{const i=FB.v3('x3-torsion');if(!i)return;const T3=i.T3;i.
   i.fit((4.6+Lu*0.9)*0.85)});
 
 const V=(i,x,y,z)=>new i.T3.Vector3(x,y,z);
-function helix(i,r,turns,col){const pts=[];for(let k=0;k<=turns*24;k++){const a=k/24*2*Math.PI;pts.push(V(i,r*Math.cos(a),k/(turns*24),r*Math.sin(a)))}return new i.T3.Line(new i.T3.BufferGeometry().setFromPoints(pts),new i.T3.LineBasicMaterial({color:col}))}
+function helix(i,r,turns){return FB.coil(i,r,turns)}
 
 /* Moments: forces in the plane, moments as vectors along z (right-hand rule) */
 wrap('moments',260,v=>{const i=FB.v3('x3-moments');if(!i)return;const T3=i.T3;i.clear();
@@ -105,7 +105,7 @@ wrap('unbalance',250,v=>{const i=FB.v3('x3-unbalance');if(!i)return;const T3=i.T
   const disc=new T3.Mesh(new T3.CylinderGeometry(0.3,0.3,0.06,32),i.mat(i.col('panel')));disc.rotation.x=Math.PI/2;disc.position.z=0.48;blk.add(disc);
   const ball=new T3.Mesh(new T3.SphereGeometry(0.08,16,12),i.mat(i.col('amber')));blk.add(ball);i.dyn.add(blk);
   const sp=[-0.55,0.55].map(x=>{const h=helix(i,0.12,7,i.col('ink'));h.position.set(x,-1.06,0);i.dyn.add(h);return h});
-  U3={blk,ball,sp,amp:0.28*Math.min(Hv,2.5)/2.5+0.02,ph,y0:0.15};i.fit(6)},
+  i.tr=[[blk,'blue',0.95]];U3={blk,ball,sp,amp:0.28*Math.min(Hv,2.5)/2.5+0.02,ph,y0:0.15};i.fit(6)},
  t=>{if(!U3.blk)return;const a=2*Math.PI*t/1.4,y=U3.y0+U3.amp*Math.sin(a-U3.ph);U3.blk.position.y=y;U3.ball.position.set(0.2*Math.cos(a),0.2*Math.sin(a),0.53);const h=(y-0.4)-(-1.06);U3.sp.forEach(s=>{s.scale.y=Math.max(0.05,h)})});
 
 /* Strings & beams: the mode in 3D, beams coloured by bending stress */

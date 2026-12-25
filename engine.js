@@ -36,8 +36,17 @@ function chart(s,o){
   (o.vl||[]).forEach(q=>{if(q.x<xlo||q.x>xhi)return;const x=sx(q.x);g+=`<line x1="${F1(x)}" x2="${F1(x)}" y1="${m.t}" y2="${H-m.b}" style="stroke:var(--mut);stroke-dasharray:3 4"/><text x="${F1(x+5)}" y="${H-m.b-8}">${q.t}</text>`});
   (o.mk||[]).forEach(q=>{if(!isFinite(q.y)||q.x<xlo-1e-9||q.x>xhi+1e-9)return;const x=sx(q.x),y=sy(Math.min(hi,Math.max(lo,q.y))),rt=x>W-170;g+=`<circle cx="${F1(x)}" cy="${F1(y)}" r="6" style="fill:${q.c};stroke:var(--bg);stroke-width:2"/>`;if(q.t)g+=`<text class="k" x="${F1(rt?x-11:x+11)}" y="${F1(y<m.t+22?y+21:y-11)}" text-anchor="${rt?'end':'start'}">${q.t}</text>`});
   g+=`<text x="${W-m.r}" y="${H-5}" text-anchor="end">${o.xl||''}</text><text x="${m.l}" y="17">${o.yl||''}</text>`;
-  s.innerHTML=g;return{sx,sy,W,H}
+  s.innerHTML=g;s._ch={xs,xlo,xhi,lo,hi,sx,sy,W,H,m,series:o.series,xl:o.xl||'',yl:o.yl||''};if(s._px!=null)hover(s,s._px);return{sx,sy,W,H}
 }
+/* point at any chart to read it: a crosshair, a dot on each main curve, and the values */
+function hover(s,px){const c=s._ch;let g=s.querySelector('g.xh');if(px==null||!c){g&&g.remove();s._px=null;return}
+  s._px=px;const x=c.xlo+(px-c.m.l)/(c.W-c.m.l-c.m.r)*(c.xhi-c.xlo);if(x<c.xlo-1e-9||x>c.xhi+1e-9){g&&g.remove();return}
+  if(!g){g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('class','xh');g.setAttribute('pointer-events','none');s.appendChild(g)}
+  const xs=c.xs;let lo=0,hi=xs.length-1;while(hi-lo>1){const q=(lo+hi)>>1;xs[q]<=x?lo=q:hi=q}const f=(x-xs[lo])/((xs[hi]-xs[lo])||1),P=[];
+  c.series.forEach(r=>{if(r.nostroke||(r.w&&r.w<1.5)||r.dash)return;const a=r.y[lo],b=r.y[hi],y=a+(b-a)*Math.max(0,Math.min(1,f));if(isFinite(y)&&y>=c.lo-1e-9&&y<=c.hi+1e-9)P.push([y,r.c])});
+  const X=c.sx(x),T=[`${(c.xl.match(/^[^(]*/)||[''])[0].trim().split(' ').pop()||'x'} = ${fmt(x)}`,...P.slice(0,3).map(p=>fmt(p[0]))],w=Math.max(...T.map(t=>t.length))*7.4+(P.length?26:16),h=T.length*17+9,tx=X+w+14>c.W?X-w-10:X+10,ty=c.m.t+4;
+  g.innerHTML=`<line x1="${F1(X)}" x2="${F1(X)}" y1="${c.m.t}" y2="${c.H-c.m.b}" style="stroke:var(--teal);stroke-width:1.2"/>`+P.map(p=>`<circle cx="${F1(X)}" cy="${F1(c.sy(p[0]))}" r="5" style="fill:${p[1]};stroke:var(--bg);stroke-width:2"/>`).join('')+`<rect x="${F1(tx)}" y="${ty}" width="${F1(w)}" height="${h}" rx="8" style="fill:var(--bg);stroke:var(--line);fill-opacity:.94"/>`+T.map((t,k)=>(k?`<circle cx="${F1(tx+11)}" cy="${ty+12+k*17-1}" r="4" style="fill:${P[k-1][1]}"/>`:'')+`<text class="${k?'k':''}" x="${F1(tx+(k?21:8))}" y="${ty+17+k*17-1}" style="stroke:none">${t}</text>`).join('')}
+if(typeof document!=='undefined'&&document.addEventListener){const at=e=>{const s=e.target&&e.target.closest&&e.target.closest('svg');if(hover.s&&hover.s!==s){hover(hover.s,null);hover.s=null}if(s&&s._ch&&e.isPrimary!==false){const r=s.getBoundingClientRect();hover.s=s;hover(s,(e.clientX-r.left)*s._ch.W/r.width)}};document.addEventListener('pointermove',at,{passive:true});document.addEventListener('pointerdown',at,{passive:true})}
 const fig=(id,h)=>`<div class="fig" style="--h:${h}px;height:var(--h)"><svg id="${id}" role="img" aria-label="interactive figure"></svg></div>`;
 
 /* mass-spring-damper rig used by the vibration topics */

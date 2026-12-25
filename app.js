@@ -37,13 +37,14 @@ let route='home',cur=null,tw=null,pending=false,steps=[],active=-1,io=null;
 /* ---------- figure values and drawing ---------- */
 const vals=t=>{const o=S.v[t.id]||(S.v[t.id]={});t.c.forEach(c=>{if(o[c.id]===undefined)o[c.id]=c.v});return o};
 function draw(){pending=false;if(!cur)return;try{updLV()}catch(e){}try{labelFigs()}catch(e){}let out;try{out=cur.draw(vals(cur))||{}}catch(e){console.error(e);out={ro:[],note:'Something went wrong drawing this view. Try “Reset values” in Try it.'}}
+  if(FB.after3)try{FB.after3(cur.id,vals(cur),out)}catch(e){console.warn(e)}
   const ro=$('#ro');if(ro)ro.innerHTML=(out.ro||[]).map(([l,val,u,k])=>`<div${k?' class="key"':''}><span>${l}</span><b>${val}${u?'&nbsp;'+u:''}</b></div>`).join('')+(out.note?`<p class="note">${out.note}</p>`:'')}
 const refresh=()=>{if(!pending){pending=true;requestAnimationFrame(draw)}};
 function ctl(c,val){if(c.opts)return `<label class="c"><span>${c.l}</span><select id="${c.id}">${c.opts.map(([k,t])=>`<option value="${k}"${k==val?' selected':''}>${t}</option>`).join('')}</select></label>`;
   const shown=+(+val).toFixed(4);
   return `<label class="c" for="${c.id}"><span>${c.l}</span><span class="nv"><input class="num" type="number" id="n-${c.id}" min="${c.min}" max="${c.max}" step="${c.st}" value="${shown}" aria-label="${c.l} value">${c.u?`<span class="u">${c.u}</span>`:''}</span><input type="range" id="${c.id}" min="${c.min}" max="${c.max}" step="${c.st}" value="${shown}" aria-label="${c.l}${c.u?' ('+c.u+')':''}"></label>`}
 function syncAll(){if(!cur)return;const v=vals(cur);cur.c.forEach(c=>{const r=document.getElementById(c.id),n=document.getElementById('n-'+c.id),val=c.opts?v[c.id]:+(+v[c.id]).toFixed(4);if(r)r.value=val;if(n&&document.activeElement!==n)n.value=val})}
-FB.vals=()=>cur?vals(cur):{};
+FB.vals=()=>cur?vals(cur):{};FB.curC=()=>cur?cur.c:[];
 FB.setVal=(id,val)=>{if(!cur)return;const c=cur.c.find(q=>q.id===id);if(!c)return;tw=null;vals(cur)[id]=val;syncAll();save();refresh()};
 const stepTarget=i=>{const t={};cur.c.forEach(c=>{t[c.id]=c.v});for(let j=0;j<=i&&j<steps.length;j++)Object.assign(t,steps[j].set||{});return t};
 function tweenTo(tgt){const v=vals(cur),from={};cur.c.forEach(c=>{if(c.opts)v[c.id]=tgt[c.id];else from[c.id]=+v[c.id]});
@@ -98,7 +99,7 @@ function $$(s){return [...document.querySelectorAll(s)]}
 /* ---------- chapter page: reading column with inline figures ---------- */
 const ICO={warn:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 2 21h20L12 3zM12 10v5M12 18h.01"/></svg>',tip:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z"/></svg>'};
 let live=null,snaps={},liveK=null;
-function snapHTML(k){const c=live.cloneNode(true);c.querySelectorAll('canvas').forEach(e=>{const n=document.createElement('p');n.className='n3d';n.textContent='3D view: live when you reach this section';e.replaceWith(n)});c.querySelectorAll('.fbar').forEach(e=>e.remove());let h=c.innerHTML;
+function snapHTML(k){const c=live.cloneNode(true);c.querySelectorAll('canvas').forEach(e=>{const n=document.createElement('p');n.className='n3d';n.textContent='3D view: live when you reach this section';e.replaceWith(n)});c.querySelectorAll('.fbar,.l3,.hud3').forEach(e=>e.remove());let h=c.innerHTML;
   h=h.replace(/\bid="([^"]+)"/g,`id="s${k}-$1"`).replace(/url\(#([^)]+)\)/g,`url(#s${k}-$1)`).replace(/href="#([^"]+)"/g,`href="#s${k}-$1"`).replace(/\bfor="([^"]+)"/g,`for="s${k}-$1"`);
   return `<div class="snapc" role="button" tabindex="0" aria-label="Make this figure live"><div class="snap" aria-hidden="true">${h}</div></div>`}
 function placeLive(k){const slot=view.querySelector(`.slot[data-s="${k}"]`);if(!slot||liveK===k)return;
@@ -178,6 +179,16 @@ function miniHTML(m){const ctl=(m.c||[]).map(c=>c.opts?`<span class="mpills"><sp
   const act=m.act?`<span class="mact">${Object.entries(m.act).map(([k,a],i)=>`${a.br?'<span class="mbr"></span>':''}<button class="btn sm${(Object.values(m.act).some(x=>x.pri)?a.pri:!i)?' pri':''}" type="button" data-act="${k}">${a.l}</button>`).join('')}</span>`:'';
   return `<figure class="wide mini${m.drag?' mdrag':''}" data-m="${m.id}"><div class="fig"><button class="fsbtn" type="button" aria-label="Show this figure full screen" title="Full screen (for teaching)">⛶</button>${m.gate?'<div class="mgate">Make your guess above, then this figure unlocks.</div>':''}${ctl?`<div class="ftool">${ctl}</div>`:''}<div class="msv"><svg role="img" aria-label="${esc(m.title)}"></svg></div><div class="ro mro"></div><div class="mmsg"></div>${act?`<div class="mactw">${act}</div>`:''}</div><figcaption><b>${m.title}${/[?!.]$/.test(m.title)?'':'.'}</b> ${m.cap||''}</figcaption>${m.task?`<p class="task">${m.task}</p>`:''}</figure>`}
 const MV={};
+/* sliders glide: the figure eases to the new value, so motion reads as motion. Whole-number controls still jump. */
+const GL=new WeakMap();
+function glide(fig,key,m,k,to){const c=m.c.find(x=>x.k===k),fine=c&&(c.max-c.min)/c.st>=20&&!reduce;if(!fine){MV[key][k]=to;drawMini(fig);return}
+  let g=GL.get(fig);if(!g){g={};GL.set(fig,g)}const run=!Object.keys(g).length;g[k]=to;if(!run)return;
+  const st=()=>{if(!fig.isConnected)return;const v=MV[key];for(const q in g){const d=g[q]-v[q],cc=m.c.find(x=>x.k===q);if(Math.abs(d)<=(cc.max-cc.min)*0.002){v[q]=g[q];delete g[q]}else v[q]+=d*0.32}const more=Object.keys(g).length>0;drawMini(fig,more?g:null);if(more)requestAnimationFrame(st)};requestAnimationFrame(st)}
+/* a play button on every slider: sweeps it through its whole range and back to where it was */
+function sweep(btn,inp,setv){if(btn._on){btn._on=false;return}const a=+inp.min,b=+inp.max,v0=+inp.value,st=+inp.step||1,D=Math.min(7000,Math.max(3600,(b-a)/st*60)),u0=(v0-a)/((b-a)||1);let t0=0;btn._on=true;btn.classList.add('on');btn.textContent='■';btn.setAttribute('aria-label','Stop');
+  const f=t=>{if(!t0)t0=t;const k=(t-t0)/D,done=k>=1||!btn._on||!btn.isConnected;let u=u0+k*2;u=u%2;u=u>1?2-u:u;const v=done?(btn._on?v0:null):a+Math.round(u*(b-a)/st)*st;if(v!==null){const q=+v.toFixed(6);if(+inp.value!==q||done){inp.value=q;setv(q)}}if(done){btn._on=false;btn.classList.remove('on');btn.textContent='▶';btn.setAttribute('aria-label','Play: sweep this value');return}requestAnimationFrame(f)};requestAnimationFrame(f)}
+function playBtn(inp,setv,where){const b=document.createElement('button');b.type='button';b.className='playb';b.textContent='▶';b.title='Sweep this value';b.setAttribute('aria-label','Play: sweep this value');b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();sweep(b,inp,setv)});inp.addEventListener('pointerdown',()=>{b._on=false});where(b)}
+function addPlay(fig,key,m){if(reduce)return;fig.querySelectorAll('.ftool label.mc input[type=range]').forEach(i=>{if(i._pl)return;i._pl=1;playBtn(i,v=>{MV[key][i.dataset.k]=v;drawMini(fig)},b=>i.before(b))})}
 /* Classroom mode: any mini figure, or the Try-it-yourself figure with its sliders, fills the screen */
 const fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement||document.querySelector('.presenting');
 function present(el){const cur0=fsEl();
@@ -189,17 +200,17 @@ function present(el){const cur0=fsEl();
 document.addEventListener('click',e=>{const b=e.target.closest('.fsbtn');if(!b)return;e.preventDefault();const el=b.classList.contains('fsmain')?b.closest('section'):b.closest('figure.mini');if(!el)return;if(b.classList.contains('fsmain')&&!fsEl()&&typeof goTry==='function')goTry();present(el)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){const p=document.querySelector('.presenting');if(p){p.classList.remove('presenting');document.body.classList.remove('noscroll');dispatchEvent(new Event('resize'))}}});
 ['fullscreenchange','webkitfullscreenchange'].forEach(ev=>document.addEventListener(ev,()=>{const on=!!fsEl();document.querySelectorAll('.fsmain').forEach(b=>b.textContent=on?'Exit full screen':'Present full screen');document.querySelectorAll('figure.mini .fsbtn').forEach(b=>b.textContent=on&&b.closest('figure')===fsEl()?'✕':'⛶');setTimeout(()=>{dispatchEvent(new Event('resize'));document.querySelectorAll('figure.mini').forEach(f=>{try{drawMini(f)}catch(x){}});if(typeof refresh==='function')refresh()},80)}));
-function drawMini(fig){const id=fig.dataset.m,cid=fig.dataset.c||(cur&&cur.id),m=((FB.MINI||{})[cid]||[]).find(x=>x.id===id);if(!m)return;const v=MV[fig.dataset.key||cid+':'+id];const nar=fig.dataset.nar?true:innerWidth<700,W=nar?460:900,H=(m.h||[320,420])[nar?1:0];
+function drawMini(fig,gl){const id=fig.dataset.m,cid=fig.dataset.c||(cur&&cur.id),m=((FB.MINI||{})[cid]||[]).find(x=>x.id===id);if(!m)return;const v=MV[fig.dataset.key||cid+':'+id];const nar=fig.dataset.nar?true:innerWidth<700,W=nar?460:900,H=(m.h||[320,420])[nar?1:0];
   const pred=fig.dataset.free?true:!!P(cid).pred;fig.classList.toggle('locked',!!m.gate&&!pred);fig.querySelectorAll('.ftool input,.ftool button,.mact button').forEach(b=>b.disabled=!!m.gate&&!pred);
   let o;try{o=m.draw({v,W,H,nar,pred})||{}}catch(e){console.error(e);o={svg:''}}
   const svg=fig.querySelector('svg');svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=o.svg||'';
   fig.querySelector('.mro').innerHTML=(o.ro||[]).map(([l,val])=>`<div><span>${l}</span><b>${val}</b></div>`).join('');
   fig.querySelectorAll('.mact [data-act]').forEach(b=>{if(o.on)b.classList.toggle('on',o.on.includes(b.dataset.act))});const mm=fig.querySelector('.mmsg');mm.innerHTML=o.msg||'';if(o.msg)math(mm);
-  (m.c||[]).forEach(c=>{if(c.opts){fig.querySelectorAll(`.pill[data-k="${c.k}"]`).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.val==v[c.k])))}else{const b=fig.querySelector(`.mv[data-k="${c.k}"]`);if(b)b.textContent=fx2(v[c.k])+(c.u?' '+c.u:'');const inp=fig.querySelector(`input[data-k="${c.k}"]`);if(inp&&+inp.value!==+v[c.k])inp.value=v[c.k]}})}
+  (m.c||[]).forEach(c=>{if(c.opts){fig.querySelectorAll(`.pill[data-k="${c.k}"]`).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.val==v[c.k])))}else{const b=fig.querySelector(`.mv[data-k="${c.k}"]`);if(b)b.textContent=fx2(gl&&gl[c.k]!==undefined?gl[c.k]:v[c.k])+(c.u?' '+c.u:'');const inp=fig.querySelector(`input[data-k="${c.k}"]`);if(!gl&&inp&&+inp.value!==+v[c.k])inp.value=v[c.k]}})}
 const fx2=x=>{const a=Math.abs(x);return (+(+x).toFixed(a>=100?0:a>=10?1:a>=1?2:3)).toLocaleString('en-US')};
 function wireMinis(){view.querySelectorAll('figure.mini').forEach(wireMini)}
 function wireMini(fig){{const id=fig.dataset.m,cid=fig.dataset.c||cur.id,m=FB.MINI[cid].find(x=>x.id===id),key=fig.dataset.key||cid+':'+id;MV[key]=MV[key]||Object.fromEntries((m.c||[]).map(c=>[c.k,c.v]));
-  fig.addEventListener('input',e=>{const el=e.target.closest('input[data-k]');if(!el)return;MV[key][el.dataset.k]=+el.value;drawMini(fig)});
+  fig.addEventListener('input',e=>{const el=e.target.closest('input[data-k]');if(!el)return;glide(fig,key,m,el.dataset.k,+el.value)});addPlay(fig,key,m);
   fig.addEventListener('click',e=>{const ab=e.target.closest('[data-act]');if(ab&&m.act){const k=ab.dataset.act,a=m.act[k],vv=MV[key];if(a.f)a.f(vv);else{vv.on=vv.on||[];const i=vv.on.indexOf(k);if(i<0)vv.on.push(k);else vv.on.splice(i,1);vv.chk=0}drawMini(fig);return}const b=e.target.closest('.pill[data-k]');if(!b)return;const c=m.c.find(c=>c.k===b.dataset.k);MV[key][c.k]=typeof c.v==='number'?+b.dataset.val:b.dataset.val;drawMini(fig)});
   if(m.drag){const svg=fig.querySelector('svg');let on=false;const pt=e=>{const q=svg.createSVGPoint();q.x=e.clientX;q.y=e.clientY;const r=q.matrixTransform(svg.getScreenCTM().inverse());return {x:r.x,y:r.y,nar:fig.dataset.nar?true:innerWidth<700}};
     svg.addEventListener('pointerdown',e=>{if(fig.classList.contains('locked'))return;if(m.drag(MV[key],pt(e),'start')){on=true;svg.setPointerCapture(e.pointerId);e.preventDefault();drawMini(fig)}});
@@ -268,7 +279,7 @@ function showTopic(t){
   const fh=t.fig(),has3=fh.includes('f3d');live=document.createElement('div');live.className='livefig';live.innerHTML=`${has3?'<div class="fbar"><button class="pill3" type="button"></button></div>':''}<div class="figs">${fh}</div><div class="ro" id="ro" aria-live="polite"></div>`;
   const art=view.querySelector('.rd'),set3=on=>{S.show3d=on;save();art.classList.toggle('hide3d',!on);view.querySelectorAll('.slot').forEach(x=>x.style.minHeight='');const bt=live.querySelector('.pill3');if(bt)bt.textContent=on?'Hide the 3D view':'Show the 3D view';refresh()};if(has3){set3(!!S.show3d);live.querySelector('.pill3').addEventListener('click',()=>set3(!S.show3d))}
   const s1=view.querySelector('.slot[data-s]:not([data-s="try"])')||view.querySelector('.slot[data-s="try"]');s1.appendChild(live);liveK=s1.dataset.s==='try'?'try':+s1.dataset.s;
-  const v=vals(t);$('#ctls').innerHTML=t.c.map(c=>ctl(c,v[c.id])).join('');
+  const v=vals(t);$('#ctls').innerHTML=t.c.map(c=>ctl(c,v[c.id])).join('');if(!reduce)$('#ctls').querySelectorAll('input[type=range]').forEach(i=>playBtn(i,x=>FB.setVal(i.id,x),b=>{i.closest('label').classList.add('haspl');i.before(b)}));
   wire(t,p);wireWhy(view);wireLV();wireMinis();
   try{t.init&&t.init()}catch(e){console.error(e)}
   const saved={...v};
@@ -412,7 +423,7 @@ function showHome(){cur=null;tw=null;
   <section class="about"><h2 class="sh">About FreeBody</h2><p>${ABOUT} It is free, and it is a work in progress. If something is unclear or wrong, or you are using it in a class, I would love to hear from you.</p>${FBK('General')?`<a class="btn" href="${esc(FBK('General'))}" target="_blank" rel="noopener">Send feedback ↗</a>`:''}</section>`;
   const tabs=[...view.querySelectorAll('.demo [role=tab]')];tabs.forEach((b,i)=>{b.addEventListener('click',()=>showDemo(i));b.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const j=(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length;showDemo(j);tabs[j].focus();e.preventDefault()}})});
   view.querySelectorAll('a[href="#chapters"]').forEach(x=>x.addEventListener('click',e=>{e.preventDefault();view.querySelector('#chapters').scrollIntoView({behavior:'smooth'})}));
-  for(let i=DEMOS.length-1;i>=0;i--)showDemo(i);gcCounter();obs.observe(view.querySelector('.hero2'))}
+  for(let i=DEMOS.length-1;i>=0;i--)showDemo(i);gcCounter();if(FB.HERO)try{FB.HERO(view)}catch(e){console.warn(e)}obs.observe(view.querySelector('.hero2'))}
 
 /* ---------- review ---------- */
 function showReview(){cur=null;tw=null;
@@ -463,7 +474,7 @@ window.addEventListener('resize',setTop);
 renderRail();go();
 const loop=t=>{
   if(tw&&cur){const k=Math.min(1,(t-tw.t0)/tw.ms),e=k<0.5?4*k*k*k:1-((-2*k+2)**3)/2,v=vals(cur);cur.c.forEach(c=>{if(!c.opts&&tw.tgt[c.id]!==undefined)v[c.id]=k>=1?tw.tgt[c.id]:tw.from[c.id]+(tw.tgt[c.id]-tw.from[c.id])*e});draw();if(k>=1){tw=null;save();syncAll()}}
-  if(cur&&cur.tick&&!reduce){try{cur.tick(t/1000)}catch(e){}}
+  const vt=FB.clock.step(t);if(cur&&cur.tick&&!reduce){try{cur.tick(vt)}catch(e){}}
   if(FB.frame3)FB.frame3(reduce?0:t/1000);
   if(!cur&&route==='home'&&LOOP.el&&LOOP.el.isConnected&&!reduce){const a=(90-(t/1000%12)/12*360)*Math.PI/180;LOOP.el.setAttribute('cx',(LOOP.cx+LOOP.R*Math.cos(a)).toFixed(1));LOOP.el.setAttribute('cy',(LOOP.cy-LOOP.R*Math.sin(a)).toFixed(1))}
   requestAnimationFrame(loop)};

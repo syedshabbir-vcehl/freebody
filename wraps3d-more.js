@@ -8,7 +8,7 @@ function deform(g,f){const p=g.attributes.position;for(let i=0;i<p.count;i++){co
 const heat=(i,q)=>{const a=i.col('teal'),b=i.col('amber'),c=i.col('red'),pale=new i.T3.Color(0xe6efed);q=Math.max(0,Math.min(1.2,q));return q<0.5?pale.clone().lerp(a,q*2):q<0.8?a.clone().lerp(b,(q-0.5)/0.3):b.clone().lerp(c,Math.min(1,(q-0.8)/0.3))};
 const sign=(i,q)=>{const pale=new i.T3.Color(0xeef2f1);q=Math.max(-1,Math.min(1,q));return q>=0?pale.clone().lerp(i.col('red'),q):pale.clone().lerp(i.col('blue'),-q)};
 /* a coil spring of unit length along +y */
-const helix=(i,r,turns,col)=>{const pts=[];for(let k=0;k<=turns*24;k++){const a=k/24*2*PI;pts.push(new i.T3.Vector3(r*Math.cos(a),k/(turns*24),r*Math.sin(a)))}return new i.T3.Line(new i.T3.BufferGeometry().setFromPoints(pts),new i.T3.LineBasicMaterial({color:col}))};
+const helix=(i,r,turns)=>FB.coil(i,r,turns);
 /* an arrow that pushes on a face (inward) or pulls away from it (outward) */
 const push=(i,at,dir,len,col,out)=>{const d=dir.clone().normalize();return out?i.arrow(at.clone().addScaledVector(d,0.06),d,len,col):i.arrow(at.clone().addScaledVector(d,0.06+len),d.clone().negate(),len,col)};
 const box=(i,w,h,d,c,o)=>new i.T3.Mesh(new i.T3.BoxGeometry(w,h,d),i.mat(c,o));
@@ -91,7 +91,7 @@ wrap('absorber',290,v=>{const i=FB.v3('x3-absorber');if(!i)return;const T3=i.T3;
   const ks=[-0.45,0.45].map(x=>{const s=helix(i,0.12,6,i.col('ink'));s.position.set(x,-1.31,0);i.dyn.add(s);return s});
   const disc=new T3.Group(),d=new T3.Mesh(new T3.CylinderGeometry(0.22,0.22,0.05,32),i.mat(i.col('panel')));d.rotation.x=PI/2;const dot=new T3.Mesh(new T3.SphereGeometry(0.06,14,10),i.mat(i.col('red')));dot.position.y=0.16;disc.add(d,dot);i.dyn.add(disc);
   const ab=box(i,sa,sa*0.7,sa,i.col('amber'));i.dyn.add(ab);const ka=helix(i,0.08,5,i.col('ink'));i.dyn.add(ka);
-  A3={M,ks,disc,ab,ka,sa,a1:r.a1*sc,a2:r.a2*sc,p1:r.p1,p2:r.p2,show:v.r>0.01};i.root.position.y=0.05;i.fit(6.4)},
+  i.tr=[[M,'blue',0.85],[ab,'amber',0.85]];A3={M,ks,disc,ab,ka,sa,a1:r.a1*sc,a2:r.a2*sc,p1:r.p1,p2:r.p2,show:v.r>0.01};i.root.position.y=0.05;i.fit(6.4)},
  t=>{const S=A3;if(!S.M)return;const a=2*PI*t/1.6,x1=S.show?S.a1*Math.sin(a+S.p1):0,x2=S.show?S.a2*Math.sin(a+S.p2):0,y1=-0.4+x1,y2=0.55+x2;
   S.M.position.y=y1;S.ks.forEach(s=>s.scale.y=Math.max(0.05,y1-0.3+1.31));S.disc.position.set(0,y1,0.53);S.disc.rotation.z=S.show?a:0;
   S.ab.position.y=y2;S.ka.position.y=y1+0.3;S.ka.scale.y=Math.max(0.05,y2-S.sa*0.35-(y1+0.3))});
