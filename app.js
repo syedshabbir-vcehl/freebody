@@ -37,7 +37,7 @@ let route='home',cur=null,tw=null,pending=false,steps=[],active=-1,io=null;
 /* ---------- figure values and drawing ---------- */
 const vals=t=>{const o=S.v[t.id]||(S.v[t.id]={});t.c.forEach(c=>{if(o[c.id]===undefined)o[c.id]=c.v});return o};
 function draw(){pending=false;if(!cur)return;try{updLV()}catch(e){}try{labelFigs()}catch(e){}let out;try{out=cur.draw(vals(cur))||{}}catch(e){console.error(e);out={ro:[],note:'Something went wrong drawing this view. Try “Reset values” in Try it.'}}
-  if(FB.after3)try{FB.after3(cur.id,vals(cur),out)}catch(e){console.warn(e)}
+  FB.LASTOUT=out;if(FB.after3)try{FB.after3(cur.id,vals(cur),out)}catch(e){console.warn(e)}
   const ro=$('#ro');if(ro)ro.innerHTML=(out.ro||[]).map(([l,val,u,k])=>`<div${k?' class="key"':''}><span>${l}</span><b>${val}${u?'&nbsp;'+u:''}</b></div>`).join('')+(out.note?`<p class="note">${out.note}</p>`:'')}
 const refresh=()=>{if(!pending){pending=true;requestAnimationFrame(draw)}};
 function ctl(c,val){if(c.opts)return `<label class="c"><span>${c.l}</span><select id="${c.id}">${c.opts.map(([k,t])=>`<option value="${k}"${k==val?' selected':''}>${t}</option>`).join('')}</select></label>`;
@@ -273,7 +273,7 @@ function showTopic(t){
   {const ol=view.querySelector('.toc ol');if(ol){const sd=document.createElement('nav');sd.className='sidetoc';sd.setAttribute('aria-label','Chapter outline');sd.innerHTML='<b>'+t.t+'</b>';sd.appendChild(ol.cloneNode(true));view.querySelector('article.rd').prepend(sd)}}
   if(PM)view.querySelectorAll('a[href^="#"]').forEach(x=>x.setAttribute('href',L(t.id)+x.getAttribute('href')));
   if(D&&D.ex)exs.forEach((e,j)=>fillEx(view.querySelector('#ex'+j),e,j));
-  wireStory(view);if(FB.DFB_MOUNT)try{FB.DFB_MOUNT(view,t.id)}catch(e){console.error(e)}
+  wireStory(view);if(FB.DFB_MOUNT)try{FB.DFB_MOUNT(view,t.id)}catch(e){console.error(e)}if(FB.LAB_MOUNT)try{FB.LAB_MOUNT(view,t.id);FB.HEAR_MOUNT(view,t.id)}catch(e){console.error(e)}
   view.querySelectorAll('details.every').forEach(d=>{d.querySelector('summary').addEventListener('click',e=>{if(!STW.matches||typeof HTMLDialogElement==='undefined')return;e.preventDefault();openStory(d)});d.addEventListener('toggle',()=>{if(d.open)everyCount(d)})});placeStory();
   math(view);
   const fh=t.fig(),has3=fh.includes('f3d');live=document.createElement('div');live.className='livefig';live.innerHTML=`${has3?'<div class="fbar"><button class="pill3" type="button"></button></div>':''}<div class="figs">${fh}</div><div class="ro" id="ro" aria-live="polite"></div>`;
@@ -423,7 +423,7 @@ function showHome(){cur=null;tw=null;
   <section class="about"><h2 class="sh">About FreeBody</h2><p>${ABOUT} It is free, and it is a work in progress. If something is unclear or wrong, or you are using it in a class, I would love to hear from you.</p>${FBK('General')?`<a class="btn" href="${esc(FBK('General'))}" target="_blank" rel="noopener">Send feedback ↗</a>`:''}</section>`;
   const tabs=[...view.querySelectorAll('.demo [role=tab]')];tabs.forEach((b,i)=>{b.addEventListener('click',()=>showDemo(i));b.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const j=(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length;showDemo(j);tabs[j].focus();e.preventDefault()}})});
   view.querySelectorAll('a[href="#chapters"]').forEach(x=>x.addEventListener('click',e=>{e.preventDefault();view.querySelector('#chapters').scrollIntoView({behavior:'smooth'})}));
-  for(let i=DEMOS.length-1;i>=0;i--)showDemo(i);gcCounter();if(FB.HERO)try{FB.HERO(view)}catch(e){console.warn(e)}obs.observe(view.querySelector('.hero2'))}
+  for(let i=DEMOS.length-1;i>=0;i--)showDemo(i);gcCounter();if(FB.HERO)try{FB.HERO(view);FB.LAB_CARD&&FB.LAB_CARD(view)}catch(e){console.warn(e)}obs.observe(view.querySelector('.hero2'))}
 
 /* ---------- review ---------- */
 function showReview(){cur=null;tw=null;

@@ -744,7 +744,7 @@ $('#sched').onclick=()=>{const t=Date.now(),D=864e5;ST.due=[t+D,t+3*D,t+7*D];sav
 
 /* ---------- init ---------- */
 function drawAll(){cols();drawF0();drawF1();drawF2();drawF3();drawF4();drawF5();drawF6()}
-let rzT;addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(()=>{const n=innerWidth<700;if(n!==NAR){NAR=n;drawAll()}if(G3.R){const el=$('#f1g');G3.w=el.clientWidth;G3.h=el.clientHeight;if(G3.w){G3.R.setSize(G3.w,G3.h);G3.Cm.aspect=G3.w/G3.h;G3.Cm.updateProjectionMatrix();ren3()}}},150)});
+let rzT;addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(()=>{const n=innerWidth<700;if(n!==NAR){NAR=n;drawAll()}},150)});
 new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){track('reached-summary');fbP(p=>{p.les=1});o.disconnect()}}).observe($('#s10'));
 cols();setV('M',20);setV('Ms',10);
 drawF0();setStage(1);drawF3();drawF4();drawF5();drawF6();
